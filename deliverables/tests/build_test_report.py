@@ -1,6 +1,6 @@
 """System Test Report workbook (SEP490 Report 5 layout) from the JSON of run_system_test.py.
 
-usage: build_test_report.py TEMPLATE.xlsx ROUND1.json OUT.xlsx [ROUND2.json [ROUND3.json]]
+usage: build_test_report.py TEMPLATE.xlsx ROUND1.json OUT.xlsx [ROUND2.json [ROUND3.json]] [--no-local-node]
 TEMPLATE is the blank SEP490 "Report5_Test Report.xlsx": sheet "Feature 1" is the style source of
 every feature sheet.
 """
@@ -12,29 +12,36 @@ from datetime import date
 import openpyxl
 from openpyxl.styles import Alignment
 
-tpl, src, out = sys.argv[1:4]
-later = [{x['id']: x for x in json.load(open(f))} for f in sys.argv[4:6]]  # rounds 2 and 3, keyed by case id
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+NO_LN = '--no-local-node' in sys.argv  # the Report 7 edition without the Local Node has no Local Node sheet
+tpl, src, out = args[:3]
+later = [{x['id']: x for x in json.load(open(f))} for f in args[3:5]]  # rounds 2 and 3, keyed by case id
 PROJECT = 'Design and Evaluation of an AI Data Agent for Automated Data Analysis Using User-Provided Datasets'
 CODE, TESTER = 'FA26SE115', 'Ngô Thành Đạt'
-ENV = ('1. Stack: docker compose (deploy/docker-compose.dev.yml), logos commit af201866: management API on '
-       'localhost:8080, PostgreSQL 16, engines dataset, hypothesis, experiment-design, execution, paper, oversight.\n'
+ENV = ('1. Stack: docker compose (deploy/docker-compose.dev.yml), logos commit 9e65ea8a, services db and management only: '
+       'management API on localhost:8080, PostgreSQL 16; no engine containers; .env.local not loaded.\n'
        '2. Email: local log sender; sign-in codes are read from the management log.\n'
        '3. Client: Python requests script (scripts/run_system_test.py) on macOS 15; Origin http://localhost:3000.\n'
        '4. Accounts: a new Project Manager, Researcher and outsider per round; default Platform Admin admin@example.com.\n'
-       '5. Data: a 60-row CSV, the local PostgreSQL as an external source, a Slack webhook URL (not called).\n'
-       '6. LLM providers: none configured, so runs cannot start (cases marked Pending).')
+       '5. Data: a 60-row CSV, a Markdown project file, the local PostgreSQL as an external source (private hosts allowed).\n'
+       '6. Engines and LLM providers: not running or configured, so runs cannot start (cases marked Pending).')
 REQ = {
     'Authentication & Account': 'Email-code sign-in, session, profile and sign-out (FE-01; UC-01).',
-    'Project Workspace': 'Projects, members, invitations, settings, activity, archive, ownership and delete (FE-02; UC-03, UC-04).',
+    'Project Workspace': 'Projects, members, invitations, settings, activity, files, archive, ownership and delete (FE-02; UC-03, UC-04).',
     'Data Management': 'Dataset upload, versions, preview, download and access rules (FE-03; UC-06).',
-    'Data Connections & Integrations': 'External data connections and webhook integrations (FE-03; UC-07).',
+    'Data Connections & Integrations': 'External data connections: create, test, browse, preview, rename and delete (FE-03; UC-07).',
     'Local Node': 'Pairing and revoking a Local Node runner (UC-08).',
     'Research Run Orchestration': 'Start, monitor, answer, accept, amend, stop and export a research run (FE-04; UC-09 to UC-13).',
-    'Notifications': 'Notification preferences and in-app notifications.',
-    'Administration': 'Platform Admin overview, usage and settings (UC-02, UC-05).',
+    'Notifications': 'Notification preferences, in-app notifications and search.',
+    'Administration': 'Platform Admin overview, usage, monitoring, users and settings (UC-02, UC-05).',
 }
 
 rows = json.load(open(src))
+if later:  # case wording follows the latest round; each round keeps its own result
+    text = later[-1]
+    rows = [r | {k: text[r['id']][k] for k in ('desc', 'procedure', 'expected', 'pre')} for r in rows]
+if NO_LN:
+    rows = [r for r in rows if r['feature'] != 'Local Node']
 features = list(dict.fromkeys(r['feature'] for r in rows))
 when = date.fromisoformat(rows[0]['date'])
 wb = openpyxl.load_workbook(tpl)
@@ -58,7 +65,7 @@ cv['B4'], cv['B5'], cv['F4'], cv['F5'], cv['F6'] = PROJECT, CODE, TESTER, when, 
 cv['B6'] = f'{CODE}_SystemTestReport_v1.0'
 cv['A11'], cv['B11'], cv['C11'], cv['D11'] = when, 'v1.0', 'Initial system test report', 'A'
 cv['E11'] = f'Rounds 1-{1 + len(later)} of {len(rows)} system test cases on the local stack'
-cv['F11'] = 'Report III (SRS), Report V section 4.2, logos commit af201866'
+cv['F11'] = 'Report III (SRS), Report V section 4.2, logos commit 9e65ea8a'
 
 # --- Test Cases list (one row per function)
 tc = wb['Test Cases']

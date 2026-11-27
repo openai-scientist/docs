@@ -1,6 +1,6 @@
 """Unit Test workbook (SEP490 Report 5 layout) from unit_spec.py and a pytest JUnit XML.
 
-usage: build_unit_test.py TEMPLATE.xlsx JUNIT.xml OUT.xlsx
+usage: build_unit_test.py TEMPLATE.xlsx JUNIT.xml OUT.xlsx [--no-local-node]
 TEMPLATE is a filled SEP490 unit test workbook: its Guideline, Cover, Functions, Statistics and one
 function sheet give the styles; their sample content is cleared.
 """
@@ -14,19 +14,18 @@ import openpyxl
 from openpyxl.utils import get_column_letter
 
 from unit_spec import FUNCTIONS
-from unit_spec_more import MORE
-
-FUNCTIONS = FUNCTIONS + MORE
 
 tpl, junit, out = sys.argv[1:4]
+if '--no-local-node' in sys.argv[4:]:  # the Report 7 edition without the Local Node has no runner functions
+    FUNCTIONS = [f for f in FUNCTIONS if not f['local_node']]
 PROJECT = 'Design and Evaluation of an AI Data Agent for Automated Data Analysis Using User-Provided Datasets'
 CODE, CREATOR = 'FA26SE115', 'Ngô Thành Đạt'
 ENV = ('1. Operating System: macOS 15 (Apple Silicon).\n'
-       '2. Backend: Python 3.12, FastAPI, uv workspace "logos"; tests run with pytest and pytest-xdist (4 workers).\n'
-       '3. Database: SQLite in-memory app per test; PostgreSQL tests (marker db) skip without PLATFORM_POSTGRES_TEST_URL.\n'
-       '4. Command: uv run --package management pytest -n 4 -m "not live and not bench" --junitxml=management.xml\n'
-       '5. External services (LLM engines, email, R2 storage, Google) are replaced by test doubles.\n'
-       '6. Source: logos/services/management, commit af201866.')
+       '2. Backend: Python 3.12.13, FastAPI, uv workspace "logos"; tests run with pytest 8.4.2.\n'
+       '3. Database: SQLite app per test; PostgreSQL tests (marker db) are deselected without PLATFORM_POSTGRES_TEST_URL.\n'
+       '4. Command: uv run --package management pytest -m "not live and not bench and not db" --junitxml=management.xml\n'
+       '5. External services (LLM engines, PI, email, R2 storage, Google, database drivers) are replaced by test doubles.\n'
+       '6. Source: logos/services/management, commit 9e65ea8a; whole run 587 passed, 8 deselected.')
 
 # results of the real run, by (classname suffix, test function); a parametrised test passes only if every case passed
 res, when = {}, None
@@ -107,8 +106,9 @@ for i, f in enumerate(FUNCTIONS):
     ws['C2'] = f"=Functions!E{11 + i}"
     ws['L2'], ws['C3'], ws['L3'], ws['C4'] = f['code'], CREATOR, CREATOR, f['loc']
     ws['L4'] = f'=MAX(0,ROUNDUP(C4*Functions!$E$6/1000,0)-O7)'
-    ws['C5'] = f"{f['desc']} Test file: tests/…/{f['file'].replace('.', '/')}.py"
-    cases = f['cases']
+    ws['C5'] = f"{f['desc']} Test files: " + ', '.join(dict.fromkeys(c[0].replace('.', '/') + '.py' for c in f['cases']))
+    cases = [c[1:] for c in f['cases']]  # (test, type, conditions, confirms)
+    files = [c[0] for c in f['cases']]
     n = len(cases)
     first, last = get_column_letter(6), get_column_letter(5 + n)
     for j in range(n):
@@ -164,7 +164,7 @@ for i, f in enumerate(FUNCTIONS):
     put(ws, row, 2, 'Passed/Failed', 'label')
     prow = row
     for j, case in enumerate(cases):
-        put(ws, row, 6 + j, result(f['file'], case[0]), 'res')
+        put(ws, row, 6 + j, result(files[j], case[0]), 'res')
     row += 1
     put(ws, row, 2, 'Executed Date', 'label')
     for j in range(n):

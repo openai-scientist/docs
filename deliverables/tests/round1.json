@@ -9,7 +9,7 @@
   "pre": "Email address has no account",
   "result": "Passed",
   "note": "HTTP 200, code found in mail log",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-AUTH-02",
@@ -21,7 +21,7 @@
   "pre": "Sign-in started",
   "result": "Passed",
   "note": "HTTP 400",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-AUTH-03",
@@ -33,7 +33,7 @@
   "pre": "Sign-in started",
   "result": "Passed",
   "note": "verify HTTP 200, me HTTP 200",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-AUTH-04",
@@ -45,7 +45,7 @@
   "pre": "Code used once",
   "result": "Passed",
   "note": "HTTP 400",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-AUTH-05",
@@ -57,7 +57,7 @@
   "pre": "None",
   "result": "Passed",
   "note": "HTTP 403",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-AUTH-06",
@@ -69,7 +69,7 @@
   "pre": "Not signed in",
   "result": "Passed",
   "note": "HTTP 401",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-AUTH-07",
@@ -81,7 +81,7 @@
   "pre": "Signed in",
   "result": "Passed",
   "note": "HTTP 200",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-AUTH-08",
@@ -93,19 +93,19 @@
   "pre": "Signed in",
   "result": "Passed",
   "note": "logout HTTP 200, me HTTP 401",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-PRJ-01",
   "feature": "Project Workspace",
   "function": "Create project",
   "desc": "Create a project",
-  "procedure": "1. POST /projects with name, description, domain",
+  "procedure": "1. POST /projects with name and description",
   "expected": "Project created; creator is Project Manager",
   "pre": "Signed in",
   "result": "Passed",
   "note": "HTTP 201",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-PRJ-02",
@@ -117,7 +117,7 @@
   "pre": "Signed in",
   "result": "Passed",
   "note": "HTTP 422",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-PRJ-03",
@@ -129,7 +129,7 @@
   "pre": "Project exists",
   "result": "Passed",
   "note": "HTTP 200, 0 projects",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-PRJ-04",
@@ -141,7 +141,7 @@
   "pre": "Project exists",
   "result": "Passed",
   "note": "HTTP 404",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-PRJ-05",
@@ -153,7 +153,7 @@
   "pre": "Signed in as Project Manager",
   "result": "Passed",
   "note": "HTTP 201",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-PRJ-06",
@@ -165,7 +165,7 @@
   "pre": "Signed in as Project Manager",
   "result": "Passed",
   "note": "HTTP 422",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-PRJ-07",
@@ -177,7 +177,7 @@
   "pre": "Invitation pending",
   "result": "Passed",
   "note": "accept HTTP 200, project HTTP 200",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-PRJ-08",
@@ -189,7 +189,7 @@
   "pre": "Signed in as Project Manager",
   "result": "Passed",
   "note": "HTTP 200, version 0->1",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-PRJ-09",
@@ -201,7 +201,7 @@
   "pre": "Settings saved once",
   "result": "Passed",
   "note": "HTTP 409",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-PRJ-10",
@@ -213,7 +213,7 @@
   "pre": "Researcher is a member",
   "result": "Passed",
   "note": "HTTP 403",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-PRJ-11",
@@ -225,7 +225,7 @@
   "pre": "Changes made",
   "result": "Passed",
   "note": "HTTP 200, 4 entries",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-DS-01",
@@ -237,7 +237,7 @@
   "pre": "Signed in as Researcher",
   "result": "Passed",
   "note": "HTTP 201",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-DS-02",
@@ -249,7 +249,7 @@
   "pre": "Signed in as Researcher",
   "result": "Passed",
   "note": "HTTP 415",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-DS-03",
@@ -261,7 +261,7 @@
   "pre": "Dataset exists",
   "result": "Passed",
   "note": "HTTP 201, 2 versions",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-DS-04",
@@ -273,7 +273,7 @@
   "pre": "Version exists",
   "result": "Passed",
   "note": "HTTP 200",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-DS-05",
@@ -285,7 +285,7 @@
   "pre": "Version exists",
   "result": "Passed",
   "note": "HTTP 200, 784 bytes",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-DS-06",
@@ -297,7 +297,7 @@
   "pre": "Project exists",
   "result": "Passed",
   "note": "HTTP 404",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-DS-07",
@@ -309,7 +309,7 @@
   "pre": "Dataset exists",
   "result": "Passed",
   "note": "HTTP 200",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-CN-01",
@@ -321,7 +321,7 @@
   "pre": "Project Manager; local PostgreSQL running",
   "result": "Passed",
   "note": "HTTP 201",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-CN-02",
@@ -333,7 +333,7 @@
   "pre": "Project Manager",
   "result": "Passed",
   "note": "HTTP 422, connections 1->1",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-CN-03",
@@ -345,7 +345,7 @@
   "pre": "Project Manager",
   "result": "Passed",
   "note": "HTTP 422",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-CN-04",
@@ -357,7 +357,7 @@
   "pre": "Connection saved",
   "result": "Passed",
   "note": "HTTP 200",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-CN-05",
@@ -369,31 +369,31 @@
   "pre": "Connection saved",
   "result": "Passed",
   "note": "HTTP 200",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-CN-06",
   "feature": "Data Connections & Integrations",
-  "function": "Manage project integrations",
-  "desc": "Add a Slack webhook",
-  "procedure": "1. POST /integrations provider slack with a hooks.slack.com URL",
-  "expected": "Integration saved",
-  "pre": "Project Manager",
+  "function": "Manage data connection and import",
+  "desc": "Rename a saved connection",
+  "procedure": "1. PATCH /connections/{id} with a new name\n2. GET /connections/{id}",
+  "expected": "New name returned",
+  "pre": "Connection saved",
   "result": "Passed",
-  "note": "HTTP 201",
-  "date": "2026-10-30"
+  "note": "HTTP 200",
+  "date": "2026-11-27"
  },
  {
   "id": "ST-CN-07",
   "feature": "Data Connections & Integrations",
-  "function": "Manage project integrations",
-  "desc": "Add a webhook to an unknown host",
-  "procedure": "1. POST /integrations with https://evil.example/hook",
-  "expected": "Validation error (422)",
-  "pre": "Project Manager",
-  "result": "Passed",
-  "note": "HTTP 422",
-  "date": "2026-10-30"
+  "function": "Manage data connection and import",
+  "desc": "A Researcher previews rows through the connection",
+  "procedure": "1. As Researcher POST /connections/{id}/preview with a table",
+  "expected": "First rows returned as text",
+  "pre": "Connection saved; Researcher is a member",
+  "result": "Failed",
+  "note": "HTTP 422 {\"success\":false,\"message\":\"Request validation failed\",\"error\":{\"code\":\"VALIDATION_ERROR\",\"details\":[{\"field\":\"body.source\",\"message\":\"Field required\"},{\"field\"",
+  "date": "2026-11-27"
  },
  {
   "id": "ST-CN-08",
@@ -405,7 +405,7 @@
   "pre": "Connection saved",
   "result": "Passed",
   "note": "HTTP 200",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-LN-01",
@@ -417,7 +417,7 @@
   "pre": "Project Manager",
   "result": "Passed",
   "note": "HTTP 201, list HTTP 200",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-LN-02",
@@ -429,7 +429,7 @@
   "pre": "Project exists",
   "result": "Passed",
   "note": "HTTP 404",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-LN-03",
@@ -441,7 +441,7 @@
   "pre": "Runner exists",
   "result": "Passed",
   "note": "HTTP 204",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-LN-04",
@@ -453,7 +453,7 @@
   "pre": "None",
   "result": "Passed",
   "note": "HTTP 404",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-RUN-01",
@@ -465,7 +465,7 @@
   "pre": "Researcher; dataset exists",
   "result": "Passed",
   "note": "HTTP 422",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-RUN-02",
@@ -475,9 +475,9 @@
   "procedure": "1. POST /runs with intent explore_dataset and the dataset version",
   "expected": "Refused (409 MODELS_NOT_CONFIGURED); no run created",
   "pre": "Researcher; dataset exists; no stage or review model set",
-  "result": "Passed",
-  "note": "HTTP 409 MODELS_NOT_CONFIGURED, 0 runs",
-  "date": "2026-10-30"
+  "result": "Failed",
+  "note": "HTTP 503 ENGINE_UNAVAILABLE, 0 runs",
+  "date": "2026-11-27"
  },
  {
   "id": "ST-RUN-03",
@@ -489,7 +489,7 @@
   "pre": "Models configured; no active run",
   "result": "Pending",
   "note": "Pending: no LLM provider is configured on the local stack (/admin/models stage and review are null), so no run can start; needs a provider key set by the Platform Admin",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-RUN-04",
@@ -501,7 +501,7 @@
   "pre": "A run is active",
   "result": "Pending",
   "note": "Pending: no LLM provider is configured on the local stack (/admin/models stage and review are null), so no run can start; needs a provider key set by the Platform Admin",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-RUN-05",
@@ -513,7 +513,7 @@
   "pre": "Run exists",
   "result": "Pending",
   "note": "Pending: no LLM provider is configured on the local stack (/admin/models stage and review are null), so no run can start; needs a provider key set by the Platform Admin",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-RUN-06",
@@ -525,7 +525,7 @@
   "pre": "Stage waits at a gate",
   "result": "Pending",
   "note": "Pending: no LLM provider is configured on the local stack (/admin/models stage and review are null), so no run can start; needs a provider key set by the Platform Admin",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-RUN-07",
@@ -537,7 +537,7 @@
   "pre": "Stage completed",
   "result": "Pending",
   "note": "Pending: no LLM provider is configured on the local stack (/admin/models stage and review are null), so no run can start; needs a provider key set by the Platform Admin",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-RUN-08",
@@ -549,7 +549,7 @@
   "pre": "Run exists",
   "result": "Pending",
   "note": "Pending: no LLM provider is configured on the local stack (/admin/models stage and review are null), so no run can start; needs a provider key set by the Platform Admin",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-RUN-09",
@@ -561,7 +561,7 @@
   "pre": "Run exists",
   "result": "Pending",
   "note": "Pending: no LLM provider is configured on the local stack (/admin/models stage and review are null), so no run can start; needs a provider key set by the Platform Admin",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-RUN-10",
@@ -573,7 +573,7 @@
   "pre": "Run active",
   "result": "Pending",
   "note": "Pending: no LLM provider is configured on the local stack (/admin/models stage and review are null), so no run can start; needs a provider key set by the Platform Admin",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-RUN-11",
@@ -585,7 +585,7 @@
   "pre": "Run ended",
   "result": "Pending",
   "note": "Pending: no LLM provider is configured on the local stack (/admin/models stage and review are null), so no run can start; needs a provider key set by the Platform Admin",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-NT-01",
@@ -597,7 +597,7 @@
   "pre": "Member of the project",
   "result": "Passed",
   "note": "HTTP 200",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-NT-02",
@@ -609,7 +609,7 @@
   "pre": "Signed in",
   "result": "Passed",
   "note": "200/200/200, count=0",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-AD-01",
@@ -621,7 +621,7 @@
   "pre": "Default admin account",
   "result": "Passed",
   "note": "HTTP 200",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-AD-02",
@@ -633,7 +633,7 @@
   "pre": "Signed in",
   "result": "Passed",
   "note": "HTTP 403",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-AD-03",
@@ -643,9 +643,9 @@
   "procedure": "1. As admin GET /admin/usage/projects\n2. As admin GET a dataset of the project",
   "expected": "Usage listed; dataset refused",
   "pre": "Admin is not a member",
-  "result": "Failed",
-  "note": "usage 200, dataset 200. Defect DEF-01: a Platform Admin who is not a member opens the dataset (HTTP 200). Code: ProjectAccess.can_read_raw_data returns True for is_admin (projects/service.py). Report III BR-06 / UC-02 says the admin sees metadata only.",
-  "date": "2026-10-30"
+  "result": "Passed",
+  "note": "usage 200, dataset 404",
+  "date": "2026-11-27"
  },
  {
   "id": "ST-AD-04",
@@ -657,7 +657,67 @@
   "pre": "Signed in as admin",
   "result": "Passed",
   "note": "200/200",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
+ },
+ {
+  "id": "ST-PRJ-15",
+  "feature": "Project Workspace",
+  "function": "Manage project files",
+  "desc": "Upload, list and download a project file",
+  "procedure": "1. POST /projects/{id}/files with a .md file\n2. GET files\n3. GET /files/{f}/download",
+  "expected": "File stored, listed and downloaded unchanged",
+  "pre": "Researcher is a member",
+  "result": "Passed",
+  "note": "upload 201, list 200, download 200",
+  "date": "2026-11-27"
+ },
+ {
+  "id": "ST-PRJ-16",
+  "feature": "Project Workspace",
+  "function": "Manage project files",
+  "desc": "Upload a file type that is not allowed",
+  "procedure": "1. POST /projects/{id}/files with a .exe file",
+  "expected": "Upload refused; nothing stored",
+  "pre": "Researcher is a member",
+  "result": "Passed",
+  "note": "HTTP 415",
+  "date": "2026-11-27"
+ },
+ {
+  "id": "ST-NT-03",
+  "feature": "Notifications",
+  "function": "Search",
+  "desc": "Search finds only what the caller may read",
+  "procedure": "1. As Researcher GET /search?q=<project name>\n2. As outsider the same",
+  "expected": "Member finds the project; outsider finds nothing",
+  "pre": "Project exists",
+  "result": "Passed",
+  "note": "member 200, outsider 200",
+  "date": "2026-11-27"
+ },
+ {
+  "id": "ST-AD-05",
+  "feature": "Administration",
+  "function": "Manage users",
+  "desc": "A normal user lists the users",
+  "procedure": "1. As Researcher GET /users",
+  "expected": "Refused (403)",
+  "pre": "Signed in",
+  "result": "Passed",
+  "note": "HTTP 403",
+  "date": "2026-11-27"
+ },
+ {
+  "id": "ST-AD-06",
+  "feature": "Administration",
+  "function": "Review health and operating metrics",
+  "desc": "Platform Admin reads monitored services",
+  "procedure": "1. As admin GET /admin/log-monitoring/services",
+  "expected": "Services listed",
+  "pre": "Signed in as admin",
+  "result": "Passed",
+  "note": "HTTP 200",
+  "date": "2026-11-27"
  },
  {
   "id": "ST-PRJ-12",
@@ -669,7 +729,7 @@
   "pre": "Project Manager",
   "result": "Passed",
   "note": "archive 200, patch 409, restore 200",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-PRJ-13",
@@ -681,7 +741,7 @@
   "pre": "Researcher is an active member",
   "result": "Passed",
   "note": "HTTP 200",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  },
  {
   "id": "ST-PRJ-14",
@@ -693,6 +753,6 @@
   "pre": "Caller is owner",
   "result": "Passed",
   "note": "delete 200, get 404",
-  "date": "2026-10-30"
+  "date": "2026-11-27"
  }
 ]

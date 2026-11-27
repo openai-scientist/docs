@@ -170,7 +170,7 @@ F_PRJ = 'Project Workspace'
 
 
 @case('ST-PRJ-01', F_PRJ, 'Create project', 'Create a project',
-      '1. POST /projects with name, description, domain', 'Project created; creator is Project Manager', 'Signed in')
+      '1. POST /projects with name and description', 'Project created; creator is Project Manager', 'Signed in')
 def _():
     rs.sign_in(); out.sign_in()
     r = pm.call('POST', '/projects', json={'name': f'System test {TAG}', 'description': 'Round 1', 'domain': 'health'})
@@ -383,21 +383,22 @@ def _():
     return r.ok and 'platform-local-only' not in r.text, f'HTTP {r.status_code}'
 
 
-@case('ST-CN-06', F_CN, 'Manage project integrations', 'Add a Slack webhook',
-      '1. POST /integrations provider slack with a hooks.slack.com URL', 'Integration saved', 'Project Manager')
+@case('ST-CN-06', F_CN, 'Manage data connection and import', 'Rename a saved connection',
+      '1. PATCH /connections/{id} with a new name\n2. GET /connections/{id}', 'New name returned', 'Connection saved')
 def _():
-    r = pm.call('POST', f"/projects/{ctx['pid']}/integrations", json={
-        'provider': 'slack', 'name': 'Team channel', 'webhook_url': 'https://hooks.slack.com/services/T000/B000/XXXXXXXX',
-        'events': ['run.finished'], 'enabled': False})
-    return expect(r, 200, 201)
+    r = pm.call('PATCH', f"/projects/{ctx['pid']}/connections/{ctx['cid']}", json={'name': f'local-pg-renamed-{TAG}'})
+    g = data(pm.call('GET', f"/projects/{ctx['pid']}/connections/{ctx['cid']}")) or {}
+    return r.ok and g.get('name') == f'local-pg-renamed-{TAG}', f'HTTP {r.status_code}'
 
 
-@case('ST-CN-07', F_CN, 'Manage project integrations', 'Add a webhook to an unknown host',
-      '1. POST /integrations with https://evil.example/hook', 'Validation error (422)', 'Project Manager')
+@case('ST-CN-07', F_CN, 'Manage data connection and import', 'A Researcher previews rows through the connection',
+      '1. As Researcher POST /connections/{id}/preview with a table', 'First rows returned as text', 'Connection saved; Researcher is a member')
 def _():
-    r = pm.call('POST', f"/projects/{ctx['pid']}/integrations", json={
-        'provider': 'slack', 'name': 'Bad', 'webhook_url': 'https://evil.example/hook', 'events': ['run.completed']})
-    return expect(r, 400, 422)
+    t = data(pm.call('GET', f"/projects/{ctx['pid']}/connections/{ctx['cid']}/tables", params={'schema': 'public'})) or []
+    name = (t[0].get('name') if t and isinstance(t[0], dict) else t[0]) if t else 'users'
+    r = rs.call('POST', f"/projects/{ctx['pid']}/connections/{ctx['cid']}/preview",
+                json={'source': {'type': 'table', 'schema': 'public', 'name': name}})
+    return r.ok and 'rows' in (data(r) or {}), f'HTTP {r.status_code}, table {name}'
 
 
 @case('ST-CN-08', F_CN, 'Manage data connection and import', 'Delete a connection',
@@ -441,8 +442,8 @@ def _():
 
 # ---------------- Research Run
 F_RUN = 'Research Run Orchestration'
-NO_MODEL = ('Pending: no LLM provider is configured on the local stack (/admin/models stage and review are null), '
-            'so no run can start; needs a provider key set by the Platform Admin')
+NO_MODEL = ('Pending: the local stack runs only db and management (no engine containers, no LLM provider key), '
+            'so no run can start; needs the engine services and a model key set by the Platform Admin')
 
 
 @case('ST-RUN-01', F_RUN, 'Start research run', 'Start a run with an invalid intent',
@@ -451,16 +452,16 @@ def _():
     return expect(rs.call('POST', f"/projects/{ctx['pid']}/runs", json={'intent': {'kind': 'guess', 'text': 'x'}}), 422)
 
 
-@case('ST-RUN-02', F_RUN, 'Start research run', 'Start a run before the Platform Admin set the models',
-      '1. POST /runs with intent explore_dataset and the dataset version',
-      'Refused (409 MODELS_NOT_CONFIGURED); no run created', 'Researcher; dataset exists; no stage or review model set')
+@case('ST-RUN-02', F_RUN, 'Start research run', 'Start a run while the engines cannot be reached',
+      '1. POST /runs with intent explore_dataset and the dataset version\n2. GET /runs',
+      'Refused (503 ENGINE_UNAVAILABLE); no run created', 'Researcher; dataset exists; engine services not running')
 def _():
     r = rs.call('POST', f"/projects/{ctx['pid']}/runs", json={
         'intent': {'kind': 'explore_dataset', 'text': 'Which factors relate to the score?'},
         'dataset_version_id': ctx['vid'], 'review_mode': 'light'})
     runs = data(rs.call('GET', f"/projects/{ctx['pid']}/runs")) or []
     code = (r.json().get('error') or {}).get('code')
-    return r.status_code == 409 and code == 'MODELS_NOT_CONFIGURED' and not runs, f'HTTP {r.status_code} {code}, {len(runs)} runs'
+    return r.status_code == 503 and code == 'ENGINE_UNAVAILABLE' and not runs, f'HTTP {r.status_code} {code}, {len(runs)} runs'
 
 
 def pending(cid, function, desc, procedure, expected, pre):
@@ -542,6 +543,44 @@ def _():
     a = admin.call('GET', '/admin/settings')
     b = admin.call('GET', '/admin/settings/schema')
     return a.ok and b.ok, f'{a.status_code}/{b.status_code}'
+
+
+@case('ST-PRJ-15', F_PRJ, 'Manage project files', 'Upload, list and download a project file',
+      '1. POST /projects/{id}/files with a .md file\n2. GET files\n3. GET /files/{f}/download', 'File stored, listed and downloaded unchanged', 'Researcher is a member')
+def _():
+    body = b'# Study notes\nScores by group.\n'
+    u = rs.call('POST', f"/projects/{ctx['pid']}/files", files={'file': ('notes.md', io.BytesIO(body), 'text/markdown')})
+    fid = (data(u) or {}).get('id')
+    lst = rs.call('GET', f"/projects/{ctx['pid']}/files")
+    d = rs.call('GET', f"/projects/{ctx['pid']}/files/{fid}/download")
+    return u.ok and lst.ok and d.content == body, f'upload {u.status_code}, list {lst.status_code}, download {d.status_code}'
+
+
+@case('ST-PRJ-16', F_PRJ, 'Manage project files', 'Upload a file type that is not allowed',
+      '1. POST /projects/{id}/files with a .exe file', 'Upload refused; nothing stored', 'Researcher is a member')
+def _():
+    return expect(rs.call('POST', f"/projects/{ctx['pid']}/files",
+                          files={'file': ('tool.exe', io.BytesIO(b'MZ' * 64), 'application/octet-stream')}), 400, 415, 422)
+
+
+@case('ST-NT-03', F_NT, 'Search', 'Search finds only what the caller may read',
+      '1. As Researcher GET /search?q=<project name>\n2. As outsider the same', 'Member finds the project; outsider finds nothing', 'Project exists')
+def _():
+    q = {'q': f'System test {TAG}'}
+    a, b = rs.call('GET', '/search', params=q), out.call('GET', '/search', params=q)
+    return a.ok and b.ok and ctx['pid'] in a.text and ctx['pid'] not in b.text, f'member {a.status_code}, outsider {b.status_code}'
+
+
+@case('ST-AD-05', F_AD, 'Manage users', 'A normal user lists the users',
+      '1. As Researcher GET /users', 'Refused (403)', 'Signed in')
+def _():
+    return expect(rs.call('GET', '/users'), 403)
+
+
+@case('ST-AD-06', F_AD, 'Review health and operating metrics', 'Platform Admin reads monitored services',
+      '1. As admin GET /admin/log-monitoring/services', 'Services listed', 'Signed in as admin')
+def _():
+    return expect(admin.call('GET', '/admin/log-monitoring/services'), 200)
 
 
 # ---------------- Project lifecycle (last: it changes the project)

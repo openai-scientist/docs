@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-11-27 — Report 5 Unit Test và Test Report làm lại theo code hiện tại (Report 7 Part V)
+
+- Nguồn: repo BE `logos` commit `9e65ea8a`; lần trước dùng `af201866`, cách 1468 commit. Spec cũ chỉ còn 112/330 tên test khớp, 4 file nguồn đã mất, route integrations của project đã gỡ.
+- Unit Test: [unit_spec.py](deliverables/tests/unit_spec.py) viết lại từ `services/management/tests`. Có 41 hàm nguồn (route handler hoặc hàm nghiệp vụ, kèm dòng code) và 325 UTCID, mỗi UTCID là một pytest test của module tương ứng; cờ `local_node` đánh dấu `create_runner`. Bỏ `unit_spec_more.py`. [build_unit_test.py](deliverables/tests/build_unit_test.py) đổi theo: một case mang file test riêng, ENV theo commit mới, thêm cờ `--no-local-node`.
+  - Kết quả từ JUnit của lần chạy thật: `uv run --package management pytest -m "not live and not bench and not db"`, 587 passed, 8 deselected, 0 failed (pytest 8.4.2, Python 3.12.13). Một test chỉ chạy trên PostgreSQL (marker `db`) không được đưa vào spec.
+  - Output: [FA26SE115_Report5_Unit Test.xlsx](deliverables/FA26SE115_Report5_Unit%20Test.xlsx) (41 hàm, 325 case, N/A/B = 111/176/38, tất cả Passed) và [bản không Local Node](deliverables/FA26SE115_Report5_Unit%20Test_No-Local-Node.xlsx) (40 hàm, 316 case).
+- System test: [run_system_test.py](deliverables/tests/run_system_test.py) cập nhật theo API hiện tại.
+  - Bỏ 2 case webhook integration vì route không còn. Thêm case rename connection, preview qua connection, upload/download project file, file sai định dạng, global search, `/users` bị chặn với user thường và log monitoring của admin.
+  - ST-RUN-02 đổi theo hành vi mới: hệ thống kiểm tra engine trước model, nên trả 503 `ENGINE_UNAVAILABLE`.
+  - Chạy trên docker compose dev, chỉ `db` và `management`. Override không nạp `.env.local`, nên không gửi email thật và không dùng R2; private host được cho phép.
+  - 3 round ngày 2026-11-27, 63 case. Round 1: 2 Failed, đều do script test (body preview sai schema, ST-RUN-02 mong 409 cũ); sửa script rồi chạy lại. Round 2 và 3: 54 Passed, 0 Failed, 9 Pending; Pending là các case run cần engine và LLM key.
+  - Builder [build_test_report.py](deliverables/tests/build_test_report.py) lấy mô tả case từ round mới nhất, ENV/REQ theo stack mới, thêm cờ `--no-local-node`. Output: [FA26SE115_Report5_Test Report.xlsx](deliverables/FA26SE115_Report5_Test%20Report.xlsx) (8 feature, 63 case) và [bản không Local Node](deliverables/FA26SE115_Report5_Test%20Report_No-Local-Node.xlsx) (7 feature, 59 case). Xoá các file `round*-aborted*.json` cũ.
+- [Report 7](deliverables/FA26SE115_Report7.docx) và [Report 7 không Local Node](deliverables/FA26SE115_Report7_No-Local-Node.docx) Part V 3.3 Test Milestones: điền ngày. Unit Test 10/18/2026–11/27/2026, tính từ commit test đầu tiên; IT/ST 10/30/2026–11/27/2026. Bảng công cụ và môi trường đã khớp nên giữ nguyên: pytest 8.4.2, Vitest 5.0.3, Docker 29.1, Python 3.12, PostgreSQL 16.
+- Google Sheets online (Unit Test, Test Report) đã được thay bằng File → Import → Replace spreadsheet, ID giữ nguyên; gid tab mới: Unit Test Functions 1007217211, Statistics 470349556; Test Report Test Cases 1409681488, Test Statistics 1877830193.
+- Hai Google Doc (FA26SE115_Report7_supplement và FA26SE115_Report7_No-Local-Node): điền ngày bảng 3.3 Test Milestones; link 4.1/5.1 trỏ tab Functions/Statistics của Unit Test, 4.2/5.2 trỏ tab Test Cases/Test Statistics của Test Report. Đã kiểm tra bằng bản export HTML của từng Doc.
+- Không đổi BRD/PRD/Use Case Spec: chỉ làm lại tài liệu kiểm thử theo code.
+- Validation: pytest JUnit 587/587 passed; system test round 2–3 không có case Failed; LibreOffice tính lại công thức. Test Statistics: 54/0/9/63, coverage 85.7%. Unit Statistics: 325 Passed, coverage 100%. `git diff --check`.
+
 ## 2026-11-27 — Report 7 Part IV 2: Database Diagram theo database thật
 
 - Nguồn: repo BE `logos` (commit `9e65ea8a`), chạy `alembic upgrade head` (102 migration) trên Postgres 16 tạm, xuất `pg_attribute`/`pg_constraint` schema `public`: 70 bảng, 86 khoá ngoại. Dump lưu tại [db-columns.txt](diagrams/06-database/db-columns.txt), [db-keys.txt](diagrams/06-database/db-keys.txt). Đọc thẳng database vì 6 bảng `config_versions`, `config_snapshots`, `approval_*`, `authority_receipts` có trong migration nhưng không nằm trong model registry.
