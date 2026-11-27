@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-11-27 — Report 7 Part IV 2: Database Diagram theo database thật
+
+- Nguồn: repo BE `logos` (commit `9e65ea8a`), chạy `alembic upgrade head` (102 migration) trên Postgres 16 tạm, xuất `pg_attribute`/`pg_constraint` schema `public`: 70 bảng, 86 khoá ngoại. Dump lưu tại [db-columns.txt](diagrams/06-database/db-columns.txt), [db-keys.txt](diagrams/06-database/db-keys.txt). Đọc thẳng database vì 6 bảng `config_versions`, `config_snapshots`, `approval_*`, `authority_receipts` có trong migration nhưng không nằm trong model registry.
+- [build_db_diagram.py](diagrams/06-database/build_db_diagram.py): bố cục 6 cột theo nhóm nghiệp vụ cho 70 bảng; bỏ 6 bảng cũ không còn (`platform_settings`, `engine_settings`, `project_settings`, `project_integrations`, `integration_deliveries`, `research_bundle_seals`); bỏ nhãn tiêu đề ở góc trên trái; bảng có trong bố cục nhưng không có trong dump được bỏ qua để dùng chung cho bản không Local Node.
+- Bản chính: [Database-Diagram.drawio](diagrams/06-database/Database-Diagram.drawio), PNG, SVG xuất lại.
+- Bản không Local Node: [dump đã lọc](diagrams/no-local-node/06-database/db-columns.txt) bỏ `runners`, `runner_jobs`, cột `dataset_versions.runner_id` và FK liên quan (68 bảng, 81 khoá ngoại); [drawio](diagrams/no-local-node/06-database/Database-Diagram.drawio) và PNG xuất lại.
+- [Report 7](deliverables/FA26SE115_Report7.docx) và [Report 7 không Local Node](deliverables/FA26SE115_Report7_No-Local-Node.docx): thay ảnh Figure IV-5 (`media/image324.png`), khung ảnh chỉnh theo tỉ lệ mới, rộng giữ nguyên. Chữ mục 2.1/2.2 (Entities, Table Details) không đổi.
+- Bản online có Local Node: Drive thư mục "Diagram OpenAI-Scientist" tải phiên bản mới cho `Database-Diagram.png` và `Database-Diagram.drawio.png` (link giữ nguyên); Google Doc FA26SE115_Report7_supplement thay ảnh Figure IV-5 và reset khung cắt cũ.
+- Bản online không Local Node: Drive thư mục "Diagram OpenAI-Scientist No-Local-Node" tải phiên bản mới cho `Database-Diagram.png` (link giữ nguyên); Google Doc FA26SE115_Report7_No-Local-Node thay ảnh Figure IV-5 và reset khung cắt cũ.
+- Không đổi BRD/PRD/Use Case Spec: chỉ cập nhật hình database theo code.
+- Validation: builder chạy không lỗi (route xong toàn bộ FK); xem lại PNG; docx `testzip` sạch, ảnh chỉ được tham chiếu một lần; `git diff --check`.
+
 ## 2026-11-25 — Report 7 bản không có Local Node
 
 - Tài liệu mới [FA26SE115_Report7_No-Local-Node.docx](deliverables/FA26SE115_Report7_No-Local-Node.docx), chép từ [Report 7](deliverables/FA26SE115_Report7.docx): nhóm bỏ Local Node, dữ liệu chỉ lưu và xử lý trên Platform. Bản chính giữ nguyên.

@@ -29,21 +29,30 @@ for line in open(keys):
         edges.append((t, c, ref))
 
 # columns of the layout, by business area, top to bottom
-LAYOUT = [  # four tall columns, so the page is portrait like the report
-    ['auth_sessions', 'email_otps', 'user_platform_roles', 'google_connection_grants', 'audit_events',
-     'platform_settings', 'integration_secrets', 'engine_settings', 'model_profiles',
-     'monitoring_events', 'monitoring_alerts', 'monitoring_capture_gaps', 'monitoring_worker_states'],
-    ['projects', 'project_memberships', 'project_settings', 'notification_preferences', 'spending_alerts',
-     'datasets', 'dataset_versions', 'data_connections', 'project_files', 'project_integrations', 'integration_deliveries', 'runners', 'runner_jobs'],
-    ['users', 'research_contexts', 'research_runs', 'comments', 'cost_entries', 'cost_ledger_start',
-     'notifications', 'notification_emails'],
-    ['stage_runs', 'stage_decisions', 'run_gates', 'research_seals', 'research_bundle_seals', 'run_events',
-     'run_artifacts', 'pi_consultations', 'pi_notes'],
+LAYOUT = [  # six columns, one business area per column
+    ['tenants', 'tenant_memberships', 'user_platform_roles', 'auth_sessions', 'email_otps',
+     'google_connection_grants', 'audit_events', 'audit_chain_heads', 'audit_checkpoints', 'incidents',
+     'legal_holds', 'pending_purges'],
+    ['projects', 'project_memberships', 'notification_preferences', 'spending_alerts', 'project_files',
+     'project_records', 'datasets', 'dataset_versions', 'dataset_classifications', 'data_use_grants',
+     'data_connections', 'runners', 'runner_jobs', 'cloud_worker_seen'],
+    ['users', 'research_contexts', 'research_runs', 'comments', 'notifications', 'notification_emails',
+     'cost_entries', 'cost_ledger_start', 'budget_accounts', 'budget_allocations', 'budget_holds'],
+    ['stage_runs', 'stage_decisions', 'run_gates', 'run_events', 'run_artifacts', 'research_seals',
+     'research_envelope_entries', 'research_envelope_unseals', 'pi_consultations', 'pi_notes'],
+    ['config_versions', 'config_snapshots', 'approval_policies', 'approval_requests', 'approval_votes',
+     'authority_receipts', 'model_profiles', 'credential_versions', 'integration_secrets', 'model_leases',
+     'engine_commands', 'release_manifests', 'share_grants'],
+    ['exploration_notes', 'conflict_declarations', 'review_assignments', 'text_translations', 'domain_events',
+     'domain_event_cursors', 'monitoring_events', 'monitoring_alerts', 'monitoring_capture_gaps',
+     'monitoring_worker_states'],
 ]
-placed = [t for c in LAYOUT for t in c]
-missing = set(tables) ^ set(placed)
-if missing:
-    sys.exit(f'layout and database disagree: {sorted(missing)}')
+# an edition of the report may drop tables (the one without the Local Node has no runners); a layout entry
+# with no table is skipped, while a table with no layout entry is an error
+unplaced = set(tables) - {t for c in LAYOUT for t in c}
+if unplaced:
+    sys.exit(f'tables missing from the layout: {sorted(unplaced)}')
+LAYOUT = [[t for t in c if t in tables] for c in LAYOUT]
 
 # HEAD + ROW / 2 is a multiple of G, so every row centre lies on the routing grid
 G, W, ROW, HEAD, GAPX, GAPY, M = 20, 300, 20, 30, 400, 160, 60
@@ -186,9 +195,6 @@ for n, (t, c, r) in enumerate(sorted(edges, key=span)):
                  f'startArrow=ERmany;endArrow={one};startFill=0;endFill=0;strokeColor=#555555;" edge="1" parent="1" '
                  f'source="t_{t}" target="t_{r}"><mxGeometry relative="1" as="geometry"><Array as="points">'
                  + ''.join(f'<mxPoint x="{x}" y="{y}"/>' for x, y in bends) + '</Array></mxGeometry></mxCell>')
-cells.append('<mxCell id="title" value="Database Diagram – OpenAI-Scientist (PostgreSQL, schema public)" '
-             'style="text;html=1;fontSize=20;fontStyle=1;align=left;" vertex="1" parent="1">'
-             f'<mxGeometry x="{M}" y="20" width="900" height="40" as="geometry"/></mxCell>')
 xml = ('<mxfile><diagram name="Database Diagram"><mxGraphModel grid="1" gridSize="10"><root><mxCell id="0"/>'
        '<mxCell id="1" parent="0"/>' + ''.join(cells) + '</root></mxGraphModel></diagram></mxfile>')
 open(out, 'w').write(xml)
