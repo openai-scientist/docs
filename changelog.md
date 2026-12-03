@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-03 — Report 1–6 và Report 7 tổng theo template v2 của GVHD
+
+- Thư mục mới [deliverables/reports-v2/](deliverables/reports-v2/): bảy file docx viết theo template v2 và Guideline trong [docs/required/](docs/required/). Định dạng, trang bìa và mục lục lấy từ [Report 7 không Local Node](deliverables/FA26SE115_Report7_No-Local-Node.docx).
+  - [Report 1](deliverables/reports-v2/FA26SE115_Report1.docx) Project Introduction, [Report 2](deliverables/reports-v2/FA26SE115_Report2.docx) Project Management Plan, [Report 3](deliverables/reports-v2/FA26SE115_Report3.docx) SRS (168 trang), [Report 4](deliverables/reports-v2/FA26SE115_Report4.docx) SDD (70 trang), [Report 5](deliverables/reports-v2/FA26SE115_Report5.docx) Test Documentation (31 trang).
+  - [Report 6](deliverables/reports-v2/FA26SE115_Report6.docx) Software User Guides (25 trang): cài đặt lấy từ README, compose và `.env.example` của repo `logos` (commit `94eb2492`) và frontend (`43de0a2`); 10 ảnh màn hình WF-01..03 lấy từ phần III của Report 7 cũ; Troubleshooting lấy từ lỗi thật khi dựng stack local ngày 2026-12-03.
+  - [Report 7 tổng](deliverables/reports-v2/FA26SE115_Report7_Final.docx) (322 trang): ghép R1–R6 theo thứ tự chương của template, bỏ Record of Changes từng report, đánh lại 39 hình, đổi tham chiếu "Report N" thành "Chapter …". Chương IV Research Component ghi Not applicable theo quyết định của leader. Thêm Abstract, Definition and Acronyms, VIII Conclusion (OBJ-01..05, Limitations, AI Usage, Individual Contribution lấy bằng `git shortlog` và `gh` ngày 2026-12-03, Acceptance Record Not applicable) và References.
+- Bản cũ [Report 7](deliverables/FA26SE115_Report7.docx) và [Report 7 không Local Node](deliverables/FA26SE115_Report7_No-Local-Node.docx) giữ nguyên.
+- Không đổi BRD/PRD/Use Case Spec: nội dung được tái cấu trúc từ tài liệu hiện có và code, không thay đổi nghiệp vụ.
+- Còn mở: 32 chỗ `[TBD]` trong Report 7 tổng (số defect, đo NFR, kết quả đo OBJ, tag release, tài khoản demo, cấu hình máy chủ).
+- Validation: mỗi docx build hai lần để điền số trang mục lục từ bản PDF xuất bằng LibreOffice; xem lại bằng ảnh trang bìa, trang có ảnh workflow và trang VIII; `git diff --check`.
+
 ## 2026-11-27 — Report 5 Unit Test và Test Report làm lại theo code hiện tại (Report 7 Part V)
 
 - Nguồn: repo BE `logos` commit `9e65ea8a`; lần trước dùng `af201866`, cách 1468 commit. Spec cũ chỉ còn 112/330 tên test khớp, 4 file nguồn đã mất, route integrations của project đã gỡ.
