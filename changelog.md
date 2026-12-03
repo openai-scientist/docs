@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-04 — Business flow Report 3 vẽ lại theo Guideline của GVHD
+
+- Thư mục mới [diagrams/no-local-node/14-business-flow/](diagrams/no-local-node/14-business-flow/): builder [build_business_flows.py](diagrams/no-local-node/14-business-flow/build_business_flows.py) sinh 4 activity diagram swimlane dạng `.drawio` (Overall, WF-01, WF-02, WF-03); file `.png` xuất từ draw.io CLI.
+- Theo Report 3 Guideline 4.1 ("gắn mã BR tại mọi điểm rẽ, vẽ cả nhánh ngoại lệ quan trọng") và ví dụ `Total at least 50M? BR-02`:
+  - Mỗi điểm rẽ mang đúng một BR, viết không có ngoặc.
+  - Nút hành động bỏ mã BR, trừ khi bước đó chỉ áp dụng một quy tắc (`Lock the AnalysisPlan, BR-44`).
+  - Bước kiểm tra gộp ở Overall tách thành `Has access? BR-02`, `Active run? BR-09`, `Budget left? BR-56`, mỗi điểm rẽ có nhánh từ chối.
+- Mã BR bỏ khỏi nhãn hình vẫn có trong phần mô tả và Flow steps dưới mỗi hình. Flow steps của Overall đổi theo ba điểm rẽ mới.
+- Build lại [Report 3](deliverables/reports-v2/FA26SE115_Report3.docx) (150 trang) và [Report 7 tổng](deliverables/reports-v2/FA26SE115_Report7_Final.docx) (322 trang, 39 hình).
+- Không đổi BRD/PRD/Use Case Spec: chỉ đổi cách vẽ, không đổi nghiệp vụ.
+- Validation: chạy builder, xuất PNG và xem lại cả 4 ảnh (không chồng nét, nhãn BR không bị cắt dòng); mỗi docx build hai lần để điền số trang mục lục; `git diff --check`.
+
 ## 2026-12-03 — Report 1–6 và Report 7 tổng theo template v2 của GVHD
 
 - Thư mục mới [deliverables/reports-v2/](deliverables/reports-v2/): bảy file docx viết theo template v2 và Guideline trong [docs/required/](docs/required/). Định dạng, trang bìa và mục lục lấy từ [Report 7 không Local Node](deliverables/FA26SE115_Report7_No-Local-Node.docx).
