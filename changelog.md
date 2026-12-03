@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-04 — Sơ đồ Report 2 và script test case v2 của Report 5
+
+- Thư mục [diagrams/no-local-node/13-management/](diagrams/no-local-node/13-management/): builder và file `.drawio`/`.png` của Iteration Gantt và Verification Flow, dùng trong [Report 2](deliverables/reports-v2/FA26SE115_Report2.docx).
+- [run_test_cases_v2.py](deliverables/tests/run_test_cases_v2.py): runner TC-001..042 của workbook Test Cases v2, gọi API thật trên stack local; [build_test_cases_v2.py](deliverables/tests/build_test_cases_v2.py) điền workbook v2 từ các lần chạy. Phần test còn dở (khoảng 85 case), chờ leader đẩy code mới rồi chạy lại.
+- Không đổi BRD/PRD/Use Case Spec: chỉ thêm nguồn sơ đồ và công cụ test.
+- Validation: kiểm tra không có secret trong script; `git diff --check`.
+
 ## 2026-12-04 — Business flow Report 3 vẽ lại theo Guideline của GVHD
 
 - Thư mục mới [diagrams/no-local-node/14-business-flow/](diagrams/no-local-node/14-business-flow/): builder [build_business_flows.py](diagrams/no-local-node/14-business-flow/build_business_flows.py) sinh 4 activity diagram swimlane dạng `.drawio` (Overall, WF-01, WF-02, WF-03); file `.png` xuất từ draw.io CLI.
