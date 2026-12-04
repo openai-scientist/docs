@@ -11,7 +11,7 @@ SCREENS = {
     5: 'Project List', 6: 'Project Overview', 7: 'Project Settings', 8: 'Documents',
     9: 'Research Case', 10: 'Datasets', 11: 'Dataset Detail', 12: 'Data Connections',
     13: 'Hypothesis Workspace', 14: 'Design Workspace', 15: 'Run Studio',
-    16: 'Results & Dossier', 17: 'Manuscript', 18: 'Task Inbox', 19: 'Review Workspace',
+    16: 'Results & Release', 17: 'Manuscript', 18: 'Task Inbox', 19: 'Review Workspace',
     20: 'Admin Overview', 21: 'Users', 22: 'User Detail', 23: 'All Projects',
     24: 'Models & Keys', 25: 'Policies & Settings', 26: 'Usage & Budget',
     27: 'Operations Dashboard', 28: 'Incidents & Support Access', 29: 'Audit Log',

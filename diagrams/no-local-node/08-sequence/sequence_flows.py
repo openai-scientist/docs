@@ -456,25 +456,25 @@ GROUPS += [
                          {'from': 't', 'to': 's', 'label': 'expireSpending(itemId)'},
                          db('Close item unanswered', 'Expired item'),
                          {'from': 's', 'to': 't', 'label': 'End run with gaps; no placeholder output', 'reply': True}]))]),
-        flow('Review and Approve a Research Dossier', 'IV 3.4.16',
+        flow('Review and Approve a Release Manifest', 'IV 3.4.16',
              'Report7 (3) III 3.7; FR-94–96, FR-249–251; BR-62, BR-63, BR-79', 'Reviewer',
-             'RunController', 'DossierService', 'approve(dossierId)', [],
+             'RunController', 'DossierService', 'settleApproval(approvalId)', [],
              participants={'t': ': RunOrchestrator'}, custom_tree=[
-                 {'from': 't', 'to': 's', 'label': 'createFromAccepted(packId)'},
-                 db('Pin accepted EvidenceBundle and PaperPack versions with hashes', 'Dossier version awaiting approval'),
-                 opt('[earlier Dossier version exists]', [
-                     db('Mark earlier version superseded; approvals not carried over', 'Superseded version')]),
-                 {'from': 's', 'to': 't', 'label': 'New Dossier version (MSG-54)', 'reply': True},
-                 {'from': 'u', 'to': 'w', 'label': 'Open Dossier and approve'},
-                 {'from': 'w', 'to': 'c', 'label': 'approveDossier(dossierId)'},
-                 guarded('approve dossier', [
-                     {'from': 'c', 'to': 's', 'label': 'approve(dossierId)'},
+                 {'from': 't', 'to': 's', 'label': 'createManifest(runId, assets)'},
+                 db('Bind package hash and selected assets', 'Release manifest awaiting Approval'),
+                 opt('[package or assets changed]', [
+                     db('Create new manifest; earlier Approval not carried over', 'Superseded version')]),
+                 {'from': 's', 'to': 't', 'label': 'New Release manifest (MSG-54)', 'reply': True},
+                 {'from': 'u', 'to': 'w', 'label': 'Open Release manifest and vote'},
+                 {'from': 'w', 'to': 'c', 'label': 'voteOnRelease(approvalId)'},
+                 guarded('vote on release', [
+                     {'from': 'c', 'to': 's', 'label': 'settleApproval(approvalId)'},
                      db('Read approval policy, author and version state', 'Approval context'),
                      alt(('[self-approval not allowed or version superseded]',
                           finish('Approval rejected', 'Show MSG-52 or superseded notice')),
                          ('[approval policy satisfied]', [
                              db('Record Approval for this version; append audit', 'Approval'),
-                             finish('Approval', 'Show Dossier approved')]))])]),
+                             finish('Approval', 'Show Release manifest approved')]))])]),
         flow('Export a Research Dossier', 'IV 3.4.17',
              'Report7 (3) III 3.7; FR-97, FR-98; BR-64', 'Researcher',
              'RunController', 'DossierService', 'exportApproved(dossierId, format)', [],

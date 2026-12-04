@@ -58,7 +58,7 @@ MODEL = HERE / "business_model.py"
 # --detail: about 55 entities; brings back the records a reader needs to follow each business rule
 DETAIL_KEEP = {"RoleGrant": None, "Delegation": None, "Handover": None,
                "DecisionOption": None, "DecisionResponse": None, "ApprovalVote": None, "ConflictDeclaration": None,
-               "DataClassification": None, "ReleasePolicy": None, "ReleaseReview": None,
+               "DataClassification": None,
                "AdmissionReceipt": None, "ResearchAssetRef": "ResearchAsset", "ExportJob": None,
                "SettingDefinition": None, "PolicyException": None,
                "Provider": None, "CredentialBinding": None, "RateCard": None,
@@ -87,8 +87,7 @@ DETAIL_GROUPS = [
      "CredentialRef", "CredentialBinding", "FeatureFlag", "CredentialVersion", "RoutingPolicy"},                                                        # configuration, AI
     {"RunRequest", "AdmissionReceipt", "RunAttempt", "UsageEvent", "BudgetAccount", "BudgetReservation",
      "LedgerEntry", "RunPlanStep", "RunTimelineEntry", "BudgetException", "Allocation"},                                                                               # runs, budget
-    {"ScientificPackage", "ReleaseManifest", "ShareGrant", "ResearchAsset", "ExportJob", "Manuscript",
-     "ReleasePolicy", "ReleaseReview"},                                                            # results
+    {"ScientificPackage", "ReleaseManifest", "ShareGrant", "ResearchAsset", "ExportJob", "Manuscript"},
 ]
 CODES = ["M01", "M02", "M05", "M08", "M04", "M09", "M10", "M06"]
 GROUPS = []

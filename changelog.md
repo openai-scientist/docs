@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-05 — Link hình tới Drive, Use Case và bảng test theo template v2
+
+- Chú thích "Figure N." trong [Report 7 tổng](deliverables/reports-v2/FA26SE115_Report7_Final.docx) (31 hình) và [Report 1](deliverables/reports-v2/FA26SE115_Report1.docx), [Report 2](deliverables/reports-v2/FA26SE115_Report2.docx), [Report 3](deliverables/reports-v2/FA26SE115_Report3.docx), [Report 4](deliverables/reports-v2/FA26SE115_Report4.docx) gắn hyperlink tới đúng file sơ đồ trên Drive.
+- [Report 3](deliverables/reports-v2/FA26SE115_Report3.docx) §4.2: 29 use case lõi viết dạng bảng Field | Content theo template v2.
+- [Report 5](deliverables/reports-v2/FA26SE115_Report5.docx): thêm bảng test case tiêu biểu và bảng tổng hợp theo Level/Feature (113 case, RUN-04).
+- Ảnh giới hạn cả chiều rộng và chiều cao, giữ cùng trang với chú thích; Report 7 tổng còn 286 trang. PDF trong [pdf/](deliverables/reports-v2/pdf/).
+- Nguồn sơ đồ cập nhật trong [diagrams/](diagrams/) (business flow, screen flow, class, context, system overview, ERD, use case, sequence, [15-flowchart](diagrams/no-local-node/15-flowchart/)).
+- Không đổi BRD/PRD/Use Case Spec: chỉ đổi cách trình bày, không đổi nghiệp vụ.
+- Validation: build lại docx + PDF; audit Report 7 (hình đánh số 1–41, không còn bảng dính nhau, không em dash/`TBD`); xem ảnh trang PDF; đối chiếu 31 link với ID file trên Drive; `git diff --check`.
+
 ## 2026-12-05 — Report 1–7 hoàn thiện: test chạy lại trên cb52c1ce, abstract mới
 
 - [Report 5](deliverables/reports-v2/FA26SE115_Report5.docx) và workbook [Test Cases](deliverables/reports-v2/FA26SE115_Report5_Test_Cases.xlsx): chỉ báo cáo 113 case Pass; thêm RUN-04 trên logos `cb52c1ce` (113/113 Pass, [run record](deliverables/tests/runs/run-04-cb52c1ce.json)), số NFR mới (TC-050 p95 0.199 s); thêm 1,168 unit test, coverage 62% ([JUnit](deliverables/tests/unit-run-cb52c1ce/)).

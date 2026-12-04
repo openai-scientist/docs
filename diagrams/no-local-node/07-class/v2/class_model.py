@@ -370,8 +370,8 @@ PAGES = [
             '+ lockPlan(planId : UUID) : AuthorityReceipt',
             '+ requestDeviation(planId : UUID, change : String, reason : String) : DecisionTask',
             '+ reviewSpending(itemId : UUID, approve : Boolean) : void',
-            '+ approveDossier(dossierId : UUID) : DecisionResponse',
-            '+ export(dossierId : UUID, format : String) : ExportJob', PUSH]),
+            '+ voteOnRelease(approvalId : UUID, approve : Boolean) : DecisionResponse',
+            '+ share(manifestId : UUID, recipientId : UUID) : ShareGrant', PUSH]),
         C('RunOrchestrator', 'service', 1, ops=[
             '+ start(caseId : UUID) : RunRequest',
             '+ getSnapshot(runId : UUID) : RunSnapshot',
@@ -402,12 +402,12 @@ PAGES = [
             '+ approveSpending(itemId : UUID) : void',
             '+ rejectSpending(itemId : UUID) : void',
             '+ expireSpending(itemId : UUID) : void']),
-        C('DossierService', 'service', 1, ops=[
-            '+ createFromAccepted(packId : UUID) : ScientificPackageRef',
-            '+ approve(dossierId : UUID) : DecisionResponse',
-            '+ exportApproved(dossierId : UUID, format : String) : ExportJob',
-            '- verifyReferenceHashes(dossierId : UUID) : void',
-            '- requirePinnedExportApproval(dossierId : UUID) : void']),
+        C('ReleaseService', 'service', 1, ops=[
+            '+ createManifest(runId : UUID, assets : List) : ReleaseManifest',
+            '+ settleApproval(approvalId : UUID) : DecisionResponse',
+            '+ shareApproved(manifestId : UUID, recipientId : UUID) : ShareGrant',
+            '- verifyPackageHash(manifestId : UUID) : void',
+            '- requireApprovedManifest(manifestId : UUID) : void']),
         ref('AuthorizationService'), ref('LockService'), ref('CommentService'), ref('DecisionService'),
         ref('NotificationService'), ref('DatasetEngine'),
         C('ScientificCore', 'external', 1, ops=[
@@ -500,15 +500,16 @@ PAGES = [
             '- validUntil : DateTime [0..1]',
             '- reason : String',
             '- grantedBy : UUID']),
-        C('ExportJob', 'entity', 2, attrs=[
+        C('ShareGrant', 'entity', 2, attrs=[
             '- id : UUID',
-            '- releaseManifestId : UUID',
-            '- status : String']),
+            '- manifestId : UUID',
+            '- recipientUserId : UUID',
+            '- expiresAt : DateTime']),
     ], relations=[
         R('RunController', 'RunOrchestrator', 'controls runs'),
         R('RunController', 'ResearchCaseService', 'amends cases'),
         R('RunController', 'BudgetService', 'raises budget / reviews spending'),
-        R('RunController', 'DossierService', 'approves / exports'),
+        R('RunController', 'ReleaseService', 'approves / shares'),
         R('RunController', 'AuthorizationService', 'checks access'),
         R('RunController', 'LockService', 'locks plan'),
         R('RunController', 'CommentService', 'comments'),
@@ -525,8 +526,8 @@ PAGES = [
         R('BudgetService', 'BudgetAccount', 'records usage'),
         R('BudgetService', 'CapacityLease', 'holds run slot'),
         R('BudgetService', 'BudgetException', 'raises limit'),
-        R('DossierService', 'ScientificPackageRef', 'versions / checks'),
-        R('DossierService', 'ExportJob', 'exports'),
+        R('ReleaseService', 'ScientificPackageRef', 'versions / checks'),
+        R('ReleaseService', 'ShareGrant', 'shares'),
         R('RunRequest', 'ResearchCaseRef', 'pinned case', 'association', ('0..*', '1')),
         R('RunRequest', 'RunState', 'uses type'),
         R('RunRequest', 'WaitingReason', 'uses type'),
@@ -538,7 +539,7 @@ PAGES = [
         R('DecisionTask', 'DecisionResponse', 'responses', 'association', ('1', '0..*')),
         R('ScientificPackageRef', 'ReleaseManifest', 'manifests', 'association', ('1', '0..*')),
         R('ReleaseManifest', 'ShareGrant', 'grants', 'association', ('1', '0..*')),
-        R('ScientificPackageRef', 'ExportJob', 'exports', 'association', ('1', '0..*')),
+        R('ScientificPackageRef', 'ShareGrant', 'is shared by', 'association', ('1', '0..*')),
     ]),
 
     dict(id='research-engines', name='Research Engines', classes=[
