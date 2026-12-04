@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-05 — Report 1–7 hoàn thiện: test chạy lại trên cb52c1ce, abstract mới
+
+- [Report 5](deliverables/reports-v2/FA26SE115_Report5.docx) và workbook [Test Cases](deliverables/reports-v2/FA26SE115_Report5_Test_Cases.xlsx): chỉ báo cáo 113 case Pass; thêm RUN-04 trên logos `cb52c1ce` (113/113 Pass, [run record](deliverables/tests/runs/run-04-cb52c1ce.json)), số NFR mới (TC-050 p95 0.199 s); thêm 1,168 unit test, coverage 62% ([JUnit](deliverables/tests/unit-run-cb52c1ce/)).
+- [Report 6](deliverables/reports-v2/FA26SE115_Report6.docx): cấu hình máy chủ thật, phiên bản production `ec5ebfdd`/`43de0a2`, bộ test chạy trên `cb52c1ce`; tài khoản demo, quy trình reset.
+- [Report 1](deliverables/reports-v2/FA26SE115_Report1.docx)/[Report 2](deliverables/reports-v2/FA26SE115_Report2.docx): lead WP mới, nhãn phần việc, RACI, MSSV trên bìa.
+- [Report 7 tổng](deliverables/reports-v2/FA26SE115_Report7_Final.docx): viết lại Abstract; bỏ mọi câu kiểu "next review"/kế hoạch cập nhật, phần chưa đo ghi là phạm vi và phương pháp đánh giá; bìa gọn lại; bullet đồng bộ; PDF cả 7 report trong [pdf/](deliverables/reports-v2/pdf/).
+- Không đổi BRD/PRD/Use Case Spec: chỉ cập nhật kết quả test, thông tin triển khai và cách trình bày.
+- Validation: API runner 113/113 Pass trên `cb52c1ce`; unit test 1,168 Pass; build lại docx + PDF, grep PDF không còn `TBD`, `next review`, số đo cũ; audit định dạng (lề, cỡ chữ, font, bullet) đồng nhất 7 report; `git diff --check`.
+
 ## 2026-12-04 — Sơ đồ Report 2 và script test case v2 của Report 5
 
 - Thư mục [diagrams/no-local-node/13-management/](diagrams/no-local-node/13-management/): builder và file `.drawio`/`.png` của Iteration Gantt và Verification Flow, dùng trong [Report 2](deliverables/reports-v2/FA26SE115_Report2.docx).

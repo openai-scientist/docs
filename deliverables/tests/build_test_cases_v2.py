@@ -47,17 +47,19 @@ for run in runs:
         by_id.setdefault(res['id'], []).append(res)
 picks = [0, len(runs) // 2, len(runs) - 1] if len(runs) >= 3 else list(range(len(runs)))
 names = {it['id']: it['name'] for it in commit['items']}
+owner_of = {it['id']: it['owner'] for it in commit['items']}  # a case belongs to the owner of the item it covers
+defect_of = {c: df['id'] for df in commit.get('defects', []) for c in df['cases']}
 r = 6
 last_cover = None
 for tid, hist in by_id.items():
-    first = hist[0]
+    first = hist[-1]  # the case text of the latest run
     if first['covers'] != last_cover:
         tcs[f'A{r}'] = f"{first['covers']} {names.get(first['covers'], '')}".strip()
         r += 1
         last_cover = first['covers']
     vals = [tid, first['desc'], first['covers'], first['type'], first['workflow'], first['level'], first['technique'],
             first['related'], first['pre'], first['procedure'], first['data'], first['expected'],
-            commit['auto_value'], first['owner']]
+            first.get('auto', commit['auto_value']), owner_of.get(first['covers'], first['owner'])]
     for j, v in enumerate(vals):
         tcs.cell(row=r, column=1 + j, value=v)
     for k, ri in enumerate(picks):
@@ -72,6 +74,8 @@ for tid, hist in by_id.items():
     if last['result'] != 'Passed':
         note += f" Last run: {last['note']}"
     tcs[f'Z{r}'] = note
+    if tid in defect_of:
+        tcs[f'Y{r}'] = defect_of[tid]
     r += 1
 
 # ---- Test Runs
@@ -79,7 +83,7 @@ tr = wb['Test Runs']
 tr['D4'] = commit['command']
 for i, run in enumerate(runs):
     cnt = Counter(x['result'] for x in run['results'])
-    row = [f'RUN-{i + 1:02d}', run['started'][:10], commit['software_version'], commit['environment'],
+    row = [f'RUN-{i + 1:02d}', run['started'][:10], run.get('version', commit['software_version']), commit['environment'],
            commit.get('scope', 'All committed test cases'), len(run['results']), cnt['Passed'], cnt['Failed'],
            cnt['Pending'] + cnt['N/A'], run.get('evidence', ''), TESTER]
     for j, v in enumerate(row):
@@ -93,12 +97,31 @@ for i, s in enumerate(commit.get('demo_scenarios', [])):
 
 # ---- Test Statistics: typed cells
 st = wb['Test Statistics']
+open_defects = [df for df in commit.get('defects', []) if df['status'] == 'Open']
+st['D9'] = sum(df['severity'] == 'Critical' for df in open_defects)
+st['D10'] = sum(df['severity'] == 'Major' for df in open_defects)
 for cell, v in commit.get('statistics', {}).items():
     st[cell] = v
-for i, name in enumerate(commit['owners']):
-    st[f'B{76 + i}'] = name
-for i, wf in enumerate(commit['workflows']):
-    st[f'B{47 + 5 * i}'] = wf
+for i in range(5):  # owner rows 76-80: the team, unused rows cleared
+    st[f'B{76 + i}'] = commit['owners'][i] if i < len(commit['owners']) else None
+mins = {'Feature': 7, 'Workflow': 1, 'Transition': 1}
+for i in range(5):  # workflow blocks at rows 47, 52, 57, 62, 67
+    top = 47 + 5 * i
+    wf = commit['workflows'][i] if i < len(commit['workflows']) else None
+    st[f'B{top}'] = wf
+    items = [it for it in commit['items'] if wf and it['workflow'] == wf]
+    for k, kind in enumerate(['Feature', 'Workflow', 'Transition']):
+        st[f'C{top + 1 + k}'] = sum(mins[kind] for it in items if it['kind'] == kind) if wf else None
+# use cases of Report 3 counted completed when at least one test case citing them passed in the last run
+import re
+uc_all = commit.get('use_cases_submitted')
+if uc_all:
+    done = set()
+    for tid, hist in by_id.items():
+        if hist[-1]['result'] == 'Passed':
+            done |= set(re.findall(r'UC-\d+', hist[-1].get('related', '')))
+    st['D7'] = round(len(done) / uc_all, 4)
+    st['D8'] = len(done)
 
 wb.save(out)
 print('saved', out, 'cases', len(by_id), 'runs', len(runs))
