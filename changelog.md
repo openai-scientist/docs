@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-05 — Report 1–7 viết lại cho hội đồng, đối chiếu Guideline GVHD
+
+- Văn phong: bỏ kiểu ghi chú markdown (bullet "Nhãn: nhiều câu", URL trần), thêm câu dẫn trước bảng, tiêu đề phụ in đậm; [Report 2](deliverables/reports-v2/FA26SE115_Report2.docx) §9 theo bản viết lại của leader.
+- [Report 7 tổng](deliverables/reports-v2/FA26SE115_Report7_Final.docx): bỏ chương IV Research Component, đánh lại số chương (SDD IV, Testing V, Release VI, Conclusion VII); Abstract viết lại cho hội đồng, không liệt kê công nghệ; trạng thái OBJ theo Achieved/Partially/Not achieved; Acceptance Record ghi Not applicable.
+- [Report 3](deliverables/reports-v2/FA26SE115_Report3.docx) §4.2: đặc tả đủ 57 use case UC-01..UC-57; thêm actor AI Engine; sửa truy vết FR-27, FR-214, FR-232.
+- [Report 1](deliverables/reports-v2/FA26SE115_Report1.docx) §7 và Report 2 §10: chỉ liệt kê sản phẩm bàn giao thật theo Guideline; bỏ Open Items.
+- [Report 5](deliverables/reports-v2/FA26SE115_Report5.docx): ghi rõ ngưỡng chưa đạt, NFR "Pass on the measured sample", tỷ lệ bao phủ BR/transition/FR Must. [Report 4](deliverables/reports-v2/FA26SE115_Report4.docx), [Report 6](deliverables/reports-v2/FA26SE115_Report6.docx): thuật ngữ, bảng lỗi.
+- Không đổi BRD/PRD/Use Case Spec về nghiệp vụ; chỉ sửa trình bày, truy vết và đặc tả UC từ nội dung có sẵn.
+- Validation: build lại docx + PDF; audit R7 (hình 1–41, 0 em dash/`TBD`); xem ảnh trang PDF; `git diff --check`.
+
 ## 2026-12-05 — Link hình tới Drive, Use Case và bảng test theo template v2
 
 - Chú thích "Figure N." trong [Report 7 tổng](deliverables/reports-v2/FA26SE115_Report7_Final.docx) (31 hình) và [Report 1](deliverables/reports-v2/FA26SE115_Report1.docx), [Report 2](deliverables/reports-v2/FA26SE115_Report2.docx), [Report 3](deliverables/reports-v2/FA26SE115_Report3.docx), [Report 4](deliverables/reports-v2/FA26SE115_Report4.docx) gắn hyperlink tới đúng file sơ đồ trên Drive.
