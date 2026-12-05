@@ -1,4 +1,4 @@
-"""Build one Screen Flow tab per role, following the LOGOS screen list (SC-01..SC-30).
+"""Build one Screen Flow tab per role, following the LOGOS screen list (SC-01..SC-29).
 Each tab starts at a UML start node and enters Sign In; boxes read "SC-xx Name" so they
 match the Screen Descriptions table row for row. Layout is a compact tree computed here.
 usage: python3 build_role_tabs.py   (run inside diagrams/02-screen-flow/v2)"""
@@ -11,13 +11,13 @@ SCREENS = {
     5: 'Project List', 6: 'Project Overview', 7: 'Project Settings', 8: 'Documents',
     9: 'Research Case', 10: 'Datasets', 11: 'Dataset Detail', 12: 'Data Connections',
     13: 'Hypothesis Workspace', 14: 'Design Workspace', 15: 'Run Studio',
-    16: 'Results & Dossier', 17: 'Manuscript', 18: 'Task Inbox', 19: 'Review Workspace',
+    16: 'Results & Release', 17: 'Manuscript', 18: 'Task Inbox', 19: 'Review Workspace',
     20: 'Admin Overview', 21: 'Users', 22: 'User Detail', 23: 'All Projects',
     24: 'Models & Keys', 25: 'Policies & Settings', 26: 'Usage & Budget',
-    27: 'Operations Dashboard', 28: 'Incidents & Support Access', 29: 'Audit Log', 30: 'Local Nodes',
+    27: 'Operations Dashboard', 28: 'Incidents & Support Access', 29: 'Audit Log',
 }
 SIGN_IN = [('start', 1), (1, 2), (2, 3)]            # first sign-in goes through onboarding
-CASE = [(6, 9), (6, 8), (6, 12), (6, 30), (6, 10), (10, 11),
+CASE = [(6, 9), (6, 8), (6, 12), (6, 10), (10, 11),
         (9, 13), (9, 14), (9, 15), (9, 16), (16, 17)]
 ROLES = {
     'Researcher': SIGN_IN + [(3, 5), (5, 4), (5, 6), (5, 18)] + CASE,

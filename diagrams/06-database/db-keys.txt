@@ -34,7 +34,6 @@ dataset_classifications|id|PRIMARY KEY|
 dataset_versions|created_by_user_id|FOREIGN KEY|users
 dataset_versions|dataset_id|FOREIGN KEY|datasets
 dataset_versions|id|PRIMARY KEY|
-dataset_versions|runner_id|FOREIGN KEY|runners
 datasets|created_by_user_id|FOREIGN KEY|users
 datasets|id|PRIMARY KEY|
 datasets|project_id|FOREIGN KEY|projects
@@ -127,12 +126,6 @@ run_gates|answered_by_user_id|FOREIGN KEY|users
 run_gates|id|PRIMARY KEY|
 run_gates|run_id|FOREIGN KEY|research_runs
 run_gates|stage_run_id|FOREIGN KEY|stage_runs
-runner_jobs|dataset_version_id|FOREIGN KEY|dataset_versions
-runner_jobs|id|PRIMARY KEY|
-runner_jobs|stage_run_id|FOREIGN KEY|stage_runs
-runners|created_by_user_id|FOREIGN KEY|users
-runners|id|PRIMARY KEY|
-runners|project_id|FOREIGN KEY|projects
 share_grants|id|PRIMARY KEY|
 share_grants|manifest_id|FOREIGN KEY|release_manifests
 spending_alerts|id|PRIMARY KEY|

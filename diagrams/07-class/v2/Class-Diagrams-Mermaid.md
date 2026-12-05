@@ -339,7 +339,6 @@ classDiagram
         +deleteConnection(connectionId : UUID) void
         +authorizeGoogle(projectId : UUID) Connector
         -blockInternalHosts(uri : String) void
-        -rejectLocalPreview(dataset : DataSource) void
     }
     class DatasetVersionService {
         <<service>>
@@ -347,29 +346,10 @@ classDiagram
         +verifyHash(version : DataFileVersion) Boolean
         -preventOverwrite(versionId : UUID) void
     }
-    class LocalNodeService {
-        <<service>>
-        +issuePairingCode(projectId : UUID) PairingCode
-        +pair(projectId : UUID, code : String) Connector
-        +registerDatasets(nodeId : UUID, manifests : Manifest [1..∗]) DataSource [1..∗]
-        +route(job : LocalJob) JobResult
-        +checkHealth(nodeId : UUID) void
-        +revoke(nodeId : UUID) void
-        -rejectUnavailableNode(nodeId : UUID) void
-    }
     class AuthorizationService {
         <<service>>
     }
     class SecretService {
-        <<service>>
-    }
-    class NotificationService {
-        <<service>>
-    }
-    class RunOrchestrator {
-        <<service>>
-    }
-    class ExecutionEngine {
         <<service>>
     }
     class GoogleIdentityProvider {
@@ -393,32 +373,12 @@ classDiagram
         +listColumns(schema : String, table : String) Column [0..∗]
         +openRows(source : AnySource, maxRows : Integer [0..1]) AsyncContext~RowStream~
     }
-    class LocalNodeAgent {
-        <<external>>
-        +runJob(job : LocalJob) JobResult
-    }
-    class ReleaseGate {
-        <<service>>
-        +check(job : LocalJob, result : Aggregate) ReleaseReview
-        +recordRelease(release : ReleaseReview) void
-        -applyFirewall(result : Aggregate) void
-        -round(result : Aggregate) Aggregate
-        -checkDisclosure(result : Aggregate) void
-        -checkDifferencing(result : Aggregate) void
-        -checkProbeBudget(versionId : UUID) void
-    }
     class DataSource {
         <<entity>>
         - id : UUID
         - connectorId : UUID
         - status : String
         - name : String
-        - location : DataLocation
-    }
-    class DataLocation {
-        <<enumeration>>
-        platform
-        local
     }
     class DataVersionRef {
         <<entity>>
@@ -451,19 +411,6 @@ classDiagram
         - reason : String
         - grantedBy : UUID
     }
-    class ReleasePolicy {
-        <<entity>>
-        - id : UUID
-        - projectId : UUID
-        - status : String
-    }
-    class ReleaseReview {
-        <<entity>>
-        - id : UUID
-        - releaseManifestId : UUID
-        - releasePolicyId : UUID
-        - status : String
-    }
     class AuditEvent {
         <<entity>>
         - id : UUID
@@ -473,7 +420,6 @@ classDiagram
         - time : DateTime
     }
     DataController ..> DataService : manages datasets
-    DataController ..> LocalNodeService : manages Local Nodes
     DataController ..> AuthorizationService : checks access
     DataService ..> DatasetVersionService : creates versions
     DataService ..> SecretService : seals credentials
@@ -481,26 +427,15 @@ classDiagram
     DataService ..> GoogleIdentityProvider : authorizes Google source
     ConnectorFactory ..> SourceConnector : creates connector
     GoogleSheetsConnector ..|> SourceConnector : implements
-    ExecutionEngine ..> LocalNodeService : routes local job
-    LocalNodeService ..> LocalNodeAgent : dispatches jobs
-    LocalNodeService ..> NotificationService : sends offline notice
-    LocalNodeService ..> RunOrchestrator : resumes waiting run
-    LocalNodeAgent ..> ReleaseGate : checks aggregates
     DataService ..> DataSource : manages
     DataService ..> Connector : imports through
     DataService ..> DataUseGrant : checks data use
     DatasetVersionService ..> DataFileVersion : creates / verifies
     DatasetVersionService ..> DataVersionRef : references version
-    LocalNodeService ..> Connector : pairs / revokes
-    ReleaseGate ..> ReleasePolicy : applies
-    ReleaseGate ..> ReleaseReview : records
-    ReleaseGate ..> AuditEvent : appends release
-    DataSource ..> DataLocation : uses type
     DataSource "1" *-- "0..*" DataVersionRef : versions
     DataVersionRef "1" -- "0..1" DataFileVersion : stored file
     Connector "1" -- "0..*" DataSource : sources
     DataSource "1" -- "0..*" DataUseGrant : use grants
-    ReleasePolicy "1" -- "0..*" ReleaseReview : reviews
 ```
 
 ## 4. Research Run Orchestration
@@ -627,7 +562,6 @@ classDiagram
     class WaitingReason {
         <<enumeration>>
         decision
-        node#95;offline
         budget#95;review
     }
     class EndingOutcome {

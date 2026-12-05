@@ -253,11 +253,11 @@ GROUPS += [
             db('Validate format, size and readable table', 'SR-01 / SR-02 / SR-07 result'),
             alt(('[file invalid]', []), ('[valid tabular file]', [
                 call('s', 'v', 'create(datasetId, source)', 'Immutable version with content hash'),
-                db('Save dataset and platform location', 'Dataset with first version')]))],
+                db('Save dataset and first version', 'Dataset with first version')]))],
              participants={'v': ': DatasetVersionService'}),
         data('View Dataset Detail', 'IV 3.3.3', 'getDetail(datasetId)', entry='getDataset(datasetId)', trigger='Open dataset', steps=[
-            db('Read dataset versions and location', 'Immutable versions and location'),
-            db('Read code-computed profile and columns', 'Metadata only; no local rows')], actor='Researcher'),
+            db('Read dataset versions', 'Immutable versions'),
+            db('Read code-computed profile and columns', 'Profile and columns')], actor='Researcher'),
         data('Manage Data Connection and Import', 'IV 3.3.4', 'importData(connection)', entry='importData(connectionId)',
              trigger='Save connection and import table', steps=[
             call('s', 'k', 'seal(credential)', 'SecretRef only'),
@@ -266,7 +266,7 @@ GROUPS += [
             alt(('[unauthorized or internal host]', []), ('[authorized source]', [
                 call('s', 'x', 'openRows(source, maxRows)', 'Row stream of selected table'),
                 call('s', 'v', 'create(datasetId, source)', 'New immutable version and hash'),
-                db('Save version with platform location', 'Imported version')]))],
+                db('Save imported version', 'Imported version')]))],
              participants={'k': ': SecretService', 'x': ': SourceConnector', 'v': ': DatasetVersionService'}),
         data('Rename or Delete Dataset', 'IV 3.3.5', 'rename(datasetId, name)', [],
              trigger='Rename or delete dataset', choices=[
@@ -287,11 +287,9 @@ GROUPS += [
         data('Download or Preview Dataset Version', 'IV 3.3.7', 'preview(versionId)', [],
              trigger='Preview or download version', choices=[
                  choice('[preview]', 'preview(versionId)', 'preview(versionId)', [
-                     db('Read pinned version and data location', 'Version location'),
-                     alt(('[location local]', []), ('[platform location]', [db('Read authorized preview rows', 'TablePreview')]))]),
+                     db('Read authorized preview rows', 'TablePreview')]),
                  choice('[download]', 'download(versionId)', 'download(versionId)', [
-                     db('Read pinned version and data location', 'Version location'),
-                     alt(('[location local]', []), ('[platform location]', [db('Read authorized version file', 'Version file')]))])]),
+                     db('Read authorized version file', 'Version file')])]),
         data('Browse and Preview Connection Source', 'IV 3.3.8', 'browse(connectionId, schema)', [],
              participants={'x': ': SourceConnector'}, trigger='Browse or preview source', choices=[
                  choice('[browse]', 'browseConnection(connectionId, schema)', 'browse(connectionId, schema)', [
@@ -323,83 +321,6 @@ GROUPS += [
                 call('s', 'x', 'openRows(source, maxRows)', 'Rows of selected source'),
                 db('Create immutable dataset version and hash', 'DatasetVersion')]))],
              participants={'g': ': GoogleIdentityProvider', 'x': ': GoogleSheetsConnector'}),
-        flow('Pair a Local Node and Register Local Data', 'IV 3.3.11', LOCAL_SOURCE, 'Researcher',
-             'DataController', 'LocalNodeService', 'pair(projectId, code)', [],
-             participants={'n': ': LocalNodeAgent'}, custom_tree=[
-                 {'from': 'u', 'to': 'w', 'label': 'Open Local Node page; request pairing code'},
-                 {'from': 'w', 'to': 'c', 'label': 'requestPairingCode(projectId)'},
-                 guarded('pair node', [
-                     {'from': 'c', 'to': 's', 'label': 'issuePairingCode(projectId)'},
-                     db('Store pairing code digest and expiry', 'Pairing code'),
-                     finish('Pairing code', 'Show pairing code'),
-                     {'from': 'u', 'to': 'n', 'label': 'Enter pairing code in Local Node app'},
-                     {'from': 'n', 'to': 'c', 'label': 'pairNode(code)'},
-                     {'from': 'c', 'to': 's', 'label': 'pair(projectId, code)'},
-                     db('Verify code; register Node with token digest', 'LocalNode or rejection'),
-                     alt(('[code invalid or expired]', [
-                             {'from': 's', 'to': 'c', 'label': 'Pairing rejected', 'reply': True},
-                             {'from': 'c', 'to': 'n', 'label': 'Pairing rejected', 'reply': True}]),
-                         ('[code valid]', [
-                             {'from': 's', 'to': 'c', 'label': 'Paired LocalNode', 'reply': True},
-                             {'from': 'c', 'to': 'n', 'label': 'Node token; Platform keeps digest only', 'reply': True},
-                             event('c', 'w', 'Node paired update'),
-                             event('w', 'u', 'Show MSG-17: Local Node paired'),
-                             opt('[datasets found in monitored folder]', [
-                                 {'from': 'n', 'to': 'c', 'label': 'proposeDatasets(nodeId, manifests)'},
-                                 {'from': 'c', 'to': 's', 'label': 'registerDatasets(nodeId, manifests)'},
-                                 db('Create local DatasetVersions; no rows stored', 'Local DatasetVersions'),
-                                 {'from': 's', 'to': 'c', 'label': 'Registered datasets', 'reply': True},
-                                 {'from': 'c', 'to': 'n', 'label': 'Proposals recorded', 'reply': True}])]))])]),
-        flow('Execute Local Job and Release Aggregate', 'IV 3.3.12', LOCAL_SOURCE + '; Figure IV-12', 'Researcher',
-             'DataController', 'LocalNodeService', 'route(job)', [
-            db('Read pinned version and Node status', 'Local job eligibility'),
-            alt(('[Node revoked]', [db('Record job rejection: Node revoked', 'Rejection reason (MSG-19)')]),
-                ('[Node offline and job blocks work]', [db('Set waiting(node_offline); retain other work', 'Wait state and one combined notice')]),
-                ('[Node online]', [
-                    {'from': 's', 'to': 'n', 'label': 'runJob(job)'},
-                    alt(('[pinned hash mismatch]', [
-                            {'from': 'n', 'to': 's', 'label': 'Rejected: hash mismatch', 'reply': True},
-                            db('Record rejection; propose new version', 'Mismatch reason')]),
-                        ('[hash matches: raw result stays local]', [
-                            call('n', 'r', 'check(job, result)', 'Firewall, rounding, disclosure, differencing, probe checks'),
-                            alt(('[probe exhausted or release rejected]', [
-                                    {'from': 'n', 'to': 's', 'label': 'Sanitized rejection; no aggregate', 'reply': True},
-                                    db('Record gap and rejection reason', 'Run may continue other work')]),
-                                ('[strict mode: new number kind]', [
-                                    {'from': 'n', 'to': 's', 'label': 'Release approval required; no raw result', 'reply': True},
-                                    db('Create release review item', 'Await Researcher or PM approval')]),
-                                ('[release allowed]', [
-                                    call('n', 'r', 'recordRelease(release)', 'Release reference'),
-                                    {'from': 'n', 'to': 's', 'label': 'Released aggregate only', 'reply': True},
-                                    db('Store copy of approved release', 'Released aggregate')]))]))]))],
-             participants={'n': ': LocalNodeAgent', 'r': ': ReleaseGate'},
-             system_trigger=': ExecutionEngine', display='Show released aggregate, gap or wait state'),
-        flow('Handle an Offline or Revoked Local Node', 'IV 3.3.13', LOCAL_SOURCE, 'Project Manager',
-             'DataController', 'LocalNodeService', 'revoke(nodeId)', [],
-             participants={'t': ': RunOrchestrator', 'n': ': LocalNodeAgent', 'p': ': NotificationService', 'e': ': ExecutionEngine'},
-             custom_tree=[
-                 {'from': 'e', 'to': 's', 'label': 'route(job)'},
-                 db('Read Node status and last seen', 'Node status'),
-                 alt(('[Node revoked]', [
-                         db('Record job rejection and reason', 'Rejection'),
-                         {'from': 's', 'to': 'e', 'label': 'Job rejected: Node revoked (MSG-19)', 'reply': True}]),
-                     ('[Node offline]', [
-                         db('Set run waiting(node_offline); keep other work', 'Waiting run'),
-                         event('s', 'p', 'create(nodeOfflineEvent) (MSG-18)'),
-                         {'from': 's', 'to': 'e', 'label': 'Job queued until Node returns', 'reply': True}]),
-                     ('[Node online]', [
-                         call('s', 'n', 'runJob(job)', 'Job accepted'),
-                         {'from': 's', 'to': 'e', 'label': 'Job routed', 'reply': True}])),
-                 opt('[offline Node reconnects]', [
-                     event('n', 's', 'checkHealth(nodeId)'),
-                     db('Mark Node online; release queued job', 'Queued job released'),
-                     event('s', 't', 'resume(runId)')]),
-                 {'from': 'u', 'to': 'w', 'label': 'Revoke Local Node'},
-                 {'from': 'w', 'to': 'c', 'label': 'revokeNode(nodeId)'},
-                 guarded('revoke node', [
-                     {'from': 'c', 'to': 's', 'label': 'revoke(nodeId)'},
-                     db('Set revoked_at; reject pending local jobs', 'Node revoked; published artifacts unchanged'),
-                     finish('Node revoked', 'Show Node revoked; published artifacts stay readable')])]),
     ]),
     dict(folder='04-research-run-orchestration', slug='Research-Run-Orchestration',
          title='Research Run Orchestration', flows=[
@@ -535,25 +456,25 @@ GROUPS += [
                          {'from': 't', 'to': 's', 'label': 'expireSpending(itemId)'},
                          db('Close item unanswered', 'Expired item'),
                          {'from': 's', 'to': 't', 'label': 'End run with gaps; no placeholder output', 'reply': True}]))]),
-        flow('Review and Approve a Research Dossier', 'IV 3.4.16',
+        flow('Review and Approve a Release Manifest', 'IV 3.4.16',
              'Report7 (3) III 3.7; FR-94–96, FR-249–251; BR-62, BR-63, BR-79', 'Reviewer',
-             'RunController', 'DossierService', 'approve(dossierId)', [],
+             'RunController', 'DossierService', 'settleApproval(approvalId)', [],
              participants={'t': ': RunOrchestrator'}, custom_tree=[
-                 {'from': 't', 'to': 's', 'label': 'createFromAccepted(packId)'},
-                 db('Pin accepted EvidenceBundle and PaperPack versions with hashes', 'Dossier version awaiting approval'),
-                 opt('[earlier Dossier version exists]', [
-                     db('Mark earlier version superseded; approvals not carried over', 'Superseded version')]),
-                 {'from': 's', 'to': 't', 'label': 'New Dossier version (MSG-54)', 'reply': True},
-                 {'from': 'u', 'to': 'w', 'label': 'Open Dossier and approve'},
-                 {'from': 'w', 'to': 'c', 'label': 'approveDossier(dossierId)'},
-                 guarded('approve dossier', [
-                     {'from': 'c', 'to': 's', 'label': 'approve(dossierId)'},
+                 {'from': 't', 'to': 's', 'label': 'createManifest(runId, assets)'},
+                 db('Bind package hash and selected assets', 'Release manifest awaiting Approval'),
+                 opt('[package or assets changed]', [
+                     db('Create new manifest; earlier Approval not carried over', 'Superseded version')]),
+                 {'from': 's', 'to': 't', 'label': 'New Release manifest (MSG-54)', 'reply': True},
+                 {'from': 'u', 'to': 'w', 'label': 'Open Release manifest and vote'},
+                 {'from': 'w', 'to': 'c', 'label': 'voteOnRelease(approvalId)'},
+                 guarded('vote on release', [
+                     {'from': 'c', 'to': 's', 'label': 'settleApproval(approvalId)'},
                      db('Read approval policy, author and version state', 'Approval context'),
                      alt(('[self-approval not allowed or version superseded]',
                           finish('Approval rejected', 'Show MSG-52 or superseded notice')),
                          ('[approval policy satisfied]', [
                              db('Record Approval for this version; append audit', 'Approval'),
-                             finish('Approval', 'Show Dossier approved')]))])]),
+                             finish('Approval', 'Show Release manifest approved')]))])]),
         flow('Export a Research Dossier', 'IV 3.4.17',
              'Report7 (3) III 3.7; FR-97, FR-98; BR-64', 'Researcher',
              'RunController', 'DossierService', 'exportApproved(dossierId, format)', [],

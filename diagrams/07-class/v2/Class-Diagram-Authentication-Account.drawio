@@ -1,3 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
 <mxfile host="Electron" pages="8">
   <diagram id="authentication-account" name="Authentication &amp; Account">
     <mxGraphModel dx="2796" dy="1650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2980" pageHeight="1392" background="#FFFFFF" math="0" shadow="0">
@@ -1105,22 +1106,17 @@
         </UserObject>
         <UserObject label="&lt;b&gt;DataController&lt;/b&gt;" mermaidId="n:DataController" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;DataController&lt;/b&gt;" id="ojtgjHHt-dEj-M9aplJ6-2">
           <mxCell parent="ojtgjHHt-dEj-M9aplJ6-1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" vertex="1">
-            <mxGeometry height="576" width="603" x="1605" y="100" as="geometry" />
+            <mxGeometry height="480.0" width="603" x="1605" y="100" as="geometry" />
           </mxCell>
         </UserObject>
         <UserObject label="&lt;b&gt;DataService&lt;/b&gt;" mermaidId="n:DataService" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;DataService&lt;/b&gt;" id="ojtgjHHt-dEj-M9aplJ6-24">
           <mxCell parent="ojtgjHHt-dEj-M9aplJ6-1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" vertex="1">
-            <mxGeometry height="504" width="579" x="2897" y="750" as="geometry" />
+            <mxGeometry height="480.0" width="579" x="2897" y="750" as="geometry" />
           </mxCell>
         </UserObject>
         <UserObject label="&lt;b&gt;DatasetVersionService&lt;/b&gt;" mermaidId="n:DatasetVersionService" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;DatasetVersionService&lt;/b&gt;" id="ojtgjHHt-dEj-M9aplJ6-43">
           <mxCell parent="ojtgjHHt-dEj-M9aplJ6-1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" vertex="1">
             <mxGeometry height="192" width="521" x="3762" y="1352" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="&lt;b&gt;LocalNodeService&lt;/b&gt;" mermaidId="n:LocalNodeService" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;LocalNodeService&lt;/b&gt;" id="ojtgjHHt-dEj-M9aplJ6-49">
-          <mxCell parent="ojtgjHHt-dEj-M9aplJ6-1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" vertex="1">
-            <mxGeometry height="288" width="650" x="520" y="858" as="geometry" />
           </mxCell>
         </UserObject>
         <UserObject label="&lt;b&gt;AuthorizationService&lt;/b&gt;" mermaidId="n:AuthorizationService" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;AuthorizationService&lt;/b&gt;" id="ojtgjHHt-dEj-M9aplJ6-59">
@@ -1139,21 +1135,6 @@
             <mxGeometry height="84" width="121" x="3591" y="1394" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="&lt;b&gt;NotificationService&lt;/b&gt;" mermaidId="n:NotificationService" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;NotificationService&lt;/b&gt;" id="ojtgjHHt-dEj-M9aplJ6-65">
-          <mxCell parent="ojtgjHHt-dEj-M9aplJ6-1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" vertex="1">
-            <mxGeometry height="84" width="160" x="707" y="1394" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="&lt;b&gt;RunOrchestrator&lt;/b&gt;" mermaidId="n:RunOrchestrator" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;RunOrchestrator&lt;/b&gt;" id="ojtgjHHt-dEj-M9aplJ6-68">
-          <mxCell parent="ojtgjHHt-dEj-M9aplJ6-1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" vertex="1">
-            <mxGeometry height="84" width="141" x="516" y="1394" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="&lt;b&gt;ExecutionEngine&lt;/b&gt;" mermaidId="n:ExecutionEngine" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;ExecutionEngine&lt;/b&gt;" id="ojtgjHHt-dEj-M9aplJ6-71">
-          <mxCell parent="ojtgjHHt-dEj-M9aplJ6-1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" vertex="1">
-            <mxGeometry height="84" width="142" x="1440" y="924" as="geometry" />
-          </mxCell>
-        </UserObject>
         <UserObject label="&lt;b&gt;ConnectorFactory&lt;/b&gt;" mermaidId="n:ConnectorFactory" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;ConnectorFactory&lt;/b&gt;" id="ojtgjHHt-dEj-M9aplJ6-74">
           <mxCell parent="ojtgjHHt-dEj-M9aplJ6-1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" vertex="1">
             <mxGeometry height="144" width="668" x="2920" y="1376" as="geometry" />
@@ -1169,29 +1150,14 @@
             <mxGeometry height="216" width="720" x="2150" y="1340" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="&lt;b&gt;LocalNodeAgent&lt;/b&gt;" mermaidId="n:LocalNodeAgent" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;LocalNodeAgent&lt;/b&gt;" id="ojtgjHHt-dEj-M9aplJ6-92">
-          <mxCell parent="ojtgjHHt-dEj-M9aplJ6-1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" vertex="1">
-            <mxGeometry height="144" width="326" x="917" y="1376" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="&lt;b&gt;ReleaseGate&lt;/b&gt;" mermaidId="n:ReleaseGate" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;ReleaseGate&lt;/b&gt;" id="ojtgjHHt-dEj-M9aplJ6-96">
-          <mxCell parent="ojtgjHHt-dEj-M9aplJ6-1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" vertex="1">
-            <mxGeometry height="288" width="476" x="865" y="1642" as="geometry" />
-          </mxCell>
-        </UserObject>
         <UserObject label="&lt;b&gt;DataSource&lt;/b&gt;" mermaidId="n:DataSource" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;DataSource&lt;/b&gt;" id="ojtgjHHt-dEj-M9aplJ6-106">
           <mxCell parent="ojtgjHHt-dEj-M9aplJ6-1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" vertex="1">
-            <mxGeometry height="240" width="232" x="1756" y="1340" as="geometry" />
+            <mxGeometry height="216.0" width="232" x="1756" y="1340" as="geometry" />
           </mxCell>
         </UserObject>
         <UserObject label="&lt;b&gt;DataFileVersion&lt;/b&gt;" mermaidId="n:DataFileVersion" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;DataFileVersion&lt;/b&gt;" id="ojtgjHHt-dEj-M9aplJ6-113">
           <mxCell parent="ojtgjHHt-dEj-M9aplJ6-1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" vertex="1">
             <mxGeometry height="192" width="266" x="1900" y="2060" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="&lt;b&gt;DataLocation&lt;/b&gt;" mermaidId="n:DataLocation" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;DataLocation&lt;/b&gt;" id="ojtgjHHt-dEj-M9aplJ6-120">
-          <mxCell parent="ojtgjHHt-dEj-M9aplJ6-1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" vertex="1">
-            <mxGeometry height="168" width="140" x="1560" y="1700" as="geometry" />
           </mxCell>
         </UserObject>
         <UserObject label="&lt;b&gt;Connector&lt;/b&gt;" mermaidId="n:Connector" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;Connector&lt;/b&gt;" id="ojtgjHHt-dEj-M9aplJ6-125">
@@ -1209,23 +1175,8 @@
             <mxGeometry height="312" width="271" x="2250" y="1640" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="&lt;b&gt;ReleasePolicy&lt;/b&gt;" mermaidId="n:ReleasePolicy" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;ReleasePolicy&lt;/b&gt;" id="ojtgjHHt-dEj-M9aplJ6-147">
-          <mxCell parent="ojtgjHHt-dEj-M9aplJ6-1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" vertex="1">
-            <mxGeometry height="192" width="244" x="958" y="2004" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="&lt;b&gt;ReleaseReview&lt;/b&gt;" mermaidId="n:ReleaseReview" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;ReleaseReview&lt;/b&gt;" id="ojtgjHHt-dEj-M9aplJ6-152">
-          <mxCell parent="ojtgjHHt-dEj-M9aplJ6-1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" vertex="1">
-            <mxGeometry height="216" width="250" x="989" y="2290" as="geometry" />
-          </mxCell>
-        </UserObject>
         <UserObject label="manages datasets" mermaidId="e:DataController-&gt;DataService#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=1;exitY=0.63;entryX=0.5;entryY=0;" mermaidBaseValue="manages datasets" id="ojtgjHHt-dEj-M9aplJ6-160">
           <mxCell edge="1" parent="ojtgjHHt-dEj-M9aplJ6-1" source="ojtgjHHt-dEj-M9aplJ6-2" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=1;exitY=0.63;entryX=0.5;entryY=0;fixDash=1;rounded=0;" target="ojtgjHHt-dEj-M9aplJ6-24">
-            <mxGeometry relative="1" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="manages Local Nodes" mermaidId="e:DataController-&gt;LocalNodeService#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.7;entryX=0.67;entryY=0;" mermaidBaseValue="manages Local Nodes" id="ojtgjHHt-dEj-M9aplJ6-161">
-          <mxCell edge="1" parent="ojtgjHHt-dEj-M9aplJ6-1" source="ojtgjHHt-dEj-M9aplJ6-2" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.7;entryX=0.67;entryY=0;fixDash=1;rounded=0;" target="ojtgjHHt-dEj-M9aplJ6-49">
             <mxGeometry relative="1" as="geometry" />
           </mxCell>
         </UserObject>
@@ -1267,40 +1218,6 @@
           <mxCell edge="1" parent="ojtgjHHt-dEj-M9aplJ6-1" source="ojtgjHHt-dEj-M9aplJ6-43" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;fixDash=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.47;entryDx=0;entryDy=0;" target="ojtgjHHt-dEj-M9aplJ6-113">
             <mxGeometry relative="1" as="geometry" x="0.3" y="0">
               <Array as="points"><mxPoint x="4022" y="2150" /></Array></mxGeometry>
-          </mxCell>
-        </UserObject>
-        <UserObject label="dispatches jobs" mermaidId="e:LocalNodeService-&gt;LocalNodeAgent#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.7;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="dispatches jobs" id="ojtgjHHt-dEj-M9aplJ6-171">
-          <mxCell edge="1" parent="ojtgjHHt-dEj-M9aplJ6-1" source="ojtgjHHt-dEj-M9aplJ6-49" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.7;exitY=1;entryX=0.5;entryY=0;fixDash=1;rounded=0;" target="ojtgjHHt-dEj-M9aplJ6-92">
-            <mxGeometry relative="1" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="sends offline notice" mermaidId="e:LocalNodeService-&gt;NotificationService#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.46;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="sends offline notice" id="ojtgjHHt-dEj-M9aplJ6-172">
-          <mxCell edge="1" parent="ojtgjHHt-dEj-M9aplJ6-1" source="ojtgjHHt-dEj-M9aplJ6-49" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;fixDash=1;rounded=0;exitX=0.37;exitY=1;exitDx=0;exitDy=0;entryX=0.335;entryY=0;entryDx=0;entryDy=0;" target="ojtgjHHt-dEj-M9aplJ6-65">
-            <mxGeometry relative="1" as="geometry" x="0" y="0" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="resumes waiting run" mermaidId="e:LocalNodeService-&gt;RunOrchestrator#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.3;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="resumes waiting run" id="ojtgjHHt-dEj-M9aplJ6-173">
-          <mxCell edge="1" parent="ojtgjHHt-dEj-M9aplJ6-1" source="ojtgjHHt-dEj-M9aplJ6-49" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;fixDash=1;rounded=0;exitX=0.07;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" target="ojtgjHHt-dEj-M9aplJ6-68">
-            <mxGeometry relative="1" as="geometry" x="0" y="0" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="checks aggregates" mermaidId="e:LocalNodeAgent-&gt;ReleaseGate#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="checks aggregates" id="ojtgjHHt-dEj-M9aplJ6-175">
-          <mxCell edge="1" parent="ojtgjHHt-dEj-M9aplJ6-1" source="ojtgjHHt-dEj-M9aplJ6-92" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fixDash=1;rounded=0;" target="ojtgjHHt-dEj-M9aplJ6-96">
-            <mxGeometry relative="1" as="geometry">
-              <Array as="points" />
-            </mxGeometry>
-          </mxCell>
-        </UserObject>
-        <UserObject label="applies" mermaidId="e:ReleaseGate-&gt;ReleasePolicy#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="applies" id="ojtgjHHt-dEj-M9aplJ6-176">
-          <mxCell edge="1" parent="ojtgjHHt-dEj-M9aplJ6-1" source="ojtgjHHt-dEj-M9aplJ6-96" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fixDash=1;rounded=0;" target="ojtgjHHt-dEj-M9aplJ6-147">
-            <mxGeometry relative="1" as="geometry">
-              <Array as="points" />
-            </mxGeometry>
-          </mxCell>
-        </UserObject>
-        <UserObject label="uses type" mermaidId="e:DataSource-&gt;DataLocation#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.14;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="uses type" id="ojtgjHHt-dEj-M9aplJ6-180">
-          <mxCell edge="1" parent="ojtgjHHt-dEj-M9aplJ6-1" source="ojtgjHHt-dEj-M9aplJ6-106" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;fixDash=1;rounded=0;exitX=0.15;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ojtgjHHt-dEj-M9aplJ6-120">
-            <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1791" y="1650" /><mxPoint x="1630" y="1650" /></Array></mxGeometry>
           </mxCell>
         </UserObject>
         <UserObject label="&lt;b&gt;GoogleIdentityProvider&lt;/b&gt;" mermaidId="n:AuthorizationService" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;AuthorizationService&lt;/b&gt;" id="ojtgjHHt-dEj-M9aplJ6-59-ref-GoogleIdentityProvider">
@@ -1362,20 +1279,8 @@
         <mxCell id="upd-244" parent="ojtgjHHt-dEj-M9aplJ6-2" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ connectGoogle(projectId : UUID) : Connector" vertex="1">
           <mxGeometry height="24" width="603" y="420" as="geometry" />
         </mxCell>
-        <mxCell id="upd-245" parent="ojtgjHHt-dEj-M9aplJ6-2" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ requestPairingCode(projectId : UUID) : PairingCode" vertex="1">
-          <mxGeometry height="24" width="603" y="444" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-246" parent="ojtgjHHt-dEj-M9aplJ6-2" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ pairNode(code : String) : Connector" vertex="1">
-          <mxGeometry height="24" width="603" y="468" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-247" parent="ojtgjHHt-dEj-M9aplJ6-2" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ proposeDatasets(nodeId : UUID, manifests : Manifest [1..*]) : void" vertex="1">
-          <mxGeometry height="24" width="603" y="492" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-248" parent="ojtgjHHt-dEj-M9aplJ6-2" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ revokeNode(nodeId : UUID) : void" vertex="1">
-          <mxGeometry height="24" width="603" y="516" as="geometry" />
-        </mxCell>
         <mxCell id="upd-249" parent="ojtgjHHt-dEj-M9aplJ6-2" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ pushUpdate(event : DomainEvent) : void" vertex="1">
-          <mxGeometry height="24" width="603" y="540" as="geometry" />
+          <mxGeometry height="24" width="603" y="444.0" as="geometry" />
         </mxCell>
         <mxCell id="upd-250" parent="ojtgjHHt-dEj-M9aplJ6-24" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="«service»" vertex="1">
           <mxGeometry height="24" width="579" y="12" as="geometry" />
@@ -1428,9 +1333,6 @@
         <mxCell id="upd-266" parent="ojtgjHHt-dEj-M9aplJ6-24" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- blockInternalHosts(uri : String) : void" vertex="1">
           <mxGeometry height="24" width="579" y="444" as="geometry" />
         </mxCell>
-        <mxCell id="upd-267" parent="ojtgjHHt-dEj-M9aplJ6-24" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- rejectLocalPreview(dataset : DataSource) : void" vertex="1">
-          <mxGeometry height="24" width="579" y="468" as="geometry" />
-        </mxCell>
         <mxCell id="upd-268" parent="ojtgjHHt-dEj-M9aplJ6-43" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="«service»" vertex="1">
           <mxGeometry height="24" width="521" y="12" as="geometry" />
         </mxCell>
@@ -1446,44 +1348,8 @@
         <mxCell id="upd-272" parent="ojtgjHHt-dEj-M9aplJ6-43" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- preventOverwrite(versionId : UUID) : void" vertex="1">
           <mxGeometry height="24" width="521" y="156" as="geometry" />
         </mxCell>
-        <mxCell id="upd-273" parent="ojtgjHHt-dEj-M9aplJ6-49" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="«service»" vertex="1">
-          <mxGeometry height="24" width="650" y="12" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-274" parent="ojtgjHHt-dEj-M9aplJ6-49" style="line;strokeWidth=1;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
-          <mxGeometry height="24" width="650" y="84" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-275" parent="ojtgjHHt-dEj-M9aplJ6-49" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ issuePairingCode(projectId : UUID) : PairingCode" vertex="1">
-          <mxGeometry height="24" width="650" y="108" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-276" parent="ojtgjHHt-dEj-M9aplJ6-49" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ pair(projectId : UUID, code : String) : Connector" vertex="1">
-          <mxGeometry height="24" width="650" y="132" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-277" parent="ojtgjHHt-dEj-M9aplJ6-49" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ registerDatasets(nodeId : UUID, manifests : Manifest [1..*]) : DataSource [1..*]" vertex="1">
-          <mxGeometry height="24" width="650" y="156" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-278" parent="ojtgjHHt-dEj-M9aplJ6-49" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ route(job : LocalJob) : JobResult" vertex="1">
-          <mxGeometry height="24" width="650" y="180" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-279" parent="ojtgjHHt-dEj-M9aplJ6-49" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ checkHealth(nodeId : UUID) : void" vertex="1">
-          <mxGeometry height="24" width="650" y="204" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-280" parent="ojtgjHHt-dEj-M9aplJ6-49" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ revoke(nodeId : UUID) : void" vertex="1">
-          <mxGeometry height="24" width="650" y="228" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-281" parent="ojtgjHHt-dEj-M9aplJ6-49" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- rejectUnavailableNode(nodeId : UUID) : void" vertex="1">
-          <mxGeometry height="24" width="650" y="252" as="geometry" />
-        </mxCell>
         <mxCell id="upd-283" parent="ojtgjHHt-dEj-M9aplJ6-62" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="«service»" vertex="1">
           <mxGeometry height="24" width="121" y="12" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-284" parent="ojtgjHHt-dEj-M9aplJ6-65" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="«service»" vertex="1">
-          <mxGeometry height="24" width="160" y="12" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-285" parent="ojtgjHHt-dEj-M9aplJ6-68" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="«service»" vertex="1">
-          <mxGeometry height="24" width="141" y="12" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-286" parent="ojtgjHHt-dEj-M9aplJ6-71" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="«service»" vertex="1">
-          <mxGeometry height="24" width="142" y="12" as="geometry" />
         </mxCell>
         <mxCell id="upd-287" parent="ojtgjHHt-dEj-M9aplJ6-74" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="«interface»" vertex="1">
           <mxGeometry height="24" width="668" y="12" as="geometry" />
@@ -1530,42 +1396,6 @@
         <mxCell id="upd-301" parent="ojtgjHHt-dEj-M9aplJ6-85" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ openRows(source : AnySource, maxRows : Integer [0..1]) : AsyncContext&lt;RowStream&gt;" vertex="1">
           <mxGeometry height="24" width="720" y="180" as="geometry" />
         </mxCell>
-        <mxCell id="upd-302" parent="ojtgjHHt-dEj-M9aplJ6-92" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="«external»" vertex="1">
-          <mxGeometry height="24" width="326" y="12" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-303" parent="ojtgjHHt-dEj-M9aplJ6-92" style="line;strokeWidth=1;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
-          <mxGeometry height="24" width="326" y="84" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-304" parent="ojtgjHHt-dEj-M9aplJ6-92" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ runJob(job : LocalJob) : JobResult" vertex="1">
-          <mxGeometry height="24" width="326" y="108" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-305" parent="ojtgjHHt-dEj-M9aplJ6-96" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="«service»" vertex="1">
-          <mxGeometry height="24" width="476" y="12" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-306" parent="ojtgjHHt-dEj-M9aplJ6-96" style="line;strokeWidth=1;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
-          <mxGeometry height="24" width="476" y="84" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-307" parent="ojtgjHHt-dEj-M9aplJ6-96" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ check(job : LocalJob, result : Aggregate) : ReleaseReview" vertex="1">
-          <mxGeometry height="24" width="476" y="108" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-308" parent="ojtgjHHt-dEj-M9aplJ6-96" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ recordRelease(release : ReleaseReview) : void" vertex="1">
-          <mxGeometry height="24" width="476" y="132" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-309" parent="ojtgjHHt-dEj-M9aplJ6-96" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- applyFirewall(result : Aggregate) : void" vertex="1">
-          <mxGeometry height="24" width="476" y="156" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-310" parent="ojtgjHHt-dEj-M9aplJ6-96" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- round(result : Aggregate) : Aggregate" vertex="1">
-          <mxGeometry height="24" width="476" y="180" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-311" parent="ojtgjHHt-dEj-M9aplJ6-96" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- checkDisclosure(result : Aggregate) : void" vertex="1">
-          <mxGeometry height="24" width="476" y="204" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-312" parent="ojtgjHHt-dEj-M9aplJ6-96" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- checkDifferencing(result : Aggregate) : void" vertex="1">
-          <mxGeometry height="24" width="476" y="228" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-313" parent="ojtgjHHt-dEj-M9aplJ6-96" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- checkProbeBudget(versionId : UUID) : void" vertex="1">
-          <mxGeometry height="24" width="476" y="252" as="geometry" />
-        </mxCell>
         <mxCell id="upd-314" parent="ojtgjHHt-dEj-M9aplJ6-106" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="«entity»" vertex="1">
           <mxGeometry height="24" width="232" y="12" as="geometry" />
         </mxCell>
@@ -1581,23 +1411,8 @@
         <mxCell id="upd-318" parent="ojtgjHHt-dEj-M9aplJ6-106" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- name : String" vertex="1">
           <mxGeometry height="24" width="232" y="156" as="geometry" />
         </mxCell>
-        <mxCell id="upd-319" parent="ojtgjHHt-dEj-M9aplJ6-106" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- location : DataLocation" vertex="1">
-          <mxGeometry height="24" width="232" y="180" as="geometry" />
-        </mxCell>
         <mxCell id="upd-320" parent="ojtgjHHt-dEj-M9aplJ6-106" style="line;strokeWidth=1;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
-          <mxGeometry height="24" width="232" y="204" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-321" parent="ojtgjHHt-dEj-M9aplJ6-120" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="«enumeration»" vertex="1">
-          <mxGeometry height="24" width="140" y="12" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-322" parent="ojtgjHHt-dEj-M9aplJ6-120" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="platform" vertex="1">
-          <mxGeometry height="24" width="140" y="84" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-323" parent="ojtgjHHt-dEj-M9aplJ6-120" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="local" vertex="1">
-          <mxGeometry height="24" width="140" y="108" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-324" parent="ojtgjHHt-dEj-M9aplJ6-120" style="line;strokeWidth=1;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
-          <mxGeometry height="24" width="140" y="132" as="geometry" />
+          <mxGeometry height="24" width="232" y="180.0" as="geometry" />
         </mxCell>
         <mxCell id="upd-325" parent="ojtgjHHt-dEj-M9aplJ6-132" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="«entity»" vertex="1">
           <mxGeometry height="24" width="276" y="12" as="geometry" />
@@ -1680,72 +1495,8 @@
         <mxCell id="upd-351" parent="ojtgjHHt-dEj-M9aplJ6-140" style="line;strokeWidth=1;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
           <mxGeometry height="24" width="271" y="276" as="geometry" />
         </mxCell>
-        <mxCell id="upd-352" parent="ojtgjHHt-dEj-M9aplJ6-147" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="«entity»" vertex="1">
-          <mxGeometry height="24" width="244" y="12" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-353" parent="ojtgjHHt-dEj-M9aplJ6-147" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- id : UUID" vertex="1">
-          <mxGeometry height="24" width="244" y="84" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-354" parent="ojtgjHHt-dEj-M9aplJ6-147" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- projectId : UUID" vertex="1">
-          <mxGeometry height="24" width="244" y="108" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-355" parent="ojtgjHHt-dEj-M9aplJ6-147" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- status : String" vertex="1">
-          <mxGeometry height="24" width="244" y="132" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-356" parent="ojtgjHHt-dEj-M9aplJ6-147" style="line;strokeWidth=1;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
-          <mxGeometry height="24" width="244" y="156" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-357" parent="ojtgjHHt-dEj-M9aplJ6-152" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="«entity»" vertex="1">
-          <mxGeometry height="24" width="250" y="12" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-358" parent="ojtgjHHt-dEj-M9aplJ6-152" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- id : UUID" vertex="1">
-          <mxGeometry height="24" width="250" y="84" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-359" parent="ojtgjHHt-dEj-M9aplJ6-152" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- releaseManifestId : UUID" vertex="1">
-          <mxGeometry height="24" width="250" y="108" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-360" parent="ojtgjHHt-dEj-M9aplJ6-152" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- releasePolicyId : UUID" vertex="1">
-          <mxGeometry height="24" width="250" y="132" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-361" parent="ojtgjHHt-dEj-M9aplJ6-152" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- status : String" vertex="1">
-          <mxGeometry height="24" width="250" y="156" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-362" parent="ojtgjHHt-dEj-M9aplJ6-152" style="line;strokeWidth=1;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
-          <mxGeometry height="24" width="250" y="180" as="geometry" />
-        </mxCell>
-        <UserObject label="&lt;b&gt;AuditEvent&lt;/b&gt;" mermaidId="n:AuditEvent" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;AuditEvent&lt;/b&gt;" id="upd-363">
-          <mxCell parent="ojtgjHHt-dEj-M9aplJ6-1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" vertex="1">
-            <mxGeometry height="240" width="240" x="1581" y="1930" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <mxCell id="upd-364" parent="upd-363" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="«entity»" vertex="1">
-          <mxGeometry height="24" width="240" y="12" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-365" parent="upd-363" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- id : UUID" vertex="1">
-          <mxGeometry height="24" width="240" y="84" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-366" parent="upd-363" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- userId : UUID" vertex="1">
-          <mxGeometry height="24" width="240" y="108" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-367" parent="upd-363" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- auditCheckpointId : UUID" vertex="1">
-          <mxGeometry height="24" width="240" y="132" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-368" parent="upd-363" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- action : String" vertex="1">
-          <mxGeometry height="24" width="240" y="156" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-369" parent="upd-363" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- time : DateTime" vertex="1">
-          <mxGeometry height="24" width="240" y="180" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-370" parent="upd-363" style="line;strokeWidth=1;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
-          <mxGeometry height="24" width="240" y="204" as="geometry" />
-        </mxCell>
         <UserObject label="checks access" mermaidId="e:DataController-&gt;AuthorizationService#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.74;entryX=0.5;entryY=0;" mermaidBaseValue="checks access" id="upd-371">
           <mxCell edge="1" parent="VGBvohzAeoFse1CHUb2p-1" source="ojtgjHHt-dEj-M9aplJ6-2" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;fixDash=1;rounded=0;" target="ojtgjHHt-dEj-M9aplJ6-59">
-            <mxGeometry relative="1" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="routes local job" mermaidId="e:ExecutionEngine-&gt;LocalNodeService#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.74;entryX=0.5;entryY=0;" mermaidBaseValue="routes local job" id="upd-372">
-          <mxCell edge="1" parent="VGBvohzAeoFse1CHUb2p-1" source="ojtgjHHt-dEj-M9aplJ6-71" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;fixDash=1;rounded=0;" target="ojtgjHHt-dEj-M9aplJ6-49">
             <mxGeometry relative="1" as="geometry" />
           </mxCell>
         </UserObject>
@@ -1762,21 +1513,6 @@
         <UserObject label="references version" mermaidId="e:DatasetVersionService-&gt;DataVersionRef#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.74;entryX=0.5;entryY=0;" mermaidBaseValue="references version" id="upd-375">
           <mxCell edge="1" parent="VGBvohzAeoFse1CHUb2p-1" source="ojtgjHHt-dEj-M9aplJ6-43" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;fixDash=1;rounded=0;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;" target="ojtgjHHt-dEj-M9aplJ6-132">
             <mxGeometry relative="1" as="geometry" x="0.3" y="0"><Array as="points"><mxPoint x="3918" y="1990" /><mxPoint x="2120" y="1990" /></Array></mxGeometry>
-          </mxCell>
-        </UserObject>
-        <UserObject label="pairs / revokes" mermaidId="e:LocalNodeService-&gt;Connector#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.74;entryX=0.5;entryY=0;" mermaidBaseValue="pairs / revokes" id="upd-376">
-          <mxCell edge="1" parent="VGBvohzAeoFse1CHUb2p-1" source="ojtgjHHt-dEj-M9aplJ6-49" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;fixDash=1;rounded=0;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.18;entryY=0;entryDx=0;entryDy=0;" target="ojtgjHHt-dEj-M9aplJ6-125">
-            <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1105" y="1300" /><mxPoint x="1450" y="1300" /></Array></mxGeometry>
-          </mxCell>
-        </UserObject>
-        <UserObject label="records" mermaidId="e:ReleaseGate-&gt;ReleaseReview#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.74;entryX=0.5;entryY=0;" mermaidBaseValue="records" id="upd-377">
-          <mxCell edge="1" parent="VGBvohzAeoFse1CHUb2p-1" source="ojtgjHHt-dEj-M9aplJ6-96" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;fixDash=1;rounded=0;exitX=0.1;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ojtgjHHt-dEj-M9aplJ6-152">
-            <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="913" y="2354" /></Array></mxGeometry>
-          </mxCell>
-        </UserObject>
-        <UserObject label="appends release" mermaidId="e:ReleaseGate-&gt;AuditEvent#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.74;entryX=0.5;entryY=0;" mermaidBaseValue="appends release" id="upd-378">
-          <mxCell edge="1" parent="VGBvohzAeoFse1CHUb2p-1" source="ojtgjHHt-dEj-M9aplJ6-96" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;fixDash=1;rounded=0;" target="upd-363">
-            <mxGeometry relative="1" as="geometry" />
           </mxCell>
         </UserObject>
         <UserObject label="versions" mermaidId="e:DataSource-&gt;DataVersionRef#0" mermaidBaseStyle="curved=1;startArrow=mermaidDiamond;startSize=17;startFill=1;endArrow=none;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=1;exitY=1;entryX=1;entryY=0.19;" mermaidBaseValue="versions" id="upd-379">
@@ -1839,21 +1575,6 @@
             <mxPoint x="-50" y="20" as="offset" />
           </mxGeometry>
         </mxCell>
-        <UserObject label="reviews" mermaidId="e:ReleasePolicy-&gt;ReleaseReview#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=none;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.26;exitY=1;entryX=0;entryY=0.24;" mermaidBaseValue="reviews" id="upd-391">
-          <mxCell edge="1" parent="VGBvohzAeoFse1CHUb2p-1" source="ojtgjHHt-dEj-M9aplJ6-147" style="startArrow=none;endArrow=none;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;rounded=0;exitX=0.582;exitY=1;exitDx=0;exitDy=0;entryX=0.444;entryY=0;entryDx=0;entryDy=0;" target="ojtgjHHt-dEj-M9aplJ6-152">
-            <mxGeometry relative="1" as="geometry" x="0" y="0" />
-          </mxCell>
-        </UserObject>
-        <mxCell id="upd-392" parent="upd-391" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=20;spacing=8;align=right;verticalAlign=top;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-1" as="geometry">
-            <mxPoint x="5" y="-10" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="upd-393" parent="upd-391" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=20;spacing=8;align=left;verticalAlign=bottom;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="1" as="geometry">
-            <mxPoint x="-50" y="20" as="offset" />
-          </mxGeometry>
-        </mxCell>
         </root>
     </mxGraphModel>
   </diagram>
@@ -1862,7 +1583,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <UserObject label="" mermaidData="{&#10;  &quot;data&quot;: &quot;%%{init: {'theme': 'base', 'themeVariables': {'background': '#ffffff', 'mainBkg': '#ffffff', 'primaryColor': '#ffffff', 'primaryBorderColor': '#000000', 'primaryTextColor': '#000000', 'lineColor': '#000000', 'textColor': '#000000', 'fontFamily': 'Arial'}}}%%\nclassDiagram\n    class RunController {\n        &lt;&lt;controller&gt;&gt;\n        +start(caseId : UUID) Run\n        +amendCase(input : Amendment) ResearchCase\n        +getRun(runId : UUID) RunSnapshot\n        +listRuns(projectId : UUID, filter : RunFilter) Run [0..∗]\n        +acceptObject(objectId : UUID) void\n        +requestRevision(objectId : UUID, reason : String) void\n        +rerunStage(stageRunId : UUID) void\n        +cancel(runId : UUID) void\n        +syncRun(runId : UUID) RunSnapshot\n        +raiseTokenBudget(runId : UUID, amount : Integer) void\n        +getReviewHistory(stageRunId : UUID) ReviewRound [0..∗]\n        +getRecoveryState(runId : UUID) RecoveryState\n        +getIterationSummary(stageRunId : UUID) IterationSummary\n        +downloadArtifact(versionId : UUID) File\n        +compareArtifacts(versionA : UUID, versionB : UUID) VersionDiff\n        +addComment(input : CommentInput) Comment\n        +editComment(commentId : UUID, text : String) void\n        +deleteComment(commentId : UUID) void\n        +lockPlan(planId : UUID) Lock\n        +requestDeviation(planId : UUID, change : String, reason : String) DecisionInboxItem\n        +reviewSpending(itemId : UUID, approve : Boolean) void\n        +approveDossier(dossierId : UUID) Approval\n        +export(dossierId : UUID, format : String) Export\n        +pushUpdate(event : DomainEvent) void\n    }\n    class RunOrchestrator {\n        &lt;&lt;service&gt;&gt;\n        +start(caseId : UUID) Run\n        +getSnapshot(runId : UUID) RunSnapshot\n        +listRuns(projectId : UUID, filter : RunFilter) Run [0..∗]\n        +advance(runId : UUID) StageRun\n        +acceptVersion(objectId : UUID) void\n        +requestRevision(objectId : UUID, reason : String) void\n        +rerunStage(stageRunId : UUID) void\n        +cancel(runId : UUID) void\n        +syncRun(runId : UUID) RunSnapshot\n        +resume(runId : UUID) void\n        +endWithGaps(runId : UUID, reason : String) void\n        +markDownstreamStale(objectId : UUID) void\n        +onRunEvent(event : RunEvent) void\n        +getReviewHistory(stageRunId : UUID) ReviewRound [0..∗]\n        +getRecoveryState(runId : UUID) RecoveryState\n        +getIterationSummary(stageRunId : UUID) IterationSummary\n        +downloadArtifact(versionId : UUID) File\n        +compareArtifacts(versionA : UUID, versionB : UUID) VersionDiff\n        -requireNoActiveRun(projectId : UUID) void\n    }\n    class ResearchCaseService {\n        &lt;&lt;service&gt;&gt;\n        +create(input : CaseInput) ResearchCase\n        +amend(caseId : UUID, change : CaseChange, reason : String) ResearchCase\n    }\n    class BudgetService {\n        &lt;&lt;service&gt;&gt;\n        +recordUsage(runId : UUID, amount : Decimal) void\n        +checkLimits(runId : UUID) void\n        +raiseRunBudget(runId : UUID, amount : Integer) void\n        +approveSpending(itemId : UUID) void\n        +rejectSpending(itemId : UUID) void\n        +expireSpending(itemId : UUID) void\n    }\n    class DossierService {\n        &lt;&lt;service&gt;&gt;\n        +createFromAccepted(packId : UUID) Dossier\n        +approve(dossierId : UUID) Approval\n        +exportApproved(dossierId : UUID, format : String) Export\n        -verifyReferenceHashes(dossierId : UUID) void\n        -requirePinnedExportApproval(dossierId : UUID) void\n    }\n    class AuthorizationService {\n        &lt;&lt;service&gt;&gt;\n    }\n    class LockService {\n        &lt;&lt;service&gt;&gt;\n    }\n    class CommentService {\n        &lt;&lt;service&gt;&gt;\n    }\n    class DecisionService {\n        &lt;&lt;service&gt;&gt;\n    }\n    class NotificationService {\n        &lt;&lt;service&gt;&gt;\n    }\n    class DatasetEngine {\n        &lt;&lt;service&gt;&gt;\n    }\n    class ResearchCase {\n        &lt;&lt;entity&gt;&gt;\n        - id : UUID\n        - projectId : UUID\n        - version : Integer\n        - objective : String\n        - constraints : String\n        - datasetVersionId : UUID [0..1]\n        - amendmentReason : String [0..1]\n    }\n    class Run {\n        &lt;&lt;entity&gt;&gt;\n        - id : UUID\n        - state : RunState\n        - waitingReason : WaitingReason [0..1]\n        - endingOutcome : EndingOutcome [0..1]\n        - tokenBudget : Integer\n        - researchCaseRef : VersionRef\n        - pipeline : String = dataset#95;first\n    }\n    class RunState {\n        &lt;&lt;enumeration&gt;&gt;\n        running\n        waiting\n        ended\n    }\n    class WaitingReason {\n        &lt;&lt;enumeration&gt;&gt;\n        decision\n        node#95;offline\n        budget#95;review\n    }\n    class EndingOutcome {\n        &lt;&lt;enumeration&gt;&gt;\n        complete\n        complete#95;with#95;gaps\n        technical#95;failure\n        cancelled\n    }\n    class StageRun {\n        &lt;&lt;entity&gt;&gt;\n        - id : UUID\n        - stage : String\n        - preset : String\n        - presenceAtStart : String\n        - contractStatus : String\n    }\n    class HandOffObject {\n        &lt;&lt;entity&gt;&gt;\n        - id : UUID\n        - version : Integer\n        - contentHash : String\n        - state : String\n        - upstreamRefs : VersionRef [0..∗]\n    }\n    class BudgetLedger {\n        &lt;&lt;entity&gt;&gt;\n        - projectId : UUID\n        - month : String\n        - spending : Decimal\n        - notifiedThresholds : Decimal [0..∗]\n    }\n    class Dossier {\n        &lt;&lt;entity&gt;&gt;\n        - id : UUID\n        - version : Integer\n        - evidenceBundleRef : VersionRef\n        - paperPackRef : VersionRef\n        - approvalState : String\n    }\n    class Approval {\n        &lt;&lt;entity&gt;&gt;\n        - membershipId : UUID\n        - dossierVersion : Integer\n        - decision : String\n        - time : DateTime\n    }\n    class Export {\n        &lt;&lt;entity&gt;&gt;\n        - dossierVersion : Integer\n        - format : String\n        - approvedActionRef : UUID\n        - auditEntryRef : UUID\n    }\n    RunController ..&gt; RunOrchestrator : controls runs\n    RunController ..&gt; ResearchCaseService : amends cases\n    RunController ..&gt; BudgetService : raises budget / reviews spending\n    RunController ..&gt; DossierService : approves / exports\n    RunController ..&gt; AuthorizationService : checks access\n    RunController ..&gt; LockService : locks plan\n    RunController ..&gt; CommentService : comments\n    RunOrchestrator ..&gt; DatasetEngine : schedules stages\n    RunOrchestrator ..&gt; Run : orchestrates\n    ResearchCaseService ..&gt; ResearchCase : versions\n    BudgetService ..&gt; RunOrchestrator : resumes / ends run\n    BudgetService ..&gt; NotificationService : alerts Project Managers\n    BudgetService ..&gt; DecisionService : creates spending item\n    BudgetService ..&gt; BudgetLedger : records usage\n    DossierService ..&gt; Dossier : versions / checks\n    Run \&quot;0..*\&quot; -- \&quot;1\&quot; ResearchCase : pinned case\n    Run ..&gt; RunState : uses type\n    Run ..&gt; WaitingReason : uses type\n    Run ..&gt; EndingOutcome : uses type\n    Run \&quot;1\&quot; *-- \&quot;0..*\&quot; StageRun : stages\n    StageRun \&quot;1\&quot; -- \&quot;0..*\&quot; HandOffObject : outputs\n    Dossier ..&gt; HandOffObject : references accepted versions\n    Dossier \&quot;1\&quot; *-- \&quot;0..*\&quot; Approval : approvals\n    Dossier \&quot;1\&quot; -- \&quot;0..*\&quot; Export : exports&quot;,&#10;  &quot;config&quot;: null&#10;}" id="zA83rH9zlKbIRPUhEGES-1">
+        <UserObject label="" mermaidData="{&#10;  &quot;data&quot;: &quot;%%{init: {'theme': 'base', 'themeVariables': {'background': '#ffffff', 'mainBkg': '#ffffff', 'primaryColor': '#ffffff', 'primaryBorderColor': '#000000', 'primaryTextColor': '#000000', 'lineColor': '#000000', 'textColor': '#000000', 'fontFamily': 'Arial'}}}%%\nclassDiagram\n    class RunController {\n        &lt;&lt;controller&gt;&gt;\n        +start(caseId : UUID) Run\n        +amendCase(input : Amendment) ResearchCase\n        +getRun(runId : UUID) RunSnapshot\n        +listRuns(projectId : UUID, filter : RunFilter) Run [0..∗]\n        +acceptObject(objectId : UUID) void\n        +requestRevision(objectId : UUID, reason : String) void\n        +rerunStage(stageRunId : UUID) void\n        +cancel(runId : UUID) void\n        +syncRun(runId : UUID) RunSnapshot\n        +raiseTokenBudget(runId : UUID, amount : Integer) void\n        +getReviewHistory(stageRunId : UUID) ReviewRound [0..∗]\n        +getRecoveryState(runId : UUID) RecoveryState\n        +getIterationSummary(stageRunId : UUID) IterationSummary\n        +downloadArtifact(versionId : UUID) File\n        +compareArtifacts(versionA : UUID, versionB : UUID) VersionDiff\n        +addComment(input : CommentInput) Comment\n        +editComment(commentId : UUID, text : String) void\n        +deleteComment(commentId : UUID) void\n        +lockPlan(planId : UUID) Lock\n        +requestDeviation(planId : UUID, change : String, reason : String) DecisionInboxItem\n        +reviewSpending(itemId : UUID, approve : Boolean) void\n        +approveDossier(dossierId : UUID) Approval\n        +export(dossierId : UUID, format : String) Export\n        +pushUpdate(event : DomainEvent) void\n    }\n    class RunOrchestrator {\n        &lt;&lt;service&gt;&gt;\n        +start(caseId : UUID) Run\n        +getSnapshot(runId : UUID) RunSnapshot\n        +listRuns(projectId : UUID, filter : RunFilter) Run [0..∗]\n        +advance(runId : UUID) StageRun\n        +acceptVersion(objectId : UUID) void\n        +requestRevision(objectId : UUID, reason : String) void\n        +rerunStage(stageRunId : UUID) void\n        +cancel(runId : UUID) void\n        +syncRun(runId : UUID) RunSnapshot\n        +resume(runId : UUID) void\n        +endWithGaps(runId : UUID, reason : String) void\n        +markDownstreamStale(objectId : UUID) void\n        +onRunEvent(event : RunEvent) void\n        +getReviewHistory(stageRunId : UUID) ReviewRound [0..∗]\n        +getRecoveryState(runId : UUID) RecoveryState\n        +getIterationSummary(stageRunId : UUID) IterationSummary\n        +downloadArtifact(versionId : UUID) File\n        +compareArtifacts(versionA : UUID, versionB : UUID) VersionDiff\n        -requireNoActiveRun(projectId : UUID) void\n    }\n    class ResearchCaseService {\n        &lt;&lt;service&gt;&gt;\n        +create(input : CaseInput) ResearchCase\n        +amend(caseId : UUID, change : CaseChange, reason : String) ResearchCase\n    }\n    class BudgetService {\n        &lt;&lt;service&gt;&gt;\n        +recordUsage(runId : UUID, amount : Decimal) void\n        +checkLimits(runId : UUID) void\n        +raiseRunBudget(runId : UUID, amount : Integer) void\n        +approveSpending(itemId : UUID) void\n        +rejectSpending(itemId : UUID) void\n        +expireSpending(itemId : UUID) void\n    }\n    class ReleaseService {\n        &lt;&lt;service&gt;&gt;\n        +createFromAccepted(packId : UUID) Dossier\n        +approve(dossierId : UUID) Approval\n        +exportApproved(dossierId : UUID, format : String) Export\n        -verifyReferenceHashes(dossierId : UUID) void\n        -requirePinnedExportApproval(dossierId : UUID) void\n    }\n    class AuthorizationService {\n        &lt;&lt;service&gt;&gt;\n    }\n    class LockService {\n        &lt;&lt;service&gt;&gt;\n    }\n    class CommentService {\n        &lt;&lt;service&gt;&gt;\n    }\n    class DecisionService {\n        &lt;&lt;service&gt;&gt;\n    }\n    class NotificationService {\n        &lt;&lt;service&gt;&gt;\n    }\n    class DatasetEngine {\n        &lt;&lt;service&gt;&gt;\n    }\n    class ResearchCase {\n        &lt;&lt;entity&gt;&gt;\n        - id : UUID\n        - projectId : UUID\n        - version : Integer\n        - objective : String\n        - constraints : String\n        - datasetVersionId : UUID [0..1]\n        - amendmentReason : String [0..1]\n    }\n    class Run {\n        &lt;&lt;entity&gt;&gt;\n        - id : UUID\n        - state : RunState\n        - waitingReason : WaitingReason [0..1]\n        - endingOutcome : EndingOutcome [0..1]\n        - tokenBudget : Integer\n        - researchCaseRef : VersionRef\n        - pipeline : String = dataset#95;first\n    }\n    class RunState {\n        &lt;&lt;enumeration&gt;&gt;\n        running\n        waiting\n        ended\n    }\n    class WaitingReason {\n        &lt;&lt;enumeration&gt;&gt;\n        decision\n        node#95;offline\n        budget#95;review\n    }\n    class EndingOutcome {\n        &lt;&lt;enumeration&gt;&gt;\n        complete\n        complete#95;with#95;gaps\n        technical#95;failure\n        cancelled\n    }\n    class StageRun {\n        &lt;&lt;entity&gt;&gt;\n        - id : UUID\n        - stage : String\n        - preset : String\n        - presenceAtStart : String\n        - contractStatus : String\n    }\n    class HandOffObject {\n        &lt;&lt;entity&gt;&gt;\n        - id : UUID\n        - version : Integer\n        - contentHash : String\n        - state : String\n        - upstreamRefs : VersionRef [0..∗]\n    }\n    class BudgetLedger {\n        &lt;&lt;entity&gt;&gt;\n        - projectId : UUID\n        - month : String\n        - spending : Decimal\n        - notifiedThresholds : Decimal [0..∗]\n    }\n    class Dossier {\n        &lt;&lt;entity&gt;&gt;\n        - id : UUID\n        - version : Integer\n        - evidenceBundleRef : VersionRef\n        - paperPackRef : VersionRef\n        - approvalState : String\n    }\n    class Approval {\n        &lt;&lt;entity&gt;&gt;\n        - membershipId : UUID\n        - dossierVersion : Integer\n        - decision : String\n        - time : DateTime\n    }\n    class Export {\n        &lt;&lt;entity&gt;&gt;\n        - dossierVersion : Integer\n        - format : String\n        - approvedActionRef : UUID\n        - auditEntryRef : UUID\n    }\n    RunController ..&gt; RunOrchestrator : controls runs\n    RunController ..&gt; ResearchCaseService : amends cases\n    RunController ..&gt; BudgetService : raises budget / reviews spending\n    RunController ..&gt; ReleaseService : approves / exports\n    RunController ..&gt; AuthorizationService : checks access\n    RunController ..&gt; LockService : locks plan\n    RunController ..&gt; CommentService : comments\n    RunOrchestrator ..&gt; DatasetEngine : schedules stages\n    RunOrchestrator ..&gt; Run : orchestrates\n    ResearchCaseService ..&gt; ResearchCase : versions\n    BudgetService ..&gt; RunOrchestrator : resumes / ends run\n    BudgetService ..&gt; NotificationService : alerts Project Managers\n    BudgetService ..&gt; DecisionService : creates spending item\n    BudgetService ..&gt; BudgetLedger : records usage\n    ReleaseService ..&gt; Dossier : versions / checks\n    Run \&quot;0..*\&quot; -- \&quot;1\&quot; ResearchCase : pinned case\n    Run ..&gt; RunState : uses type\n    Run ..&gt; WaitingReason : uses type\n    Run ..&gt; EndingOutcome : uses type\n    Run \&quot;1\&quot; *-- \&quot;0..*\&quot; StageRun : stages\n    StageRun \&quot;1\&quot; -- \&quot;0..*\&quot; HandOffObject : outputs\n    Dossier ..&gt; HandOffObject : references accepted versions\n    Dossier \&quot;1\&quot; *-- \&quot;0..*\&quot; Approval : approvals\n    Dossier \&quot;1\&quot; -- \&quot;0..*\&quot; Export : exports&quot;,&#10;  &quot;config&quot;: null&#10;}" id="zA83rH9zlKbIRPUhEGES-1">
           <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
             <mxGeometry as="geometry" x="0" y="0" width="3017.0" height="2752.0" />
           </mxCell>
@@ -1887,7 +1608,7 @@
             <mxGeometry height="264" width="460" x="1091" y="800" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="&lt;b&gt;DossierService&lt;/b&gt;" mermaidId="n:DossierService" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;DossierService&lt;/b&gt;" id="zA83rH9zlKbIRPUhEGES-65">
+        <UserObject label="&lt;b&gt;ReleaseService&lt;/b&gt;" mermaidId="n:ReleaseService" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;ReleaseService&lt;/b&gt;" id="zA83rH9zlKbIRPUhEGES-65">
           <mxCell parent="zA83rH9zlKbIRPUhEGES-1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" vertex="1">
             <mxGeometry height="240" width="515" x="2500" y="1812" as="geometry" />
           </mxCell>
@@ -1939,7 +1660,7 @@
         </UserObject>
         <UserObject label="&lt;b&gt;WaitingReason&lt;/b&gt;" mermaidId="n:WaitingReason" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;WaitingReason&lt;/b&gt;" id="zA83rH9zlKbIRPUhEGES-117">
           <mxCell parent="zA83rH9zlKbIRPUhEGES-1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" vertex="1">
-            <mxGeometry height="192" width="207" x="1495" y="2198" as="geometry" />
+            <mxGeometry height="168.0" width="207" x="1495" y="2198" as="geometry" />
           </mxCell>
         </UserObject>
         <UserObject label="&lt;b&gt;EndingOutcome&lt;/b&gt;" mermaidId="n:EndingOutcome" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;EndingOutcome&lt;/b&gt;" id="zA83rH9zlKbIRPUhEGES-123">
@@ -1972,11 +1693,6 @@
             <mxGeometry height="216" width="273" x="2482" y="2524" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="&lt;b&gt;ExportJob&lt;/b&gt;" mermaidId="n:ExportJob" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="&lt;b&gt;ExportJob&lt;/b&gt;" id="zA83rH9zlKbIRPUhEGES-168">
-          <mxCell parent="zA83rH9zlKbIRPUhEGES-1" style="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=72;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=12;marginBottom=12;stackSpacing=0;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" vertex="1">
-            <mxGeometry height="192" width="251" x="2766" y="2524" as="geometry" />
-          </mxCell>
-        </UserObject>
         <UserObject label="controls runs" mermaidId="e:RunController-&gt;RunOrchestrator#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=1;exitY=0.71;entryX=0.24;entryY=0;" mermaidBaseValue="controls runs" id="zA83rH9zlKbIRPUhEGES-175">
           <mxCell edge="1" parent="zA83rH9zlKbIRPUhEGES-1" source="zA83rH9zlKbIRPUhEGES-2" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;fixDash=1;rounded=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;entryX=0.7;entryY=0;" target="zA83rH9zlKbIRPUhEGES-29">
             <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="969.0" y="732.9" /><mxPoint x="2160.2" y="732.9" /></Array></mxGeometry>
@@ -2000,7 +1716,7 @@
             <mxGeometry relative="1" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="approves / exports" mermaidId="e:RunController-&gt;DossierService#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=1;exitY=0.61;entryX=0.5;entryY=0;" mermaidBaseValue="approves / exports" id="zA83rH9zlKbIRPUhEGES-178">
+        <UserObject label="approves / shares" mermaidId="e:RunController-&gt;ReleaseService#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=1;exitY=0.61;entryX=0.5;entryY=0;" mermaidBaseValue="approves / shares" id="zA83rH9zlKbIRPUhEGES-178">
           <mxCell edge="1" parent="zA83rH9zlKbIRPUhEGES-1" source="zA83rH9zlKbIRPUhEGES-2" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;fixDash=1;rounded=0;exitX=0.15;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zA83rH9zlKbIRPUhEGES-65">
             <mxGeometry relative="1" as="geometry" x="-0.75" y="0">
               <Array as="points"><mxPoint x="731" y="1730" /><mxPoint x="2757" y="1730" /></Array></mxGeometry>
@@ -2058,7 +1774,7 @@
             <mxGeometry relative="1" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="versions / checks" mermaidId="e:DossierService-&gt;ScientificPackageRef#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="versions / checks" id="zA83rH9zlKbIRPUhEGES-189">
+        <UserObject label="versions / checks" mermaidId="e:ReleaseService-&gt;ScientificPackageRef#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="versions / checks" id="zA83rH9zlKbIRPUhEGES-189">
           <mxCell edge="1" parent="zA83rH9zlKbIRPUhEGES-1" source="zA83rH9zlKbIRPUhEGES-65" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fixDash=1;rounded=0;" target="zA83rH9zlKbIRPUhEGES-153">
             <mxGeometry relative="1" as="geometry">
               <Array as="points" />
@@ -2110,8 +1826,8 @@
             <mxPoint x="35" as="offset" />
           </mxGeometry>
         </mxCell>
-        <UserObject label="exports" mermaidId="e:ScientificPackageRef-&gt;ExportJob#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=none;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.83;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="exports" id="zA83rH9zlKbIRPUhEGES-206">
-          <mxCell edge="1" parent="zA83rH9zlKbIRPUhEGES-1" source="zA83rH9zlKbIRPUhEGES-153" style="startArrow=none;endArrow=none;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;rounded=0;exitX=0.89;exitY=1;exitDx=0;exitDy=0;entryX=0.374;entryY=0;entryDx=0;entryDy=0;" target="zA83rH9zlKbIRPUhEGES-168">
+        <UserObject label="shares" mermaidId="e:ScientificPackageRef-&gt;ShareGrant#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=none;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0.83;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="shares" id="zA83rH9zlKbIRPUhEGES-206">
+          <mxCell edge="1" parent="zA83rH9zlKbIRPUhEGES-1" source="zA83rH9zlKbIRPUhEGES-153" style="startArrow=none;endArrow=none;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;rounded=0;exitX=0.89;exitY=1;exitDx=0;exitDy=0;entryX=0.374;entryY=0;entryDx=0;entryDy=0;" target="upd-575">
             <mxGeometry relative="1" as="geometry" x="0" y="0" />
           </mxCell>
         </UserObject>
@@ -2194,10 +1910,10 @@
         <mxCell id="upd-416" parent="zA83rH9zlKbIRPUhEGES-2" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ reviewSpending(itemId : UUID, approve : Boolean) : void" vertex="1">
           <mxGeometry height="24" width="680" y="588" as="geometry" />
         </mxCell>
-        <mxCell id="upd-417" parent="zA83rH9zlKbIRPUhEGES-2" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ approveDossier(dossierId : UUID) : DecisionResponse" vertex="1">
+        <mxCell id="upd-417" parent="zA83rH9zlKbIRPUhEGES-2" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ voteOnRelease(approvalId : UUID, approve : Boolean) : DecisionResponse" vertex="1">
           <mxGeometry height="24" width="680" y="612" as="geometry" />
         </mxCell>
-        <mxCell id="upd-418" parent="zA83rH9zlKbIRPUhEGES-2" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ export(dossierId : UUID, format : String) : ExportJob" vertex="1">
+        <mxCell id="upd-418" parent="zA83rH9zlKbIRPUhEGES-2" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ share(manifestId : UUID, recipientId : UUID) : ShareGrant" vertex="1">
           <mxGeometry height="24" width="680" y="636" as="geometry" />
         </mxCell>
         <mxCell id="upd-419" parent="zA83rH9zlKbIRPUhEGES-2" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ pushUpdate(event : DomainEvent) : void" vertex="1">
@@ -2308,19 +2024,19 @@
         <mxCell id="upd-454" parent="zA83rH9zlKbIRPUhEGES-65" style="line;strokeWidth=1;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
           <mxGeometry height="24" width="515" y="84" as="geometry" />
         </mxCell>
-        <mxCell id="upd-455" parent="zA83rH9zlKbIRPUhEGES-65" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ createFromAccepted(packId : UUID) : ScientificPackageRef" vertex="1">
+        <mxCell id="upd-455" parent="zA83rH9zlKbIRPUhEGES-65" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ createManifest(runId : UUID, assets : List) : ReleaseManifest" vertex="1">
           <mxGeometry height="24" width="515" y="108" as="geometry" />
         </mxCell>
-        <mxCell id="upd-456" parent="zA83rH9zlKbIRPUhEGES-65" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ approve(dossierId : UUID) : DecisionResponse" vertex="1">
+        <mxCell id="upd-456" parent="zA83rH9zlKbIRPUhEGES-65" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ settleApproval(approvalId : UUID) : DecisionResponse" vertex="1">
           <mxGeometry height="24" width="515" y="132" as="geometry" />
         </mxCell>
-        <mxCell id="upd-457" parent="zA83rH9zlKbIRPUhEGES-65" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ exportApproved(dossierId : UUID, format : String) : ExportJob" vertex="1">
+        <mxCell id="upd-457" parent="zA83rH9zlKbIRPUhEGES-65" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="+ shareApproved(manifestId : UUID, recipientId : UUID) : ShareGrant" vertex="1">
           <mxGeometry height="24" width="515" y="156" as="geometry" />
         </mxCell>
-        <mxCell id="upd-458" parent="zA83rH9zlKbIRPUhEGES-65" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- verifyReferenceHashes(dossierId : UUID) : void" vertex="1">
+        <mxCell id="upd-458" parent="zA83rH9zlKbIRPUhEGES-65" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- verifyPackageHash(manifestId : UUID) : void" vertex="1">
           <mxGeometry height="24" width="515" y="180" as="geometry" />
         </mxCell>
-        <mxCell id="upd-459" parent="zA83rH9zlKbIRPUhEGES-65" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- requirePinnedExportApproval(dossierId : UUID) : void" vertex="1">
+        <mxCell id="upd-459" parent="zA83rH9zlKbIRPUhEGES-65" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- requireApprovedManifest(manifestId : UUID) : void" vertex="1">
           <mxGeometry height="24" width="515" y="204" as="geometry" />
         </mxCell>
         <mxCell id="upd-460" parent="zA83rH9zlKbIRPUhEGES-73" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="«service»" vertex="1">
@@ -2421,14 +2137,11 @@
         <mxCell id="upd-491" parent="zA83rH9zlKbIRPUhEGES-117" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="decision" vertex="1">
           <mxGeometry height="24" width="207" y="84" as="geometry" />
         </mxCell>
-        <mxCell id="upd-492" parent="zA83rH9zlKbIRPUhEGES-117" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="node_offline" vertex="1">
-          <mxGeometry height="24" width="207" y="108" as="geometry" />
-        </mxCell>
         <mxCell id="upd-493" parent="zA83rH9zlKbIRPUhEGES-117" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="budget_review" vertex="1">
-          <mxGeometry height="24" width="207" y="132" as="geometry" />
+          <mxGeometry height="24" width="207" y="108.0" as="geometry" />
         </mxCell>
         <mxCell id="upd-494" parent="zA83rH9zlKbIRPUhEGES-117" style="line;strokeWidth=1;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
-          <mxGeometry height="24" width="207" y="156" as="geometry" />
+          <mxGeometry height="24" width="207" y="132.0" as="geometry" />
         </mxCell>
         <mxCell id="upd-495" parent="zA83rH9zlKbIRPUhEGES-123" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="«enumeration»" vertex="1">
           <mxGeometry height="24" width="273" y="12" as="geometry" />
@@ -2716,21 +2429,6 @@
         <mxCell id="upd-584" parent="upd-575" style="line;strokeWidth=1;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
           <mxGeometry height="24" width="271" y="252" as="geometry" />
         </mxCell>
-        <mxCell id="upd-585" parent="zA83rH9zlKbIRPUhEGES-168" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;movable=0;resizable=0;rotatable=0;points=[];fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="«entity»" vertex="1">
-          <mxGeometry height="24" width="251" y="12" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-586" parent="zA83rH9zlKbIRPUhEGES-168" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- id : UUID" vertex="1">
-          <mxGeometry height="24" width="251" y="84" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-587" parent="zA83rH9zlKbIRPUhEGES-168" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- releaseManifestId : UUID" vertex="1">
-          <mxGeometry height="24" width="251" y="108" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-588" parent="zA83rH9zlKbIRPUhEGES-168" style="text;fontSize=16;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;" value="- status : String" vertex="1">
-          <mxGeometry height="24" width="251" y="132" as="geometry" />
-        </mxCell>
-        <mxCell id="upd-589" parent="zA83rH9zlKbIRPUhEGES-168" style="line;strokeWidth=1;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
-          <mxGeometry height="24" width="251" y="156" as="geometry" />
-        </mxCell>
         <UserObject label="admits run" mermaidId="e:RunOrchestrator-&gt;AdmissionReceipt#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.74;entryX=0.5;entryY=0;" mermaidBaseValue="admits run" id="upd-590">
           <mxCell edge="1" parent="VGBvohzAeoFse1CHUb2p-1" source="zA83rH9zlKbIRPUhEGES-29" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;fixDash=1;rounded=0;exitX=0;exitY=0.95;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="upd-511">
             <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1492" y="1685" /></Array></mxGeometry>
@@ -2761,8 +2459,8 @@
             <mxGeometry relative="1" as="geometry" x="0.6" y="0"><Array as="points"><mxPoint x="1505" y="775" /><mxPoint x="2342" y="775" /></Array></mxGeometry>
           </mxCell>
         </UserObject>
-        <UserObject label="exports" mermaidId="e:DossierService-&gt;ExportJob#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.74;entryX=0.5;entryY=0;" mermaidBaseValue="exports" id="upd-596">
-          <mxCell edge="1" parent="VGBvohzAeoFse1CHUb2p-1" source="zA83rH9zlKbIRPUhEGES-65" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;fixDash=1;rounded=0;exitX=0.5;exitY=1;entryX=0.7;entryY=0;" target="zA83rH9zlKbIRPUhEGES-168">
+        <UserObject label="shares" mermaidId="e:ReleaseService-&gt;ShareGrant#0" mermaidBaseStyle="curved=1;dashed=1;startArrow=none;endArrow=classic;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=light-dark(#ECECFF,#1f2020);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;exitX=0;exitY=0.74;entryX=0.5;entryY=0;" mermaidBaseValue="shares" id="upd-596">
+          <mxCell edge="1" parent="VGBvohzAeoFse1CHUb2p-1" source="zA83rH9zlKbIRPUhEGES-65" style="dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;fixDash=1;rounded=0;exitX=0.5;exitY=1;entryX=0.7;entryY=0;" target="upd-575">
             <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="2757.5" y="2091.3" /><mxPoint x="2941.7" y="2091.3" /></Array></mxGeometry>
           </mxCell>
         </UserObject>

@@ -16,9 +16,6 @@
         <mxCell id="actor-2" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#111827;strokeColor=#111827;fillColor=#FFFFFF;fontSize=23;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=1.5;" value="AI Model Providers" vertex="1">
           <mxGeometry height="230" width="340" x="2700" y="1660" as="geometry" />
         </mxCell>
-        <mxCell id="actor-3" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#111827;strokeColor=#111827;fillColor=#FFFFFF;fontSize=23;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=1.5;" value="Local Node" vertex="1">
-          <mxGeometry height="170" width="340" x="500" y="1680" as="geometry" />
-        </mxCell>
         <mxCell id="actor-4" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#111827;strokeColor=#111827;fillColor=#FFFFFF;fontSize=23;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=1.5;" value="Reviewer" vertex="1">
           <mxGeometry height="240" width="340" x="2800" y="360" as="geometry" />
         </mxCell>
@@ -69,7 +66,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="flow-support-9" data-fe="FE-14.2" data-source-text="Allow Reviewers or Project Managers to approve Dossiers according to project approval policies." data-wbs="10.1" edge="1" parent="1" source="actor-0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;endFill=1;endSize=9;fontFamily=Arial;fontSize=18;align=center;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacing=2;exitX=1;exitY=0.6395348837209303;exitPerimeter=0;entryX=0.3125;entryY=0.03648759455652106;entryPerimeter=0;" target="platform" value="Research dossier approval decisions">
+        <mxCell id="flow-support-9" data-fe="FE-14.2" data-source-text="Allow Reviewers or Project Managers to approve Release manifests according to project approval policies." data-wbs="10.1" edge="1" parent="1" source="actor-0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;endFill=1;endSize=9;fontFamily=Arial;fontSize=18;align=center;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacing=2;exitX=1;exitY=0.6395348837209303;exitPerimeter=0;entryX=0.3125;entryY=0.03648759455652106;entryPerimeter=0;" target="platform" value="Release manifest approval decisions">
           <mxGeometry relative="1" x="-0.1669942860302026" as="geometry">
             <Array as="points">
               <mxPoint x="1590" y="491.8604651162791" />
@@ -139,7 +136,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="flow-support-2" data-fe="support-2" data-source-text="Journal profile approvals and research dossier export requests" data-wbs="" edge="1" parent="1" source="actor-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;endFill=1;endSize=9;fontFamily=Arial;fontSize=18;align=center;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacing=2;exitX=0.890625;exitY=0;exitPerimeter=0;entryX=0.010102051443364483;entryY=0.4;entryPerimeter=0;" target="platform" value="Journal profile approvals and research dossier export requests">
+        <mxCell id="flow-support-2" data-fe="support-2" data-source-text="Journal profile approvals and Release manifest share requests" data-wbs="" edge="1" parent="1" source="actor-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;endFill=1;endSize=9;fontFamily=Arial;fontSize=18;align=center;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacing=2;exitX=0.890625;exitY=0;exitPerimeter=0;entryX=0.010102051443364483;entryY=0.4;entryPerimeter=0;" target="platform" value="Journal profile approvals and Release manifest share requests">
           <mxGeometry relative="1" x="0.060387769186979634" as="geometry">
             <Array as="points">
               <mxPoint x="335" y="928" />
@@ -310,35 +307,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="flow-FE-12.2" data-fe="FE-12.2" data-source-text="Restrict data sharing to approved aggregate statistics without transferring raw data." data-wbs="3.3–3.4" edge="1" parent="1" source="actor-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;endFill=1;endSize=9;fontFamily=Arial;fontSize=18;align=center;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacing=2;exitX=1;exitY=0.22608695652173966;exitPerimeter=0;entryX=0.4895833333333333;entryY=0.9998914812792429;entryPerimeter=0;" target="platform" value="Approved aggregate results">
-          <mxGeometry relative="1" x="-0.2804139962736717" as="geometry">
-            <Array as="points">
-              <mxPoint x="1760" y="1718.4347826086957" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="flow-FE-12.1" data-fe="FE-12.1" data-source-text="Connect Local Nodes to research projects for data analysis at their original storage locations." data-wbs="3.3–3.4" edge="1" parent="1" source="platform" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;endFill=1;endSize=9;fontFamily=Arial;fontSize=18;align=center;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacing=2;entryX=1;entryY=0.4695652173913044;entryPerimeter=0;exitX=0.51875;exitY=0.9996483138168287;exitPerimeter=0;" target="actor-3" value="Project pairing and local analysis requests">
-          <mxGeometry relative="1" x="0.29677727468193704" as="geometry">
-            <Array as="points">
-              <mxPoint x="1788" y="1759.8260869565217" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="flow-FE-12.3" data-fe="FE-12.3" data-source-text="Manage disclosure policies, release approvals, and data release histories." data-wbs="3.3–3.4" edge="1" parent="1" source="platform" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;endFill=1;endSize=9;fontFamily=Arial;fontSize=18;align=center;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacing=2;entryX=1;entryY=0.6217391304347823;entryPerimeter=0;exitX=0.5479166666666667;exitY=0.9976986970603355;exitPerimeter=0;" target="actor-3" value="Disclosure policies and aggregate release decisions">
-          <mxGeometry relative="1" x="0.3045226076805232" as="geometry">
-            <Array as="points">
-              <mxPoint x="1816" y="1785.695652173913" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="flow-FE-12.4" data-fe="FE-12.4" data-source-text="Monitor Local Node connectivity and support access revocation." data-wbs="3.3–3.4" edge="1" parent="1" source="platform" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;endFill=1;endSize=9;fontFamily=Arial;fontSize=18;align=center;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacing=2;entryX=1;entryY=0.7739130434782604;entryPerimeter=0;exitX=0.5770833333333333;exitY=0.9940224283595052;exitPerimeter=0;" target="actor-3" value="Node connectivity checks and access revocations">
-          <mxGeometry relative="1" x="0.3122670920710222" as="geometry">
-            <Array as="points">
-              <mxPoint x="1844" y="1811.5652173913043" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="flow-support-0" data-fe="support-0" data-source-text="Review comments, correction findings and research dossier approval decisions" data-wbs="" edge="1" parent="1" source="actor-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;endFill=1;endSize=9;fontFamily=Arial;fontSize=18;align=center;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacing=2;exitX=0;exitY=0.07575757575757576;exitPerimeter=0;entryX=0.5625;entryY=0.003921629175389145;entryPerimeter=0;" target="platform" value="Review comments, correction findings and research dossier approval decisions">
+        <mxCell id="flow-support-0" data-fe="support-0" data-source-text="Review comments, correction findings and Release manifest approval decisions" data-wbs="" edge="1" parent="1" source="actor-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;endFill=1;endSize=9;fontFamily=Arial;fontSize=18;align=center;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacing=2;exitX=0;exitY=0.07575757575757576;exitPerimeter=0;entryX=0.5625;entryY=0.003921629175389145;entryPerimeter=0;" target="platform" value="Review comments, correction findings and Release manifest approval decisions">
           <mxGeometry relative="1" x="-0.2143469988685811" as="geometry">
             <Array as="points">
               <mxPoint x="1830" y="378.1818181818182" />
@@ -359,21 +328,21 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="flow-FE-14.1" data-fe="FE-14.1,FE-14.3" data-source-text="Generate Research Dossiers from accepted EvidenceBundles and PaperPacks. | Manage Dossier versions and require renewed approval when accepted research content changes." data-wbs="10.1" edge="1" parent="1" source="platform" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;endFill=1;endSize=9;fontFamily=Arial;fontSize=18;align=center;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacing=2;entryX=0;entryY=0.6212121212121212;entryPerimeter=0;exitX=0.65625;exitY=0.02504112020091674;exitPerimeter=0;" target="actor-4" value="Research dossiers, versions and approval status">
+        <mxCell id="flow-FE-14.1" data-fe="FE-14.1,FE-14.3" data-source-text="Generate Release manifests from accepted EvidenceBundles and PaperPacks. | Manage Release manifest versions and require renewed approval when accepted research content changes." data-wbs="10.1" edge="1" parent="1" source="platform" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;endFill=1;endSize=9;fontFamily=Arial;fontSize=18;align=center;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacing=2;entryX=0;entryY=0.6212121212121212;entryPerimeter=0;exitX=0.65625;exitY=0.02504112020091674;exitPerimeter=0;" target="actor-4" value="Release manifests, versions and approval status">
           <mxGeometry relative="1" x="0.14474982603173547" as="geometry">
             <Array as="points">
               <mxPoint x="1920" y="509.0909090909091" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="flow-FE-14.2" data-fe="FE-14.2" data-source-text="Allow Reviewers or Project Managers to approve Dossiers according to project approval policies." data-wbs="10.1" edge="1" parent="1" source="platform" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;endFill=1;endSize=9;fontFamily=Arial;fontSize=18;align=center;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacing=2;entryX=0;entryY=0.7727272727272727;entryPerimeter=0;exitX=0.6875;exitY=0.03648759455652106;exitPerimeter=0;" target="actor-4" value="Research dossier approval requests">
+        <mxCell id="flow-FE-14.2" data-fe="FE-14.2" data-source-text="Allow Reviewers or Project Managers to approve Release manifests according to project approval policies." data-wbs="10.1" edge="1" parent="1" source="platform" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;endFill=1;endSize=9;fontFamily=Arial;fontSize=18;align=center;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacing=2;entryX=0;entryY=0.7727272727272727;entryPerimeter=0;exitX=0.6875;exitY=0.03648759455652106;exitPerimeter=0;" target="actor-4" value="Release manifest approval requests">
           <mxGeometry relative="1" x="0.12444835848006552" as="geometry">
             <Array as="points">
               <mxPoint x="1950" y="545.4545454545455" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="flow-FE-14.4" data-fe="FE-14.4" data-source-text="Enable authorized export of approved Dossiers and maintain export histories." data-wbs="10.1" edge="1" parent="1" source="platform" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;endFill=1;endSize=9;fontFamily=Arial;fontSize=18;align=center;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacing=2;entryX=0;entryY=0.9242424242424242;entryPerimeter=0;exitX=0.71875;exitY=0.05039079468943252;exitPerimeter=0;" target="actor-4" value="Approved research dossier exports and export history">
+        <mxCell id="flow-FE-14.4" data-fe="FE-14.4" data-source-text="Enable authorized sharing of approved Release manifests and maintain share histories." data-wbs="10.1" edge="1" parent="1" source="platform" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;endFill=1;endSize=9;fontFamily=Arial;fontSize=18;align=center;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacing=2;entryX=0;entryY=0.9242424242424242;entryPerimeter=0;exitX=0.71875;exitY=0.05039079468943252;exitPerimeter=0;" target="actor-4" value="Approved Release manifest shares and share history">
           <mxGeometry relative="1" x="0.10329906261312383" as="geometry">
             <Array as="points">
               <mxPoint x="1980" y="581.8181818181818" />

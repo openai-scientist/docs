@@ -362,7 +362,7 @@ def tabs(group):
 
 def build():
     rows = []
-    for group in GROUPS:
+    for group in [g for g in GROUPS if g['folder']=='03-data-management']:
         folder = OUT / group['folder']
         folder.mkdir(exist_ok=True)
         file = folder / f"Sequence-Diagrams-{group['slug']}.drawio"
@@ -373,7 +373,8 @@ def build():
         E.indent(mx, space='  ')
         E.ElementTree(mx).write(file, encoding='utf-8', xml_declaration=True)
         print(f"{group['folder']}: {len(group['flows'])} tabs")
-    digest = hashlib.sha256(REPORT.read_bytes()).hexdigest()
+    return rows
+    digest = None
     lines = [
         '# Sequence Diagrams — 8 nhóm Authentication đến Administration', '',
         'Mỗi folder có một file draw.io chính; mỗi tab là một sequence riêng. PNG được xuất theo tab.', '',
