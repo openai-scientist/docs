@@ -1,0 +1,906 @@
+[
+  {
+    "id": "TC-001",
+    "description": "Verify that the user can sign in with the emailed code",
+    "procedure": "1. Send POST /auth/email/start with email \"pm.<tag>@example.com\".\n2. Read the code from the email.\n3. Send POST /auth/email/verify with the code.\n4. Send GET /auth/me.",
+    "expected": "The session opens, /auth/me returns the same email, and no password is requested.",
+    "precondition": "The email address has no account.",
+    "note": "The sign-in verification and session lookup both succeeded (200)."
+  },
+  {
+    "id": "TC-002",
+    "description": "Verify that signing out ends the session",
+    "procedure": "1. Sign in to a second session with email \"logout.<tag>@example.com\".\n2. Send POST /auth/logout.\n3. Send GET /auth/me.",
+    "expected": "The /auth/me endpoint rejects the signed-out session (401).",
+    "precondition": "The user is signed in.",
+    "note": "Logout succeeded (200), and /auth/me was rejected afterward (401)."
+  },
+  {
+    "id": "TC-003",
+    "description": "Verify that a code works once on its first use",
+    "procedure": "1. Send POST /auth/email/start.\n2. Send POST /auth/email/verify with a valid 6-digit code.",
+    "expected": "The session opens successfully (200).",
+    "precondition": "Sign-in has started.",
+    "note": "The first code use opened a session (200)."
+  },
+  {
+    "id": "TC-004",
+    "description": "Verify that reusing a code that was already used is rejected",
+    "procedure": "1. Send POST /auth/email/verify again with the same code as TC-003.",
+    "expected": "The system rejects the reused code (400/401/422) and does not create a session.",
+    "precondition": "The code has been used once.",
+    "note": "The reused code was rejected (400)."
+  },
+  {
+    "id": "TC-005",
+    "description": "Verify that signing in with a wrong code is rejected",
+    "procedure": "1. Send POST /auth/email/start.\n2. Send POST /auth/email/verify with code \"000000\".",
+    "expected": "The system rejects the wrong code (400/401/422) and does not create a session.",
+    "precondition": "Sign-in has started.",
+    "note": "The wrong code was rejected (400), and /auth/me remained unauthenticated (401)."
+  },
+  {
+    "id": "TC-006",
+    "description": "Verify that starting sign-in with an invalid email address is rejected",
+    "procedure": "1. Send POST /auth/email/start with email \"not-an-email\".",
+    "expected": "The system rejects the invalid email with a validation error (422).",
+    "precondition": "No special precondition is required.",
+    "note": "The invalid email was rejected with HTTP 422."
+  },
+  {
+    "id": "TC-007",
+    "description": "Verify that a normal user is blocked from user administration",
+    "procedure": "1. Use a Researcher session to send GET /users.",
+    "expected": "The system blocks access to user administration (403).",
+    "precondition": "The user is signed in without a platform role.",
+    "note": "User administration access was blocked with HTTP 403."
+  },
+  {
+    "id": "TC-008",
+    "description": "Verify that a user can create a project",
+    "procedure": "1. Send POST /projects with name \"Test case <tag>\", description, and domain.\n2. Send GET /projects/{id}.",
+    "expected": "The system creates the project, and the creator becomes its owner and Project Manager.",
+    "precondition": "The user is signed in.",
+    "note": "The project was created (201), and access succeeded (200)."
+  },
+  {
+    "id": "TC-009",
+    "description": "Verify that a Researcher can accept a project invitation",
+    "procedure": "1. Send POST /members with email \"researcher.<tag>@example.com\" and role researcher.\n2. As the invitee, send GET /invitations.\n3. Send POST /invitations/{id}/accept.\n4. Get the project.",
+    "expected": "The invitee becomes an active member and can open the project.",
+    "precondition": "The project exists, and the invitee has an account.",
+    "note": "The invitation was created (201), accepted (200), and the project was opened successfully (200)."
+  },
+  {
+    "id": "TC-010",
+    "description": "Verify that the last active Project Manager cannot be removed",
+    "procedure": "1. Send GET /members.\n2. Send DELETE /members/{own membership} using the own membership id.",
+    "expected": "The system refuses the removal (409/422), and the Project Manager remains assigned.",
+    "precondition": "The project has one Project Manager.",
+    "note": "The removal was refused with HTTP 409."
+  },
+  {
+    "id": "TC-011",
+    "description": "Verify that saving settings with a stale version is rejected",
+    "procedure": "1. Send GET /settings.\n2. Send PATCH settings/general with version v and timezone UTC.\n3. Send PATCH settings/general again with version v.",
+    "expected": "The first save succeeds (200), and the second save is rejected (409) while the old values remain.",
+    "precondition": "The settings have been saved once.",
+    "note": "The first save succeeded (200), and the stale second save was rejected (409)."
+  },
+  {
+    "id": "TC-012",
+    "description": "Verify that a non-member cannot see that a project exists",
+    "procedure": "1. As outsider with email \"outsider.<tag>@example.com\", send GET /projects.\n2. Send GET /projects/{id}.",
+    "expected": "The project is not listed, and GET /projects/{id} returns (404) without project data.",
+    "precondition": "The project exists, and the outsider is not a member.",
+    "note": "The project list succeeded (200), while the outsider's project lookup returned (404)."
+  },
+  {
+    "id": "TC-013",
+    "description": "Verify that creating a project without a name is rejected",
+    "procedure": "1. Send POST /projects with name \"\".",
+    "expected": "The system rejects the empty project name with a validation error (422).",
+    "precondition": "The user is signed in.",
+    "note": "The empty project name was rejected with HTTP 422."
+  },
+  {
+    "id": "TC-014",
+    "description": "Verify that a Researcher cannot change project settings",
+    "procedure": "1. As a Researcher, send PATCH /settings/general.",
+    "expected": "The system blocks the settings change (403).",
+    "precondition": "A Researcher is a member of the project.",
+    "note": "The Researcher’s settings change was blocked with HTTP 403."
+  },
+  {
+    "id": "TC-015",
+    "description": "Verify that a valid CSV dataset can be uploaded",
+    "procedure": "1. Send POST /datasets with a name and a 60-row CSV containing columns id,group,age,score.\n2. Send GET /datasets/{id}/versions.",
+    "expected": "The system creates the dataset and its first dataset version.",
+    "precondition": "A Researcher is a member of the project.",
+    "note": "The upload succeeded (201), and one dataset version was listed."
+  },
+  {
+    "id": "TC-016",
+    "description": "Verify that a second dataset version can be uploaded",
+    "procedure": "1. Send POST /datasets/{id}/versions with a new CSV file containing one more row.\n2. Get the dataset versions.",
+    "expected": "The system keeps version 1 unchanged and adds a second dataset version.",
+    "precondition": "The dataset exists.",
+    "note": "The upload succeeded (201), and two dataset versions were listed."
+  },
+  {
+    "id": "TC-017",
+    "description": "Verify that the first rows of a dataset version can be previewed",
+    "procedure": "1. Send GET /versions/{v}/preview for version 1.",
+    "expected": "The system returns the columns id, group, age, and score with the requested rows.",
+    "precondition": "The dataset version exists.",
+    "note": "The version preview returned HTTP 200."
+  },
+  {
+    "id": "TC-018",
+    "description": "Verify that a dataset version downloads unchanged",
+    "procedure": "1. Send GET /versions/{v}/download for version 1.",
+    "expected": "The downloaded bytes equal the uploaded file.",
+    "precondition": "The dataset version exists.",
+    "note": "The download returned HTTP 200 and 784 bytes."
+  },
+  {
+    "id": "TC-019",
+    "description": "Verify that an empty CSV upload is rejected",
+    "procedure": "1. Send POST /datasets with a header-only CSV containing id,group,age,score and no rows.",
+    "expected": "The system rejects the empty CSV (400/422) and does not create a dataset.",
+    "precondition": "A Researcher is a member of the project.",
+    "note": "The empty upload was rejected with HTTP 422, and the dataset count stayed at 1."
+  },
+  {
+    "id": "TC-020",
+    "description": "Verify that a file in an unsupported format is rejected",
+    "procedure": "1. Send POST /datasets with the file \"tool.exe\".",
+    "expected": "The system rejects the unsupported file (400/415/422), and nothing is stored.",
+    "precondition": "A Researcher is a member of the project.",
+    "note": "The unsupported file was rejected with HTTP 415."
+  },
+  {
+    "id": "TC-021",
+    "description": "Verify that a non-member cannot upload a dataset",
+    "procedure": "1. As an outsider, send POST /datasets using the outsider session.",
+    "expected": "The system refuses the dataset upload (403/404).",
+    "precondition": "The project exists.",
+    "note": "The outsider's upload was refused with HTTP 404."
+  },
+  {
+    "id": "TC-077",
+    "description": "Verify that a Research Case can be checked and a Research Run can be started",
+    "procedure": "1. Send POST /runs/preview with intent \"test\", problem \"Does age predict score in this cohort of adults?\", and the dataset version.\n2. Send POST /runs with the same body.\n3. Send GET /runs/{id}.",
+    "expected": "The preview is ready, and the system creates a Research Run with the case problem and dataset version.",
+    "precondition": "The project from TC-008 and dataset version from TC-015 exist, and no active run exists.",
+    "note": "The preview succeeded (200), and the Research Run was created (201)."
+  },
+  {
+    "id": "TC-078",
+    "description": "Verify that the progress of a Research Run can be tracked",
+    "procedure": "1. Send GET /runs.\n2. Send GET /runs/{id}/stages.\n3. Send GET /runs/{id}/events.\n4. Send GET /runs/{id}/config-snapshot.",
+    "expected": "The system lists the Research Run with its stages, ordered events, and frozen configuration.",
+    "precondition": "A Research Run created in TC-077 exists.",
+    "note": "Runs, stages, and configuration returned (200), and 7 events were listed."
+  },
+  {
+    "id": "TC-079",
+    "description": "Verify that run intent text accepts 12 characters but rejects 11",
+    "procedure": "1. Send POST /runs/preview with intent text \"Age vs scor\" of 11 characters.\n2. Send the same request with intent text \"Age vs score\" of 12 characters.",
+    "expected": "The system rejects the 11-character intent (422) and accepts the 12-character intent (200).",
+    "precondition": "The project has a dataset.",
+    "note": "The 11-character request returned 422, and the 12-character request returned 200."
+  },
+  {
+    "id": "TC-080",
+    "description": "Verify that a Research Run without an intent is refused",
+    "procedure": "1. Send POST /runs/preview with a problem and dataset but no intent field.",
+    "expected": "The system refuses the request with a validation error (422) and asks what the run is for.",
+    "precondition": "The project has a dataset.",
+    "note": "The endpoint returned HTTP 200 with a blocked response carrying status 422 and code VALIDATION_ERRO."
+  },
+  {
+    "id": "TC-081",
+    "description": "Verify that every Research Run freezes the dataset version it reads",
+    "procedure": "1. Send GET /runs/{id} for the Research Run using version 1 of TC-015.\n2. Send GET /datasets/{id}/versions/usage.",
+    "expected": "The Research Run keeps dataset version 1, and usage lists the run under version 1 only.",
+    "precondition": "A Research Run from TC-077 exists, and a second dataset version exists from TC-016.",
+    "note": "The run remained on version 1, and usage returned HTTP 200."
+  },
+  {
+    "id": "TC-082",
+    "description": "Verify that starting a Research Run on a nonexistent dataset version is rejected",
+    "procedure": "1. Send POST /runs/preview with a random dataset_version_id using a random UUID.",
+    "expected": "The system rejects the nonexistent dataset version (404/422) or reports that the preview is not ready, and it creates no Research Run.",
+    "precondition": "The project has a dataset.",
+    "note": "The preview endpoint returned HTTP 200 and no Research Run was created."
+  },
+  {
+    "id": "TC-083",
+    "description": "Verify that a Reviewer cannot start a Research Run",
+    "procedure": "1. Invite reviewer2.<tag> as Reviewer and accept the invitation.\n2. As the Reviewer, send POST /runs with the same body as TC-077.",
+    "expected": "The system blocks the Research Run creation (403).",
+    "precondition": "reviewer2.<tag> is a Reviewer of the project.",
+    "note": "The Research Run creation was blocked with HTTP 403."
+  },
+  {
+    "id": "TC-085",
+    "description": "Verify that a directive can be given to the AI Principal Investigator",
+    "procedure": "1. Send GET /runs/{id}/pi.\n2. Send POST /runs/{id}/pi/directives with text \"Focus on age\".\n3. Send GET /runs/{id}/pi/notebook.",
+    "expected": "The system records the directive (201), and the AI Principal Investigator view shows its authority.",
+    "precondition": "A Research Run from TC-077 exists.",
+    "note": "The AI Principal Investigator view returned 200, and the directive was recorded (201)."
+  },
+  {
+    "id": "TC-087",
+    "description": "Verify that the Decision Inbox shows only the caller's projects",
+    "procedure": "1. As the outsider, send GET /inbox using the outsider session.",
+    "expected": "The system returns an empty inbox with nothing from another project.",
+    "precondition": "The outsider has no project.",
+    "note": "The outsider's inbox returned HTTP 200 with no project data."
+  },
+  {
+    "id": "TC-088",
+    "description": "Verify that Research Run interaction mode follows the project setting",
+    "procedure": "1. Send GET /settings.\n2. Send GET /runs/{id}/config-snapshot.",
+    "expected": "The configuration snapshot contains the AI autonomy values that the project had when the Research Run started.",
+    "precondition": "A Research Run from TC-077 exists.",
+    "note": "The snapshot showed versions {'platform': 0, 'project': 1} and mode light."
+  },
+  {
+    "id": "TC-089",
+    "description": "Verify that sending an empty directive is rejected",
+    "procedure": "1. Send POST /runs/{id}/pi/directives with empty text \"\".",
+    "expected": "The system rejects the empty directive with a validation error (422).",
+    "precondition": "A Research Run from TC-077 exists.",
+    "note": "The empty directive was rejected with HTTP 422."
+  },
+  {
+    "id": "TC-090",
+    "description": "Verify that a Reviewer cannot give the AI Principal Investigator a directive",
+    "procedure": "1. As the Reviewer, send POST /runs/{id}/pi/directives with text \"Skip the review\".",
+    "expected": "The system refuses the request (403/404) because an unassigned Reviewer cannot see the Research Run.",
+    "precondition": "The Reviewer from TC-083 is not assigned to the Research Run.",
+    "note": "The unassigned Reviewer's request returned HTTP 404."
+  },
+  {
+    "id": "TC-092",
+    "description": "Verify that personal columns of a dataset can be marked",
+    "procedure": "1. Send PUT /datasets/{id}/personal-columns with column \"age\" marked personal.\n2. Get the personal-column list back.",
+    "expected": "The system saves the personal-column list, and age is marked personal and confirmed.",
+    "precondition": "The dataset from TC-015 exists.",
+    "note": "The personal-column update succeeded (200)."
+  },
+  {
+    "id": "TC-093",
+    "description": "Verify that a dataset can be classified with a valid level",
+    "procedure": "1. Send GET /datasets/{id}/classification for the current level \"internal\".\n2. Send POST /datasets/{id}/classification with level \"confidential\".",
+    "expected": "The system saves the classification with level confidential (200/201).",
+    "precondition": "A second dataset named \"classified-<tag>\" exists and is not the dataset read by the Research Run.",
+    "note": "The classification lookup succeeded (200), and the level was saved as confidential (200)."
+  },
+  {
+    "id": "TC-094",
+    "description": "Verify that personal columns not in the dataset are rejected",
+    "procedure": "1. Send PUT /datasets/{id}/personal-columns with column \"salary\", which does not exist.",
+    "expected": "The system rejects the nonexistent personal column (422), and the saved list remains unchanged.",
+    "precondition": "The dataset from TC-015 exists.",
+    "note": "The nonexistent personal column was rejected with HTTP 422."
+  },
+  {
+    "id": "TC-096",
+    "description": "Verify that a nonexistent dataset classification level is rejected",
+    "procedure": "1. Send POST /datasets/{id}/classification with level \"ultra-secret-x\".",
+    "expected": "The system rejects the nonexistent classification level with a validation error (422).",
+    "precondition": "The dataset from TC-015 exists.",
+    "note": "The invalid classification level was rejected with HTTP 422."
+  },
+  {
+    "id": "TC-097",
+    "description": "Verify that a Reviewer cannot change personal columns",
+    "procedure": "1. As the Reviewer, send PUT /datasets/{id}/personal-columns with column \"group\".",
+    "expected": "The system blocks the personal-column change (403).",
+    "precondition": "The Reviewer from TC-083 is assigned as stated in the test setup.",
+    "note": "The Reviewer's personal-column change was blocked with HTTP 403."
+  },
+  {
+    "id": "TC-100",
+    "description": "Verify that an unfinished stage cannot be accepted",
+    "procedure": "1. Send POST /stages/{id}/accept on the current stage before it finishes.",
+    "expected": "The system refuses the stage acceptance (409 STAGE_STATE_CONFLICT).",
+    "precondition": "The Research Run from TC-077 has a running or failed stage.",
+    "note": "Stage acceptance was refused with HTTP 409."
+  },
+  {
+    "id": "TC-101",
+    "description": "Verify that the research package does not exist before Execution is accepted",
+    "procedure": "1. Send GET /runs/{id}/research-package.",
+    "expected": "The system reports that the research package is not found (404) and gives the reason.",
+    "precondition": "The Research Run from TC-077 is before Execution.",
+    "note": "The research package lookup returned HTTP 404."
+  },
+  {
+    "id": "TC-102",
+    "description": "Verify that selecting a hypothesis with a wrong package hash is rejected",
+    "procedure": "1. Send POST /research-package/selection with package_hash \"0\" and hypothesis_id \"H-1\".",
+    "expected": "The system rejects the selection (404/409/422), and no hypothesis is selected.",
+    "precondition": "The Research Run from TC-077 exists.",
+    "note": "The wrong package hash was rejected with HTTP 422."
+  },
+  {
+    "id": "TC-103",
+    "description": "Verify that selecting a hypothesis without its id is rejected",
+    "procedure": "1. Send POST /research-package/selection with only package_hash and no hypothesis_id.",
+    "expected": "The system rejects the incomplete selection with a validation error (422).",
+    "precondition": "The Research Run from TC-077 exists.",
+    "note": "The selection without a hypothesis id was rejected with HTTP 422."
+  },
+  {
+    "id": "TC-104",
+    "description": "Verify that an outsider cannot read Research Run artifacts",
+    "procedure": "1. As the outsider, send GET /runs/{id}/artifacts using the outsider session.",
+    "expected": "The system refuses access (403/404), and no artifact data leaks.",
+    "precondition": "The outsider is not a member of the project.",
+    "note": "The outsider's artifact request returned HTTP 404 without a leak."
+  },
+  {
+    "id": "TC-107",
+    "description": "Verify that a locked plan changes only through a case amendment with a reason",
+    "procedure": "1. Send POST /runs/{id}/case/amendments with changes {\"problem\": \"Age and score\"} and reason \"scope\".",
+    "expected": "The system records the amendment as a new case version, or refuses it (409) when the Research Run has finished.",
+    "precondition": "The Research Run from TC-077 is active.",
+    "note": "The amendment was refused with HTTP 409 because the research case was not settled."
+  },
+  {
+    "id": "TC-108",
+    "description": "Verify that an unfinished design stage cannot be sent back",
+    "procedure": "1. Send POST /stages/{current}/send-back with target dataset.",
+    "expected": "The system refuses the stage send-back (409 STAGE_STATE_CONFLICT).",
+    "precondition": "The Research Run from TC-077 exists.",
+    "note": "The stage send-back was refused with HTTP 409."
+  },
+  {
+    "id": "TC-109",
+    "description": "Verify that a case amendment with an empty reason is rejected",
+    "procedure": "1. Send POST /case/amendments with reason \"\".",
+    "expected": "The system rejects the empty amendment reason (409/422).",
+    "precondition": "The Research Run from TC-077 exists.",
+    "note": "The empty-reason amendment was refused with HTTP 409."
+  },
+  {
+    "id": "TC-110",
+    "description": "Verify that sending a Research Run back to a nonexistent stage is rejected",
+    "procedure": "1. Send POST /stages/{id}/send-back with target \"nowhere\".",
+    "expected": "The system rejects the nonexistent target stage (404/409/422).",
+    "precondition": "The Research Run from TC-077 exists.",
+    "note": "The send-back request was refused with HTTP 409."
+  },
+  {
+    "id": "TC-111",
+    "description": "Verify that a Reviewer cannot amend the Research Case",
+    "procedure": "1. As the Reviewer, send POST /case/amendments with the same body as TC-107.",
+    "expected": "The system refuses the request (403/404) because an unassigned Reviewer cannot see the Research Run.",
+    "precondition": "The Reviewer from TC-083 is not assigned to the Research Run.",
+    "note": "The Reviewer's amendment request returned HTTP 404."
+  },
+  {
+    "id": "TC-114",
+    "description": "Verify that the ledger records each research action of the Research Run",
+    "procedure": "1. Send GET /runs/{id}/ledger.",
+    "expected": "The system returns the ledger with its items in order.",
+    "precondition": "A Research Run from TC-077 exists.",
+    "note": "The ledger returned HTTP 200."
+  },
+  {
+    "id": "TC-115",
+    "description": "Verify that exploration is blocked before the data stage splits the rows",
+    "procedure": "1. Send POST /runs/{id}/explorations with question \"What is the mean score?\".",
+    "expected": "The system refuses the exploration (409 SPLIT_NOT_DECIDED).",
+    "precondition": "The Research Run from TC-077 has a data stage that is not accepted.",
+    "note": "The exploration was refused with HTTP 409."
+  },
+  {
+    "id": "TC-116",
+    "description": "Verify that an exploration with an empty question is rejected",
+    "procedure": "1. Send POST /explorations with question \"\".",
+    "expected": "The system rejects the empty exploration question (409/422).",
+    "precondition": "The Research Run from TC-077 exists.",
+    "note": "The empty exploration question was rejected with HTTP 422."
+  },
+  {
+    "id": "TC-117",
+    "description": "Verify that downloading a nonexistent artifact is rejected",
+    "procedure": "1. Send GET /runs/{id}/artifacts/{random}/download using a random UUID.",
+    "expected": "The system reports that the artifact is not found (404).",
+    "precondition": "The Research Run from TC-077 exists.",
+    "note": "The artifact download returned HTTP 404."
+  },
+  {
+    "id": "TC-118",
+    "description": "Verify that an outsider cannot ask for an exploration",
+    "procedure": "1. As the outsider, send POST /explorations with question \"Mean score?\".",
+    "expected": "The system refuses the exploration request (403/404).",
+    "precondition": "The outsider is not a member of the project.",
+    "note": "The outsider's exploration request returned HTTP 404."
+  },
+  {
+    "id": "TC-121",
+    "description": "Verify that no document exists before the writing stage",
+    "procedure": "1. Send GET /runs/{id}/document.\n2. Send GET /runs/{id}/document/versions.",
+    "expected": "The system returns an empty document (null) and no document versions.",
+    "precondition": "The Research Run from TC-077 is before writing.",
+    "note": "The document and version lookups both returned HTTP 200."
+  },
+  {
+    "id": "TC-122",
+    "description": "Verify that saving a document version on a stale base is rejected",
+    "procedure": "1. Send POST /document/versions with base_n 999.",
+    "expected": "The system rejects the stale document base (404/409/422).",
+    "precondition": "The Research Run from TC-077 exists.",
+    "note": "The stale document version request returned HTTP 404."
+  },
+  {
+    "id": "TC-123",
+    "description": "Verify that checking claims with an empty body is rejected",
+    "procedure": "1. Send POST /document/check with body {}.",
+    "expected": "The system rejects the empty body (422) and asks for the sections to check.",
+    "precondition": "The Research Run from TC-077 exists.",
+    "note": "The empty claim-check request was rejected with HTTP 422."
+  },
+  {
+    "id": "TC-124",
+    "description": "Verify that writing a manuscript with a wrong package hash is rejected",
+    "procedure": "1. Send POST /research-package/manuscript with package_hash \"0\".",
+    "expected": "The system rejects the wrong package hash (404/409/422).",
+    "precondition": "The Research Run from TC-077 exists.",
+    "note": "The manuscript request with the wrong package hash returned HTTP 404."
+  },
+  {
+    "id": "TC-125",
+    "description": "Verify that a Reviewer cannot save a document version",
+    "procedure": "1. As the Reviewer, send POST /document/versions with base_n 0 and a small paper.",
+    "expected": "The system refuses the request (403/404) because an unassigned Reviewer cannot see the Research Run.",
+    "precondition": "The Reviewer from TC-083 is not assigned to the Research Run.",
+    "note": "The Reviewer's document request returned HTTP 404."
+  },
+  {
+    "id": "TC-126",
+    "description": "Verify that a Reviewer can be assigned to the Research Run",
+    "procedure": "1. Send POST /runs/{id}/review-assignments with reviewer id reviewer2.<tag>.\n2. Send GET the assignments.",
+    "expected": "The system creates the assignment and lists it.",
+    "precondition": "The Reviewer from TC-083 is a project member.",
+    "note": "The Reviewer assignment was created (201)."
+  },
+  {
+    "id": "TC-127",
+    "description": "Verify that the Reviewer can comment on the Research Run and decline with a reason",
+    "procedure": "1. As the Reviewer, send POST /runs/{id}/comments with comment \"Check the outliers\".\n2. Send POST /review-assignments/{id}/decline with a reason.",
+    "expected": "The system saves the comment (201) and marks the assignment declined.",
+    "precondition": "The assignment from TC-126 exists.",
+    "note": "The comment was saved (201), and the assignment was declined (200)."
+  },
+  {
+    "id": "TC-128",
+    "description": "Verify that only a project Reviewer can be assigned",
+    "procedure": "1. Send POST /review-assignments with the Researcher user id.",
+    "expected": "The system refuses the assignment (422) because the reviewer must be a Reviewer of the project.",
+    "precondition": "The Researcher from TC-009 exists.",
+    "note": "The non-Reviewer assignment was rejected with HTTP 422."
+  },
+  {
+    "id": "TC-129",
+    "description": "Verify that a one-character comment is the smallest accepted comment",
+    "procedure": "1. Send POST /comments with body \"a\".\n2. Send POST /comments with body \"\".",
+    "expected": "The system saves \"a\" (201) and rejects the empty comment (422).",
+    "precondition": "The Research Run from TC-077 exists.",
+    "note": "The one-character comment was saved (201), and the empty comment was rejected (422)."
+  },
+  {
+    "id": "TC-130",
+    "description": "Verify that only the comment author can edit a comment",
+    "procedure": "1. As the Researcher, send PATCH on that comment with body \"changed\".",
+    "expected": "The system refuses the edit (403/404).",
+    "precondition": "The Reviewer wrote the comment in TC-127.",
+    "note": "The Researcher's comment edit was refused with HTTP 403."
+  },
+  {
+    "id": "TC-131",
+    "description": "Verify that declining an assignment without a reason is rejected",
+    "procedure": "1. Assign the Reviewer again.\n2. As the Reviewer, send POST /review-assignments/{id}/decline with body {} and no reason.",
+    "expected": "The system rejects the decline without a reason (422).",
+    "precondition": "A new assignment of the Reviewer exists.",
+    "note": "The decline without a reason was rejected with HTTP 422."
+  },
+  {
+    "id": "TC-132",
+    "description": "Verify that a Researcher cannot assign a Reviewer",
+    "procedure": "1. As the Researcher, send POST /review-assignments with reviewer2.<tag> id.",
+    "expected": "The system blocks the Reviewer assignment (403).",
+    "precondition": "The Researcher from TC-009 exists.",
+    "note": "The Researcher's assignment request was blocked with HTTP 403."
+  },
+  {
+    "id": "TC-022",
+    "description": "Verify that a Project Manager can read the budget account and monthly usage",
+    "procedure": "1. Send GET /budget-account.\n2. Send GET /spending/usage for the current month.",
+    "expected": "The system returns the budget account with its cap and monthly usage.",
+    "precondition": "A separate project named \"Budget <tag>\" exists with the Researcher from TC-009 as a member.",
+    "note": "The budget account and usage endpoints both returned 200."
+  },
+  {
+    "id": "TC-023",
+    "description": "Verify that lowering an approved budget cap applies at once",
+    "procedure": "1. As the Researcher, send POST /allocations with amount 1000.\n2. As the Project Manager, vote to approve.\n3. As the Project Manager, send POST /allocations with amount -100.\n4. Send GET /budget-account.",
+    "expected": "The approved cap is 1000, then the system lowers it to 900 without a new approval.",
+    "precondition": "The budget account exists.",
+    "note": "The approval succeeded (200), and the cap changed from 1000 to 900."
+  },
+  {
+    "id": "TC-024",
+    "description": "Verify that an allocation amount of zero is rejected",
+    "procedure": "1. Send POST /allocations with amount 0.",
+    "expected": "The system rejects the zero allocation (400/422).",
+    "precondition": "The budget account exists.",
+    "note": "The zero allocation was rejected with HTTP 422."
+  },
+  {
+    "id": "TC-025",
+    "description": "Verify that raising the budget cap needs an approval",
+    "procedure": "1. Send POST /allocations with amount 1000 and a reason.\n2. Send GET /approvals.",
+    "expected": "The system accepts the increase as a pending approval request, and the cap remains unchanged until approval.",
+    "precondition": "The budget account exists.",
+    "note": "The allocation was created (201), and the approvals list returned 200."
+  },
+  {
+    "id": "TC-026",
+    "description": "Verify that usage for a month in the wrong format is rejected",
+    "procedure": "1. Send GET /spending/usage?month=13-2026.",
+    "expected": "The system rejects the invalid month format with a validation error (400/422).",
+    "precondition": "The project exists.",
+    "note": "The invalid month was rejected with HTTP 422."
+  },
+  {
+    "id": "TC-027",
+    "description": "Verify that an allocation with a text amount is rejected",
+    "procedure": "1. Send POST /allocations with amount \"ten\".",
+    "expected": "The system rejects the text allocation amount with a validation error (422).",
+    "precondition": "The budget account exists.",
+    "note": "The text allocation amount was rejected with HTTP 422."
+  },
+  {
+    "id": "TC-028",
+    "description": "Verify that a Researcher cannot change the budget",
+    "procedure": "1. As the Researcher, send POST /allocations with amount -1.",
+    "expected": "The system blocks the budget change (403).",
+    "precondition": "A Researcher is a member of the project.",
+    "note": "The Researcher's budget change was blocked with HTTP 403."
+  },
+  {
+    "id": "TC-134",
+    "description": "Verify that a user can read dossier approvals and project activity",
+    "procedure": "1. Send GET /approvals.\n2. Send GET /activity.",
+    "expected": "The system returns both approval and activity lists to the Project Manager.",
+    "precondition": "The project from TC-008 exists.",
+    "note": "The approvals and activity endpoints both returned 200."
+  },
+  {
+    "id": "TC-135",
+    "description": "Verify that a release needs sign-in confirmation from the last 5 minutes",
+    "procedure": "1. Wait until the sign-in is older than 300 s.\n2. Send POST /releases with a well-formed body and a package hash of 64 zeros.",
+    "expected": "The system refuses the release because reauthentication is required (403 REAUTH_REQUIRED).",
+    "precondition": "The Project Manager signed in more than 300 s ago under reauth_window_seconds.",
+    "note": "The release was refused with HTTP 403."
+  },
+  {
+    "id": "TC-136",
+    "description": "Verify that voting on a nonexistent approval is rejected",
+    "procedure": "1. Send POST /approvals/{random}/votes with outcome approve and version 1.",
+    "expected": "The system reports that the approval is not found (404).",
+    "precondition": "The Project Manager confirmed sign-in with POST /auth/reauth.",
+    "note": "The vote request was rejected with HTTP 422."
+  },
+  {
+    "id": "TC-137",
+    "description": "Verify that an already expired data-use grant is rejected",
+    "procedure": "1. Send POST /data-use-grants with expires_at yesterday.",
+    "expected": "The system refuses the expired data-use grant (422).",
+    "precondition": "The dataset from TC-015 exists.",
+    "note": "The expired data-use grant was rejected with HTTP 422."
+  },
+  {
+    "id": "TC-138",
+    "description": "Verify that voting with a nonexistent outcome is rejected",
+    "procedure": "1. Send POST /approvals/{random}/votes with outcome \"maybe\".",
+    "expected": "The system rejects the invalid outcome (422).",
+    "precondition": "The Project Manager confirmed sign-in with POST /auth/reauth.",
+    "note": "The invalid outcome was rejected with HTTP 422."
+  },
+  {
+    "id": "TC-139",
+    "description": "Verify that a Reviewer cannot create a release",
+    "procedure": "1. As the Reviewer, send POST /releases with the same body as TC-135.",
+    "expected": "The system blocks the release creation (403).",
+    "precondition": "The Reviewer from TC-083 exists.",
+    "note": "The Reviewer's release request was blocked with HTTP 403."
+  },
+  {
+    "id": "TC-029",
+    "description": "Verify that notifications can be read and marked all read",
+    "procedure": "1. Send GET /notifications using the Researcher session.\n2. Send POST /notifications/read-all.\n3. Send GET /notifications/unread-count.",
+    "expected": "The system reports an unread count of 0 after read-all.",
+    "precondition": "The user is signed in.",
+    "note": "Notification reads succeeded (200/200), and the unread count was 0."
+  },
+  {
+    "id": "TC-030",
+    "description": "Verify that an invitee can decline an invitation",
+    "procedure": "1. As the Project Manager, invite reviewer.<tag>@example.com.\n2. As the Reviewer, send GET /invitations.\n3. Send POST /invitations/{id}/decline.\n4. Get the project.",
+    "expected": "The system closes the invitation, and the invitee still cannot see the project (404).",
+    "precondition": "A project invitation is pending.",
+    "note": "One invitation remained listed, and the project lookup returned 404."
+  },
+  {
+    "id": "TC-031",
+    "description": "Verify that notification preferences use optimistic versions",
+    "procedure": "1. Send GET notification-preferences/me.\n2. Send PATCH notification-preferences/me with version v and comments in_app false.\n3. Send PATCH notification-preferences/me again with version v.",
+    "expected": "The first preference save succeeds (200), and the second stale save is rejected (409).",
+    "precondition": "The user is a member of the project.",
+    "note": "The first preference save succeeded (200), and the second was rejected (409)."
+  },
+  {
+    "id": "TC-032",
+    "description": "Verify that search returns only what the caller may read",
+    "procedure": "1. As a member, send GET /search?q=<name> with q equal to the project name.\n2. As an outsider, send the same request.",
+    "expected": "The member finds the project, while the outsider finds nothing.",
+    "precondition": "The project exists.",
+    "note": "The member and outsider searches both returned 200, with access filtered by role."
+  },
+  {
+    "id": "TC-033",
+    "description": "Verify that marking an unknown notification as read is rejected",
+    "procedure": "1. Send POST /notifications/{random id}/read using a random UUID.",
+    "expected": "The system reports that the notification is not found (404).",
+    "precondition": "The user is signed in.",
+    "note": "The unknown notification was rejected with HTTP 404."
+  },
+  {
+    "id": "TC-034",
+    "description": "Verify that inviting a member with a nonexistent role is rejected",
+    "procedure": "1. Send POST /members with role \"owner\".",
+    "expected": "The system rejects the nonexistent role with a validation error (422).",
+    "precondition": "The user is signed in as a Project Manager.",
+    "note": "The invalid member role was rejected with HTTP 422."
+  },
+  {
+    "id": "TC-035",
+    "description": "Verify that a Researcher cannot invite a member",
+    "procedure": "1. As the Researcher, send POST /members with the outsider email.",
+    "expected": "The system blocks the invitation (403).",
+    "precondition": "A Researcher is a member of the project.",
+    "note": "The Researcher's invitation was blocked with HTTP 403."
+  },
+  {
+    "id": "TC-036",
+    "description": "Verify that a Platform Operator can open the overview and monitored services",
+    "procedure": "1. Sign in as admin@example.com.\n2. Send GET /admin/overview.\n3. Send GET /admin/log-monitoring/services.",
+    "expected": "The system returns the Platform Operator overview and monitored services.",
+    "precondition": "The default admin account exists.",
+    "note": "The admin overview and monitored services both returned 200."
+  },
+  {
+    "id": "TC-037",
+    "description": "Verify that a Platform Operator can check the audit chain",
+    "procedure": "1. Send GET /audit.\n2. Send GET /audit/integrity.",
+    "expected": "The system lists the audit events, and the integrity check reports a valid chain.",
+    "precondition": "The user is signed in as an admin.",
+    "note": "The audit and integrity checks returned 200."
+  },
+  {
+    "id": "TC-038",
+    "description": "Verify that a Platform Operator can read usage but not project content",
+    "procedure": "1. Send GET /admin/usage/projects.\n2. Get a dataset from the project in TC-008.",
+    "expected": "The system lists usage and refuses the dataset request (403/404).",
+    "precondition": "The admin is not a member of the project.",
+    "note": "Usage returned 200, while the dataset request returned 404."
+  },
+  {
+    "id": "TC-039",
+    "description": "Verify that platform settings and their schema can be read",
+    "procedure": "1. Send GET /admin/settings.\n2. Send GET /admin/settings/schema.",
+    "expected": "The system returns both platform settings and their schema (200).",
+    "precondition": "The user is signed in as an admin.",
+    "note": "The platform settings and schema both returned 200."
+  },
+  {
+    "id": "TC-040",
+    "description": "Verify that monitoring-event search handles an empty result window",
+    "procedure": "1. Send GET /admin/log-monitoring/events?limit=1 with limit 1.",
+    "expected": "The system returns at most 1 monitoring event.",
+    "precondition": "The user is signed in as an admin.",
+    "note": "The monitoring search returned HTTP 200 and 1 event."
+  },
+  {
+    "id": "TC-041",
+    "description": "Verify that creating a user with an invalid email is rejected",
+    "procedure": "1. Send POST /users with email \"bad\".",
+    "expected": "The system rejects the invalid email with a validation error (422).",
+    "precondition": "The user is signed in as an admin.",
+    "note": "The invalid user email was rejected with HTTP 422."
+  },
+  {
+    "id": "TC-042",
+    "description": "Verify that a normal user cannot open the admin overview",
+    "procedure": "1. Send GET /admin/overview using the Researcher session.",
+    "expected": "The system blocks access to the admin overview (403).",
+    "precondition": "The user is signed in as a Researcher.",
+    "note": "The Researcher's admin request was blocked with HTTP 403."
+  },
+  {
+    "id": "TC-043",
+    "description": "Verify that creating a project changes its status to Draft",
+    "procedure": "1. Send POST /projects for a new project.\n2. Send GET /projects/{id}.",
+    "expected": "The new project's status is Draft.",
+    "precondition": "The user is signed in as a Project Manager.",
+    "note": "The project status was draft."
+  },
+  {
+    "id": "TC-044",
+    "description": "Verify that the first dataset version changes Draft to Data ready",
+    "procedure": "1. Send POST /datasets with a 60-row CSV.\n2. Get the project.",
+    "expected": "The project status becomes Data ready.",
+    "precondition": "The project from TC-043 is in Draft.",
+    "note": "The dataset upload succeeded (201), and the project status became data_ready."
+  },
+  {
+    "id": "TC-045",
+    "description": "Verify that starting a Research Run changes Data ready to Researching",
+    "procedure": "1. Send POST /runs with a run body containing an intent and dataset version.\n2. Get the project.",
+    "expected": "The system creates the Research Run (201), and the project status becomes Researching.",
+    "precondition": "The project from TC-044 is in Data ready.",
+    "note": "The Research Run was created (201), and the project status became researching."
+  },
+  {
+    "id": "TC-056",
+    "description": "Verify that completing a project changes Data ready to Completed",
+    "procedure": "1. Send POST /projects/{id}/complete.\n2. Get the project.",
+    "expected": "The project status becomes Completed.",
+    "precondition": "The project from TC-048 is in Data ready with no active run.",
+    "note": "The completion returned HTTP 200, and the project status became completed."
+  },
+  {
+    "id": "TC-057",
+    "description": "Verify that reopening a completed project follows the dataset status",
+    "procedure": "1. Send POST /projects/{id}/reopen.\n2. Get the project.",
+    "expected": "The project status becomes Data ready because it has a dataset and no active run.",
+    "precondition": "The project from TC-056 is in Completed.",
+    "note": "The reopen request returned HTTP 200, and the project status became data_ready."
+  },
+  {
+    "id": "TC-058",
+    "description": "Verify that archiving a project changes any status to Archived",
+    "procedure": "1. Send POST /projects/{id}/archive.\n2. Get the project.",
+    "expected": "The system archives the project and makes it read-only.",
+    "precondition": "The project from TC-057 is in Data ready.",
+    "note": "The archive request returned HTTP 200, and the project status became archived."
+  },
+  {
+    "id": "TC-059",
+    "description": "Verify that writing to an archived project is refused",
+    "procedure": "1. Send PATCH /projects/{id} with name \"renamed\".\n2. Send POST a dataset.\n3. Send POST /complete.\n4. Send POST /reopen.",
+    "expected": "The system refuses all four writes (409 PROJECT_ARCHIVED).",
+    "precondition": "The project from TC-058 is archived.",
+    "note": "The patch, dataset, complete, and reopen requests all returned 409."
+  },
+  {
+    "id": "TC-060",
+    "description": "Verify that restoring a project returns it to the status before archive",
+    "procedure": "1. Send POST /projects/{id}/restore.\n2. Get the project.",
+    "expected": "The system makes the project writable again with status Data ready.",
+    "precondition": "The project from TC-058 was archived from Data ready.",
+    "note": "The restore request returned HTTP 200, and the project status became data_ready."
+  },
+  {
+    "id": "TC-061",
+    "description": "Verify that completing a project with an active Research Run is refused",
+    "procedure": "1. Send POST /runs with a run body.\n2. Send POST /projects/{id}/complete.\n3. Stop the run.",
+    "expected": "The system refuses completion (409 RUN_ACTIVE), and the project status is not Completed.",
+    "precondition": "The project from TC-060 has a new active Research Run.",
+    "note": "The Research Run was created (201), completion returned 409, and the project status remained researching."
+  },
+  {
+    "id": "TC-062",
+    "description": "Verify that starting a Research Run changes its status to Queued",
+    "procedure": "1. Send POST /runs with intent \"test\", problem, and dataset version 1 from the 60-row CSV.\n2. Read the Research Run status.",
+    "expected": "The system creates the Research Run (201) in Queued, or it is already Running when the first stage starts at once.",
+    "precondition": "The project from TC-008 has the dataset from TC-015 and no active Research Run.",
+    "note": "The Research Run was created with HTTP 201 and status running."
+  },
+  {
+    "id": "TC-063",
+    "description": "Verify that the first stage changes Queued to Running",
+    "procedure": "1. Poll GET /runs/{id} for 120 s.",
+    "expected": "The Research Run status is Running, and the Dataset stage is the current stage.",
+    "precondition": "A Research Run from TC-062 exists.",
+    "note": "The Research Run status was running, and the current stage was dataset."
+  },
+  {
+    "id": "TC-064",
+    "description": "Verify that a second active Research Run in one project is refused",
+    "procedure": "1. Send POST /runs again with the same body as TC-062.",
+    "expected": "The system refuses the second active Research Run (409 RUN_ACTIVE), allowing only one active Research Run.",
+    "precondition": "The Research Run from TC-062 is active.",
+    "note": "The second Research Run was refused with HTTP 409."
+  },
+  {
+    "id": "TC-068",
+    "description": "Verify that resuming a paused Research Run changes Paused to Running",
+    "procedure": "1. Send POST /runs/{id}/resume.\n2. Send GET /runs/{id}.",
+    "expected": "The Research Run status becomes Running, or Awaiting review if a gate is open.",
+    "precondition": "The Research Run from TC-067 is paused.",
+    "note": "The resume request returned HTTP 200, and the Research Run status became running."
+  },
+  {
+    "id": "TC-069",
+    "description": "Verify that a Reviewer cannot stop a Research Run",
+    "procedure": "1. Invite reviewer2.<tag>@example.com as Reviewer and accept the invitation.\n2. As the Reviewer, send POST /runs/{id}/stop.\n3. Send GET /runs/{id}.",
+    "expected": "The system refuses the stop request (403/404), and the Research Run remains active.",
+    "precondition": "The Reviewer is a member, and the Research Run from TC-068 is active.",
+    "note": "The Reviewer's stop request returned HTTP 404, and the Research Run remained running."
+  },
+  {
+    "id": "TC-070",
+    "description": "Verify that only a Project Manager can abandon a Research Run",
+    "procedure": "1. As the Researcher, send POST /runs/{id}/abandon.\n2. Send GET /runs/{id}.",
+    "expected": "The system refuses the abandon request (403), and the Research Run remains active.",
+    "precondition": "The Researcher from TC-009 exists, and the Research Run from TC-068 is active.",
+    "note": "The Researcher's abandon request returned HTTP 403, and the Research Run remained running."
+  },
+  {
+    "id": "TC-071",
+    "description": "Verify that stopping a Research Run changes Running to Stopped",
+    "procedure": "1. Send POST /runs/{id}/stop with reason \"test stop\".\n2. Send GET /runs/{id}.",
+    "expected": "The Research Run status becomes Stopped.",
+    "precondition": "The Research Run from TC-068 is active.",
+    "note": "The stop request returned HTTP 200, and the Research Run status became stopped."
+  },
+  {
+    "id": "TC-075",
+    "description": "Verify that a Project Manager can abandon an active Research Run",
+    "procedure": "1. As the Project Manager, send POST /runs/{id}/abandon.\n2. Send GET /runs/{id}.",
+    "expected": "The Research Run status becomes Failed, and a new Research Run can start.",
+    "precondition": "The Research Run from TC-073 is active.",
+    "note": "The abandon request returned HTTP 200, and the Research Run status became failed."
+  },
+  {
+    "id": "TC-050",
+    "description": "Verify that authentication responds under 100 concurrent requests",
+    "procedure": "1. Send 100 concurrent GET /auth/me requests with 20 workers.\n2. Compute p95 and p99.",
+    "expected": "The p95 response time is at most 2 s, the p99 response time is at most 5 s, and there are no errors.",
+    "precondition": "The user is signed in, and the local Docker stack is running.",
+    "note": "The test used 100 requests, with p95 0.544s, p99 0.551s, and 0 errors."
+  },
+  {
+    "id": "TC-051",
+    "description": "Verify that a replayed code is refused and sign-out revokes the session at once",
+    "procedure": "1. Verify the used code for once.<tag>.\n2. Sign in with revoke.<tag> and send POST /auth/logout.\n3. Time the next GET /auth/me.",
+    "expected": "The system refuses the replay, and the next request returns (401) within 1 s after sign-out.",
+    "precondition": "The code from TC-003 has already been used.",
+    "note": "The replay returned 400, and /auth/me returned 401 in 0.005s."
+  },
+  {
+    "id": "TC-052",
+    "description": "Verify that an outsider has no read or write access on 12 project endpoints",
+    "procedure": "1. Call 12 project endpoints 10 times each as an outsider for the project from TC-008.\n2. Check each status and response time.",
+    "expected": "Every call returns (403/404) without project data, and p95 is at most 300 ms.",
+    "precondition": "The outsider is signed in and is not a member of the project.",
+    "note": "There were 120 calls, 0 leaks, and p95 was 34 ms."
+  },
+  {
+    "id": "TC-053",
+    "description": "Verify that an audit entry has the real actor, appears fast, and cannot be changed",
+    "procedure": "1. Rename the project from TC-008 as the Project Manager.\n2. Poll GET /audit until the entry appears.\n3. Try PUT, PATCH, and DELETE on /audit.\n4. Send GET /audit/integrity.",
+    "expected": "The audit entry shows the Project Manager as actor within 2 s, changes are refused, and the audit chain remains valid.",
+    "precondition": "An admin is signed in.",
+    "note": "The write returned 200, the entry appeared in 0.03s, edits returned 405, and integrity returned 200."
+  }
+]

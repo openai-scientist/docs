@@ -1,5 +1,57 @@
 # Changelog
 
+## 2026-12-06 — Report 7 bản v10 của leader: ghép phần V, TOC, hình và ba chỉnh sửa phần I
+
+- Lấy bản v10 (leader đã làm xong I–IV) làm nền, ghép phần V của FA26SE115_Report7_No-Local-Node.docx (đã xoá), cập nhật TOC của V, thay Figure 7–9 bằng [WF-01](diagrams/14-business-flow/Business-Flow-WF-01.png), [WF-02](diagrams/14-business-flow/Business-Flow-WF-02.png), [WF-03](diagrams/14-business-flow/Business-Flow-WF-03.png), áp lại ba chỉnh sửa văn phong phần I. Thuật ngữ theo leader (Run Package, Release Manifest, Platform Admin, Approval); "Writing stage (writing)" ở VI rút còn "Writing stage". Kết quả: [FA26SE115_Report7_Final_v11.docx](deliverables/FA26SE115_Report7_Final_v11.docx), đã upload thành file mới trong thư mục "1. Report" trên Drive. Trong deliverables/ bỏ FA26SE115_Report7_Final_v2.docx và FA26SE115_Report7_No-Local-Node.docx, chỉ giữ bản v11.
+- Validation: xuất PDF bằng LibreOffice, chỉ có một phần V và VI nằm ngay sau; đã xem trang V và Figure 7.
+
+## 2026-12-06 — Report 7 chính thức: chỉnh văn phong phần I
+
+- FA26SE115_Report7_Final_v2.docx (đã xoá) thành bản Report 7 chính thức. Phần I chỉ sửa câu chữ, nội dung hệ thống giữ nguyên: bỏ vế "supporting documentation" ở câu dẫn mục 1 vì bảng không có dòng tài liệu; bỏ câu rào đón ở hạn chế của Julius AI (3.1.1); viết lại LI-10 cho thống nhất cách viết hoa và bỏ thuật ngữ "share grant". Không đổi BRD/PRD/Use Case Spec vì không đổi nghiệp vụ.
+- Validation: đọc lại ba đoạn sau khi sửa; `git diff --check`.
+
+## 2026-12-06 — Report 7 tổng bản v2: phần V, TOC và hình Business Flow
+
+- Bản FA26SE115_Report7_Final_v2.docx (nội dung cuối của nhóm, trong Downloads) được thay phần V bằng phần V của FA26SE115_Report7_No-Local-Node.docx (đã xoá); TOC đổi mục con của V, số trang từ VI trở đi lùi 16; Figure 7, 8, 9 thay bằng [WF-01](diagrams/14-business-flow/Business-Flow-WF-01.png), [WF-02](diagrams/14-business-flow/Business-Flow-WF-02.png), [WF-03](diagrams/14-business-flow/Business-Flow-WF-03.png). Phần khác giữ nguyên; người dùng tự upload.
+- Validation: xuất PDF bằng LibreOffice, xem trang hình và TOC.
+
+## 2026-12-06 — Vẽ lại Business Flow WF-01, WF-02, WF-03 theo nội dung mới của Report 7 tổng (III.4.1)
+
+- [build_business_flows.py](diagrams/14-business-flow/build_business_flows.py): WF-01 thêm kiểm tra quyền, dataset, giới hạn run và ngân sách, khóa protocol khi cần kiểm định xác nhận, Reviewer duyệt độc lập, kết thúc ở Research Package; WF-02 thêm điều kiện Autopilot, ghi nhận quyết định và deviation; WF-03 theo Run Package, Release Manifest, Approval khớp phiên bản và Share Grant. Bỏ tên mã máy và số BR trên hình. Hình thoi có nhãn dài to hơn. Overall giữ nguyên.
+- Regenerate [WF-01](diagrams/14-business-flow/Business-Flow-WF-01.png), [WF-02](diagrams/14-business-flow/Business-Flow-WF-02.png), [WF-03](diagrams/14-business-flow/Business-Flow-WF-03.png) bằng draw.io CLI; nội dung Report 3 (BRD/PRD/UC Spec) không đổi vì text đã được nhóm sửa.
+- Validation: xuất PNG, xem từng hình; `git diff --check`.
+
+## 2026-12-06 — Report 7 tổng trên Drive: thay phần V và TOC
+
+- Bản Drive của FA26SE115_Report7_Final.docx (gồm chỉnh sửa của leader lúc 02:18) được thay phần V bằng phần V của FA26SE115_Report7_No-Local-Node.docx (đã xoá) (Scope, Strategy, Plan, Test Cases, Test Reports theo hai file Report 5 mới); TOC đổi mục con của V, số trang từ VI trở đi lùi 16. Các phần khác giữ nguyên. Upload dạng phiên bản mới trên Drive.
+- Validation: xuất PDF bằng LibreOffice, xem trang phần V và TOC.
+
+## 2026-12-06 — Report 7 (No-Local-Node) phần V theo hai file test mới
+
+- FA26SE115_Report7_No-Local-Node.docx (đã xoá) mục V.4, V.5: tên file đổi thành [Report5_Unit Test.xlsx](deliverables/Report5_Unit%20Test.xlsx) và [Report5_Test Report.xlsx](deliverables/Report5_Test%20Report.xlsx), link Drive trỏ bản mới; bốn hình thay bằng sheet Function List, Unit Test Report, Test Case List, Test Statistics của hai file. V.3.3: Unit Test kết thúc 12/06/2026, kiểm thử hệ thống kết thúc 12/05/2026 theo Record of change.
+- [Report5_Test Report.xlsx](deliverables/Report5_Test%20Report.xlsx): sheet "Dossier and Approval" đổi thành "Run Package and Release" (builder [build_report5_test_report.py](deliverables/tests/build_report5_test_report.py)), build lại từ RUN-01, RUN-04, RUN-05, lưu qua LibreOffice; so với bản trước chỉ khác tên sheet và công thức tham chiếu. Hình Test Statistics trong Report 7 chụp lại.
+- Report 7 V.2.3: bỏ dòng Vitest (file Unit Test chỉ gồm back end và AI engine). V.3.1: Trần Phú Thịnh viết system test.
+- [Report 5 Test Cases](deliverables/reports-v2/FA26SE115_Report5_Test_Cases.xlsx): F-13 đổi tên thành "Run Package and Release Management" (sheet Commitment, Test Cases).
+- Không đổi BRD/PRD/Use Case Spec.
+- Validation: xuất PDF bằng LibreOffice, xem trang 376–381; `git diff --check`.
+
+## 2026-12-06 — Report 7 (No-Local-Node) viết lại Part I, II theo bố cục mẫu FI2M
+
+- FA26SE115_Report7_No-Local-Node.docx (đã xoá): Part I, II viết ngắn gọn cho hội đồng, bỏ tên mã máy (DatasetSnapshot, AnalysisPlan, EvidenceBundle, PaperPack). Bố cục theo [mẫu tham khảo](docs/example/) (bảng Quality 6 cột, Risks có Response Plans, Training theo Training Area / Participants / When, Duration / Waiver Criteria). Part III–VI giữ nguyên.
+- Đối chiếu hệ thống (logos 854a7c87): bỏ "Research Dossier", thay bằng run package và Release manifest; giới hạn run theo người dùng và toàn Platform; Paper stage (writing); Python 3.12, PostgreSQL 16, hạ tầng VPS/Docker/Dokploy/Cloudflare/R2. Effort thống nhất 173 man-days theo WBS; bỏ cụm "pull requests reviewed".
+- Báo cáo rà soát: [review-261206-0156-r7-no-local-node-part-i-ii.md](plans/reports/review-261206-0156-r7-no-local-node-part-i-ii.md). Không đổi BRD/PRD/Use Case Spec: chỉ sửa cách trình bày và số liệu kế hoạch.
+- Validation: xuất PDF bằng LibreOffice, xem trang Part I–II (bảng, hình Scrum, chú thích); `git diff --check`.
+
+## 2026-12-06 — Report 5 điền vào template Test Report và Unit Test của trường (logos 295426c3, unit test trên 854a7c87)
+
+- [Report5_Test Report.xlsx](deliverables/Report5_Test%20Report.xlsx): 113 case API của [Report 5 Test Cases](deliverables/reports-v2/FA26SE115_Report5_Test_Cases.xlsx), 18 sheet (15 feature, vòng đời Project, vòng đời Research Run, NFR); Round 1 = RUN-01 (608ec628, 110/113), Round 2 = RUN-04 (cb52c1ce, 113/113), Round 3 = RUN-05 mới trên 295426c3 (113/113). Builder [build_report5_test_report.py](deliverables/tests/build_report5_test_report.py), run [run-05-295426c3.json](deliverables/tests/runs/run-05-295426c3.json).
+- [Report5_Unit Test.xlsx](deliverables/Report5_Unit%20Test.xlsx) (template .xls chuyển sang xlsx): 64 function, 712 UTCID; back end 40 function management (316 UTCID) và AI engine 24 function (396 UTCID: stage dataset, hypothesis, experiment-design, execution, writing; oversight; package engine, analysis, discovery, recompute, tables; runner). Ma trận Condition/Confirm lấy từ chính test (vai trò người gọi, HTTP status, mã lỗi, exception, setup model/dữ liệu), tham khảo mẫu FI2M; 712/712 pass. Builder [build_unit_test.py](deliverables/tests/build_unit_test.py), spec [unit_spec.py](deliverables/tests/unit_spec.py) và [stage_spec.py](deliverables/tests/stage_spec.py), JUnit [unit-run-854a7c87/](deliverables/tests/unit-run-854a7c87/).
+- Lần chạy đầu trên 295426c3 có 22 test fail ở AI engine (16 UTCID). Đã sửa trong logos, nhánh fix/unit-test-failures, merge vào dev là 854a7c87: stub dataset ghi giả định một lần mỗi câu hỏi như engine; contract xuất ErpSection/ErpSectionRef; tables so số thực với sai số 1e-12 (BLAS Apple Silicon); test execution theo luật adjustment_flips hạ claim xuống exploratory; engine hỏi lại câu hỏi của researcher khi run bị pause trước lúc trả lời (lỗi thật: pause ở bước chọn giả thuyết làm mất câu hỏi), test hypothesis hỏi rõ bước chọn. 4 test writing chỉ timeout khi máy quá tải. Chạy lại toàn bộ suite trên 854a7c87, từng project một: 5664 test, 0 fail, 11 skip; Unit Test 712/712, successful coverage 100%.
+- Cover "Record of change" của hai file ghi đủ các bản đã build trước đó (lấy từ git history: 10/30 trên af201866, 11/27 trên 9e65ea8a, 12/04 template v2 trên cb52c1ce); mọi ngày (Cover, Statistics, ngày test) ghi dạng text mm/dd/yyyy, cột mô tả bỏ định dạng ngày của template (viewer hiện thành "$"). Hai file lưu lại qua LibreOffice để Office Viewer mở được. Link sheet theo mẫu FI2M: chỉ cột Sheet Name (Functions, Statistics của Unit Test; Test Cases của Test Report) là link nội bộ, chữ xanh gạch chân; các cột khác chữ đen.
+- Câu chữ 113 case viết lại theo giọng mẫu FI2M (Codex viết, Claude kiểm tra theo quy tắc: description "Verify that ...", các bước đánh số là câu đầy đủ có dữ liệu cụ thể, Expected là câu hoàn chỉnh, mã lỗi trong ngoặc tròn, không mất endpoint hay mã lỗi nào), lưu ở [case_wording.json](deliverables/tests/case_wording.json). Màu chữ theo mẫu: nội dung đen, không nghiêng; bỏ kiểu xanh lá nghiêng của template; nhãn header nâu đậm; chỉ link sheet xanh gạch chân.
+- Template gốc lưu ở [deliverables/tests/templates/](deliverables/tests/templates/). Không đổi BRD/PRD/Use Case Spec: chỉ điền kết quả test.
+- Validation: LibreOffice tính lại công thức hai file (Test coverage 100%, Successful 100%); `git diff --check`.
+
 ## 2026-12-05 — Font và cỡ chữ Report 1–7 theo template GVHD
 
 - [Report 1](deliverables/reports-v2/FA26SE115_Report1.docx)–[Report 6](deliverables/reports-v2/FA26SE115_Report6.docx), [Report 7 tổng](deliverables/reports-v2/FA26SE115_Report7_Final.docx): thân bài và bảng Calibri 11 (bảng trước là 10), Heading 1/2/3/4 Calibri Light 16/13/12/12 như [template v2](docs/required/SEP490_Report7_Final_Project_Report_v2.docx); font mặc định file Calibri 11 thay Arial 10.5.
@@ -98,7 +150,7 @@
 
 ## 2026-11-25 — Report 7 bản không có Local Node
 
-- Tài liệu mới [FA26SE115_Report7_No-Local-Node.docx](deliverables/FA26SE115_Report7_No-Local-Node.docx), chép từ [Report 7](deliverables/FA26SE115_Report7.docx): nhóm bỏ Local Node, dữ liệu chỉ lưu và xử lý trên Platform. Bản chính giữ nguyên.
+- Tài liệu mới FA26SE115_Report7_No-Local-Node.docx (đã xoá), chép từ [Report 7](deliverables/FA26SE115_Report7.docx): nhóm bỏ Local Node, dữ liệu chỉ lưu và xử lý trên Platform. Bản chính giữ nguyên.
   - Part I–II: bỏ FE-12, LI-09, WBS 3.3/3.4 (tổng 171 → 163, kèm dự phòng 181 → 173), rủi ro số 10 (đánh lại 10–13), UC 24–26 (đánh lại số thứ tự), câu Local Node trong phần tổng quan, kiểm thử, đào tạo và bàn giao.
   - Part III: bỏ mục 3.8 Local Node; FR-249/250 chuyển vào 3.3.11 General Rules. FR-121/125/127, BR-18 viết lại theo dữ liệu trên Platform; bỏ BR-19/20/21/80, NFR-13/19/29, MSG-15–22, SC-30, interface Local Node; Decision Inbox còn bảy loại mục (bỏ release review); bỏ tham chiếu FR-231–248, FR-251–253.
   - Part IV: bỏ TB-04, QS-06/07, ADR-10, R-02, R-09, quality goal Data privacy, sequence 3.3.11–3.3.13 và State Diagram Local Node; sáu building block, sáu image (bỏ capstone-runner); bỏ ReleasePolicy/ReleaseReview.

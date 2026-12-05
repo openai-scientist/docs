@@ -1,7 +1,7 @@
 """Unit test sheets: one sheet per management function, one UTCID per pytest test of its test modules.
 
 Each case: (pytest function name, type N/A/B, conditions, confirms). Results come from the JUnit XML of the real run.
-Generated from logos/services/management/tests at commit 9e65ea8a; local_node marks functions left out of the
+Generated from logos/services/management/tests at commit 295426c3 (first written on 9e65ea8a); local_node marks functions left out of the
 Report 7 edition without the Local Node. PostgreSQL-only tests (marker db) are left out: the run deselects them.
 """
 
@@ -127,7 +127,7 @@ FUNCTIONS = [
          desc='Read the project activity feed and the audit chain without secrets.',
          pre='Project with recorded actions',
          cases=[
-             ('projects.test_activity_api', 'test_manager_and_admin_read_a_safe_feed_and_others_cannot', 'A', ['Scenario|Manager and admin read a safe feed and others cannot'], ['Exception|Refused with an error answer, no change stored']),
+             ('projects.test_activity_api', 'test_manager_researcher_and_admin_read_a_safe_feed_and_others_cannot', 'A', ['Scenario|Manager researcher and admin read a safe feed and others cannot'], ['Exception|Refused with an error answer, no change stored']),
              ('audit.test_audit_list_shape', 'test_audit_list_keeps_its_shape_and_hands_out_no_secret', 'A', ['Scenario|Audit list keeps its shape and hands out no secret'], ['Exception|Refused with an error answer, no change stored']),
              ('audit.test_audit_chain', 'test_the_audit_chain_proves_each_range_and_reports_tampering', 'N', ['Scenario|The audit chain proves each range and reports tampering'], ['Return|Request handled as specified']),
              ('audit.test_audit_chain', 'test_a_member_cannot_read_the_integrity_report', 'A', ['Scenario|A member cannot read the integrity report'], ['Exception|Refused with an error answer, no change stored']),
