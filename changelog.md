@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-05 — Font và cỡ chữ Report 1–7 theo template GVHD
+
+- [Report 1](deliverables/reports-v2/FA26SE115_Report1.docx)–[Report 6](deliverables/reports-v2/FA26SE115_Report6.docx), [Report 7 tổng](deliverables/reports-v2/FA26SE115_Report7_Final.docx): thân bài và bảng Calibri 11 (bảng trước là 10), Heading 1/2/3/4 Calibri Light 16/13/12/12 như [template v2](docs/required/SEP490_Report7_Final_Project_Report_v2.docx); font mặc định file Calibri 11 thay Arial 10.5.
+- Report 7: Acknowledgement theo bản nhóm viết lại.
+- Không đổi nội dung nghiệp vụ; BRD/PRD/Use Case Spec giữ nguyên.
+- Validation: build lại docx + PDF (R3 214 trang, R7 373 trang); kiểm tra font/cỡ chữ từng run; audit R7 sạch; `git diff --check`.
+
 ## 2026-12-05 — Report 1–7 viết lại cho hội đồng, đối chiếu Guideline GVHD
 
 - Văn phong: bỏ kiểu ghi chú markdown (bullet "Nhãn: nhiều câu", URL trần), thêm câu dẫn trước bảng, tiêu đề phụ in đậm; [Report 2](deliverables/reports-v2/FA26SE115_Report2.docx) §9 theo bản viết lại của leader.
