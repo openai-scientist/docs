@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-06 — Report 2/5/7: lịch iteration theo mốc Hội đồng và Record of Changes không đổi phạm vi
+
+- [Report 2](deliverables/FA26SE115_Report2.docx) và [Report 7](deliverables/FA26SE115_Report7.docx) chương II, Schedule & Iterations: thêm WBS 1.4 vào It3 và 1.5 vào It4 (trước đây không có trong iteration nào); chuyển 6.2 từ It6 sang It7; dồn kiểm thử cuối, deploy và tài liệu (6.2–6.5) vào It7 để xong trước Council 1.1 (tuần 14); It8 chỉ còn báo cáo cuối, slide bảo vệ, tập demo và bàn giao; nới cột Dates để năm không bị ngắt dòng; bỏ dấu chấm thừa "Section 2..".
+- [Report 5](deliverables/FA26SE115_Report5.docx) và Report 7, Test Milestones: ngày đổi sang DD/MM/YYYY như các phần khác.
+- Record of Changes R1, R3, R6: viết lại 4 dòng sau baseline tuần 6 thành cập nhật tài liệu (A/D đổi thành M), giữ ngày và người theo commit.
+- Không đổi BRD/PRD/Use Case Spec; lịch và WBS chỉ đổi phân bổ iteration, tổng 165 PD giữ nguyên.
+- Validation: build lại 7 report, xuất PDF Report 2 xem bảng lịch; `git diff --check`.
+
 ## 2026-12-06 — Tách Report 7 thành Report 1–6 và thêm Record of Changes
 
 - Tạo [FA26SE115_Report1.docx](deliverables/FA26SE115_Report1.docx), [Report2](deliverables/FA26SE115_Report2.docx), [Report3](deliverables/FA26SE115_Report3.docx), [Report4](deliverables/FA26SE115_Report4.docx), [Report5](deliverables/FA26SE115_Report5.docx), [Report6](deliverables/FA26SE115_Report6.docx): mỗi file lấy đúng một chương I–VI của Report 7, giữ nguyên nội dung; trang bìa đổi tên report theo template v2; thêm "I. Record of Changes", chương nội dung đánh số "II." như template; mục lục chỉ giữ dòng của chương đó, số trang tính lại theo bản render.
