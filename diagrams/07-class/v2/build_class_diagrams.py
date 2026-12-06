@@ -20,16 +20,19 @@ OUT = Path(__file__).resolve().parent
 DRAWIO = OUT / 'Class-Diagram-Authentication-Account.drawio'
 MERMAID = OUT / 'Class-Diagrams-Mermaid.md'
 
-BASE = 'html=1;fontFamily=Arial;fontSize=17;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;'
+FONT = 'fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=#000000;'
+BASE = 'html=1;fontSize=16;' + FONT
 EDGE_KIND = {
-    'dependency': 'dashed=1;endArrow=open;endFill=0;',
-    'association': 'endArrow=none;',
-    'composition': 'startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;',
-    'realization': 'dashed=1;endArrow=block;endFill=0;',
+    'dependency': 'dashed=1;startArrow=none;endArrow=open;endFill=0;endSize=9;fixDash=1;',
+    'association': 'startArrow=none;endArrow=none;',
+    'composition': 'startArrow=mermaidDiamond;startSize=17;startFill=1;endArrow=none;',
+    'realization': 'dashed=1;startArrow=none;endArrow=block;endFill=0;endSize=16;fixDash=1;',
+    'generalization': 'startArrow=none;endArrow=block;endFill=0;endSize=16;',
 }
-BODY = ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial.ttf', 17)
-HEAD = ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.ttf', 19)
-H_GAP, LANE, MARGIN, LEFT, TOP, LINE = 160, 22, 70, 60, 60, 21
+BODY = ImageFont.truetype('/System/Library/Fonts/Supplemental/Trebuchet MS.ttf', 16)
+HEAD = ImageFont.truetype('/System/Library/Fonts/Supplemental/Trebuchet MS Bold.ttf', 16)
+H_GAP, LANE, MARGIN, LEFT, TOP, LINE = 160, 22, 70, 60, 60, 24
+HEAD_H = 84  # 72px name band plus the 12px top margin of the member stack
 
 
 def wrap(items):
@@ -46,12 +49,12 @@ def text(line):
 def measure(c):
     first = c['literals'] or c['attrs']
     c['first'], c['second'] = wrap(first), wrap(c['ops'])
-    texts = [HEAD.getlength(f'«{c["stereo"]}»') + 48, HEAD.getlength(c['name']) + 48]
-    texts += [BODY.getlength(t) + 32 for t in c['first'] + c['second']]
-    c['w'] = max(190, ceil(max(texts) / 10) * 10)
-    c['h1'] = max(24, len(c['first']) * LINE + 18)
-    c['h2'] = len(c['second']) * LINE + 18 if c['second'] else 0
-    c['h'] = 56 + c['h1'] + c['h2']
+    texts = [HEAD.getlength(c['name']) + 40]
+    texts += [BODY.getlength(t) + 30 for t in c['first'] + c['second']]
+    c['w'] = max(150, ceil(max(texts) / 10) * 10)
+    c['h1'] = len(c['first']) * LINE
+    c['h2'] = len(c['second']) * LINE
+    c['h'] = HEAD_H + c['h1'] + LINE + c['h2'] + 12
 
 
 def layout(page):
@@ -178,19 +181,31 @@ def build_page(mx, page):
     E.SubElement(root, 'mxCell', id='1', parent='0')
 
     def vertex(id, value, x, y, w, h, style, parent='1'):
-        cell = E.SubElement(root, 'mxCell', id=id, value=value, style=BASE + style, vertex='1', parent=parent)
+        cell = E.SubElement(root, 'mxCell', id=id, value=value, style=style + BASE, vertex='1', parent=parent)
         E.SubElement(cell, 'mxGeometry', x=str(round(x, 1)), y=str(round(y, 1)), width=str(w), height=str(h),
                      attrib={'as': 'geometry'})
 
     for c in page['classes']:
-        vertex(c['name'], f'«{c["stereo"]}»<br><b>{escape(c["name"])}</b>', c['x'], c['y'], c['w'], c['h'],
-               'swimlane;startSize=56;horizontal=1;collapsible=0;container=1;align=center;fontSize=19;')
-        vertex(c['name'] + '-attributes', '<br>'.join(text(s) for s in c['first']), 0, 56, c['w'], c['h1'],
-               'text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;',
-               c['name'])
-        if c['second']:
-            vertex(c['name'] + '-operations', '<br>'.join(text(s) for s in c['second']), 0, 56 + c['h1'], c['w'],
-                   c['h2'], 'rounded=0;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;', c['name'])
+        n = c['name']
+        vertex(n, f'<b>{escape(n)}</b>', c['x'], c['y'], c['w'], c['h'],
+               'swimlane;fontStyle=1;align=center;verticalAlign=middle;horizontal=1;startSize=72;collapsible=0;'
+               'container=1;swimlaneFillColor=#ffffff;whiteSpace=wrap;spacingTop=24;fillColor=#ffffff;'
+               'strokeColor=#000000;')
+        vertex(n + '-stereo', f'«{c["stereo"]}»', 0, 12, c['w'], 24,
+               'text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;movable=0;resizable=0;'
+               'rotatable=0;points=[];', n)
+        row = 'text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=12;' \
+              'spacingBottom=2;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;'
+        y = HEAD_H
+        for k, s in enumerate(c['first']):
+            vertex(f'{n}-a{k}', text(s), 0, y, c['w'], LINE, row, n); y += LINE
+        cell = E.SubElement(root, 'mxCell', id=n + '-line', value='', vertex='1', parent=n,
+                            style='line;strokeWidth=1;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;'
+                                  'points=[];strokeColor=inherit;')
+        E.SubElement(cell, 'mxGeometry', y=str(y), width=str(c['w']), height=str(LINE), attrib={'as': 'geometry'})
+        y += LINE
+        for k, s in enumerate(c['second']):
+            vertex(f'{n}-o{k}', text(s), 0, y, c['w'], LINE, row, n); y += LINE
 
     used = {}
     for i, (rel, plan) in enumerate(zip(page['relations'], plans)):
@@ -220,8 +235,8 @@ def build_page(mx, page):
                 points, ports = path, (pu, 1, pl, 0)
             else:
                 points, ports = path[::-1], (pl, 0, pu, 1)
-        style = BASE + ('edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endSize=16;'
-                        'strokeWidth=1.5;labelBackgroundColor=#FFFFFF;spacing=5;')
+        style = ('strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;' + FONT +
+                 'rounded=0;')
         style += EDGE_KIND[rel['kind']]
         style += 'exitX={};exitY={};entryX={};entryY={};exitPerimeter=0;entryPerimeter=0;'.format(
             *(round(v, 4) for v in ports))
@@ -229,16 +244,16 @@ def build_page(mx, page):
         cell = E.SubElement(root, 'mxCell', id=eid, value=escape(rel['label']), style=style, edge='1', parent='1',
                             source=s['name'], target=t['name'])
         geo = E.SubElement(cell, 'mxGeometry', relative='1', attrib={'as': 'geometry'})
-        if points:
+        if points and False:  # straight connectors, like the hand-laid pages
             arr = E.SubElement(geo, 'Array', attrib={'as': 'points'})
             for x, y in points:
                 E.SubElement(arr, 'mxPoint', x=str(round(x, 1)), y=str(round(y, 1)))
         E.SubElement(geo, 'mxPoint', x='0', y='-12', attrib={'as': 'offset'})
         if rel['mult']:
-            for suffix, value, pos in (('source', rel['mult'][0], -0.85), ('target', rel['mult'][1], 0.85)):
+            for suffix, value, pos in (('source', rel['mult'][0], -0.5), ('target', rel['mult'][1], 0.5)):
                 label = E.SubElement(root, 'mxCell', id=f'{eid}-{suffix}', value=value, vertex='1', connectable='0',
-                                     parent=eid, style='edgeLabel;html=1;fontFamily=Arial;fontSize=17;'
-                                                       'labelBackgroundColor=#FFFFFF;')
+                                     parent=eid, style='edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=20;spacing=8;'
+                                                       'html=1;' + FONT)
                 g = E.SubElement(label, 'mxGeometry', x=str(pos), y='-16', relative='1', attrib={'as': 'geometry'})
                 E.SubElement(g, 'mxPoint', x='0', y='0', attrib={'as': 'offset'})
 
