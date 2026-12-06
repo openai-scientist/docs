@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-06 — Report 7: chỉnh văn phong phần VI và VII theo phần I–IV
+
+- [FA26SE115_Report7_Final.docx](deliverables/FA26SE115_Report7_Final.docx) (và Google Doc cùng tên): bỏ các dòng "Source:", bỏ lệnh, đường dẫn, tên biến môi trường, mã commit và username GitHub; bảng biến môi trường ở VI.2.2 viết lại thành nhóm cấu hình bằng lời; thống nhất "Paper stage", "Run Package", "Release Manifest"; sửa tham chiếu trỏ tới mục không tồn tại (Chapter II section 8 thành Chapter VII section 3, Chapter V section 6 thành Chapter V section 5); bỏ các dòng Troubleshooting trùng bảng lỗi WF-01/WF-03 và câu "Running Environment" đứng lẻ. Không đổi số liệu, trạng thái mục tiêu, bảng đóng góp hay References.
+- Đợt chỉnh tiếp theo (đã upload thành phiên bản mới trên Drive): đổi các đoạn chữ font Consolas ở VI–VII về Calibri như phần I–IV; mục VI.2.2 viết lại bước 1 và bước 5 cho cùng cách viết; VII.4 bỏ Minh Khánh (không phải thành viên) và thêm Trần Phú Thịnh vào danh sách tác giả gộp theo email; bảng Individual Contribution đổi tiêu đề cột và chỉnh lại độ rộng cột; bỏ mã OBJ-01…05 ở VII.1 và VII.2 (không khớp mã QO của phần II), cột Evidence chỉ còn trỏ tới Chapter V section 5 Test Reports; bỏ dòng OBJ trong bảng viết tắt; đổi 6 dòng trống sau bảng đang mang kiểu Heading 2 về dòng thường; xoá dòng "AI-use declaration" cuối phần VI.
+- Không đổi BRD/PRD/Use Case Spec vì chỉ sửa văn phong.
+- Validation: Codex viết lại, Claude duyệt từng đoạn; kiểm tra không còn mã máy bằng tìm mẫu; chuyển docx sang text bằng LibreOffice để đọc lại; `git diff --check`; xuất PDF bằng LibreOffice xem trang bảng đóng góp; kiểm tra XML hợp lệ sau mỗi lần sửa.
+
 ## 2026-12-06 — Vẽ lại Figure 18–25 và 31 theo code và Report 7, giữ style hình cũ
 
 - Package ([Package-Diagram](diagrams/05-package/v2/Package-Diagram.png)): sửa trực tiếp file cũ, thêm runners, runner, connectors, đổi integrations thành authority, xếp lại tầng audit/access/configuration theo layering của code.
