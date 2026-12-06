@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-06 — Report 1–7: lịch theo Hội đồng 07/12/2026, bảng full width, căn lề ô bảng
+
+- Lịch dự án tính lại theo Hội đồng ngày 07/12/2026 (bỏ Council 1.1/1.2): bảy iteration trong 13 tuần (07/09–06/12/2026), It7 một tuần 30/11–06/12, xoá It8; WBS 5.6 và 6.2 chuyển sang It6, It7 gồm 2.5, 5.7–5.8, 6.3–6.5. Gate Review 2 (Weeks 8–9) chuyển từ It5 sang It4 cho khớp cửa sổ 26/10–08/11. Sửa theo các câu 15 tuần ở QO-10, mục tiêu milestone, rủi ro Project Delivery và ràng buộc tiến độ ([Report 2](deliverables/FA26SE115_Report2.docx), [Report 3](deliverables/FA26SE115_Report3.docx), [Report 7](deliverables/FA26SE115_Report7.docx)).
+- Report 7 VII.1: mục tiêu milestone đổi "12-week" thành "13-week", availability 99% thành 99.5% cho khớp QO-09. [Report 6](deliverables/FA26SE115_Report6.docx) và Report 7: ngày viết kiểu 2026-12-04, 2026-12-03 đổi sang DD/MM/YYYY.
+- Mọi bảng sau trang bìa rộng bằng phần chữ, sát lề trái (giãn cột theo tỉ lệ); dòng tiêu đề căn giữa, các dòng còn lại căn trái; bảng Record of Changes cũng full width.
+- Không đổi BRD/PRD/Use Case Spec; tổng WBS 165 PD giữ nguyên.
+- Validation: build lại 7 report, xuất PDF Report 2 xem bảng lịch, bảng QO và WBS; tìm lại để chắc không còn "15-week", "12-week", "Council 1.x" và ngày kiểu ISO; `git diff --check`.
+
 ## 2026-12-06 — Report 2/5/7: lịch iteration theo mốc Hội đồng và Record of Changes không đổi phạm vi
 
 - [Report 2](deliverables/FA26SE115_Report2.docx) và [Report 7](deliverables/FA26SE115_Report7.docx) chương II, Schedule & Iterations: thêm WBS 1.4 vào It3 và 1.5 vào It4 (trước đây không có trong iteration nào); chuyển 6.2 từ It6 sang It7; dồn kiểm thử cuối, deploy và tài liệu (6.2–6.5) vào It7 để xong trước Council 1.1 (tuần 14); It8 chỉ còn báo cáo cuối, slide bảo vệ, tập demo và bàn giao; nới cột Dates để năm không bị ngắt dòng; bỏ dấu chấm thừa "Section 2..".
