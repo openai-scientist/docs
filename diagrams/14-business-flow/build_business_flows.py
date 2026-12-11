@@ -8,6 +8,10 @@ import os
 import sys
 from xml.sax.saxutils import escape
 
+# Marker for a guard placed above its edge, next to the decision, when the edge is too short.
+# Optional two numbers after it shift the label (x, y) from the decision corner.
+LABEL_ABOVE = "LABEL_ABOVE"
+
 FLOWS = {
     "Business-Flow-Overall": {
         "lanes": ["Researcher / Project Manager", "System", "Reviewer / Project Manager"],
@@ -36,6 +40,7 @@ FLOWS = {
             ("a", 0, 1, "Start a Research Run from a Research Case", "act"),
             ("b", 1, 2, "Access, dataset, run limit and budget OK?", "dec", -45),
             ("r", 1, 3, "Reject the run", "act", 60),
+            ("z2", 1, 4, "", "end", 60),
             ("c", 1, 4, "Assess the dataset and suggest directions", "act", -45),
             ("d", 0, 5, "Develop questions and hypotheses with AI agents", "act"),
             ("e", 1, 6, "Support experiment design and method selection", "act", -45),
@@ -46,9 +51,9 @@ FLOWS = {
             ("j", 1, 11, "Assemble the Research Package in the Results Workspace", "act", -45),
             ("z", 1, 12, "", "end", -45),
         ],
-        "edges": [("s", "a", ""), ("a", "b", ""), ("b", "r", "no", "exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;"), ("b", "c", "yes"),
-                  ("c", "d", ""), ("d", "e", ""), ("e", "f", ""), ("f", "g", "yes"),
-                  ("f", "h", "no", "exitX=0.5;exitY=1;exitDx=0;exitDy=0;"), ("g", "h", ""), ("h", "i", ""), ("i", "j", ""), ("j", "z", "")],
+        "edges": [("s", "a", ""), ("a", "b", ""), ("b", "r", "[check failed]", "exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;"), ("b", "c", "[all checks pass]"), ("r", "z2", ""),
+                  ("c", "d", ""), ("d", "e", ""), ("e", "f", "", "entryX=0;entryY=0.5;entryDx=0;entryDy=0;"), ("f", "g", "[confirmatory]", LABEL_ABOVE),
+                  ("f", "h", "[exploratory]", "exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;"), ("g", "h", ""), ("h", "i", ""), ("i", "j", ""), ("j", "z", "")],
     },
     "Business-Flow-WF-02": {
         "lanes": ["Researcher / Project Manager", "System", "AI Principal Investigator"],
@@ -65,10 +70,10 @@ FLOWS = {
             ("h", 1, 8, "Continue dependent activities", "act", -45),
             ("z", 1, 9, "", "end", -45),
         ],
-        "edges": [("s", "a", ""), ("a", "b", ""), ("b", "d", "yes"), ("b", "c", "no", "exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;"),
-                  ("c", "e", "yes"), ("c", "d", "no", "exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.75;"),
-                  ("d", "f", ""), ("e", "f", ""), ("f", "g", ""), ("g", "x", "yes", "exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;"),
-                  ("g", "h", "no"), ("x", "h", "", "exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;"), ("h", "z", "")],
+        "edges": [("s", "a", ""), ("a", "b", ""), ("b", "d", "[approval required]"), ("b", "c", "[else]", "exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;"),
+                  ("c", "e", "[within authority]", LABEL_ABOVE, -10, -58), ("c", "d", "[else]", "exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.75;"),
+                  ("d", "f", ""), ("e", "f", ""), ("f", "g", ""), ("g", "x", "[changed after lock]", "exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;"),
+                  ("g", "h", "[else]"), ("x", "h", "", "exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;"), ("h", "z", "")],
     },
     "Business-Flow-WF-03": {
         "lanes": ["Researcher / Project Manager", "Reviewer / Project Manager", "System"],
@@ -83,11 +88,12 @@ FLOWS = {
             ("g", 2, 7, "Approval matches the package version?", "dec", -45),
             ("i", 2, 8, "Create the Share Grant and record history", "act", -45),
             ("y", 2, 8, "Refuse sharing", "act", 60),
+            ("z2", 2, 9, "", "end", 60),
             ("z", 2, 9, "", "end", -45),
         ],
         "edges": [("s", "a", ""), ("a", "b", ""), ("b", "c", ""), ("c", "d", ""), ("d", "f", ""),
-                  ("f", "b", "yes", "exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;"), ("f", "e", "no"), ("e", "g", ""),
-                  ("g", "i", "yes"), ("g", "y", "no", "exitX=0.5;exitY=1;exitDx=0;exitDy=0;"), ("i", "z", "")],
+                  ("f", "b", "[changed]", "exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;"), ("f", "e", "[unchanged]"), ("e", "g", ""),
+                  ("g", "i", "[matches]", LABEL_ABOVE, -12, -30), ("g", "y", "[mismatch]", "exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;"), ("i", "z", ""), ("y", "z2", "")],
     },
 }
 
@@ -111,7 +117,7 @@ def build(spec):
         if kind in ("start", "end"):
             w = h = 28
             style = "ellipse;fillColor=#333333;" if kind == "start" else \
-                "ellipse;shape=doubleEllipse;fillColor=#333333;"
+                "ellipse;shape=endState;fillColor=#333333;"
         elif kind == "dec":
             w, h = (180, 110) if len(label) > 28 else (150, 90)
             style = "rhombus;fillColor=#FFFFFF;fontSize=11;spacing=14;"
@@ -120,9 +126,14 @@ def build(spec):
         cells.append(f'<mxCell id="{nid}" value="{escape(label).replace("? BR-", "?&lt;br&gt;BR-").replace(", BR-", ",&lt;br&gt;BR-")}" style="{BASE}{style}" vertex="1" parent="1">'
                      f'<mxGeometry x="{cx - w / 2}" y="{cy - h / 2}" width="{w}" height="{h}" as="geometry"/></mxCell>')
     for k, (s, t, label, *extra) in enumerate(spec["edges"]):
-        cells.append(f'<mxCell id="e{k}" value="{label}" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;'
-                     f'fontFamily=Calibri;fontSize=11;endArrow=block;strokeColor=#555555;labelBackgroundColor=#FFFFFF;{extra[0] if extra else ''}" '
-                     f'edge="1" parent="1" source="{s}" target="{t}"><mxGeometry relative="1" as="geometry"/></mxCell>')
+        above = bool(extra) and extra[0] == LABEL_ABOVE
+        style = "" if above or not extra else extra[0]
+        dx, dy = extra[1:3] if above and len(extra) == 3 else (4, -30)
+        geometry = (f'<mxGeometry x="-1" relative="1" as="geometry"><mxPoint x="{dx}" y="{dy}" as="offset"/></mxGeometry>'
+                    if above else '<mxGeometry relative="1" as="geometry"/>')
+        cells.append(f'<mxCell id="e{k}" value="{escape(label)}" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;'
+                     f'fontFamily=Calibri;fontSize=11;endArrow=block;strokeColor=#555555;labelBackgroundColor=#FFFFFF;{style}" '
+                     f'edge="1" parent="1" source="{s}" target="{t}">{geometry}</mxCell>')
     return ('<mxfile><diagram name="Business Flow"><mxGraphModel grid="1" gridSize="10"><root>'
             + "".join(cells) + '</root></mxGraphModel></diagram></mxfile>')
 

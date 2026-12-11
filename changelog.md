@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11 — Diagram: sửa theo UML 2 và khôi phục các folder đã xoá
+
+- Sửa theo quy tắc UML 2 trong Guideline v1.3 mục 09–10: Business Flow WF-01/02/03 ([builder](diagrams/14-business-flow/build_business_flows.py)) dùng guard trong ngoặc vuông, final node bullseye, mọi nhánh kết thúc, không chồng đường; [Use Case](diagrams/01-use-case/AI-Research-Experimentation-Platform-Use-Case.drawio) đổi actor ngoài thành «actor» hình chữ nhật, quan hệ use case con thành «extend»; Sequence Figure 26–30 ([report7](diagrams/08-sequence/report7/Sequence-Diagrams-Report7.drawio)) dùng lifeline `: Name` và tên hàm thật của backend LOGOS; [Activity](diagrams/10-activity/Activity-Diagrams.drawio) (cả v2 và Sign-In example) đổi `[Yes]/[No]` thành guard thật và `[else]`, final node `shape=endState` (PNG Activity sẽ xuất lại ở đợt sau).
+- Khôi phục các folder diagram bị xoá ở commit 52c2767 (lấy từ b88c817); bỏ thư mục `diagrams/no-local-node` vì là bản cũ trùng các folder gốc, giữ hai script `export_page.py`, `rm_cells.py` ở `diagrams/`.
+- Không đổi BRD/PRD/Use Case Spec: chỉ sửa ký hiệu và tên trong diagram.
+- Validation: xuất PNG bằng draw.io CLI và xem lại hình WF-01/02/03, Use Case, Figure 26/28/29, các trang Activity mẫu; quét heuristic toàn bộ `.drawio`; `git diff --check`.
+
 ## 2026-12-06 — Report 1–7: lịch theo Hội đồng 07/12/2026, bảng full width, căn lề ô bảng
 
 - Lịch dự án tính lại theo Hội đồng ngày 07/12/2026 (bỏ Council 1.1/1.2): bảy iteration trong 13 tuần (07/09–06/12/2026), It7 một tuần 30/11–06/12, xoá It8; WBS 5.6 và 6.2 chuyển sang It6, It7 gồm 2.5, 5.7–5.8, 6.3–6.5. Gate Review 2 (Weeks 8–9) chuyển từ It5 sang It4 cho khớp cửa sổ 26/10–08/11. Sửa theo các câu 15 tuần ở QO-10, mục tiêu milestone, rủi ro Project Delivery và ràng buộc tiến độ ([Report 2](deliverables/FA26SE115_Report2.docx), [Report 3](deliverables/FA26SE115_Report3.docx), [Report 7](deliverables/FA26SE115_Report7.docx)).

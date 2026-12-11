@@ -84,7 +84,7 @@ def choice(guard, entry, operation, steps=(), **kw):
 
 def guarded(action, body):
     """Permission check before the protected body, per rule.md (Fragment và luồng lỗi)."""
-    return [{'from': 'c', 'to': 'a', 'label': f'requireRole(user, project, {action})'},
+    return [{'from': 'c', 'to': 'a', 'label': 'require_project_access(principal, project_id)'},
             {'from': 'a', 'to': 'c', 'label': 'Access check result', 'reply': True},
             alt(('[access denied]', denied()), ('[else: access allowed]', body))]
 
@@ -324,12 +324,12 @@ GROUPS += [
     ]),
     dict(folder='04-research-run-orchestration', slug='Research-Run-Orchestration',
          title='Research Run Orchestration', flows=[
-        run('Start Research Run', 'IV 3.4.2', 'start(caseId)', [
-            db('Check monthly budget and active run atomically', 'Start eligibility'),
+        run('Start Research Run', 'IV 3.4.2', 'start_research_run(project, case, dataset_version)', [
+            db('ensure_can_start_run(user_id)', 'eligibility'),
             alt(('[budget blocked or active run exists]', []), ('[start allowed]', [
-                db('Create Run with dataset_first and pinned case', 'Run created'),
-                event('s', 'e', 'profile(versionId)')]))],
-             participants={'e': ': DatasetEngine'}, result='Run or start rejection', display='Show Run Studio or start error'),
+                db('add(run)', 'run'),
+                event('s', 'e', 'start_stage(run, stage, inputs)')]))],
+             entry='create_run(project_id, body)', participants={'e': ': DatasetEngine'}, result='Run or start rejection', display='Show Run Studio or start error'),
         run('Monitor Run in Run Studio', 'IV 3.4.3', 'getSnapshot(runId)', entry='getRun(runId)', trigger='Open run in Run Studio', steps=[
             db('Read run state, stages and artifacts', 'Current snapshot'),
             loop('[while authorized monitoring is open]', [
@@ -338,26 +338,26 @@ GROUPS += [
                 event('c', 'w', 'Stream state, trace and artifact updates')])],
              participants={'t': 'Run Event Stream'}, display='Show latest run state'),
         flow('Answer Gate', 'IV 3.4.4', 'III 3.2.3.3; FR-28–30', 'Researcher',
-             'DecisionController', 'DecisionService', 'answer(itemId, option)', [
-            db('Read item status and answer authority', 'Answer eligibility'),
-            alt(('[not eligible or item no longer pending]', []), ('[decision accepted]', [
-                db('Record answer; append decision log', 'Decision recorded'),
-                opt('[no other blocking item]', [call('s', 't', 'resume(runId)', 'Run running')])]))],
-             participants={'t': ': RunOrchestrator'}, trigger='Answer waiting item'),
-        run('Accept Send Back or Rerun Stage', 'IV 3.4.5', 'acceptVersion(objectId)', [],
+             'DecisionController', 'DecisionService', 'answer_gate(engine_key, engine_run_id, gate_id, answer)', [
+            db('get_run(project_id, run_id)', 'run'),
+            alt(('[not eligible or gate no longer open]', []), ('[decision accepted]', [
+                call('s', 't', 'answer_gate(engine_key, engine_run_id, gate_id, answer)', 'gate answered')]))],
+             entry='answer_stage_gate(run_id, stage_run_id, gate_id, body)',
+             participants={'t': ': StageEngine'}, trigger='Answer waiting item'),
+        run('Accept Send Back or Rerun Stage', 'IV 3.4.5', 'accept_stage(stage_run, selection)', [],
             trigger='Accept, send back or rerun stage', choices=[
-                choice('[accept]', 'acceptObject(objectId)', 'acceptVersion(objectId)', [
-                    db('Read version checks and acceptance policy', 'Stage eligibility'),
+                choice('[accept]', 'accept(run_id, stage_run_id, body)', 'accept_stage(stage_run, selection)', [
+                    db('get_run(project_id, run_id)', 'run'),
                     alt(('[checks or policy reject action]', []), ('[accept eligible version]', [
-                        db('Accept version; keep accepted content immutable; append decision log', 'Accepted version')]))]),
-                choice('[send back with reason]', 'requestRevision(objectId, reason)', 'requestRevision(objectId, reason)', [
-                    db('Read version state', 'Stage eligibility'),
+                        db('flush_consultations(run)', 'accepted stage')]))]),
+                choice('[send back with reason]', 'send_back_stage(run_id, stage_run_id, body)', 'send_back(stage_run, target_stage_key, note)', [
+                    db('get_run(project_id, run_id)', 'run'),
                     alt(('[version not reviewable]', []), ('[else: reviewable]', [
-                        db('Record reason and create draft successor; append decision log', 'New draft version')]))]),
-                choice('[rerun]', 'rerunStage(stageRunId)', 'rerunStage(stageRunId)', [
-                    db('Read stage state and budget', 'Rerun eligibility'),
+                        db('flush_consultations(run)', 'new draft stage')]))]),
+                choice('[rerun]', 'rerun(run_id, stage_run_id, body)', 'rerun_stage(stage_run, reason)', [
+                    db('ensure_within_budget(project_id)', 'budget check'),
                     alt(('[run ended or budget blocked]', []), ('[else: rerun allowed]', [
-                        db('Create next version; mark downstream stale; append decision log', 'Versioned rerun scheduled')]))])]),
+                        db('flush_consultations(run)', 'rerun scheduled')]))])]),
         # LOGOS UC-M06-04: cancel goes through Core confirmation; sync reconciles by command ID.
         run('Cancel and Synchronize Run', 'IV 3.4.6', 'cancel(runId)', [], trigger='Cancel or sync run', choices=[
             choice('[sync]', 'syncRun(runId)', 'syncRun(runId)', [
@@ -458,22 +458,22 @@ GROUPS += [
                          {'from': 's', 'to': 't', 'label': 'End run with gaps; no placeholder output', 'reply': True}]))]),
         flow('Review and Approve a Release Manifest', 'IV 3.4.16',
              'Report7 (3) III 3.7; FR-94–96, FR-249–251; BR-62, BR-63, BR-79', 'Reviewer',
-             'RunController', 'DossierService', 'settleApproval(approvalId)', [],
+             'RunController', 'DossierService', 'vote(request, voter_user_id, outcome)', [],
              participants={'t': ': RunOrchestrator'}, custom_tree=[
-                 {'from': 't', 'to': 's', 'label': 'createManifest(runId, assets)'},
-                 db('Bind package hash and selected assets', 'Release manifest awaiting Approval'),
+                 {'from': 't', 'to': 's', 'label': 'request_approval(project_id, kind, subject_id)'},
+                 db('package_now(run)', 'approval request'),
                  opt('[package or assets changed]', [
-                     db('Create new manifest; earlier Approval not carried over', 'Superseded version')]),
-                 {'from': 's', 'to': 't', 'label': 'New Release manifest (MSG-54)', 'reply': True},
+                     db('request_approval(project_id, kind, subject_id)', 'superseded version')]),
+                 {'from': 's', 'to': 't', 'label': 'approval request', 'reply': True},
                  {'from': 'u', 'to': 'w', 'label': 'Open Release manifest and vote'},
-                 {'from': 'w', 'to': 'c', 'label': 'voteOnRelease(approvalId)'},
+                 {'from': 'w', 'to': 'c', 'label': 'vote_on_approval(approval_id, body)'},
                  guarded('vote on release', [
-                     {'from': 'c', 'to': 's', 'label': 'settleApproval(approvalId)'},
-                     db('Read approval policy, author and version state', 'Approval context'),
+                     {'from': 'c', 'to': 's', 'label': 'vote(request, voter_user_id, outcome)'},
+                     db('lock_request(project_id, request_id)', 'approval request'),
                      alt(('[self-approval not allowed or version superseded]',
                           finish('Approval rejected', 'Show MSG-52 or superseded notice')),
                          ('[approval policy satisfied]', [
-                             db('Record Approval for this version; append audit', 'Approval'),
+                             db('flush()', 'approval'),
                              finish('Approval', 'Show Release manifest approved')]))])]),
         flow('Export a Research Dossier', 'IV 3.4.17',
              'Report7 (3) III 3.7; FR-97, FR-98; BR-64', 'Researcher',
@@ -714,12 +714,11 @@ GROUPS += [
                      db('Record goals, limits and questions for this run', 'Charter and directives recorded'),
                      db('Record user action in decision log', 'Action recorded')]))]),
         flow('Stage Outcome Failure and Close Consultations', 'IV 3.6.3', 'III 3.7.2; NS-03; FR-31, FR-35', 'Project member',
-             'DecisionController', 'DecisionService', 'requestConsultation(runId, trigger)', [
-                 db('Record consultation and event context', 'Queued consultation'),
-                 call('s', 'i', 'consult(context)', 'Advice or consultation failure'),
-                 alt(('[consultation failed]', [db('Record failure for the consultation', 'Failure recorded')]),
-                     ('[advice returned]', [db('Record advice and notebook entry', 'Consultation result'),
-                         db('Keep pinned actions for user decision', 'No pinned decision by AI PI')]))],
+             'DecisionController', 'DecisionService', 'request_consultation(run, kind, stage_run)', [
+                 db('open_consultation(run, kind, stage_run)', 'consultation'),
+                 call('s', 'i', 'consult(request)', 'advice or failure'),
+                 alt(('[consultation failed]', [db('flush()', 'failure recorded')]),
+                     ('[advice returned]', [db('handle_result(consultation_id, result)', 'consultation result')]))],
              participants={'i': ': AIPrincipalInvestigator'}, system_trigger=': RunOrchestrator'),
         flow('Endorse or Retry Consultation', 'IV 3.6.4', 'III 3.7.3; FR-30, FR-177', 'Researcher / Project Manager',
              'DecisionController', 'DecisionService', 'endorseAdvice(consultationId)', [],

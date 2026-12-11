@@ -33,7 +33,7 @@ WRITE_VERBS = {'accept', 'add', 'append', 'apply', 'archive', 'ask', 'block', 'b
                'disclose', 'draft', 'end', 'grant', 'import', 'invite', 'issue', 'keep', 'lift',
                'mark', 'overturn', 'persist', 'pin', 'publish', 'queue', 'record', 'register',
                'remove', 'rename', 'resend', 'revoke', 'save', 'set', 'store', 'transfer',
-               'update', 'write'}
+               'update', 'write', 'flush', 'handle', 'open', 'request'}
 
 
 def database_label(service_label):
@@ -42,8 +42,8 @@ def database_label(service_label):
     for clause in re.split(r';| and ', service_label):
         verb = re.match(r'\s*([A-Za-z][a-z]*)', clause)
         if verb and verb.group(1).lower() in WRITE_VERBS:
-            return 'Write records'
-    return 'Query records'
+            return 'save(records)'
+    return 'query(criteria)'
 
 
 def repository_interactions(items):
@@ -89,13 +89,13 @@ def interaction(flow):
     repository = flow['service'].removesuffix('Service').removesuffix('Engine')
     repository = {'RunOrchestrator': 'Run', 'IndependentReview': 'Review',
                   'AIPrincipalInvestigator': 'Decision'}.get(repository, repository)
-    names = {'u': flow['actor'], 'w': 'Web App', 'c': ': ' + flow['controller'],
+    names = {'u': flow['actor'], 'w': ': WebApp', 'c': ': ' + flow['controller'],
              'a': ': AuthenticationService' if flow.get('session_only') else ': AuthorizationService',
              's': ': ' + flow['service'],
-             'repo': ': ' + flow.get('repository', repository + 'Repository'), 'd': 'Database'}
+             'repo': ': ' + flow.get('repository', repository + 'Repository'), 'd': ': Database'}
     names.update(flow.get('participants', {}))
     # Only show participants which actually send/receive a message.
-    access_label = 'validateSession(session)' if flow.get('session_only') else 'requireRole(user, project, action)'
+    access_label = 'validateSession(session)' if flow.get('session_only') else 'require_project_access(principal, project_id)'
     if 'Platform Operator' in flow['actor']:
         access_label = 'requireRole(user, platform, action)'
     elif flow['actor'] == 'Tenant Admin' and flow['service'] != 'IdentityService' and flow['controller'] == 'AdministrationController':
@@ -443,5 +443,23 @@ def build():
     print(f'{len(GROUPS)} groups; {len(rows)} sequence tabs')
 
 
+# Sequences shown in Report 7 (Figures 26-30), in figure order.
+REPORT7 = ['Start Research Run', 'Answer Gate', 'Accept Send Back or Rerun Stage',
+           'Review and Approve a Release Manifest', 'Stage Outcome Failure and Close Consultations']
+
+
+def build_report7():
+    flows = {f['title']: f for g in GROUPS for f in g['flows']}
+    folder = OUT / 'report7'
+    folder.mkdir(exist_ok=True)
+    mx = E.Element('mxfile', host='drawio', version='26.0.0')
+    for i, flow, page, png in tabs(dict(folder='report7', flows=[flows[t] for t in REPORT7])):
+        mx.append(page)
+        print(i, png)
+    E.indent(mx, space='  ')
+    E.ElementTree(mx).write(folder / 'Sequence-Diagrams-Report7.drawio', encoding='utf-8', xml_declaration=True)
+
+
 if __name__ == '__main__':
-    build()
+    import sys
+    build_report7() if sys.argv[1:] == ['report7'] else build()
