@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-12 — Report 7 LOGOS: link Drive cho từng hình
+
+- Mục đích: mỗi chú thích hình trong bản LOGOS trỏ đúng tới ảnh của chính hình đó trên Drive. Trước đó các chú thích còn link chép từ bản cũ, nhiều hình dùng chung một link (ví dụ toàn bộ sequence trỏ cùng một file).
+- Drive: tạo thư mục "7. Report 7 LOGOS Figures" trong thư mục Diagram dùng chung, tải lên 93 ảnh đúng như ảnh trong report (đặt tên theo số hình); quyền xem kế thừa từ thư mục cha. Ảnh cũ trên Drive giữ nguyên.
+- File: [deliverables/FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx). Không đổi nội dung nghiệp vụ nên không sửa BRD/PRD/Use Case Spec.
+- Validation: đối chiếu 93/93 chú thích có link riêng; mở thử link khi chưa đăng nhập trả về 200; `git diff --check` sạch.
+
 ## 2026-12-12 — Report 7 LOGOS: sửa mục lục
 
 - Mục đích: mục lục bấm được và trỏ đúng mục. Ba mục trỏ sai (Acknowledgement, 4.1 Business Flows, 3.3 WF-03) đã nối lại vào đúng tiêu đề; sửa "5.3 Limitations & Exclusions" thành 5.2 theo tiêu đề thật; thêm mục "Appendix A. Detailed Sequence Diagrams"; cập nhật toàn bộ số trang theo bản render.
