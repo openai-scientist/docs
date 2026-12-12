@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 — Report 7 LOGOS: làm rõ từng Workspace, nhất là Experiment Design
+
+- [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx): thêm đoạn và bảng tổng quan 4 Workspace đầu III 4; đổi tên 4.3.6–4.3.9 theo tên Workspace; 4.3.8 liệt kê 9 bước Design và thêm Activity Diagram Experiment Design; State Machine Project thay bằng Protocol (4.4.2); viết lại WF-01 (Workspace độc lập, nối bằng Link); sửa luồng chính UC-33; tách 4.2.5 thành 4.2.5–4.2.7 theo Workspace và chuyển UC Ask the Design Assistant về Design (UC-38, các UC 38–41 cũ thành 39–42); tách Phụ lục A.5 thành A.5–A.8; VI 3.1 chia hướng dẫn theo từng Workspace; bỏ mã bước dạng S1–S9 khỏi report. Execution viết theo thiết kế đích trong [docs/logos](docs/logos/).
+- Diagram mới: [Business-Flow-Experiment-Design](diagrams/14-business-flow/Business-Flow-Experiment-Design.drawio) (trong [builder](diagrams/14-business-flow/build_business_flows.py), dựng theo chiều dọc để vừa trang), trang Protocol trong [State-Machine-Workspace.drawio](diagrams/09-state-machine/State-Machine-Workspace.drawio) và PNG [13-Protocol.png](diagrams/09-state-machine/13-Protocol.png); xuất [12-Link.png](diagrams/09-state-machine/12-Link.png) với mũi tên withdraw từ approved vào cạnh dưới. Đồng bộ mã UC mới trong [Use Case drawio](diagrams/01-use-case/AI-Research-Experimentation-Platform-Use-Case.drawio), [sequence_flows.py](diagrams/08-sequence/sequence_flows.py) và [report7-logos-uc-map.md](deliverables/report7-logos-uc-map.md).
+- Validation: `validate_states.py` PASS (thêm trang Protocol), `validate_sequence_groups.py` PASS; render docx sang PDF và xem trang bảng tổng quan, Hình 6 (bản dọc, chiếm một trang), Hình 8; build lại WF-01..03 không đổi; quét không còn mã máy dạng S1–S9 hay snake_case; `git diff --check`.
+
 ## 2026-12-12 — Report 7 bản LOGOS Workspace và diagram theo code đang chạy
 
 - Mới: [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx), bản riêng để so sánh; [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx) giữ nguyên. Nội dung theo hệ thống LOGOS đang chạy (Project > Workspace > Workspace Run, Link do requester chấp nhận sau khi PM duyệt), bỏ hẳn phần viết bài báo (mục 4.3.10 cũ), đánh lại mã FR-01..216, NS, NFR, ADR theo thứ tự. Bản đối chiếu use case: [report7-logos-uc-map.md](deliverables/report7-logos-uc-map.md).

@@ -44,11 +44,11 @@
 | p513 | UC-35 Build Literature Base from Search | UC-35 Build Literature Base from Search | Keep | Retain literature search, screening, source cards and search records in the Question Workspace. [Literature]. |
 | p515 | UC-36 Run the experiment design stage | UC-36 Create an experiment design and work through its steps | Replace | Create a design from an accepted Link and work through steps S1 to S9. [Design intake], [Architecture]. |
 | p517 | UC-37 Lock a plan | UC-37 Lock the Protocol | Replace | Let the Project Manager lock the submitted Protocol at its approved version and hash. [Protocol lock]. |
-| p519 | UC-38 Run the execution stage | UC-38 Run experiments from the locked Protocol | Replace | Target: expand experiments into recorded Runs with manifests, predictions, metrics and logs. [Final direction]. |
-| p521 | UC-39 Read verdict, grade and claim ceiling | UC-39 Read the Result and its claim label | Replace | Target: read comparisons, uncertainty, deviations and the exploratory or confirmatory label. [Final direction]. |
-| p523 | UC-40 Triage exploration candidates | UC-40 Recompute results and check reproducibility | Replace | Target: independently recompute metrics and rerun from the manifest to check predictions and identity. [Final direction]. |
-| p525 | UC-41 Prepare a manuscript (optional) | UC-41 Open the sealed holdout once | Replace | Target: open the holdout once after Protocol lock and permanently record the exposure. [Final direction]. |
-| p527 | UC-42 Decide on manuscript submission | UC-42 Ask the Design Assistant | Replace | Ask for design guidance, explanations and proposed changes within the current design session. [Design Assistant], [Architecture]. |
+| p519 | UC-39 Run the execution stage | UC-39 Run experiments from the locked Protocol | Replace | Target: expand experiments into recorded Runs with manifests, predictions, metrics and logs. [Final direction]. |
+| p521 | UC-40 Read verdict, grade and claim ceiling | UC-40 Read the Result and its claim label | Replace | Target: read comparisons, uncertainty, deviations and the exploratory or confirmatory label. [Final direction]. |
+| p523 | UC-41 Triage exploration candidates | UC-41 Recompute results and check reproducibility | Replace | Target: independently recompute metrics and rerun from the manifest to check predictions and identity. [Final direction]. |
+| p525 | UC-42 Prepare a manuscript (optional) | UC-42 Open the sealed holdout once | Replace | Target: open the holdout once after Protocol lock and permanently record the exposure. [Final direction]. |
+| p527 | UC-38 Decide on manuscript submission | UC-38 Ask the Design Assistant | Replace | Ask for design guidance, explanations and proposed changes within the current design session. [Design Assistant], [Architecture]. |
 | p529 | **4.2.6 Artifact Acceptance and Review** | **4.2.6 Links, Design Review and Artifacts** | Replace | Cover explicit handoff decisions, design review, dry runs and artifact access. [Links], [Architecture]. |
 | p531 | UC-43 Accept a hand-off object | UC-43 Accept or decline a Link | Replace | Pin approved versions in the receiving Workspace. Code currently assigns this response to the requester; the brief specifies the receiver. [Link response]. |
 | p533 | UC-44 Review stage output | UC-44 Review an experiment design step | Replace | Request Methodologist and Skeptic review; include the independent Critic review at S9. [Design review], [Architecture]. |
@@ -86,11 +86,11 @@ The following old definitions are replaced in their existing slots:
 - UC-34 Run the hypothesis stage
 - UC-36 Run the experiment design stage
 - UC-37 Lock a plan
-- UC-38 Run the execution stage
-- UC-39 Read verdict, grade and claim ceiling
-- UC-40 Triage exploration candidates
-- UC-41 Prepare a manuscript (optional)
-- UC-42 Decide on manuscript submission
+- UC-39 Run the execution stage
+- UC-40 Read verdict, grade and claim ceiling
+- UC-41 Triage exploration candidates
+- UC-42 Prepare a manuscript (optional)
+- UC-38 Decide on manuscript submission
 - UC-43 Accept a hand-off object
 - UC-44 Review stage output
 - UC-45 Run the review loop

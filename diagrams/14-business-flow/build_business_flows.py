@@ -13,6 +13,40 @@ from xml.sax.saxutils import escape
 LABEL_ABOVE = "LABEL_ABOVE"
 
 FLOWS = {
+    "Business-Flow-Experiment-Design": {
+        "vertical": True,
+        "lanes": ["Researcher", "System / Workspace Agent", "Project Manager"],
+        "nodes": [
+            ("s", 0, 0, "", "start"),
+            ("a", 0, 1, "Open a design with the accepted question and data inputs", "act"),
+            ("b", 1, 2, "Prepare the design and explain its nine steps", "act"),
+            ("c", 0, 3, "Make the design decisions and write the conclusion statement", "act"),
+            ("d", 1, 4, "Methodologist proposes values, Skeptic challenges them", "act"),
+            ("e", 0, 5, "Accept or revise the proposed changes", "act"),
+            ("f", 1, 6, "Run the sandbox dry run when the design requires it", "act"),
+            ("g", 1, 7, "Independent Critic reviews the Protocol", "act"),
+            ("h", 1, 8, "Ready to submit?", "dec", 80),
+            ("i", 0, 9, "Submit the Protocol", "act"),
+            ("j", 2, 10, "Approve the Protocol?", "dec"),
+            ("k", 1, 11, "Lock the Protocol at its version and hash", "act"),
+            ("r", 2, 11, "Return it with a reason", "act"),
+            ("z", 1, 12, "", "end"),
+            ("zr", 2, 12, "", "end"),
+        ],
+        "edges": [("s", "a", ""),
+                  ("a", "b", "", "exitX=1;exitY=0.5;entryX=0.5;entryY=0;"),
+                  ("b", "c", "", "exitX=0;exitY=0.5;entryX=0.5;entryY=0;"),
+                  ("c", "d", "", "exitX=0.5;exitY=1;entryX=0;entryY=0.5;"),
+                  ("d", "e", "", "exitX=0.5;exitY=1;entryX=1;entryY=0.5;"),
+                  ("e", "f", "", "exitX=0.5;exitY=1;entryX=0;entryY=0.5;"),
+                  ("f", "g", ""), ("g", "h", "", "exitX=0.5;exitY=1;entryX=0.5;entryY=0;"),
+                  ("h", "i", "[ready]", "exitX=0;exitY=0.5;entryX=0.5;entryY=0;"),
+                  ("h", "c", "[else]", "exitX=1;exitY=0.5;entryX=1;entryY=0.5;"),
+                  ("i", "j", "", "exitX=1;exitY=0.5;entryX=0.5;entryY=0;"),
+                  ("j", "k", "[approve]", "exitX=0;exitY=0.5;entryX=0.5;entryY=0;"),
+                  ("j", "r", "[else]"),
+                  ("k", "z", ""), ("r", "zr", "")],
+    },
     "Business-Flow-WF-01": {
         "lanes": ["Researcher", "System", "Project Manager"],
         "nodes": [
@@ -107,6 +141,8 @@ BASE = "html=1;whiteSpace=wrap;fontFamily=Calibri;fontSize=12;strokeColor=#33333
 
 def build(spec):
     lane_h = spec.get("lane_h", LANE_H)  # a flow may need taller lanes for a branch end node
+    if spec.get("vertical"):
+        return build_vertical(spec)
     cells = ['<mxCell id="0"/>', '<mxCell id="1" parent="0"/>']
     ncols = max(n[2] for n in spec["nodes"]) + 1
     width = HDR + ncols * COL + 20
@@ -139,6 +175,40 @@ def build(spec):
         cells.append(f'<mxCell id="e{k}" value="{escape(label)}" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;'
                      f'fontFamily=Calibri;fontSize=11;endArrow=block;strokeColor=#555555;labelBackgroundColor=#FFFFFF;{style}" '
                      f'edge="1" parent="1" source="{s}" target="{t}">{geometry}</mxCell>')
+    return ('<mxfile><diagram name="Business Flow"><mxGraphModel grid="1" gridSize="10"><root>'
+            + "".join(cells) + '</root></mxGraphModel></diagram></mxfile>')
+
+
+def build_vertical(spec):
+    """Same flow with lanes as columns and time running down, to fit a portrait page."""
+    import re
+    lane_w, row_h, hdr = spec.get("lane_w", 300), spec.get("row_h", 120), 50
+    cells = ['<mxCell id="0"/>', '<mxCell id="1" parent="0"/>']
+    nrows = max(n[2] for n in spec["nodes"]) + 1
+    height = hdr + nrows * row_h + 20
+    for i, lane in enumerate(spec["lanes"]):
+        x = i * lane_w
+        cells.append(f'<mxCell id="lane{i}" value="" style="{BASE}fillColor=#FFFFFF;" vertex="1" parent="1">'
+                     f'<mxGeometry x="{x}" y="0" width="{lane_w}" height="{height}" as="geometry"/></mxCell>')
+        cells.append(f'<mxCell id="hdr{i}" value="{escape(lane)}" style="{BASE}fillColor=#FFE8E1;fontStyle=1;" '
+                     f'vertex="1" parent="1"><mxGeometry x="{x}" y="0" width="{lane_w}" height="{hdr}" '
+                     f'as="geometry"/></mxCell>')
+    for nid, lane, row, label, kind, *dx in spec["nodes"]:
+        cx, cy = lane * lane_w + lane_w / 2 + (dx[0] if dx else 0), hdr + row * row_h + row_h / 2
+        if kind in ("start", "end"):
+            w = h = 28
+            style = "ellipse;fillColor=#333333;" if kind == "start" else "ellipse;shape=endState;fillColor=#333333;"
+        elif kind == "dec":
+            w, h, style = 150, 90, "rhombus;fillColor=#FFFFFF;fontSize=11;spacing=14;"
+        else:
+            w, h, style = 220, 64, "rounded=1;arcSize=20;fillColor=#FFFFFF;"
+        cells.append(f'<mxCell id="{nid}" value="{escape(label)}" style="{BASE}{style}" vertex="1" parent="1">'
+                     f'<mxGeometry x="{cx - w / 2}" y="{cy - h / 2}" width="{w}" height="{h}" as="geometry"/></mxCell>')
+    for k, (s, t, label, *extra) in enumerate(spec["edges"]):
+        style = extra[0] if extra else ""
+        cells.append(f'<mxCell id="e{k}" value="{escape(label)}" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;'
+                     f'fontFamily=Calibri;fontSize=11;endArrow=block;strokeColor=#555555;labelBackgroundColor=#FFFFFF;{style}" '
+                     f'edge="1" parent="1" source="{s}" target="{t}"><mxGeometry relative="1" as="geometry"/></mxCell>')
     return ('<mxfile><diagram name="Business Flow"><mxGraphModel grid="1" gridSize="10"><root>'
             + "".join(cells) + '</root></mxGraphModel></diagram></mxfile>')
 

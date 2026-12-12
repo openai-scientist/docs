@@ -1485,7 +1485,7 @@ def target(title, slot, uc, items):
         custom_tree=items)
 
 
-EXECUTE = target('Run Experiments from the Locked Protocol', 'IV 3.5.5', 'UC-38', [
+EXECUTE = target('Run Experiments from the Locked Protocol', 'IV 3.5.5', 'UC-39', [
     message('u', 'w', 'Request execution of the selected locked Protocol'),
     alt(('[Protocol locked; input constraints and exposure permit execution]', [
         message('w', 'u', 'Show estimated cost and recorded experiment configurations', reply=True),
@@ -1494,7 +1494,7 @@ EXECUTE = target('Run Experiments from the Locked Protocol', 'IV 3.5.5', 'UC-38'
         message('w', 'u', 'Return predictions, metrics, logs and hashes for every attempted Run', reply=True)]),
         ('[else]', [message('w', 'u', 'Explain the blocking constraint; require a revised Protocol', reply=True)]))])
 
-RESULT = target('Read the Result and Its Claim Label', 'IV 3.5.6', 'UC-39', [
+RESULT = target('Read the Result and Its Claim Label', 'IV 3.5.6', 'UC-40', [
     message('u', 'w', 'Open results for the selected experiment Runs'),
     message('w', 'u', 'Show comparisons and uncertainty, supporting Runs and deviations', reply=True),
     alt(('[locked commitment and exposure history support confirmation]', [
@@ -1502,7 +1502,7 @@ RESULT = target('Read the Result and Its Claim Label', 'IV 3.5.6', 'UC-39', [
         ('[else]', [message('w', 'u', 'Show exploratory Result and its limitations', reply=True)]))])
 
 RECOMPUTE = target('Recompute Results and Open the Sealed Holdout Once', 'IV 3.5.10',
-    'UC-40; UC-41', [
+    'UC-41; UC-42', [
         message('u', 'w', 'Request independent recomputation and reproducibility checks'),
         message('w', 'u', 'Return metrics recomputed from stored predictions and rerun comparison from the manifest', reply=True),
         message('u', 'w', 'Request the sealed holdout for the locked Protocol'),
@@ -1602,7 +1602,7 @@ agent_group = dict(folder='06-ai-principal-investigator', slug='Workspace-Agent'
         'open_session(project_id, workspace_id, body)', 'flush()', [
             db('flush()', 'AgentSession: idle; mode and role')], module='workspace'),
     {**DRY_RUN, 'slot': 'IV 3.6.3'},
-    workspace_flow('Ask the Design Assistant', 'IV 3.6.4', 'UC-42',
+    workspace_flow('Ask the Design Assistant', 'IV 3.6.4', 'UC-38',
         'ask_assistant(project_id, workspace_id, design_id, body)', 'session_for(db, workspace, design, user_id)', [
             db('session_for(db, workspace, design, user_id)', 'Session pinned to user and design'),
             call('s', 't', 'start(app_state, workspace, session, user_id, text)', 'turn_id; background work')],

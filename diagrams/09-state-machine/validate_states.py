@@ -53,7 +53,7 @@ def states(d):
 def validate():
     main = E.parse(HERE / 'State-Machine-Diagrams.drawio').getroot().findall('diagram')
     extra = E.parse(HERE / 'State-Machine-Workspace.drawio').getroot().findall('diagram')
-    assert len(main) == 8 and len(extra) == 3, 'Existing page counts must be preserved'
+    assert len(main) == 8 and len(extra) == 4, 'Existing page counts must be preserved'
     objects = assigned('workspace/objects.py', 'ALLOWED')
     object_states = set().union(*objects.values())
     checks = {
