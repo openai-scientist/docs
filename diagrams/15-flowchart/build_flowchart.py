@@ -1,4 +1,4 @@
-"""Build the Report 4 algorithm flowchart (configured pipeline, recovery, review)."""
+"""Build the Experiment Design submission-check flowchart, retaining the original style."""
 import sys
 from xml.sax.saxutils import escape
 
@@ -12,33 +12,35 @@ def edge(a, b, label=""):
 X = 300
 C = X + 100  # centre column for decision and control nodes
 node("s", "", C + 6, 20, "init", 28, 28)
-node("d1", "", C, 90, "dec", 40, 40)
-node("d2", "", C, 190, "dec", 40, 40)
-node("w", "Create Research Run, record pipeline and start first stage", X, 290)
-node("st", "Run stage and check stage contract", X, 400)
-node("d3", "", C, 510, "dec", 40, 40)
-node("rv", "Independent review of artifact version", X, 610)
-node("d4", "", C, 720, "dec", 40, 40)
-node("pi", "Consult AI PI and wait for stage decision", X, 830)
-node("d5", "", C, 940, "dec", 40, 40)
-node("e", "Return run result", X + 40, 1030, "step", 160, 50)
+node("w", "Develop design S1–S7 with Methodologist and Skeptic review", X, 90)
+node("st", "Validate Protocol decisions and current inputs", X, 200)
+node("d1", "", C, 310, "dec", 40, 40)
+node("d2", "", C, 410, "dec", 40, 40)
+node("rv", "S9: Critic reviews current Protocol; researcher responds to findings", X, 610)
+node("d3", "", C, 720, "dec", 40, 40)
+node("pi", "Submit current Protocol for Project Manager review", X, 830)
+node("d4", "", C, 940, "dec", 40, 40)
+node("e", "Project Manager locks Protocol version and hash", X, 1030)
 node("z", "", C + 6, 1130, "final", 28, 28)
-node("rj", "Reject admission", 20, 80, "stop", 200, 60)
-node("z1", "", 106, 170, "final", 28, 28)
-node("sp", "Block run and name the limit", 20, 250, "stop", 200, 60)
-node("z2", "", 106, 340, "final", 28, 28)
-node("rp", "Bounded repair within item and run budget", 720, 490, "step", 220, 80)
-node("d6", "", 810, 620, "dec", 40, 40)
-node("gp", "End run with gaps", 730, 720, "stop", 200, 60)
-node("z3", "", 816, 820, "final", 28, 28)
+node("rj", "Refuse submission and list blocking findings", 20, 300, "stop", 200, 60)
+node("z1", "", 106, 400, "final", 28, 28)
+node("sp", "Refuse submission until blocking findings are resolved", 20, 710, "stop", 200, 60)
+node("z2", "", 106, 810, "final", 28, 28)
+node("rp", "S8: Dry run in sandbox without sealed holdout", 720, 400, "step", 220, 80)
+node("d5", "", 810, 530, "dec", 40, 40)
+node("gp", "Record dry-run problems; submission remains blocked", 730, 660, "stop", 200, 60)
+node("z3", "", 816, 760, "final", 28, 28)
+node("ret", "Return design for changes", 730, 930, "stop", 200, 60)
+node("z4", "", 816, 1030, "final", 28, 28)
 
-edge("s", "d1"); edge("d1", "rj", "[another run active]"); edge("d1", "d2", "[else]")
-edge("d2", "sp", "[limit reached]"); edge("d2", "w", "[else]"); edge("w", "st"); edge("st", "d3")
-edge("d3", "rv", "[contract passed]"); edge("d3", "rp", "[else]"); edge("rp", "d6")
-edge("d6", "st", "[budget left]"); edge("d6", "gp", "[else]")
-edge("rv", "d4"); edge("d4", "rv", "[findings and rounds left]"); edge("d4", "pi", "[else]")
-edge("pi", "d5"); edge("d5", "st", "[more stages]"); edge("d5", "e", "[else]")
+edge("s", "w"); edge("w", "st"); edge("st", "d1")
+edge("d1", "rj", "[blocking findings]"); edge("d1", "d2", "[else]")
+edge("d2", "rp", "[dry run required]"); edge("d2", "rv", "[else]")
+edge("rp", "d5"); edge("d5", "rv", "[passed]"); edge("d5", "gp", "[else]")
+edge("rv", "d3"); edge("d3", "sp", "[unresolved blocking findings]"); edge("d3", "pi", "[else]")
+edge("pi", "d4"); edge("d4", "e", "[approved]"); edge("d4", "ret", "[else]")
 edge("e", "z"); edge("rj", "z1"); edge("sp", "z2"); edge("gp", "z3")
+edge("ret", "z4")
 
 STY = {
  "term": "rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontSize=13;fontStyle=1;",
@@ -52,13 +54,12 @@ cells = ['<mxCell id="0"/>', '<mxCell id="1" parent="0"/>']
 for i, l, x, y, w, h, k in N:
     cells.append(f'<mxCell id="{i}" value="{escape(l)}" style="{STY[k]}" vertex="1" parent="1">'
                  f'<mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry"/></mxCell>')
-loop = {("d4", "rv"): "exitX=1;exitY=0.5;entryX=1;entryY=0.5;",
-        ("d6", "st"): "exitX=0;exitY=0.5;entryX=1;entryY=0.75;",
-        ("d5", "st"): "exitX=0;exitY=0.5;entryX=0;entryY=0.5;"}
+loop = {("d5", "rv"): "exitX=0;exitY=0.5;entryX=1;entryY=0.5;",
+        ("d2", "rp"): "exitX=1;exitY=0.5;entryX=0;entryY=0.375;"}
 for n, (a, b, l) in enumerate(E):
     st = "edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#FFFFFF;" + loop.get((a, b), "")
-    pts = {("d4", "rv"): [(590, 740), (590, 640)], ("d6", "st"): [(660, 640), (660, 445)]}.get((a, b))
-    gx = ' x="-0.85"' if (a, b) == ("d6", "st") else ''
+    pts = {("d5", "rv"): [(660, 550), (660, 640)]}.get((a, b))
+    gx = ' x="-0.7"' if (a, b) == ("d5", "rv") else ''
     geo = (f'<mxGeometry{gx} relative="1" as="geometry"><Array as="points">'
            + "".join(f'<mxPoint x="{x}" y="{y}"/>' for x, y in pts) + '</Array></mxGeometry>') if pts else '<mxGeometry relative="1" as="geometry"/>'
     cells.append(f'<mxCell id="e{n}" value="{escape(l)}" style="{st}" edge="1" parent="1" source="{a}" target="{b}">{geo}</mxCell>')

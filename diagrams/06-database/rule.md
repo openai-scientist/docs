@@ -2,6 +2,10 @@
 
 Chuẩn: ER mức vật lý, ký hiệu Crow's Foot. Mẫu SEP490 Report 4 mục 2 (table relationship và Table Descriptions). Review 2 yêu cầu khớp database script. Vị trí: IV 2.2. Áp dụng thêm [quy tắc chung](../README.md#common-rules-bắt-buộc-cho-mọi-diagram).
 
+## Phạm vi lần cập nhật 2026-12-12
+
+Current-state theo registry model và migration trong product, không theo mô hình Platform đóng băng. Xem [nguồn, lệnh sinh và giới hạn](README.md). Giữ 1 page và style bảng xanh cũ. FK rời đúng hàng cột nguồn và tới perimeter bảng đích theo grammar sẵn có; tooltip và `db-keys.txt` chỉ đúng cột đích cùng ON DELETE. Không thêm bảng cho đối tượng lưu trong Study Record. Controller xuất PNG sau.
+
 ## Mục đích
 Thể hiện đúng các bảng trong database script: cột, kiểu, khoá, ràng buộc và quan hệ FK.
 

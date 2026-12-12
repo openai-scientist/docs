@@ -1,4 +1,4 @@
-"""Compatibility entry point (2026-11-03): runs build_class_diagrams.py (Mermaid only unless --drawio)."""
+"""Compatibility entry point: updates the three Workspace pages; keeps Authentication intact."""
 from build_class_diagrams import main
 
 if __name__ == '__main__':

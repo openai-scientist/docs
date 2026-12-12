@@ -417,325 +417,222 @@ classDiagram
     DataSource "1" -- "0..*" DataUseGrant : use grants
 ```
 
-## 4. Research Run
+## 4. Workspace Run and Link
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#ffffff', 'mainBkg': '#ffffff', 'primaryColor': '#ffffff', 'primaryBorderColor': '#000000', 'primaryTextColor': '#000000', 'lineColor': '#000000', 'textColor': '#000000', 'fontFamily': 'Arial'}}}%%
 classDiagram
-    class PlatformAPI {
-        <<service>>
-        +start#95;research#95;run(case#95;id : UUID, dataset#95;version#95;id : UUID) ResearchRun
-        +get#95;run(run#95;id : UUID) ResearchRun
-        +answer#95;stage#95;gate(stage#95;run#95;id : UUID, answer : Answer) void
-        +rerun#95;stage(stage#95;run#95;id : UUID) StageRun
-        +raise#95;run#95;budget(run#95;id : UUID, amount : Integer) void
-        +stop#95;research#95;run(run#95;id : UUID) void
-        -admit(run#95;id : UUID) void
-        -start#95;stage(run#95;id : UUID, stage#95;key : String) StageRun
-        -apply#95;engine#95;event(event : RunEvent) void
-        -consult#95;aIPI(stage#95;run#95;id : UUID, kind : String) AIPIConsultation
-        +create#95;release#95;manifest(run#95;id : UUID) ReleaseManifest
-    }
-    class StageService {
-        <<external>>
-        +start#95;run(command : EngineCommand) String
-        +cancel#95;run(engine#95;run#95;id : String) void
-        +events(engine#95;run#95;id : String, after#95;seq : Integer) RunEvent [0..∗]
-    }
-    class DatasetVersion {
+    class Workspace {
         <<entity>>
-        - id : UUID
-        - dataset#95;id : UUID
-        - version#95;number : Integer
-        - sha256 : String
-        - row#95;count : Integer
+        + id : UUID
+        + project#95;id : UUID
+        + kind : str
+        + name : str
     }
-    class ResearchRun {
+    class Run {
         <<entity>>
-        - id : UUID
-        - project#95;id : UUID
-        - research#95;case#95;id : UUID
-        - dataset#95;version#95;id : UUID [0..1]
-        - pipeline#95;key : String
-        - current#95;stage#95;key : String [0..1]
-        - status : String
-        - token#95;budget : Integer
-        - tokens#95;used : Integer
-        - started#95;at : DateTime [0..1]
-        - finished#95;at : DateTime [0..1]
+        + id : str
+        + workspace#95;id : UUID
+        + number : int
+        + started : StudyRecord
+        + finished : StudyRecord | None
+        +holds(seq : int) bool
+        +item() dict[str, Any]
     }
-    class StageRun {
+    class WorkspaceInput {
         <<entity>>
-        - id : UUID
-        - research#95;run#95;id : UUID
-        - stage#95;key : String
-        - engine#95;key : String
-        - engine#95;run#95;id : String [0..1]
-        - iteration : Integer
-        - status : String
-        - tokens#95;used : Integer
-        - finished#95;at : DateTime [0..1]
+        + workspace#95;id : UUID
+        + object#95;id : str
+        + version : int
+        + source#95;workspace#95;id : UUID | None
+        + external : bool
     }
-    class EngineCommand {
+    class StudyRecord {
         <<entity>>
-        - id : String
-        - kind : String
-        - engine#95;key : String
-        - stage#95;run#95;id : UUID [0..1]
-        - state : String
-        - attempts : Integer
-        - settled#95;at : DateTime [0..1]
+        + workspace#95;id : UUID
+        + seq : int
+        + object#95;kind : str | None
+        + version : int | None
+        + status : str | None
+        + record#95;sha256 : str
     }
-    class RunEvent {
-        <<entity>>
-        - run#95;id : UUID
-        - seq : Integer
-        - stage#95;run#95;id : UUID [0..1]
-        - type : String
-        - summary : String [0..1]
-        - created#95;at : DateTime
+    class LinkCreate {
+        <<schema>>
+        + source#95;workspace#95;id : UUID
+        + target#95;workspace#95;id : UUID
+        + run#95;id : str
+        + items : list[Item]
+        + message : str
     }
-    class AIPIConsultation {
-        <<entity>>
-        - id : UUID
-        - research#95;run#95;id : UUID
-        - stage#95;run#95;id : UUID [0..1]
-        - kind : String
-        - status : String
-        - tokens#95;used : Integer
+    class LinkDecision {
+        <<schema>>
+        + version : int
+        + decision : Literal['approve', 'request#95;changes', 'reject']
+        + approved : list[Item]
+        + conditions : list[str]
     }
-    class ResearchCase {
-        <<entity>>
-        - id : UUID
-        - project#95;id : UUID
-        - version#95;number : Integer
-        - body : String
-        - created#95;at : DateTime
+    class LinkResponse {
+        <<schema>>
+        + accept : bool
+        + note : str | None
     }
-    class ReleaseManifest {
-        <<entity>>
-        - id : UUID
-        - run#95;id : UUID
-        - package#95;hash : String
-        - purpose : String
-        - approval#95;request#95;id : UUID
+    class Item {
+        <<schema>>
+        + object#95;id : str
+        + version : int
     }
-    class NotificationEmail {
-        <<entity>>
-        - id : UUID
-        - recipient#95;user#95;id : UUID
-        - status : String
-        - attempts : Integer
-    }
-    PlatformAPI ..> StageService : sends commands
-    PlatformAPI ..> EngineCommand : records
-    PlatformAPI ..> NotificationEmail : queues
-    ResearchRun "0..*" -- "1" ResearchCase : investigates
-    ResearchRun "0..*" -- "0..1" DatasetVersion : uses
-    ResearchRun "1" *-- "0..*" StageRun : stages
-    ResearchRun "1" *-- "0..*" RunEvent : timeline
-    ResearchRun "1" -- "0..*" AIPIConsultation : advice
-    ResearchRun "1" -- "0..*" ReleaseManifest : releases
-    StageRun "0..1" -- "0..*" EngineCommand : commands
+    Workspace "1" -- "0..*" Run : runs
+    Workspace "1" -- "0..*" WorkspaceInput : pinned inputs
+    Workspace "1" -- "0..*" StudyRecord : records
+    Run "0..1" -- "1" StudyRecord : started
+    Run "0..1" -- "0..1" StudyRecord : finished
+    LinkCreate "1" -- "0..*" Item : items
+    LinkDecision "1" -- "0..*" Item : approved
 ```
 
-## 5. Research Engines
+## 5. Workspace Kinds and PhasePlan
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#ffffff', 'mainBkg': '#ffffff', 'primaryColor': '#ffffff', 'primaryBorderColor': '#000000', 'primaryTextColor': '#000000', 'lineColor': '#000000', 'textColor': '#000000', 'fontFamily': 'Arial'}}}%%
 classDiagram
-    class PlatformAPI {
+    class WorkspaceKind {
+        <<entity>>
+        + name : str
+        + hands#95;to : Mapping[str, str]
+        + toolkit : Callable[[Any], list[Any]] | None
+        + plan : Any
+        + phases : Callable[..., Any] | None
+    }
+    class PhaseAccess {
+        <<adapter>>
+        + run : Callable[..., Awaitable[Any]]
+        + moved : Callable[[Any, Any, Any], None] | None
+        + note : Callable[[], Awaitable[str]] | None
+    }
+    class PhasePlan {
         <<service>>
+        + phases : tuple[Phase, ...]
+        + name : str
+        +current(record : Any) str
+        +progress(rows : Mapping[str, Row], now : str) list[dict[str, Any]]
+        +change(progress : Sequence[Mapping[str, Any]], to : str) dict[str, Any]
+        +move(record : Any, progress : Sequence[Mapping[str, Any]], to : str, by : str, summary : str, reason : str | None) tuple[PhaseSummary, PhaseEntered]
     }
-    class StageService {
-        <<service>>
-        +start#95;run(command : EngineCommand) String
-        +cancel#95;run(engine#95;run#95;id : String) void
-        -run#95;step(step : Step) void
-        -evaluate#95;contract(items : ContractItem [1..∗]) ContractOutcome
-        -publish(artifact : HandoffArtifact) void
-    }
-    class EngineSpec {
+    class Phase {
         <<entity>>
-        - engine#95;key : String
-        - version : String
-        - steps : Step [1..∗]
-        - primary#95;artifact : String
-        - gates : GateSpec [0..∗]
-        - input#95;schemas : String [0..∗]
+        + key : str
+        + name : str
+        + outputs : tuple[Output, ...]
+        + exits : tuple[Exit, ...]
+        + tools : tuple[str, ...]
     }
-    class ContractItem {
+    class Row {
         <<entity>>
-        - key : String
-        - covers : String
-        - requires : String [0..∗]
-        - label : String
-        +check(workspace : Workspace) CheckResult
+        + criteria : Mapping[str, Criterion]
+        + started : bool
+        + applicable : bool
     }
-    class DatasetStage {
-        <<service>>
-        +run(input : DatasetVersion) DatasetSnapshot
-    }
-    class HypothesisStage {
-        <<service>>
-        +run(input : DatasetSnapshot) HypothesisSet
-    }
-    class ExperimentDesignStage {
-        <<service>>
-        +run(input : HypothesisSet) AnalysisPlan
-    }
-    class ExecutionStage {
-        <<service>>
-        +run(input : AnalysisPlan) EvidenceBundle
-    }
-    class WritingStage {
-        <<service>>
-        +run(input : EvidenceBundle) ManuscriptPackage
-    }
-    class HandoffArtifact {
+    class Output {
         <<entity>>
-        - schema#95;id : String
-        - version : Integer
-        - sha256 : String
-        - filename : String
+        + key : str
+        + name : str
+        + what : str
     }
-    class DatasetSnapshot {
+    class Exit {
         <<entity>>
+        + key : str
+        + output : str
+        + text : str
+        + integrity : bool
+        + minimum : bool
     }
-    class HypothesisSet {
+    class Criterion {
         <<entity>>
+        + state : str
+        + why : str
+        + evidence : Mapping[str, Any]
     }
-    class AnalysisPlan {
-        <<entity>>
-    }
-    class EvidenceBundle {
-        <<entity>>
-    }
-    class ManuscriptPackage {
-        <<entity>>
-    }
-    PlatformAPI ..> StageService : sends commands
-    StageService ..> EngineSpec : runs
-    EngineSpec "1" *-- "1..*" ContractItem : contract
-    DatasetStage --|> StageService
-    HypothesisStage --|> StageService
-    ExperimentDesignStage --|> StageService
-    ExecutionStage --|> StageService
-    WritingStage --|> StageService
-    StageService ..> HandoffArtifact : publishes
-    DatasetSnapshot --|> HandoffArtifact
-    HypothesisSet --|> HandoffArtifact
-    AnalysisPlan --|> HandoffArtifact
-    EvidenceBundle --|> HandoffArtifact
-    ManuscriptPackage --|> HandoffArtifact
+    WorkspaceKind "0..*" -- "0..1" PhasePlan : plan
+    WorkspaceKind ..> PhaseAccess : phases callback
+    PhasePlan "0..*" -- "1..*" Phase : phases
+    PhasePlan ..> Row : reads progress
+    Phase "1" -- "0..*" Output : outputs
+    Phase "1" -- "0..*" Exit : exits
+    Row "1" -- "0..*" Criterion : criteria
 ```
 
-## 6. AI Principal Investigator
+## 6. Workspace Agent and Skill Registry
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#ffffff', 'mainBkg': '#ffffff', 'primaryColor': '#ffffff', 'primaryBorderColor': '#000000', 'primaryTextColor': '#000000', 'lineColor': '#000000', 'textColor': '#000000', 'fontFamily': 'Arial'}}}%%
 classDiagram
-    class DecisionController {
-        <<controller>>
-        +answer(item#95;id : UUID, option : String) void
-        +submit#95;charter(run#95;id : UUID, input : CharterInput) RunTimelineEntry
-        +endorse#95;advice(consultation#95;id : UUID) void
-        +retry#95;consultation(consultation#95;id : UUID) void
-        +get#95;lab#95;notebook(run#95;id : UUID) RunTimelineEntry [0..∗]
-        +get#95;pi#95;overview(run#95;id : UUID) PiOverview
-        +triage(item#95;id : UUID, decision : String) void
-        +push#95;update(event : DomainEvent) void
-    }
-    class DecisionService {
+    class Runtime {
         <<service>>
-        +create#95;request(input : DecisionInput) DecisionTask
-        +answer(item#95;id : UUID, option : String) void
-        +list#95;actionable(user#95;id : UUID) DecisionTask [0..∗]
-        +submit#95;charter(run#95;id : UUID, input : CharterInput) RunTimelineEntry
-        +request#95;consultation(run#95;id : UUID, trigger : String) RunTimelineEntry
-        +endorse#95;advice(consultation#95;id : UUID) void
-        +retry#95;consultation(consultation#95;id : UUID) RunTimelineEntry
-        +get#95;lab#95;notebook(run#95;id : UUID) RunTimelineEntry [0..∗]
-        +get#95;pi#95;overview(run#95;id : UUID) PiOverview
-        +expire#95;pinned#95;item(item#95;id : UUID) void
-        -close#95;unanswered#95;and#95;end#95;with#95;gaps(item#95;id : UUID) void
+        +run(text : str, max#95;turns : int | None, turn#95;id : str | None) Outcome
+        +resume(state : str, approve : Iterable[str], reject : Iterable[str], predictions : Mapping[str, str] | None, answers : Mapping[str, Any] | None, max#95;turns : int | None) Outcome
+        +cancel() None
     }
-    class AIPrincipalInvestigator {
-        <<service>>
-        +consult(context : RunContext) Advice
-        +propose#95;next#95;step(run#95;id : UUID) String
-        -reject#95;pinned#95;decision(item : DecisionTask) void
-    }
-    class AuthorizationService {
-        <<service>>
-    }
-    class RunOrchestrator {
-        <<service>>
-    }
-    class ExecutionEngine {
-        <<service>>
-    }
-    class RunRequest {
+    class Workspace {
         <<entity>>
-        - id : UUID
-        - inquiry#95;ref#95;id : UUID
-        - state : RunState
+        + id : UUID
+        + project#95;id : UUID
+        + kind : str
+        + name : str
     }
-    class RunTimelineEntry {
+    class SkillSource {
+        <<interface>>
+        +index() Sequence[Skill]
+        +read(name : str, turn#95;id : str | None) Skill | None
+        +platform#95;only() SkillSource
+    }
+    class WorkspaceSkills {
+        <<adapter>>
+        + workspace : Workspace
+        + entries : list[skills.Entry]
+        + platform : bool
+        +index() list[Skill]
+        +read(name : str, turn#95;id : str | None) Skill | None
+        +platform#95;only() WorkspaceSkills
+    }
+    class Entry {
         <<entity>>
-        - id : UUID
-        - run#95;request#95;id : UUID
-        - run#95;plan#95;step#95;id : UUID
+        + skill : SkillRow
+        + version : SkillVersion
+        + pinned : bool
+        + offer : SkillVersion | None
+        + phases : tuple[str, ...]
+        +item() dict[str, Any]
     }
-    class EffectiveConfigSnapshot {
+    class WorkspaceSkillPin {
         <<entity>>
-        - id : UUID
-        - config#95;version#95;id : UUID
+        + workspace#95;id : UUID
+        + skill#95;id : UUID
+        + version#95;id : UUID
     }
-    class ScientificObjectRef {
+    class SkillRow {
         <<entity>>
-        - id : UUID
-        - inquiry#95;ref#95;id : UUID
-        - core#95;plan#95;id : UUID
-        - core#95;id : UUID
-        - core#95;version : Integer
-        - digest : String
+        + id : UUID
+        + name : str
+        + scope : str
+        + project#95;id : UUID | None
     }
-    class DecisionTask {
+    class SkillVersion {
         <<entity>>
-        - id : UUID
-        - scientific#95;object#95;ref#95;id : UUID
-        - status : String
+        + id : UUID
+        + skill#95;id : UUID
+        + number : int
+        + sha256 : str
+        + status : str
     }
-    class DecisionResponse {
-        <<entity>>
-        - id : UUID
-        - decision#95;task#95;id : UUID
-        - status : String
-    }
-    class AuditEvent {
-        <<entity>>
-        - id : UUID
-        - user#95;id : UUID
-        - audit#95;checkpoint#95;id : UUID
-        - action : String
-        - time : DateTime
-    }
-    DecisionController ..> DecisionService : answers / consults
-    DecisionController ..> AuthorizationService : checks access
-    DecisionController ..> ExecutionEngine : triages candidates
-    DecisionService ..> AIPrincipalInvestigator : consults
-    DecisionService ..> RunOrchestrator : resumes / marks stale
-    DecisionService ..> DecisionTask : creates / resolves
-    DecisionService ..> DecisionResponse : records
-    DecisionService ..> AuditEvent : logs decision
-    DecisionService ..> RunTimelineEntry : records charter
-    AIPrincipalInvestigator ..> RunTimelineEntry : writes advice
-    AIPrincipalInvestigator ..> EffectiveConfigSnapshot : reads at run start
-    AIPrincipalInvestigator ..> ScientificObjectRef : reads outcome
-    RunRequest "1" *-- "0..*" RunTimelineEntry : timeline
-    RunRequest "1" -- "1" EffectiveConfigSnapshot : config
-    DecisionTask "1" -- "0..*" DecisionResponse : responses
+    Runtime "0..*" -- "0..1" SkillSource : _source
+    WorkspaceSkills ..|> SkillSource
+    WorkspaceSkills "0..*" -- "1" Workspace : workspace
+    WorkspaceSkills "1" -- "0..*" Entry : entries
+    Entry "0..*" -- "1" SkillRow : skill
+    Entry "0..*" -- "1" SkillVersion : version
+    Workspace "1" -- "0..*" WorkspaceSkillPin : pins
+    WorkspaceSkillPin "0..*" -- "1" SkillVersion : version
+    SkillRow "1" -- "0..*" SkillVersion : versions
 ```
 
 ## 7. Notifications & Integrations

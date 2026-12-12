@@ -1,4 +1,4 @@
-"""Deployment Diagram v2 of LOGOS production (Report 7, IV 1.1.2, Figure IV-2).
+"""Deployment Diagram of the current production Compose declaration (Report 7, IV 1.1.2, Figure IV-2).
 
 usage: python3 build_deployment_diagram.py
 
@@ -29,7 +29,7 @@ def box(id_, value, x, y, w, h, style=BOX):
                  f'<mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry"/></mxCell>')
 
 
-def path(a, b, text='', exit_=None, entry=None, pts=()):
+def path(a, b, text='', exit_=None, entry=None, pts=(), offset=(0, -16), label_at=0):
     st = EDGE
     if exit_:
         st += f'exitX={exit_[0]};exitY={exit_[1]};exitDx=0;exitDy=0;'
@@ -38,58 +38,64 @@ def path(a, b, text='', exit_=None, entry=None, pts=()):
     arr = ''.join(f'<mxPoint x="{px}" y="{py}"/>' for px, py in pts)
     arr = f'<Array as="points">{arr}</Array>' if arr else ''
     cells.append(f'<mxCell id="p{len(cells)}" value="{escape(text)}" style="{st}" edge="1" parent="1" source="{a}" '
-                 f'target="{b}"><mxGeometry relative="1" as="geometry">{arr}</mxGeometry></mxCell>')
+                 f'target="{b}"><mxGeometry x="{label_at}" relative="1" as="geometry">{arr}<mxPoint x="{offset[0]}" y="{offset[1]}" as="offset"/></mxGeometry></mxCell>')
 
 
 # --- outside the VPS: the runner next to the owner's data, the browser and the edge
 box('local', label('device', 'Local Node', '«artifact» capstone-runner'), 100, 70, 300, 100)
 box('browser', label('device', 'User browser'), 470, 70, 300, 100)
 box('cf', label('cloud service', 'Cloudflare', 'DNS, proxy, TLS'), 470, 240, 300, 100)
-path('browser', 'cf', 'HTTPS')
+path('browser', 'cf', 'HTTPS', offset=(36, 0))
 path('local', 'cf', 'HTTPS', (0.5, 1), (0, 0.5), [(250, 290)])
 
 # --- the VPS and its Docker engine
 VPS = (40, 410, 1200, 1020)
 box('vps', '«device»<br><b>Linux VPS</b>', *VPS, style=FRAME)
-box('docker', '«executionEnvironment»<br><b>Docker Engine</b> (Dokploy, network capstone-net)', 70, 480, 1140, 920,
+box('docker', '«executionEnvironment»<br><b>Docker Engine</b> (Dokploy; default and capstone-net networks)', 70, 550, 1140, 850,
     style=FRAME)
 
-box('traefik', label('executionEnvironment', 'traefik', '«artifact» Dokploy reverse proxy :80 / :443'),
-    470, 560, 300, 100)
-box('fe', label('executionEnvironment', 'fe', '«artifact» capstone-fe, Next.js :3000'), 180, 730, 300, 100)
-box('api', label('executionEnvironment', 'api', '«artifact» capstone-be, FastAPI :8080'), 700, 730, 300, 100)
+box('ingress', label('executionEnvironment', 'HTTPS tunnel', 'Host loopback :3010 / :8080'),
+    470, 440, 300, 100)
+box('fe', label('executionEnvironment', 'fe', '«artifact» capstone-fe, Next.js :3000', 'capstone-net'), 180, 730, 300, 100)
+box('api', label('executionEnvironment', 'api', '«artifact» capstone-be, FastAPI :8080', 'volume platform_storage', 'default + capstone-net'), 700, 730, 300, 100)
 box('migrate', label('executionEnvironment', 'migrate', '«artifact» capstone-be, Alembic'), 100, 900, 250, 100)
-box('worker', label('executionEnvironment', 'integration-worker', '«artifact» capstone-be'), 385, 900, 225, 100)
-box('db', label('executionEnvironment', 'db', '«artifact» postgres:16-alpine', 'volume platform_db_data'),
+box('db', label('executionEnvironment', 'db', '«artifact» postgres:16-alpine', 'volume platform_db_data', 'default network'),
     700, 900, 300, 100)
-box('backup', label('executionEnvironment', 'backup', '«artifact» capstone-be, rclone', 'volume backup_work'),
+box('backup', label('executionEnvironment', 'backup', '«artifact» local build: Postgres 16 + rclone', 'backup_work; platform_storage (read only)'),
     700, 1060, 300, 100)
 
-path('cf', 'traefik', 'HTTPS', (0.5, 1), (0.5, 0))
-path('traefik', 'fe', 'HTTP :3000', (0.25, 1), (0.5, 0), [(545, 695), (330, 695)])
-path('traefik', 'api', 'HTTP :8080', (0.75, 1), (0.5, 0), [(695, 695), (850, 695)])
-path('fe', 'api', 'HTTP')
-path('api', 'db', 'TCP 5432')
-path('worker', 'db', 'TCP 5432')
+path('cf', 'ingress', 'HTTPS', (0.5, 1), (0.5, 0), offset=(36, 0))
+path('ingress', 'fe', 'HTTP :3010 / :3000', (0.25, 1), (0.5, 0), [(545, 695), (330, 695)])
+path('ingress', 'api', 'HTTP :8080', (0.75, 1), (0.5, 0), [(695, 695), (850, 695)])
+path('fe', 'api', 'HTTP :8080', (1, 0.5), (0, 0.5))
+path('api', 'db', 'TCP 5432', (0.5, 1), (0.5, 0), offset=(40, 0))
 path('migrate', 'db', 'TCP 5432', (0.5, 1), (0.15, 1), [(225, 1030), (745, 1030)])
-path('db', 'backup', 'TCP 5432', (0.7, 1), (0.7, 0))
+path('db', 'backup', 'TCP 5432', (0.7, 1), (0.7, 0), offset=(40, 0))
 
-# stage engines and the AI PI, one row fed by one HTTP fan from the api
-ENG = [('oversight', 'oversight_runs'), ('dataset', 'dataset_runs'), ('hypothesis', 'hypothesis_runs'),
-       ('experiment-design', 'experiment_design_runs'), ('execution', 'execution_runs'), ('writing', 'writing_runs')]
-EW, EG = 172, 14
-for i, (name, vol) in enumerate(ENG):
+# These are the five services still declared in production, not Workspace containers.
+ENG = [('oversight', 'oversight_runs', 8003), ('hypothesis', 'hypothesis_runs', 8000),
+       ('experiment-design', 'experiment_design_runs', 8000),
+       ('execution', 'execution_runs', 8000), ('writing', 'writing_runs', 8000)]
+EW, EG = 200, 20
+for i, (name, vol, port) in enumerate(ENG):
     x = 100 + i * (EW + EG)
     box(f'eng{i}', f'«executionEnvironment»<br><b style="font-size:15px">{name}</b><br>«artifact»<br>capstone-{name}'
-        f'<br>volume {vol}', x, 1240, EW, 130, BOX.replace('fontSize=13', 'fontSize=12'))
-    path('api', f'eng{i}', 'HTTP' if i == 5 else '', (1, 0.5), (0.5, 0), [(1170, 780), (1170, 1200), (x + EW / 2, 1200)])
+        f'<br>HTTP :{port}<br>volume {vol}<br>capstone-net', x, 1240, EW, 130, BOX.replace('fontSize=13', 'fontSize=12'))
+    # Nested, separate routes from distinct API ports; no shared fan-out strokes.
+    lane, turn = 1040 + i * 40, 1180 + i * 12
+    start_y, label_y = 810 - i * 16, 960 + i * 30
+    length = lane - 1000 + turn - start_y + lane - (x + EW / 2) + 1240 - turn
+    label_at = 2 * (lane - 1000 + label_y - start_y) / length - 1
+    path('api', f'eng{i}', 'HTTP', (1, 0.8 - i * 0.16), (0.5, 0),
+         [(lane, start_y), (lane, turn), (x + EW / 2, turn)],
+         offset=(-20 if i == 4 else 20, 0), label_at=label_at)
 
 # --- external services, one communication path each from the VPS
-EXT = [('hub', 'Docker Hub', '', 'HTTPS, pulls images'), ('r2', 'Cloudflare R2', 'object storage', 'HTTPS, S3 API (api)'),
-       ('google', 'Google APIs', 'sign-in, Drive', 'HTTPS (api, worker)'), ('resend', 'Resend', 'email', 'HTTPS (api)'),
-       ('llm', 'LLM providers', 'OpenAI, Gemini, OpenRouter', 'HTTPS (engines, oversight)'),
-       ('lit', 'Literature APIs', 'OpenAlex, arXiv', 'HTTPS (hypothesis)'),
-       ('offsite', 'Off-site backup storage', 'rclone remote', 'HTTPS (backup)')]
+EXT = [('hub', 'Docker Hub', '', 'HTTPS'), ('r2', 'Cloudflare R2', 'object storage when configured', 'HTTPS / S3'),
+       ('google', 'Google APIs', 'sign-in, Drive', 'HTTPS'), ('resend', 'Resend', 'email', 'HTTPS'),
+       ('llm', 'LLM providers', 'configured model endpoints', 'HTTPS'),
+       ('lit', 'Literature APIs', 'OpenAlex, arXiv', 'HTTPS'),
+       ('offsite', 'Off-site backup storage', 'rclone remote', 'HTTPS')]
 for i, (id_, name, desc, proto) in enumerate(EXT):
     y = 440 + i * 135
     box(id_, label('cloud service', name, *([desc] if desc else [])), 1460, y, 320, 95)

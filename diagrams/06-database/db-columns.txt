@@ -1,10 +1,29 @@
+agent_memory_items|id|integer|NO
+agent_memory_items|session_id|varchar|NO
+agent_memory_items|message_data|text|NO
+agent_memory_items|created_at|timestamp without time zone|NO
+agent_memory_sessions|session_id|varchar|NO
+agent_memory_sessions|created_at|timestamp without time zone|NO
+agent_memory_sessions|updated_at|timestamp without time zone|NO
+agent_sessions|id|uuid|NO
+agent_sessions|workspace_id|uuid|NO
+agent_sessions|mode|varchar(20)|NO
+agent_sessions|role|varchar(20)|NO
+agent_sessions|status|varchar(30)|NO
+agent_sessions|turn_id|varchar(64)|YES
+agent_sessions|run_state|text|YES
+agent_sessions|design_id|varchar(64)|YES
+agent_sessions|design_step|varchar(10)|YES
+agent_sessions|design_base_seq|bigint|YES
+agent_sessions|created_by|uuid|YES
+agent_sessions|created_at|timestamp with time zone|NO
 approval_policies|id|uuid|NO
 approval_policies|config_version_id|uuid|NO
 approval_policies|project_id|uuid|NO
 approval_policies|version|integer|NO
 approval_policies|policy_version|varchar(40)|NO
 approval_policies|rules|json|NO
-approval_policies|created_at|timestamptz|YES
+approval_policies|created_at|timestamp with time zone|YES
 approval_requests|id|uuid|NO
 approval_requests|project_id|uuid|NO
 approval_requests|kind|varchar(32)|NO
@@ -21,16 +40,16 @@ approval_requests|policy_version|varchar(40)|NO
 approval_requests|state|varchar(20)|NO
 approval_requests|close_reason|text|YES
 approval_requests|version|integer|NO
-approval_requests|due_at|timestamptz|YES
-approval_requests|created_at|timestamptz|YES
-approval_requests|closed_at|timestamptz|YES
+approval_requests|due_at|timestamp with time zone|YES
+approval_requests|created_at|timestamp with time zone|YES
+approval_requests|closed_at|timestamp with time zone|YES
 approval_votes|id|uuid|NO
 approval_votes|request_id|uuid|NO
 approval_votes|voter_user_id|uuid|NO
 approval_votes|subject_digest|varchar(64)|NO
 approval_votes|outcome|varchar(20)|NO
 approval_votes|reason|text|YES
-approval_votes|created_at|timestamptz|YES
+approval_votes|created_at|timestamp with time zone|YES
 audit_chain_heads|chain|varchar(64)|NO
 audit_chain_heads|seq|bigint|NO
 audit_chain_heads|row_hash|varchar(64)|YES
@@ -42,7 +61,7 @@ audit_checkpoints|block_hash|varchar(64)|NO
 audit_checkpoints|prev_checkpoint_hash|varchar(64)|YES
 audit_checkpoints|checkpoint_hash|varchar(64)|NO
 audit_checkpoints|signature|varchar(64)|YES
-audit_checkpoints|created_at|timestamptz|NO
+audit_checkpoints|created_at|timestamp with time zone|NO
 audit_events|id|uuid|NO
 audit_events|actor_user_id|uuid|YES
 audit_events|action|varchar(100)|NO
@@ -51,7 +70,7 @@ audit_events|resource_id|varchar(64)|NO
 audit_events|project_id|uuid|YES
 audit_events|request_id|varchar(64)|YES
 audit_events|details|json|NO
-audit_events|created_at|timestamptz|NO
+audit_events|created_at|timestamp with time zone|NO
 audit_events|actor_kind|varchar(20)|NO
 audit_events|on_behalf_of_user_id|uuid|YES
 audit_events|outcome|varchar(20)|NO
@@ -67,12 +86,12 @@ audit_events|details_sha256|varchar(64)|YES
 auth_sessions|id|uuid|NO
 auth_sessions|user_id|uuid|NO
 auth_sessions|token_digest|varchar(64)|NO
-auth_sessions|created_at|timestamptz|NO
-auth_sessions|last_seen_at|timestamptz|NO
-auth_sessions|idle_expires_at|timestamptz|NO
-auth_sessions|absolute_expires_at|timestamptz|NO
-auth_sessions|revoked_at|timestamptz|YES
-auth_sessions|reauthenticated_at|timestamptz|YES
+auth_sessions|created_at|timestamp with time zone|NO
+auth_sessions|last_seen_at|timestamp with time zone|NO
+auth_sessions|idle_expires_at|timestamp with time zone|NO
+auth_sessions|absolute_expires_at|timestamp with time zone|NO
+auth_sessions|revoked_at|timestamp with time zone|YES
+auth_sessions|reauthenticated_at|timestamp with time zone|YES
 authority_receipts|id|uuid|NO
 authority_receipts|project_id|uuid|NO
 authority_receipts|kind|varchar(32)|NO
@@ -89,37 +108,37 @@ authority_receipts|vote_ids|json|NO
 authority_receipts|policy_version|varchar(40)|NO
 authority_receipts|previous_receipt_id|uuid|YES
 authority_receipts|receipt_sha256|varchar(64)|NO
-authority_receipts|created_at|timestamptz|YES
+authority_receipts|created_at|timestamp with time zone|YES
 budget_accounts|project_id|uuid|NO
 budget_accounts|state|varchar(20)|NO
-budget_accounts|frozen_at|timestamptz|YES
-budget_accounts|updated_at|timestamptz|NO
+budget_accounts|frozen_at|timestamp with time zone|YES
 budget_accounts|purged_credits|bigint|NO
-budget_accounts|purged_before|timestamptz|YES
+budget_accounts|purged_before|timestamp with time zone|YES
 budget_accounts|kept_credits|bigint|NO
+budget_accounts|updated_at|timestamp with time zone|NO
 budget_allocations|id|uuid|NO
 budget_allocations|project_id|uuid|NO
 budget_allocations|amount|bigint|NO
 budget_allocations|reason|text|YES
 budget_allocations|approval_request_id|uuid|YES
+budget_allocations|expires_at|timestamp with time zone|YES
 budget_allocations|created_by_user_id|uuid|NO
-budget_allocations|created_at|timestamptz|NO
-budget_allocations|expires_at|timestamptz|YES
+budget_allocations|created_at|timestamp with time zone|NO
 budget_holds|stage_run_id|uuid|NO
 budget_holds|project_id|uuid|NO
 budget_holds|amount|bigint|NO
-budget_holds|created_at|timestamptz|NO
-budget_holds|updated_at|timestamptz|NO
+budget_holds|created_at|timestamp with time zone|NO
+budget_holds|updated_at|timestamp with time zone|NO
 cloud_worker_seen|name|varchar(16)|NO
-cloud_worker_seen|last_seen_at|timestamptz|NO
+cloud_worker_seen|last_seen_at|timestamp with time zone|NO
 comments|id|uuid|NO
 comments|run_id|uuid|NO
 comments|artifact_id|uuid|YES
 comments|author_user_id|uuid|NO
 comments|body|text|NO
-comments|created_at|timestamptz|NO
-comments|edited_at|timestamptz|YES
-comments|deleted_at|timestamptz|YES
+comments|created_at|timestamp with time zone|NO
+comments|edited_at|timestamp with time zone|YES
+comments|deleted_at|timestamp with time zone|YES
 config_snapshots|id|uuid|NO
 config_snapshots|run_id|uuid|NO
 config_snapshots|project_id|uuid|NO
@@ -127,7 +146,7 @@ config_snapshots|versions|json|NO
 config_snapshots|values|json|NO
 config_snapshots|capped|json|NO
 config_snapshots|digest|varchar(64)|NO
-config_snapshots|created_at|timestamptz|NO
+config_snapshots|created_at|timestamp with time zone|NO
 config_versions|id|uuid|NO
 config_versions|scope_type|varchar(20)|NO
 config_versions|scope_id|varchar(100)|NO
@@ -135,16 +154,16 @@ config_versions|version|integer|NO
 config_versions|values|json|NO
 config_versions|digest|varchar(64)|NO
 config_versions|published_by_user_id|uuid|YES
-config_versions|created_at|timestamptz|NO
+config_versions|created_at|timestamp with time zone|NO
 conflict_declarations|id|uuid|NO
 conflict_declarations|project_id|uuid|NO
 conflict_declarations|run_id|uuid|NO
 conflict_declarations|user_id|uuid|NO
 conflict_declarations|reason|text|NO
-conflict_declarations|created_at|timestamptz|NO
+conflict_declarations|created_at|timestamp with time zone|NO
 cost_entries|id|uuid|NO
 cost_entries|project_id|uuid|NO
-cost_entries|run_id|uuid|NO
+cost_entries|run_id|uuid|YES
 cost_entries|source|varchar(16)|NO
 cost_entries|source_id|uuid|NO
 cost_entries|source_key|varchar(200)|NO
@@ -153,20 +172,20 @@ cost_entries|provider|varchar(32)|YES
 cost_entries|model|varchar(200)|YES
 cost_entries|input_tokens|bigint|NO
 cost_entries|output_tokens|bigint|NO
-cost_entries|occurred_at|timestamptz|NO
 cost_entries|credits|bigint|NO
 cost_entries|rate_card_version|integer|NO
+cost_entries|occurred_at|timestamp with time zone|NO
 cost_ledger_start|id|integer|NO
-cost_ledger_start|started_at|timestamptz|NO
+cost_ledger_start|started_at|timestamp with time zone|NO
 credential_versions|id|uuid|NO
 credential_versions|role|varchar(20)|NO
 credential_versions|version|integer|NO
 credential_versions|ciphertext|text|YES
 credential_versions|state|varchar(20)|NO
 credential_versions|created_by_user_id|uuid|YES
-credential_versions|created_at|timestamptz|NO
-credential_versions|superseded_at|timestamptz|YES
-credential_versions|revoked_at|timestamptz|YES
+credential_versions|created_at|timestamp with time zone|NO
+credential_versions|superseded_at|timestamp with time zone|YES
+credential_versions|revoked_at|timestamp with time zone|YES
 credential_versions|revoked_by_user_id|uuid|YES
 data_connections|id|uuid|NO
 data_connections|project_id|uuid|NO
@@ -174,21 +193,21 @@ data_connections|name|varchar(120)|NO
 data_connections|kind|varchar(16)|NO
 data_connections|config|json|NO
 data_connections|secret_ciphertext|text|NO
-data_connections|last_tested_at|timestamptz|YES
+data_connections|last_tested_at|timestamp with time zone|YES
 data_connections|last_error_code|varchar(40)|YES
 data_connections|created_by_user_id|uuid|NO
-data_connections|created_at|timestamptz|NO
-data_connections|updated_at|timestamptz|NO
+data_connections|created_at|timestamp with time zone|NO
+data_connections|updated_at|timestamp with time zone|NO
 data_use_grants|id|uuid|NO
 data_use_grants|project_id|uuid|NO
 data_use_grants|dataset_id|uuid|NO
 data_use_grants|purpose|text|NO
-data_use_grants|expires_at|timestamptz|NO
+data_use_grants|expires_at|timestamp with time zone|NO
 data_use_grants|digest|varchar(64)|NO
 data_use_grants|approval_request_id|uuid|NO
 data_use_grants|requested_by_user_id|uuid|NO
-data_use_grants|created_at|timestamptz|NO
-data_use_grants|revoked_at|timestamptz|YES
+data_use_grants|created_at|timestamp with time zone|NO
+data_use_grants|revoked_at|timestamp with time zone|YES
 data_use_grants|revoked_by_user_id|uuid|YES
 dataset_classifications|id|uuid|NO
 dataset_classifications|dataset_id|uuid|NO
@@ -197,7 +216,13 @@ dataset_classifications|level|varchar(20)|NO
 dataset_classifications|reason|text|YES
 dataset_classifications|approval_request_id|uuid|YES
 dataset_classifications|created_by_user_id|uuid|NO
-dataset_classifications|created_at|timestamptz|NO
+dataset_classifications|created_at|timestamp with time zone|NO
+dataset_column_classifications|id|uuid|NO
+dataset_column_classifications|dataset_id|uuid|NO
+dataset_column_classifications|column_name|varchar(255)|NO
+dataset_column_classifications|personal|boolean|NO
+dataset_column_classifications|decided_by_user_id|uuid|YES
+dataset_column_classifications|decided_at|timestamp with time zone|NO
 dataset_versions|id|uuid|NO
 dataset_versions|dataset_id|uuid|NO
 dataset_versions|version_number|integer|NO
@@ -205,25 +230,38 @@ dataset_versions|storage_key|varchar(400)|YES
 dataset_versions|original_filename|varchar(255)|NO
 dataset_versions|size_bytes|bigint|NO
 dataset_versions|sha256|varchar(64)|NO
+dataset_versions|content_sha256|varchar(64)|YES
 dataset_versions|row_count|integer|NO
 dataset_versions|column_names|json|NO
-dataset_versions|created_by_user_id|uuid|NO
-dataset_versions|created_at|timestamptz|NO
 dataset_versions|source_type|varchar(16)|NO
-dataset_versions|source_details|json|YES
 dataset_versions|storage|varchar(16)|NO
+dataset_versions|runner_id|uuid|YES
 dataset_versions|disclosure|varchar(16)|NO
-dataset_versions|content_sha256|varchar(64)|YES
+dataset_versions|source_details|json|YES
+dataset_versions|kind|varchar(16)|NO
+dataset_versions|parent_version_id|uuid|YES
+dataset_versions|recipe_sha256|varchar(64)|YES
+dataset_versions|output_sha256|varchar(64)|YES
+dataset_versions|checks_version|varchar(32)|YES
+dataset_versions|quality_label|json|YES
+dataset_versions|status|varchar(16)|NO
+dataset_versions|status_reason|text|YES
+dataset_versions|created_by_user_id|uuid|NO
+dataset_versions|created_at|timestamp with time zone|NO
 datasets|id|uuid|NO
 datasets|project_id|uuid|NO
 datasets|name|varchar(160)|NO
 datasets|description|text|YES
 datasets|created_by_user_id|uuid|NO
-datasets|created_at|timestamptz|NO
-datasets|updated_at|timestamptz|NO
+datasets|created_at|timestamp with time zone|NO
+datasets|updated_at|timestamp with time zone|NO
+datasets|approval_status|varchar(16)|NO
+datasets|approval_decided_by_user_id|uuid|YES
+datasets|approval_decided_at|timestamp with time zone|YES
+datasets|approval_note|text|YES
 domain_event_cursors|consumer|varchar(60)|NO
 domain_event_cursors|last_seq|bigint|NO
-domain_event_cursors|updated_at|timestamptz|NO
+domain_event_cursors|updated_at|timestamp with time zone|NO
 domain_events|seq|bigint|NO
 domain_events|event_id|uuid|NO
 domain_events|type|varchar(80)|NO
@@ -231,19 +269,19 @@ domain_events|aggregate_type|varchar(60)|NO
 domain_events|aggregate_id|varchar(64)|NO
 domain_events|project_id|uuid|YES
 domain_events|payload|json|NO
-domain_events|occurred_at|timestamptz|NO
+domain_events|occurred_at|timestamp with time zone|NO
 email_otps|id|uuid|NO
 email_otps|user_id|uuid|NO
 email_otps|purpose|varchar(32)|NO
 email_otps|code_digest|varchar(64)|YES
-email_otps|expires_at|timestamptz|NO
+email_otps|link_token_digest|varchar(64)|YES
+email_otps|expires_at|timestamp with time zone|NO
 email_otps|attempts|integer|NO
 email_otps|failed_attempts|integer|NO
-email_otps|locked_until|timestamptz|YES
-email_otps|sent_at|timestamptz|NO
+email_otps|locked_until|timestamp with time zone|YES
+email_otps|sent_at|timestamp with time zone|NO
 email_otps|send_count|integer|NO
-email_otps|send_window_started_at|timestamptz|NO
-email_otps|link_token_digest|varchar(64)|YES
+email_otps|send_window_started_at|timestamp with time zone|NO
 engine_commands|id|varchar(200)|NO
 engine_commands|kind|varchar(20)|NO
 engine_commands|engine_key|varchar(100)|NO
@@ -253,9 +291,9 @@ engine_commands|payload_sha256|varchar(64)|NO
 engine_commands|state|varchar(20)|NO
 engine_commands|attempts|integer|NO
 engine_commands|outcome_code|varchar(100)|YES
-engine_commands|first_sent_at|timestamptz|NO
-engine_commands|last_sent_at|timestamptz|NO
-engine_commands|settled_at|timestamptz|YES
+engine_commands|first_sent_at|timestamp with time zone|NO
+engine_commands|last_sent_at|timestamp with time zone|NO
+engine_commands|settled_at|timestamp with time zone|YES
 exploration_notes|id|uuid|NO
 exploration_notes|research_run_id|uuid|NO
 exploration_notes|question|text|NO
@@ -270,7 +308,7 @@ exploration_notes|df_version|varchar(40)|YES
 exploration_notes|status|varchar(8)|NO
 exploration_notes|message|varchar(300)|YES
 exploration_notes|created_by|uuid|NO
-exploration_notes|created_at|timestamptz|NO
+exploration_notes|created_at|timestamp with time zone|NO
 google_connection_grants|id|uuid|NO
 google_connection_grants|user_id|uuid|NO
 google_connection_grants|project_id|uuid|NO
@@ -278,41 +316,42 @@ google_connection_grants|state_hash|varchar(64)|NO
 google_connection_grants|secret_ciphertext|text|YES
 google_connection_grants|google_subject|varchar(255)|YES
 google_connection_grants|account_email|varchar(320)|YES
-google_connection_grants|expires_at|timestamptz|NO
-google_connection_grants|created_at|timestamptz|NO
+google_connection_grants|expires_at|timestamp with time zone|NO
+google_connection_grants|created_at|timestamp with time zone|NO
 incidents|id|uuid|NO
 incidents|kind|varchar(60)|NO
 incidents|subject|varchar(120)|NO
 incidents|status|varchar(20)|NO
 incidents|summary|text|NO
 incidents|details|json|NO
-incidents|opened_at|timestamptz|NO
-incidents|resolved_at|timestamptz|YES
+incidents|opened_at|timestamp with time zone|NO
+incidents|resolved_at|timestamp with time zone|YES
 integration_secrets|name|varchar(100)|NO
 integration_secrets|value_encrypted|text|NO
 integration_secrets|updated_by_user_id|uuid|YES
-integration_secrets|updated_at|timestamptz|NO
+integration_secrets|updated_at|timestamp with time zone|NO
 legal_holds|id|uuid|NO
 legal_holds|project_id|uuid|NO
 legal_holds|reason|text|NO
 legal_holds|placed_by_user_id|uuid|NO
-legal_holds|placed_at|timestamptz|NO
+legal_holds|placed_at|timestamp with time zone|NO
 legal_holds|release_request_id|uuid|YES
 model_leases|id|uuid|NO
 model_leases|token_sha256|varchar(64)|NO
 model_leases|stage_run_id|uuid|YES
-model_leases|research_run_id|uuid|NO
+model_leases|consultation_id|uuid|YES
+model_leases|workspace_id|uuid|YES
+model_leases|research_run_id|uuid|YES
 model_leases|project_id|uuid|NO
 model_leases|role|varchar(20)|NO
-model_leases|created_at|timestamptz|NO
-model_leases|expires_at|timestamptz|NO
-model_leases|revoked_at|timestamptz|YES
+model_leases|created_at|timestamp with time zone|NO
+model_leases|expires_at|timestamp with time zone|NO
+model_leases|revoked_at|timestamp with time zone|YES
 model_leases|revoked_reason|varchar(60)|YES
 model_leases|calls|bigint|NO
 model_leases|input_tokens|bigint|NO
 model_leases|output_tokens|bigint|NO
-model_leases|last_used_at|timestamptz|YES
-model_leases|consultation_id|uuid|YES
+model_leases|last_used_at|timestamp with time zone|YES
 model_profiles|id|uuid|NO
 model_profiles|role|varchar(20)|NO
 model_profiles|provider|varchar(32)|NO
@@ -321,7 +360,7 @@ model_profiles|model|varchar(200)|NO
 model_profiles|extra|json|NO
 model_profiles|scope|varchar(20)|NO
 model_profiles|updated_by_user_id|uuid|YES
-model_profiles|updated_at|timestamptz|NO
+model_profiles|updated_at|timestamp with time zone|NO
 monitoring_alerts|id|uuid|NO
 monitoring_alerts|service_id|varchar(160)|NO
 monitoring_alerts|service|varchar(64)|NO
@@ -331,9 +370,9 @@ monitoring_alerts|severity|varchar(16)|NO
 monitoring_alerts|message|varchar(240)|NO
 monitoring_alerts|status|varchar(16)|NO
 monitoring_alerts|active_key|varchar(220)|YES
-monitoring_alerts|started_at|timestamptz|NO
-monitoring_alerts|resolved_at|timestamptz|YES
-monitoring_alerts|acknowledged_at|timestamptz|YES
+monitoring_alerts|started_at|timestamp with time zone|NO
+monitoring_alerts|resolved_at|timestamp with time zone|YES
+monitoring_alerts|acknowledged_at|timestamp with time zone|YES
 monitoring_alerts|acknowledged_by_user_id|uuid|YES
 monitoring_alerts|details|json|NO
 monitoring_capture_gaps|id|uuid|NO
@@ -341,9 +380,9 @@ monitoring_capture_gaps|service|varchar(64)|NO
 monitoring_capture_gaps|environment|varchar(20)|NO
 monitoring_capture_gaps|worker_id|varchar(36)|YES
 monitoring_capture_gaps|reason|varchar(48)|NO
-monitoring_capture_gaps|started_at|timestamptz|NO
-monitoring_capture_gaps|ended_at|timestamptz|NO
-monitoring_capture_gaps|created_at|timestamptz|NO
+monitoring_capture_gaps|started_at|timestamp with time zone|NO
+monitoring_capture_gaps|ended_at|timestamp with time zone|NO
+monitoring_capture_gaps|created_at|timestamp with time zone|NO
 monitoring_events|id|uuid|NO
 monitoring_events|event_type|varchar(48)|NO
 monitoring_events|service|varchar(64)|NO
@@ -360,17 +399,17 @@ monitoring_events|provider_id|varchar(100)|YES
 monitoring_events|method|varchar(10)|YES
 monitoring_events|route|varchar(200)|YES
 monitoring_events|status_code|integer|YES
-monitoring_events|duration_ms|double precision|YES
+monitoring_events|duration_ms|float|YES
 monitoring_events|attributes|json|NO
-monitoring_events|created_at|timestamptz|NO
+monitoring_events|created_at|timestamp with time zone|NO
 monitoring_worker_states|worker_id|varchar(36)|NO
 monitoring_worker_states|service|varchar(64)|NO
 monitoring_worker_states|environment|varchar(20)|NO
 monitoring_worker_states|status|varchar(16)|NO
-monitoring_worker_states|started_at|timestamptz|NO
-monitoring_worker_states|heartbeat_at|timestamptz|NO
-monitoring_worker_states|stopped_at|timestamptz|YES
-monitoring_worker_states|persisted_watermark|timestamptz|YES
+monitoring_worker_states|started_at|timestamp with time zone|NO
+monitoring_worker_states|heartbeat_at|timestamp with time zone|NO
+monitoring_worker_states|stopped_at|timestamp with time zone|YES
+monitoring_worker_states|persisted_watermark|timestamp with time zone|YES
 monitoring_worker_states|dropped_count|integer|NO
 notification_emails|id|uuid|NO
 notification_emails|recipient_user_id|uuid|NO
@@ -380,8 +419,8 @@ notification_emails|run_id|uuid|YES
 notification_emails|actor_user_id|uuid|YES
 notification_emails|status|varchar(16)|NO
 notification_emails|attempts|integer|NO
-notification_emails|created_at|timestamptz|NO
-notification_emails|sent_at|timestamptz|YES
+notification_emails|created_at|timestamp with time zone|NO
+notification_emails|sent_at|timestamp with time zone|YES
 notification_preferences|id|uuid|NO
 notification_preferences|project_id|uuid|NO
 notification_preferences|user_id|uuid|NO
@@ -389,20 +428,24 @@ notification_preferences|events|json|NO
 notification_preferences|digest|json|NO
 notification_preferences|quiet_hours|json|NO
 notification_preferences|version|integer|NO
-notification_preferences|created_at|timestamptz|NO
-notification_preferences|updated_at|timestamptz|NO
+notification_preferences|created_at|timestamp with time zone|NO
+notification_preferences|updated_at|timestamp with time zone|NO
 notifications|id|uuid|NO
 notifications|recipient_user_id|uuid|NO
 notifications|kind|varchar(32)|NO
 notifications|project_id|uuid|NO
 notifications|run_id|uuid|YES
 notifications|actor_user_id|uuid|YES
-notifications|created_at|timestamptz|NO
-notifications|read_at|timestamptz|YES
+notifications|created_at|timestamp with time zone|NO
+notifications|read_at|timestamp with time zone|YES
+notifications|dataset_id|uuid|YES
+notifications|note|text|YES
+notifications|workspace_id|uuid|YES
+notifications|subject_id|varchar(64)|YES
 pending_purges|id|uuid|NO
 pending_purges|engine_key|varchar(100)|NO
 pending_purges|engine_run_id|varchar(200)|NO
-pending_purges|created_at|timestamptz|NO
+pending_purges|created_at|timestamp with time zone|NO
 pi_consultations|id|uuid|NO
 pi_consultations|research_run_id|uuid|NO
 pi_consultations|stage_run_id|uuid|YES
@@ -414,11 +457,11 @@ pi_consultations|request|json|NO
 pi_consultations|result|json|YES
 pi_consultations|failure|json|YES
 pi_consultations|applied_decision_id|uuid|YES
-pi_consultations|created_at|timestamptz|NO
-pi_consultations|sent_at|timestamptz|YES
-pi_consultations|decided_at|timestamptz|YES
-pi_consultations|resolved_at|timestamptz|YES
 pi_consultations|tokens_used|bigint|NO
+pi_consultations|created_at|timestamp with time zone|NO
+pi_consultations|sent_at|timestamp with time zone|YES
+pi_consultations|decided_at|timestamp with time zone|YES
+pi_consultations|resolved_at|timestamp with time zone|YES
 pi_notes|id|uuid|NO
 pi_notes|research_run_id|uuid|NO
 pi_notes|consultation_id|uuid|YES
@@ -426,7 +469,7 @@ pi_notes|kind|varchar(16)|NO
 pi_notes|text|text|NO
 pi_notes|stage_key|varchar(100)|YES
 pi_notes|actor|varchar(8)|NO
-pi_notes|created_at|timestamptz|NO
+pi_notes|created_at|timestamp with time zone|NO
 project_files|id|uuid|NO
 project_files|project_id|uuid|NO
 project_files|kind|varchar(16)|NO
@@ -436,17 +479,17 @@ project_files|storage_key|varchar(400)|NO
 project_files|size_bytes|bigint|NO
 project_files|sha256|varchar(64)|NO
 project_files|created_by_user_id|uuid|NO
-project_files|created_at|timestamptz|NO
+project_files|created_at|timestamp with time zone|NO
 project_memberships|id|uuid|NO
 project_memberships|project_id|uuid|NO
 project_memberships|user_id|uuid|NO
 project_memberships|role_code|varchar(32)|NO
 project_memberships|status|varchar(20)|NO
 project_memberships|created_by_user_id|uuid|NO
-project_memberships|created_at|timestamptz|NO
-project_memberships|revoked_at|timestamptz|YES
-project_memberships|invite_sent_at|timestamptz|YES
-project_memberships|invite_expires_at|timestamptz|YES
+project_memberships|created_at|timestamp with time zone|NO
+project_memberships|revoked_at|timestamp with time zone|YES
+project_memberships|invite_sent_at|timestamp with time zone|YES
+project_memberships|invite_expires_at|timestamp with time zone|YES
 project_records|id|uuid|NO
 project_records|project_id|uuid|NO
 project_records|run_id|uuid|NO
@@ -457,24 +500,24 @@ project_records|claim_scope|varchar(64)|YES
 project_records|hypothesis_ids|json|NO
 project_records|snapshot_sha256|varchar(64)|YES
 project_records|rows|varchar(64)|YES
-project_records|observed_at|timestamptz|NO
-project_records|recorded_at|timestamptz|NO
+project_records|observed_at|timestamp with time zone|NO
+project_records|recorded_at|timestamp with time zone|NO
 project_records|supersedes|uuid|YES
 project_records|source|varchar(10)|NO
 project_records|payload|json|NO
 project_records|dedupe_key|varchar(200)|YES
 projects|id|uuid|NO
+projects|tenant_id|uuid|NO
 projects|name|varchar(160)|NO
 projects|description|text|YES
 projects|domain|varchar(160)|YES
 projects|objective|text|YES
-projects|status|varchar(20)|NO
-projects|owner_user_id|uuid|NO
-projects|created_at|timestamptz|NO
-projects|updated_at|timestamptz|NO
 projects|tags|json|NO
-projects|archived_at|timestamptz|YES
-projects|tenant_id|uuid|NO
+projects|status|varchar(20)|NO
+projects|archived_at|timestamp with time zone|YES
+projects|owner_user_id|uuid|NO
+projects|created_at|timestamp with time zone|NO
+projects|updated_at|timestamp with time zone|NO
 release_manifests|id|uuid|NO
 release_manifests|project_id|uuid|NO
 release_manifests|run_id|uuid|NO
@@ -485,13 +528,13 @@ release_manifests|purpose|text|NO
 release_manifests|digest|varchar(64)|NO
 release_manifests|created_by_user_id|uuid|NO
 release_manifests|approval_request_id|uuid|NO
-release_manifests|created_at|timestamptz|NO
+release_manifests|created_at|timestamp with time zone|NO
 research_contexts|id|uuid|NO
 research_contexts|project_id|uuid|NO
 research_contexts|version_number|integer|NO
 research_contexts|body|text|NO
 research_contexts|created_by_user_id|uuid|NO
-research_contexts|created_at|timestamptz|NO
+research_contexts|created_at|timestamp with time zone|NO
 research_envelope_entries|id|uuid|NO
 research_envelope_entries|research_run_id|uuid|NO
 research_envelope_entries|lock_id|varchar(200)|NO
@@ -502,25 +545,21 @@ research_envelope_entries|job_id|varchar(200)|NO
 research_envelope_entries|finished_at|varchar(40)|NO
 research_envelope_entries|result|json|NO
 research_envelope_entries|result_sha256|varchar(64)|NO
-research_envelope_entries|received_at|timestamptz|NO
+research_envelope_entries|received_at|timestamp with time zone|NO
 research_envelope_unseals|id|uuid|NO
 research_envelope_unseals|research_run_id|uuid|NO
 research_envelope_unseals|lock_id|varchar(200)|NO
-research_envelope_unseals|unsealed_at|timestamptz|NO
-research_envelope_unseals|last_confirmatory_at|timestamptz|NO
+research_envelope_unseals|unsealed_at|timestamp with time zone|NO
+research_envelope_unseals|last_confirmatory_at|timestamp with time zone|NO
 research_envelope_unseals|approved_by|varchar(8)|NO
 research_runs|id|uuid|NO
 research_runs|project_id|uuid|NO
 research_runs|dataset_version_id|uuid|YES
+research_runs|validation_dataset_version_id|uuid|YES
+research_runs|documentation_file_ids|json|NO
 research_runs|research_context_id|uuid|YES
 research_runs|created_by_user_id|uuid|NO
-research_runs|status|varchar(20)|NO
-research_runs|auto_review|boolean|NO
-research_runs|failure_message|text|YES
-research_runs|created_at|timestamptz|NO
-research_runs|started_at|timestamptz|YES
-research_runs|finished_at|timestamptz|YES
-research_runs|updated_at|timestamptz|NO
+research_runs|research_case|json|NO
 research_runs|review_mode|varchar(20)|YES
 research_runs|last_seq|integer|NO
 research_runs|last_source_seq|integer|NO
@@ -528,14 +567,18 @@ research_runs|pipeline_key|varchar(100)|YES
 research_runs|current_stage_key|varchar(100)|YES
 research_runs|interaction_mode|varchar(20)|YES
 research_runs|iteration|integer|NO
+research_runs|round|integer|NO
 research_runs|charter_status|varchar(10)|NO
 research_runs|obligations|json|NO
+research_runs|status|varchar(20)|NO
+research_runs|auto_review|boolean|NO
 research_runs|token_budget|bigint|NO
 research_runs|tokens_used|bigint|NO
-research_runs|research_case|json|NO
-research_runs|round|integer|NO
-research_runs|validation_dataset_version_id|uuid|YES
-research_runs|documentation_file_ids|json|NO
+research_runs|failure_message|text|YES
+research_runs|created_at|timestamp with time zone|NO
+research_runs|started_at|timestamp with time zone|YES
+research_runs|finished_at|timestamp with time zone|YES
+research_runs|updated_at|timestamp with time zone|NO
 research_seals|id|uuid|NO
 research_seals|research_run_id|uuid|NO
 research_seals|stage_key|varchar(100)|NO
@@ -547,7 +590,7 @@ research_seals|snapshot_sha256|varchar(64)|NO
 research_seals|card_sha256|varchar(64)|NO
 research_seals|split_mask_sha256|varchar(64)|YES
 research_seals|confirmatory|boolean|NO
-research_seals|created_at|timestamptz|NO
+research_seals|created_at|timestamp with time zone|NO
 research_seals|receipt_id|uuid|YES
 review_assignments|id|uuid|NO
 review_assignments|project_id|uuid|NO
@@ -559,66 +602,109 @@ review_assignments|snapshot|json|NO
 review_assignments|approval_request_id|uuid|NO
 review_assignments|state|varchar(20)|NO
 review_assignments|reason|text|YES
-review_assignments|created_at|timestamptz|NO
-review_assignments|closed_at|timestamptz|YES
+review_assignments|created_at|timestamp with time zone|NO
+review_assignments|closed_at|timestamp with time zone|YES
 run_artifacts|id|uuid|NO
 run_artifacts|run_id|uuid|NO
 run_artifacts|kind|varchar(20)|NO
-run_artifacts|filename|varchar(255)|NO
-run_artifacts|content_type|varchar(100)|NO
-run_artifacts|storage_key|varchar(400)|NO
-run_artifacts|size_bytes|bigint|NO
-run_artifacts|sha256|varchar(64)|NO
-run_artifacts|created_at|timestamptz|NO
 run_artifacts|stage_run_id|uuid|YES
 run_artifacts|schema|varchar(160)|YES
 run_artifacts|version|integer|YES
 run_artifacts|primary|boolean|NO
 run_artifacts|review_round|integer|YES
 run_artifacts|metadata|json|NO
+run_artifacts|filename|varchar(255)|NO
+run_artifacts|content_type|varchar(100)|NO
+run_artifacts|storage_key|varchar(400)|NO
+run_artifacts|size_bytes|bigint|NO
+run_artifacts|sha256|varchar(64)|NO
+run_artifacts|created_at|timestamp with time zone|NO
 run_events|run_id|uuid|NO
 run_events|seq|integer|NO
 run_events|source_seq|integer|YES
+run_events|stage_run_id|uuid|YES
 run_events|type|varchar(48)|NO
 run_events|stage_key|varchar(32)|YES
-run_events|actor|varchar(32)|YES
-run_events|payload|json|NO
-run_events|created_at|timestamptz|NO
-run_events|stage_run_id|uuid|YES
 run_events|step_key|varchar(100)|YES
 run_events|iteration|integer|NO
 run_events|phase|varchar(32)|YES
 run_events|class|varchar(20)|NO
 run_events|summary|text|YES
 run_events|refs|json|NO
+run_events|actor|varchar(32)|YES
+run_events|payload|json|NO
+run_events|created_at|timestamp with time zone|NO
 run_gates|id|uuid|NO
 run_gates|run_id|uuid|NO
-run_gates|gate_key|varchar(32)|NO
+run_gates|gate_key|varchar(200)|NO
+run_gates|stage_run_id|uuid|YES
 run_gates|kind|varchar(32)|NO
 run_gates|spec|json|NO
 run_gates|opened_seq|integer|NO
 run_gates|answer|json|YES
 run_gates|answered_by_user_id|uuid|YES
-run_gates|answered_at|timestamptz|YES
+run_gates|answered_at|timestamp with time zone|YES
 run_gates|resolved_seq|integer|YES
-run_gates|created_at|timestamptz|NO
-run_gates|stage_run_id|uuid|YES
+run_gates|created_at|timestamp with time zone|NO
+runner_jobs|id|uuid|NO
+runner_jobs|stage_run_id|uuid|NO
+runner_jobs|engine_key|varchar(100)|NO
+runner_jobs|dataset_version_id|uuid|NO
+runner_jobs|kind|varchar(32)|NO
+runner_jobs|request|json|NO
+runner_jobs|state|varchar(16)|NO
+runner_jobs|attempts|integer|NO
+runner_jobs|claimed_at|timestamp with time zone|YES
+runner_jobs|result|json|YES
+runner_jobs|created_at|timestamp with time zone|NO
+runners|id|uuid|NO
+runners|project_id|uuid|NO
+runners|name|varchar(160)|NO
+runners|token_digest|varchar(64)|NO
+runners|created_by_user_id|uuid|NO
+runners|created_at|timestamp with time zone|NO
+runners|last_seen_at|timestamp with time zone|YES
+runners|revoked_at|timestamp with time zone|YES
 share_grants|id|uuid|NO
 share_grants|manifest_id|uuid|NO
 share_grants|project_id|uuid|NO
 share_grants|recipient_user_id|uuid|NO
-share_grants|expires_at|timestamptz|NO
+share_grants|expires_at|timestamp with time zone|NO
 share_grants|created_by_user_id|uuid|NO
-share_grants|created_at|timestamptz|NO
-share_grants|revoked_at|timestamptz|YES
+share_grants|created_at|timestamp with time zone|NO
+share_grants|revoked_at|timestamp with time zone|YES
 share_grants|revoked_by_user_id|uuid|YES
 share_grants|downloads|integer|NO
-share_grants|last_download_at|timestamptz|YES
+share_grants|last_download_at|timestamp with time zone|YES
+skill_version_phases|version_id|uuid|NO
+skill_version_phases|phases|json|NO
+skill_versions|id|uuid|NO
+skill_versions|skill_id|uuid|NO
+skill_versions|number|integer|NO
+skill_versions|description|text|NO
+skill_versions|stages|json|NO
+skill_versions|body|text|NO
+skill_versions|sha256|varchar(64)|NO
+skill_versions|status|varchar(16)|NO
+skill_versions|created_by|uuid|YES
+skill_versions|created_at|timestamp with time zone|NO
+skill_versions|published_by|uuid|YES
+skill_versions|published_at|timestamp with time zone|YES
+skill_versions|deprecated_by|uuid|YES
+skill_versions|deprecated_at|timestamp with time zone|YES
+skill_versions|deprecation|json|YES
+skills|id|uuid|NO
+skills|name|varchar(100)|NO
+skills|scope|varchar(16)|NO
+skills|project_id|uuid|YES
+skills|scope_key|varchar(64)|NO
+skills|created_by|uuid|YES
+skills|created_at|timestamp with time zone|NO
 spending_alerts|id|uuid|NO
 spending_alerts|project_id|uuid|NO
 spending_alerts|period|varchar(7)|NO
 spending_alerts|kind|varchar(32)|NO
-spending_alerts|created_at|timestamptz|NO
+spending_alerts|created_at|timestamp with time zone|NO
 stage_decisions|id|uuid|NO
 stage_decisions|stage_run_id|uuid|NO
 stage_decisions|gate_id|varchar(200)|YES
@@ -628,7 +714,7 @@ stage_decisions|actor|varchar(20)|NO
 stage_decisions|reason|text|YES
 stage_decisions|status|varchar(20)|NO
 stage_decisions|decided_by_user_id|uuid|YES
-stage_decisions|decided_at|timestamptz|NO
+stage_decisions|decided_at|timestamp with time zone|NO
 stage_runs|id|uuid|NO
 stage_runs|research_run_id|uuid|NO
 stage_runs|iteration|integer|NO
@@ -643,30 +729,51 @@ stage_runs|step_key|varchar(100)|YES
 stage_runs|waiting_input|boolean|NO
 stage_runs|open_gate|json|YES
 stage_runs|config_snapshot|json|NO
+stage_runs|tokens_used|bigint|NO
 stage_runs|last_source_seq|integer|NO
 stage_runs|failure|json|YES
-stage_runs|create_unconfirmed_since|timestamptz|YES
-stage_runs|created_at|timestamptz|NO
-stage_runs|updated_at|timestamptz|NO
-stage_runs|finished_at|timestamptz|YES
-stage_runs|tokens_used|bigint|NO
-stage_runs|engine_purged_at|timestamptz|YES
-stage_runs|finish_asked_at|timestamptz|YES
-stage_runs|intervention_since|timestamptz|YES
+stage_runs|create_unconfirmed_since|timestamp with time zone|YES
+stage_runs|intervention_since|timestamp with time zone|YES
+stage_runs|created_at|timestamp with time zone|NO
+stage_runs|updated_at|timestamp with time zone|NO
+stage_runs|finished_at|timestamp with time zone|YES
+stage_runs|engine_purged_at|timestamp with time zone|YES
+stage_runs|finish_asked_at|timestamp with time zone|YES
+study_records|id|uuid|NO
+study_records|study_id|uuid|NO
+study_records|workspace_id|uuid|NO
+study_records|seq|bigint|NO
+study_records|kind|varchar(60)|NO
+study_records|object_id|varchar(64)|YES
+study_records|object_kind|varchar(60)|YES
+study_records|version|integer|YES
+study_records|status|varchar(20)|YES
+study_records|refs|json|NO
+study_records|based_on|json|NO
+study_records|labels|json|NO
+study_records|payload|json|NO
+study_records|actor_kind|varchar(10)|NO
+study_records|actor_user_id|uuid|YES
+study_records|actor_label|varchar(120)|YES
+study_records|created_at|timestamp with time zone|NO
+study_records|record_sha256|varchar(64)|NO
+study_records|schema_version|integer|NO
+study_records|correlation_id|varchar(64)|YES
+study_records|causation_id|uuid|YES
 tenant_memberships|id|uuid|NO
 tenant_memberships|tenant_id|uuid|NO
 tenant_memberships|user_id|uuid|NO
 tenant_memberships|role|varchar(20)|NO
 tenant_memberships|status|varchar(20)|NO
 tenant_memberships|granted_by_user_id|uuid|YES
-tenant_memberships|created_at|timestamptz|YES
-tenant_memberships|ended_at|timestamptz|YES
+tenant_memberships|created_at|timestamp with time zone|YES
+tenant_memberships|ended_at|timestamp with time zone|YES
 tenants|id|uuid|NO
 tenants|name|varchar(160)|NO
 tenants|data_region|varchar(40)|NO
 tenants|state|varchar(20)|NO
 tenants|created_by_user_id|uuid|YES
-tenants|created_at|timestamptz|NO
+tenants|created_at|timestamp with time zone|NO
 text_translations|id|uuid|NO
 text_translations|run_id|uuid|NO
 text_translations|language|varchar(8)|NO
@@ -674,23 +781,64 @@ text_translations|source_sha256|varchar(64)|NO
 text_translations|text|text|NO
 text_translations|translated|boolean|NO
 text_translations|tokens_used|bigint|NO
-text_translations|created_at|timestamptz|NO
+text_translations|created_at|timestamp with time zone|NO
 user_platform_roles|user_id|uuid|NO
 user_platform_roles|role_code|varchar(32)|NO
-user_platform_roles|created_at|timestamptz|NO
+user_platform_roles|created_at|timestamp with time zone|NO
 users|id|uuid|NO
+users|tenant_id|uuid|NO
 users|email|varchar(320)|NO
 users|email_normalized|varchar(320)|NO
 users|display_name|varchar(200)|YES
 users|status|varchar(32)|NO
-users|created_at|timestamptz|NO
-users|updated_at|timestamptz|NO
-users|last_login_at|timestamptz|YES
+users|onboarded_at|timestamp with time zone|YES
+users|email_verified_at|timestamp with time zone|YES
+users|google_subject|varchar(255)|YES
+users|last_login_at|timestamp with time zone|YES
 users|created_by_user_id|uuid|YES
 users|avatar_storage_key|varchar(400)|YES
 users|avatar_content_type|varchar(32)|YES
-users|invite_sent_at|timestamptz|YES
-users|email_verified_at|timestamptz|YES
-users|google_subject|varchar(255)|YES
-users|onboarded_at|timestamptz|YES
-users|tenant_id|uuid|NO
+users|invite_sent_at|timestamp with time zone|YES
+users|created_at|timestamp with time zone|NO
+users|updated_at|timestamp with time zone|NO
+workspace_inputs|id|uuid|NO
+workspace_inputs|workspace_id|uuid|NO
+workspace_inputs|object_id|varchar(64)|NO
+workspace_inputs|version|integer|NO
+workspace_inputs|source_workspace_id|uuid|YES
+workspace_inputs|external|boolean|NO
+workspace_inputs|pinned_by|uuid|YES
+workspace_inputs|pinned_at|timestamp with time zone|NO
+workspace_inputs|unpinned_at|timestamp with time zone|YES
+workspace_skill_pins|id|uuid|NO
+workspace_skill_pins|workspace_id|uuid|NO
+workspace_skill_pins|skill_id|uuid|NO
+workspace_skill_pins|version_id|uuid|NO
+workspace_skill_pins|pinned_by|uuid|YES
+workspace_skill_pins|pinned_at|timestamp with time zone|NO
+workspaces|id|uuid|NO
+workspaces|project_id|uuid|NO
+workspaces|kind|varchar(20)|NO
+workspaces|name|varchar(200)|NO
+workspaces|last_seq|bigint|NO
+workspaces|created_by|uuid|YES
+workspaces|created_at|timestamp with time zone|NO
+writing_bank_contexts|journal_id|varchar(64)|NO
+writing_bank_contexts|context_id|varchar(64)|NO
+writing_bank_contexts|enabled|boolean|YES
+writing_bank_contexts|is_default|boolean|NO
+writing_bank_contexts|updated_by_user_id|uuid|YES
+writing_bank_contexts|updated_at|timestamp with time zone|NO
+writing_bank_journals|journal_id|varchar(64)|NO
+writing_bank_journals|enabled|boolean|NO
+writing_bank_journals|updated_by_user_id|uuid|YES
+writing_bank_journals|updated_at|timestamp with time zone|NO
+writing_document_versions|id|uuid|NO
+writing_document_versions|run_id|uuid|NO
+writing_document_versions|n|integer|NO
+writing_document_versions|base_n|integer|NO
+writing_document_versions|paper|json|NO
+writing_document_versions|changes|json|NO
+writing_document_versions|restored_from|integer|YES
+writing_document_versions|user_id|uuid|YES
+writing_document_versions|created_at|timestamp with time zone|NO

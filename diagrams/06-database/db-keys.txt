@@ -1,150 +1,295 @@
-approval_policies|id|PRIMARY KEY|
-approval_requests|id|PRIMARY KEY|
-approval_votes|id|PRIMARY KEY|
-approval_votes|request_id|FOREIGN KEY|approval_requests
-audit_chain_heads|chain|PRIMARY KEY|
-audit_checkpoints|id|PRIMARY KEY|
-audit_events|actor_user_id|FOREIGN KEY|users
-audit_events|id|PRIMARY KEY|
-auth_sessions|id|PRIMARY KEY|
-auth_sessions|user_id|FOREIGN KEY|users
-authority_receipts|id|PRIMARY KEY|
-budget_accounts|project_id|PRIMARY KEY|
-budget_allocations|id|PRIMARY KEY|
-budget_holds|project_id|FOREIGN KEY|projects
-budget_holds|stage_run_id|PRIMARY KEY|
-budget_holds|stage_run_id|FOREIGN KEY|stage_runs
-cloud_worker_seen|name|PRIMARY KEY|
-comments|artifact_id|FOREIGN KEY|run_artifacts
-comments|author_user_id|FOREIGN KEY|users
-comments|id|PRIMARY KEY|
-comments|run_id|FOREIGN KEY|research_runs
-config_snapshots|id|PRIMARY KEY|
-config_versions|id|PRIMARY KEY|
-conflict_declarations|id|PRIMARY KEY|
-conflict_declarations|run_id|FOREIGN KEY|research_runs
-cost_entries|id|PRIMARY KEY|
-cost_ledger_start|id|PRIMARY KEY|
-credential_versions|id|PRIMARY KEY|
-data_connections|created_by_user_id|FOREIGN KEY|users
-data_connections|id|PRIMARY KEY|
-data_connections|project_id|FOREIGN KEY|projects
-data_use_grants|id|PRIMARY KEY|
-dataset_classifications|id|PRIMARY KEY|
-dataset_versions|created_by_user_id|FOREIGN KEY|users
-dataset_versions|dataset_id|FOREIGN KEY|datasets
-dataset_versions|id|PRIMARY KEY|
-datasets|created_by_user_id|FOREIGN KEY|users
-datasets|id|PRIMARY KEY|
-datasets|project_id|FOREIGN KEY|projects
-domain_event_cursors|consumer|PRIMARY KEY|
-domain_events|seq|PRIMARY KEY|
-email_otps|id|PRIMARY KEY|
-email_otps|user_id|FOREIGN KEY|users
-engine_commands|id|PRIMARY KEY|
-exploration_notes|id|PRIMARY KEY|
-exploration_notes|research_run_id|FOREIGN KEY|research_runs
-google_connection_grants|id|PRIMARY KEY|
-google_connection_grants|project_id|FOREIGN KEY|projects
-google_connection_grants|user_id|FOREIGN KEY|users
-incidents|id|PRIMARY KEY|
-integration_secrets|name|PRIMARY KEY|
-integration_secrets|updated_by_user_id|FOREIGN KEY|users
-legal_holds|id|PRIMARY KEY|
-model_leases|consultation_id|FOREIGN KEY|pi_consultations
-model_leases|id|PRIMARY KEY|
-model_leases|stage_run_id|FOREIGN KEY|stage_runs
-model_profiles|id|PRIMARY KEY|
-model_profiles|updated_by_user_id|FOREIGN KEY|users
-monitoring_alerts|acknowledged_by_user_id|FOREIGN KEY|users
-monitoring_alerts|id|PRIMARY KEY|
-monitoring_capture_gaps|id|PRIMARY KEY|
-monitoring_events|id|PRIMARY KEY|
-monitoring_worker_states|worker_id|PRIMARY KEY|
-notification_emails|actor_user_id|FOREIGN KEY|users
-notification_emails|id|PRIMARY KEY|
-notification_emails|project_id|FOREIGN KEY|projects
-notification_emails|recipient_user_id|FOREIGN KEY|users
-notification_emails|run_id|FOREIGN KEY|research_runs
-notification_preferences|id|PRIMARY KEY|
-notification_preferences|project_id|FOREIGN KEY|projects
-notification_preferences|user_id|FOREIGN KEY|users
-notifications|actor_user_id|FOREIGN KEY|users
-notifications|id|PRIMARY KEY|
-notifications|project_id|FOREIGN KEY|projects
-notifications|recipient_user_id|FOREIGN KEY|users
-notifications|run_id|FOREIGN KEY|research_runs
-pending_purges|id|PRIMARY KEY|
-pi_consultations|applied_decision_id|FOREIGN KEY|stage_decisions
-pi_consultations|id|PRIMARY KEY|
-pi_consultations|research_run_id|FOREIGN KEY|research_runs
-pi_consultations|stage_run_id|FOREIGN KEY|stage_runs
-pi_notes|consultation_id|FOREIGN KEY|pi_consultations
-pi_notes|id|PRIMARY KEY|
-pi_notes|research_run_id|FOREIGN KEY|research_runs
-project_files|created_by_user_id|FOREIGN KEY|users
-project_files|id|PRIMARY KEY|
-project_files|project_id|FOREIGN KEY|projects
-project_memberships|created_by_user_id|FOREIGN KEY|users
-project_memberships|id|PRIMARY KEY|
-project_memberships|project_id|FOREIGN KEY|projects
-project_memberships|user_id|FOREIGN KEY|users
-project_records|id|PRIMARY KEY|
-project_records|project_id|FOREIGN KEY|projects
-project_records|run_id|FOREIGN KEY|research_runs
-project_records|stage_run_id|FOREIGN KEY|stage_runs
-projects|id|PRIMARY KEY|
-projects|owner_user_id|FOREIGN KEY|users
-projects|tenant_id|FOREIGN KEY|tenants
-release_manifests|id|PRIMARY KEY|
-research_contexts|created_by_user_id|FOREIGN KEY|users
-research_contexts|id|PRIMARY KEY|
-research_contexts|project_id|FOREIGN KEY|projects
-research_envelope_entries|id|PRIMARY KEY|
-research_envelope_entries|research_run_id|FOREIGN KEY|research_runs
-research_envelope_unseals|id|PRIMARY KEY|
-research_envelope_unseals|research_run_id|FOREIGN KEY|research_runs
-research_runs|created_by_user_id|FOREIGN KEY|users
-research_runs|dataset_version_id|FOREIGN KEY|dataset_versions
-research_runs|id|PRIMARY KEY|
-research_runs|project_id|FOREIGN KEY|projects
-research_runs|research_context_id|FOREIGN KEY|research_contexts
-research_runs|validation_dataset_version_id|FOREIGN KEY|dataset_versions
-research_seals|dataset_version_id|FOREIGN KEY|dataset_versions
-research_seals|id|PRIMARY KEY|
-research_seals|research_run_id|FOREIGN KEY|research_runs
-review_assignments|id|PRIMARY KEY|
-review_assignments|run_id|FOREIGN KEY|research_runs
-run_artifacts|id|PRIMARY KEY|
-run_artifacts|run_id|FOREIGN KEY|research_runs
-run_artifacts|stage_run_id|FOREIGN KEY|stage_runs
-run_events|run_id|PRIMARY KEY|
-run_events|run_id|FOREIGN KEY|research_runs
-run_events|seq|PRIMARY KEY|
-run_events|stage_run_id|FOREIGN KEY|stage_runs
-run_gates|answered_by_user_id|FOREIGN KEY|users
-run_gates|id|PRIMARY KEY|
-run_gates|run_id|FOREIGN KEY|research_runs
-run_gates|stage_run_id|FOREIGN KEY|stage_runs
-share_grants|id|PRIMARY KEY|
-share_grants|manifest_id|FOREIGN KEY|release_manifests
-spending_alerts|id|PRIMARY KEY|
-spending_alerts|project_id|FOREIGN KEY|projects
-stage_decisions|decided_by_user_id|FOREIGN KEY|users
-stage_decisions|id|PRIMARY KEY|
-stage_decisions|stage_run_id|FOREIGN KEY|stage_runs
-stage_runs|id|PRIMARY KEY|
-stage_runs|origin_decision_id|FOREIGN KEY|stage_decisions
-stage_runs|prior_stage_run_id|FOREIGN KEY|stage_runs
-stage_runs|research_run_id|FOREIGN KEY|research_runs
-tenant_memberships|id|PRIMARY KEY|
-tenant_memberships|tenant_id|FOREIGN KEY|tenants
-tenant_memberships|user_id|FOREIGN KEY|users
-tenants|id|PRIMARY KEY|
-text_translations|id|PRIMARY KEY|
-text_translations|run_id|FOREIGN KEY|research_runs
-user_platform_roles|user_id|PRIMARY KEY|
-user_platform_roles|user_id|FOREIGN KEY|users
-users|created_by_user_id|FOREIGN KEY|users
-users|id|PRIMARY KEY|
-users|tenant_id|FOREIGN KEY|tenants
+agent_memory_items|id|PRIMARY KEY||||
+agent_memory_items|session_id|FOREIGN KEY|agent_memory_sessions|session_id|CASCADE|
+agent_memory_sessions|session_id|PRIMARY KEY||||
+agent_sessions|id|PRIMARY KEY||||
+agent_sessions|workspace_id|FOREIGN KEY|workspaces|id|CASCADE|
+agent_sessions|created_by|FOREIGN KEY|users|id|SET NULL|
+approval_policies|id|PRIMARY KEY||||
+approval_policies|config_version_id|UNIQUE||||config_version_id
+approval_policies|project_id|UNIQUE||||uq_approval_policies_project_version
+approval_policies|version|UNIQUE||||uq_approval_policies_project_version
+approval_requests|id|PRIMARY KEY||||
+approval_requests|idempotency_key|UNIQUE||||idempotency_key
+approval_votes|id|PRIMARY KEY||||
+approval_votes|request_id|FOREIGN KEY|approval_requests|id|RESTRICT|
+approval_votes|request_id|UNIQUE||||uq_approval_votes_voter
+approval_votes|voter_user_id|UNIQUE||||uq_approval_votes_voter
+audit_chain_heads|chain|PRIMARY KEY||||
+audit_checkpoints|id|PRIMARY KEY||||
+audit_checkpoints|chain|UNIQUE||||uq_audit_checkpoint_end
+audit_checkpoints|seq_to|UNIQUE||||uq_audit_checkpoint_end
+audit_events|id|PRIMARY KEY||||
+audit_events|actor_user_id|FOREIGN KEY|users|id|SET NULL|
+audit_events|chain|UNIQUE||||uq_audit_chain_seq
+audit_events|seq|UNIQUE||||uq_audit_chain_seq
+audit_events|source_event_id|UNIQUE||||uq_audit_source_event
+auth_sessions|id|PRIMARY KEY||||
+auth_sessions|user_id|FOREIGN KEY|users|id|CASCADE|
+auth_sessions|token_digest|UNIQUE||||token_digest
+authority_receipts|id|PRIMARY KEY||||
+authority_receipts|decision_ref|UNIQUE||||uq_authority_receipts_decision
+authority_receipts|approval_request_id|UNIQUE||||uq_authority_receipts_request
+budget_accounts|project_id|PRIMARY KEY||||
+budget_allocations|id|PRIMARY KEY||||
+budget_holds|stage_run_id|PRIMARY KEY||||
+budget_holds|stage_run_id|FOREIGN KEY|stage_runs|id|CASCADE|
+budget_holds|project_id|FOREIGN KEY|projects|id|CASCADE|
+cloud_worker_seen|name|PRIMARY KEY||||
+comments|id|PRIMARY KEY||||
+comments|run_id|FOREIGN KEY|research_runs|id|RESTRICT|
+comments|artifact_id|FOREIGN KEY|run_artifacts|id|RESTRICT|
+comments|author_user_id|FOREIGN KEY|users|id|RESTRICT|
+config_snapshots|id|PRIMARY KEY||||
+config_snapshots|run_id|UNIQUE||||run_id
+config_versions|id|PRIMARY KEY||||
+config_versions|scope_type|UNIQUE||||uq_config_versions_version
+config_versions|scope_id|UNIQUE||||uq_config_versions_version
+config_versions|version|UNIQUE||||uq_config_versions_version
+conflict_declarations|id|PRIMARY KEY||||
+conflict_declarations|run_id|FOREIGN KEY|research_runs|id|CASCADE|
+cost_entries|id|PRIMARY KEY||||
+cost_entries|source_key|UNIQUE||||uq_cost_entries_source_key
+cost_ledger_start|id|PRIMARY KEY||||
+credential_versions|id|PRIMARY KEY||||
+credential_versions|role|UNIQUE||||uq_credential_versions_version
+credential_versions|version|UNIQUE||||uq_credential_versions_version
+data_connections|id|PRIMARY KEY||||
+data_connections|project_id|FOREIGN KEY|projects|id|RESTRICT|
+data_connections|created_by_user_id|FOREIGN KEY|users|id|RESTRICT|
+data_connections|project_id|UNIQUE||||uq_data_connections_project_name
+data_connections|name|UNIQUE||||uq_data_connections_project_name
+data_use_grants|id|PRIMARY KEY||||
+dataset_classifications|id|PRIMARY KEY||||
+dataset_column_classifications|id|PRIMARY KEY||||
+dataset_column_classifications|dataset_id|FOREIGN KEY|datasets|id|CASCADE|
+dataset_column_classifications|decided_by_user_id|FOREIGN KEY|users|id|SET NULL|
+dataset_column_classifications|dataset_id|UNIQUE||||uq_dataset_column_classifications
+dataset_column_classifications|column_name|UNIQUE||||uq_dataset_column_classifications
+dataset_versions|id|PRIMARY KEY||||
+dataset_versions|dataset_id|FOREIGN KEY|datasets|id|RESTRICT|
+dataset_versions|runner_id|FOREIGN KEY|runners|id|RESTRICT|
+dataset_versions|parent_version_id|FOREIGN KEY|dataset_versions|id|CASCADE|
+dataset_versions|created_by_user_id|FOREIGN KEY|users|id|RESTRICT|
+dataset_versions|storage_key|UNIQUE||||storage_key
+dataset_versions|dataset_id|UNIQUE||||uq_dataset_versions_kind_number
+dataset_versions|kind|UNIQUE||||uq_dataset_versions_kind_number
+dataset_versions|version_number|UNIQUE||||uq_dataset_versions_kind_number
+datasets|id|PRIMARY KEY||||
+datasets|project_id|FOREIGN KEY|projects|id|RESTRICT|
+datasets|created_by_user_id|FOREIGN KEY|users|id|RESTRICT|
+datasets|approval_decided_by_user_id|FOREIGN KEY|users|id|SET NULL|
+datasets|project_id|UNIQUE||||uq_datasets_project_name
+datasets|name|UNIQUE||||uq_datasets_project_name
+domain_event_cursors|consumer|PRIMARY KEY||||
+domain_events|seq|PRIMARY KEY||||
+domain_events|event_id|UNIQUE||||event_id
+email_otps|id|PRIMARY KEY||||
+email_otps|user_id|FOREIGN KEY|users|id|CASCADE|
+email_otps|link_token_digest|UNIQUE||||uq_email_otps_link_token_digest
+email_otps|user_id|UNIQUE||||uq_email_otps_user_purpose
+email_otps|purpose|UNIQUE||||uq_email_otps_user_purpose
+engine_commands|id|PRIMARY KEY||||
+exploration_notes|id|PRIMARY KEY||||
+exploration_notes|research_run_id|FOREIGN KEY|research_runs|id|CASCADE|
+google_connection_grants|id|PRIMARY KEY||||
+google_connection_grants|user_id|FOREIGN KEY|users|id|CASCADE|
+google_connection_grants|project_id|FOREIGN KEY|projects|id|CASCADE|
+google_connection_grants|state_hash|UNIQUE||||state_hash
+incidents|id|PRIMARY KEY||||
+incidents|kind|UNIQUE||||uq_incidents_open
+incidents|subject|UNIQUE||||uq_incidents_open
+integration_secrets|name|PRIMARY KEY||||
+integration_secrets|updated_by_user_id|FOREIGN KEY|users|id|SET NULL|
+legal_holds|id|PRIMARY KEY||||
+model_leases|id|PRIMARY KEY||||
+model_leases|stage_run_id|FOREIGN KEY|stage_runs|id|CASCADE|
+model_leases|consultation_id|FOREIGN KEY|pi_consultations|id|CASCADE|
+model_leases|workspace_id|FOREIGN KEY|workspaces|id|CASCADE|
+model_leases|token_sha256|UNIQUE||||uq_model_leases_token
+model_profiles|id|PRIMARY KEY||||
+model_profiles|updated_by_user_id|FOREIGN KEY|users|id|SET NULL|
+model_profiles|role|UNIQUE||||uq_model_profiles_role_scope
+model_profiles|scope|UNIQUE||||uq_model_profiles_role_scope
+monitoring_alerts|id|PRIMARY KEY||||
+monitoring_alerts|acknowledged_by_user_id|FOREIGN KEY|users|id|SET NULL|
+monitoring_alerts|active_key|UNIQUE||||uq_monitoring_alerts_active_key
+monitoring_capture_gaps|id|PRIMARY KEY||||
+monitoring_events|id|PRIMARY KEY||||
+monitoring_worker_states|worker_id|PRIMARY KEY||||
+notification_emails|id|PRIMARY KEY||||
+notification_emails|recipient_user_id|FOREIGN KEY|users|id|CASCADE|
+notification_emails|project_id|FOREIGN KEY|projects|id|CASCADE|
+notification_emails|run_id|FOREIGN KEY|research_runs|id|CASCADE|
+notification_emails|actor_user_id|FOREIGN KEY|users|id|SET NULL|
+notification_preferences|id|PRIMARY KEY||||
+notification_preferences|project_id|FOREIGN KEY|projects|id|CASCADE|
+notification_preferences|user_id|FOREIGN KEY|users|id|CASCADE|
+notification_preferences|project_id|UNIQUE||||uq_notification_preferences_member
+notification_preferences|user_id|UNIQUE||||uq_notification_preferences_member
+notifications|id|PRIMARY KEY||||
+notifications|recipient_user_id|FOREIGN KEY|users|id|CASCADE|
+notifications|project_id|FOREIGN KEY|projects|id|CASCADE|
+notifications|run_id|FOREIGN KEY|research_runs|id|CASCADE|
+notifications|actor_user_id|FOREIGN KEY|users|id|SET NULL|
+notifications|dataset_id|FOREIGN KEY|datasets|id|CASCADE|
+notifications|workspace_id|FOREIGN KEY|workspaces|id|CASCADE|
+pending_purges|id|PRIMARY KEY||||
+pending_purges|engine_key|UNIQUE||||uq_pending_purges_target
+pending_purges|engine_run_id|UNIQUE||||uq_pending_purges_target
+pi_consultations|id|PRIMARY KEY||||
+pi_consultations|research_run_id|FOREIGN KEY|research_runs|id|RESTRICT|
+pi_consultations|stage_run_id|FOREIGN KEY|stage_runs|id|RESTRICT|
+pi_consultations|applied_decision_id|FOREIGN KEY|stage_decisions|id|SET NULL|
+pi_notes|id|PRIMARY KEY||||
+pi_notes|research_run_id|FOREIGN KEY|research_runs|id|CASCADE|
+pi_notes|consultation_id|FOREIGN KEY|pi_consultations|id|SET NULL|
+project_files|id|PRIMARY KEY||||
+project_files|project_id|FOREIGN KEY|projects|id|RESTRICT|
+project_files|created_by_user_id|FOREIGN KEY|users|id|RESTRICT|
+project_files|storage_key|UNIQUE||||storage_key
+project_memberships|id|PRIMARY KEY||||
+project_memberships|project_id|FOREIGN KEY|projects|id|RESTRICT|fk_project_memberships_project
+project_memberships|user_id|FOREIGN KEY|users|id|RESTRICT|
+project_memberships|created_by_user_id|FOREIGN KEY|users|id|RESTRICT|
+project_memberships|user_id|UNIQUE||||uq_project_membership_open
+project_memberships|project_id|UNIQUE||||uq_project_membership_open
+project_records|id|PRIMARY KEY||||
+project_records|project_id|FOREIGN KEY|projects|id|RESTRICT|
+project_records|run_id|FOREIGN KEY|research_runs|id|RESTRICT|
+project_records|stage_run_id|FOREIGN KEY|stage_runs|id|RESTRICT|
+project_records|dedupe_key|UNIQUE||||dedupe_key
+projects|id|PRIMARY KEY||||
+projects|tenant_id|FOREIGN KEY|tenants|id|RESTRICT|
+projects|owner_user_id|FOREIGN KEY|users|id|RESTRICT|
+release_manifests|id|PRIMARY KEY||||
+research_contexts|id|PRIMARY KEY||||
+research_contexts|project_id|FOREIGN KEY|projects|id|RESTRICT|
+research_contexts|created_by_user_id|FOREIGN KEY|users|id|RESTRICT|
+research_contexts|project_id|UNIQUE||||uq_research_contexts_number
+research_contexts|version_number|UNIQUE||||uq_research_contexts_number
+research_envelope_entries|id|PRIMARY KEY||||
+research_envelope_entries|research_run_id|FOREIGN KEY|research_runs|id|CASCADE|
+research_envelope_entries|research_run_id|UNIQUE||||uq_research_envelope_entry
+research_envelope_entries|lock_id|UNIQUE||||uq_research_envelope_entry
+research_envelope_entries|entry_id|UNIQUE||||uq_research_envelope_entry
+research_envelope_unseals|id|PRIMARY KEY||||
+research_envelope_unseals|research_run_id|FOREIGN KEY|research_runs|id|CASCADE|
+research_envelope_unseals|research_run_id|UNIQUE||||uq_research_unseal_lock
+research_envelope_unseals|lock_id|UNIQUE||||uq_research_unseal_lock
+research_runs|id|PRIMARY KEY||||
+research_runs|project_id|FOREIGN KEY|projects|id|RESTRICT|
+research_runs|dataset_version_id|FOREIGN KEY|dataset_versions|id|RESTRICT|
+research_runs|validation_dataset_version_id|FOREIGN KEY|dataset_versions|id|RESTRICT|
+research_runs|research_context_id|FOREIGN KEY|research_contexts|id|RESTRICT|
+research_runs|created_by_user_id|FOREIGN KEY|users|id|RESTRICT|
+research_runs|project_id|UNIQUE||||uq_research_runs_active_project
+research_seals|id|PRIMARY KEY||||
+research_seals|research_run_id|FOREIGN KEY|research_runs|id|RESTRICT|
+research_seals|dataset_version_id|FOREIGN KEY|dataset_versions|id|RESTRICT|
+review_assignments|id|PRIMARY KEY||||
+review_assignments|run_id|FOREIGN KEY|research_runs|id|CASCADE|
+review_assignments|run_id|UNIQUE||||uq_review_assignments_assigned
+review_assignments|reviewer_user_id|UNIQUE||||uq_review_assignments_assigned
+run_artifacts|id|PRIMARY KEY||||
+run_artifacts|run_id|FOREIGN KEY|research_runs|id|RESTRICT|
+run_artifacts|stage_run_id|FOREIGN KEY|stage_runs|id|NO ACTION|
+run_artifacts|storage_key|UNIQUE||||storage_key
+run_artifacts|stage_run_id|UNIQUE||||uq_run_artifacts_stage_schema_version
+run_artifacts|schema|UNIQUE||||uq_run_artifacts_stage_schema_version
+run_artifacts|version|UNIQUE||||uq_run_artifacts_stage_schema_version
+run_events|run_id|PRIMARY KEY||||
+run_events|run_id|FOREIGN KEY|research_runs|id|CASCADE|
+run_events|seq|PRIMARY KEY||||
+run_events|stage_run_id|FOREIGN KEY|stage_runs|id|NO ACTION|
+run_events|stage_run_id|UNIQUE||||run_events_source_seq
+run_events|source_seq|UNIQUE||||run_events_source_seq
+run_gates|id|PRIMARY KEY||||
+run_gates|run_id|FOREIGN KEY|research_runs|id|CASCADE|
+run_gates|stage_run_id|FOREIGN KEY|stage_runs|id|NO ACTION|
+run_gates|answered_by_user_id|FOREIGN KEY|users|id|SET NULL|
+run_gates|stage_run_id|UNIQUE||||uq_run_gates_open
+runner_jobs|id|PRIMARY KEY||||
+runner_jobs|stage_run_id|FOREIGN KEY|stage_runs|id|RESTRICT|
+runner_jobs|dataset_version_id|FOREIGN KEY|dataset_versions|id|RESTRICT|
+runners|id|PRIMARY KEY||||
+runners|project_id|FOREIGN KEY|projects|id|RESTRICT|
+runners|created_by_user_id|FOREIGN KEY|users|id|RESTRICT|
+runners|token_digest|UNIQUE||||token_digest
+share_grants|id|PRIMARY KEY||||
+share_grants|manifest_id|FOREIGN KEY|release_manifests|id|RESTRICT|
+skill_version_phases|version_id|PRIMARY KEY||||
+skill_version_phases|version_id|FOREIGN KEY|skill_versions|id|CASCADE|
+skill_versions|id|PRIMARY KEY||||
+skill_versions|skill_id|FOREIGN KEY|skills|id|CASCADE|
+skill_versions|created_by|FOREIGN KEY|users|id|SET NULL|
+skill_versions|published_by|FOREIGN KEY|users|id|SET NULL|
+skill_versions|deprecated_by|FOREIGN KEY|users|id|SET NULL|
+skill_versions|skill_id|UNIQUE||||uq_skill_versions_number
+skill_versions|number|UNIQUE||||uq_skill_versions_number
+skills|id|PRIMARY KEY||||
+skills|project_id|FOREIGN KEY|projects|id|CASCADE|
+skills|created_by|FOREIGN KEY|users|id|SET NULL|
+skills|scope_key|UNIQUE||||uq_skills_scope_name
+skills|name|UNIQUE||||uq_skills_scope_name
+spending_alerts|id|PRIMARY KEY||||
+spending_alerts|project_id|FOREIGN KEY|projects|id|CASCADE|
+spending_alerts|project_id|UNIQUE||||uq_spending_alerts_period_kind
+spending_alerts|period|UNIQUE||||uq_spending_alerts_period_kind
+spending_alerts|kind|UNIQUE||||uq_spending_alerts_period_kind
+stage_decisions|id|PRIMARY KEY||||
+stage_decisions|stage_run_id|FOREIGN KEY|stage_runs|id|RESTRICT|
+stage_decisions|decided_by_user_id|FOREIGN KEY|users|id|SET NULL|
+stage_decisions|stage_run_id|UNIQUE||||uq_stage_decisions_gate
+stage_decisions|gate_id|UNIQUE||||uq_stage_decisions_gate
+stage_runs|id|PRIMARY KEY||||
+stage_runs|research_run_id|FOREIGN KEY|research_runs|id|RESTRICT|
+stage_runs|prior_stage_run_id|FOREIGN KEY|stage_runs|id|NO ACTION|
+stage_runs|origin_decision_id|FOREIGN KEY|stage_decisions|id|NO ACTION|fk_stage_runs_origin_decision
+study_records|id|PRIMARY KEY||||
+study_records|study_id|FOREIGN KEY|projects|id|CASCADE|
+study_records|workspace_id|FOREIGN KEY|workspaces|id|CASCADE|
+study_records|workspace_id|UNIQUE||||uq_study_records_workspace_seq
+study_records|seq|UNIQUE||||uq_study_records_workspace_seq
+tenant_memberships|id|PRIMARY KEY||||
+tenant_memberships|tenant_id|FOREIGN KEY|tenants|id|RESTRICT|
+tenant_memberships|user_id|FOREIGN KEY|users|id|CASCADE|
+tenant_memberships|tenant_id|UNIQUE||||uq_tenant_memberships_active
+tenant_memberships|user_id|UNIQUE||||uq_tenant_memberships_active
+tenants|id|PRIMARY KEY||||
+tenants|name|UNIQUE||||name
+text_translations|id|PRIMARY KEY||||
+text_translations|run_id|FOREIGN KEY|research_runs|id|CASCADE|
+text_translations|run_id|UNIQUE||||uq_text_translations_source
+text_translations|language|UNIQUE||||uq_text_translations_source
+text_translations|source_sha256|UNIQUE||||uq_text_translations_source
+user_platform_roles|user_id|PRIMARY KEY||||
+user_platform_roles|user_id|FOREIGN KEY|users|id|CASCADE|
+users|id|PRIMARY KEY||||
+users|tenant_id|FOREIGN KEY|tenants|id|RESTRICT|
+users|created_by_user_id|FOREIGN KEY|users|id|SET NULL|fk_users_created_by_user
+users|email_normalized|UNIQUE||||email_normalized
+users|google_subject|UNIQUE||||google_subject
+workspace_inputs|id|PRIMARY KEY||||
+workspace_inputs|workspace_id|FOREIGN KEY|workspaces|id|CASCADE|
+workspace_inputs|pinned_by|FOREIGN KEY|users|id|SET NULL|
+workspace_skill_pins|id|PRIMARY KEY||||
+workspace_skill_pins|workspace_id|FOREIGN KEY|workspaces|id|CASCADE|
+workspace_skill_pins|skill_id|FOREIGN KEY|skills|id|CASCADE|
+workspace_skill_pins|version_id|FOREIGN KEY|skill_versions|id|RESTRICT|
+workspace_skill_pins|pinned_by|FOREIGN KEY|users|id|SET NULL|
+workspace_skill_pins|workspace_id|UNIQUE||||uq_workspace_skill_pins
+workspace_skill_pins|skill_id|UNIQUE||||uq_workspace_skill_pins
+workspaces|id|PRIMARY KEY||||
+workspaces|project_id|FOREIGN KEY|projects|id|CASCADE|
+workspaces|created_by|FOREIGN KEY|users|id|SET NULL|
+writing_bank_contexts|journal_id|PRIMARY KEY||||
+writing_bank_contexts|context_id|PRIMARY KEY||||
+writing_bank_contexts|updated_by_user_id|FOREIGN KEY|users|id|SET NULL|
+writing_bank_contexts|is_default|UNIQUE||||uq_writing_bank_contexts_default
+writing_bank_journals|journal_id|PRIMARY KEY||||
+writing_bank_journals|updated_by_user_id|FOREIGN KEY|users|id|SET NULL|
+writing_document_versions|id|PRIMARY KEY||||
+writing_document_versions|run_id|FOREIGN KEY|research_runs|id|RESTRICT|
+writing_document_versions|user_id|FOREIGN KEY|users|id|SET NULL|
+writing_document_versions|run_id|UNIQUE||||uq_writing_document_versions_run_n
+writing_document_versions|n|UNIQUE||||uq_writing_document_versions_run_n

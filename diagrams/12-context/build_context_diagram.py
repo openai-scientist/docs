@@ -1,9 +1,8 @@
-"""Build Context Diagram v2 from the v1 main-2 geometry and source flows.
+"""Build the Workspace context diagram using the existing main-2 geometry.
 
 The v1 context page is the visual baseline. This builder keeps its ellipse,
 rectangle sizes, placements, orthogonal routing and source-backed exchanges,
-then applies only the product-scope and role-name corrections required by the
-current handoff.
+then applies Workspace, Run and Link content from functional_scope.json.
 """
 
 from __future__ import annotations
@@ -16,8 +15,7 @@ from pathlib import Path
 
 
 HERE = Path(__file__).resolve().parent
-LEGACY_DIR = Path(__file__).resolve().parent
-SCOPE_PATH = LEGACY_DIR / "functional_scope.json"
+SCOPE_PATH = HERE / "functional_scope.json"
 DEFAULT_OUTPUT = HERE / "System-Context-Diagram.drawio"
 
 BASE_STYLE = (
@@ -96,20 +94,23 @@ def load_groups() -> dict[str, list[dict]]:
     actor_order = [
         "Project Manager",
         "Researcher",
-        "AI / LLM Provider",
-        "Local Node",
+        "9Router",
+        "Sandbox",
         "Reviewer",
-        "Literature & Evidence Sources",
+        "Literature Sources",
         "External Data Sources",
         "Platform Operator",
         "Tenant Admin",
     ]
     groups = {actor: [] for actor in actor_order}
     excluded = set(scope["display_excluded_source_ids"])
+    # Preserve the empty routing slot left by the removed benchmark in main-2.
+    reserved = set(scope["layout_reserved_source_ids"])
     source_flows = [
         flow
         for flow in scope["compact_flows"]
         if not excluded.intersection(flow["source_ids"])
+        or reserved.intersection(flow["source_ids"])
     ]
     source_flows.extend(
         dict(flow, id=flow.get("id", f"support-{index}"))
@@ -117,11 +118,9 @@ def load_groups() -> dict[str, list[dict]]:
     )
     for source_flow in source_flows:
         flow = normalize_flow(source_flow)
+        flow["render"] = not reserved.intersection(flow.get("source_ids", []))
         groups[flow["actor"]].append(flow)
 
-    # Keep the v1 Local Node direction correction.
-    for flow in groups["Local Node"]:
-        flow["direction"] = "in" if flow["id"] == "FE-12.2" else "out"
     for flows in groups.values():
         flows.sort(key=lambda flow: flow["direction"] == "out")
     return groups
@@ -191,7 +190,7 @@ def build(output: Path) -> None:
     add_box(
         root,
         "platform",
-        "<b>AI Research Experimentation Platform</b>",
+        "<b>OpenAI-Scientist</b>",
         X,
         Y,
         W,
@@ -202,25 +201,21 @@ def build(output: Path) -> None:
     placements = {
         "Project Manager": (400, 300, 320, 300),
         "Researcher": (50, 990, 320, 260),
-        "AI / LLM Provider": (2700, 1660, 340, 230),
-        "Local Node": (500, 1680, 340, 170),
+        "9Router": (2700, 1660, 340, 230),
+        "Sandbox": (500, 1680, 340, 170),
         "Reviewer": (2800, 360, 340, 240),
-        "Literature & Evidence Sources": (2850, 740, 370, 180),
+        "Literature Sources": (2850, 740, 370, 180),
         "External Data Sources": (2970, 960, 330, 220),
         "Platform Operator": (2580, 1290, 340, 240),
         "Tenant Admin": (50, 50, 320, 190),
     }
-    display_names = {
-        "Researcher": "Researcher (student)",
-        "AI / LLM Provider": "AI Model Providers",
-        "Literature & Evidence Sources": "Literature & Evidence Services",
-    }
+    display_names = json.loads(SCOPE_PATH.read_text(encoding="utf-8"))["actor_display_names"]
     for index, actor in enumerate(groups):
         ax, ay, aw, ah = placements[actor]
         add_box(
             root,
             f"actor-{index}",
-            html.escape(display_names.get(actor, actor)),
+            html.escape(display_names.get(actor, actor)).replace("\n", "<br>"),
             ax,
             ay,
             aw,
@@ -281,21 +276,21 @@ def build(output: Path) -> None:
                     actor_port = ((apx - ax) / aw, 1)
                     system_port = ((sx - X) / W, (sy - Y) / H)
                     label_segment = 1
-            elif actor in ("Literature & Evidence Sources", "External Data Sources"):
+            elif actor in ("Literature Sources", "External Data Sources"):
                 yy = ay + ah * (0.1 + 0.8 * t)
                 sx = ellipse_x(yy, True)
                 sy = yy
                 route = [(ax, yy), (sx, yy)]
                 actor_port = (0, (yy - ay) / ah)
                 system_port = ((sx - X) / W, (sy - Y) / H)
-            elif actor == "AI / LLM Provider":
+            elif actor == "9Router":
                 yy = ay + ah * (0.08 + 0.84 * t)
                 sx = 2012 - flow_index * 28
                 sy = ellipse_y(sx)
                 route = [(ax, yy), (sx, yy), (sx, sy)]
                 actor_port = (0, (yy - ay) / ah)
                 system_port = ((sx - X) / W, (sy - Y) / H)
-            elif actor == "Local Node":
+            elif actor == "Sandbox":
                 yy = ay + ah * (0.15 + 0.7 * t)
                 sx = 1760 + flow_index * 28
                 sy = ellipse_y(sx)
@@ -320,6 +315,8 @@ def build(output: Path) -> None:
                 system_port = ((sx - X) / W, (sy - Y) / H)
 
             outgoing = flow["direction"] == "out"
+            if not flow["render"]:
+                continue
             add_flow(
                 root,
                 flow,
@@ -339,8 +336,8 @@ def build(output: Path) -> None:
         id="context-v2",
         name="main-2",
         **{
-            "data-source": "v1 main-2 geometry + functional_scope.json; LOGOS_Platform role and product-scope correction",
-            "data-model": "Whole-product context: FE, Platform API/backend, Scientific Core/LOGOS and external contexts.",
+            "data-source": "main-2 geometry + functional_scope.json; Workspace brief, UC map, workspace code and logos-final target direction",
+            "data-model": "Target-state whole-product context: Workspaces, Runs, Links; Execution follows the final direction.",
         },
     )
     model = ET.SubElement(
@@ -366,8 +363,9 @@ def build(output: Path) -> None:
     model.append(root)
     output = output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
+    ET.indent(mxfile, space="  ")
     ET.ElementTree(mxfile).write(output, encoding="utf-8", xml_declaration=True)
-    flow_count = sum(len(flows) for flows in groups.values())
+    flow_count = sum(bool(flow["render"]) for flows in groups.values() for flow in flows)
     print(f"generated {output}")
     print("baseline: v1 main-2 geometry, typography, routing and monochrome grammar")
     print(f"scope: whole product FE -> Platform API -> Scientific Core / LOGOS; flows: {flow_count}")

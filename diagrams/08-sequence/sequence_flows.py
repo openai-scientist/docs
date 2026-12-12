@@ -1,4 +1,4 @@
-"""Reviewable interaction definitions; Report7 III/IV are the business source."""
+"""OpenAI-Scientist sequences: code-backed current state and explicit Execution targets."""
 import re
 
 
@@ -89,757 +89,1631 @@ def guarded(action, body):
             alt(('[access denied]', denied()), ('[else: access allowed]', body))]
 
 
-GROUPS = [
-    dict(folder='01-authentication-account', slug='Authentication-Account',
-         title='Authentication & Account', flows=[
-        flow('Sign In With Email Code', 'IV 3.1.2', 'III 3.2.1; FR-01', 'User',
-             'AuthenticationController', 'AuthenticationService', 'issue_sign_in(user)', [],
-             public=True, participants={'e': ': EmailSender'}, custom_tree=[
-                 {'from': 'u', 'to': 'w', 'label': 'Enter email and request code'},
-                 {'from': 'w', 'to': 'c', 'label': 'start_email_sign_in(body)'},
-                 {'from': 'c', 'to': 's', 'label': 'issue_sign_in(user)'},
-                 db('find_user(email)', 'user or none'),
-                 opt('[no account and may_sign_up(email)]', [db('add(user)', 'user')]),
-                 db('issue_code(user, purpose)', 'code and link token'),
-                 call('s', 'e', 'send(to, subject, text, html)', 'accepted'),
-                 finish('VerificationPending', 'Show Verify code (SC-02)'),
-                 {'from': 'u', 'to': 'w', 'label': 'Enter code received by email'},
-                 {'from': 'w', 'to': 'c', 'label': 'verify_email_code(body)'},
-                 {'from': 'c', 'to': 's', 'label': 'check_code(user, purpose, code)'},
-                 db('find_user(email)', 'user'),
-                 alt(('[code invalid or expired]', finish('invalid code', 'Show invalid / expired code')),
-                     ('[else: code valid]', [
-                         db('clear_code(user, purpose)', 'code consumed'),
-                         db('start_session(user)', 'AuthSession'),
-                         finish('SessionResult', 'Show signed-in state')]))]),
-        flow('Sign In With Google', 'IV 3.1.3', 'III 3.2.2; FR-146', 'User',
-             'AuthenticationController', 'AuthenticationService', 'exchange(code)', [
-                 call('s', 'g', 'request_token(code)', 'GoogleIdentity or error'),
-                 alt(('[identity invalid or email not verified]', []),
-                     ('[else: verified email]', [
-                         db('find_user(google_subject, email)', 'user or none'),
-                         opt('[first sign-in]', [db('add(user)', 'user')]),
-                         db('start_session(user)', 'AuthSession')]))],
-             public=True, google_consent=True, participants={'g': ': GoogleOAuth'},
-             trigger='Complete Google authorization and return code'),
-        flow('Complete Onboarding and Update Profile', 'IV 3.1.4', 'III 3.2.3', 'User',
-             'AuthenticationController', 'AccountService', 'record_profile_update(user, display_name)', [],
-             session_only=True, trigger='Submit display name or avatar', choices=[
-                 choice('[profile or first onboarding]', 'update_my_profile(body)',
-                        'record_profile_update(user, display_name)',
-                        [db('flush()', 'profile saved; onboarded_at set on first save')]),
-                 choice('[avatar]', 'upload_my_avatar(file)', 'replace_avatar(user, file)',
-                        [db('flush()', 'avatar saved')])]),
-        flow('Sign Out', 'IV 3.1.5', 'III 3.2.4', 'User',
-             'AuthenticationController', 'AuthenticationService', 'clear_session_cookie(response, settings)',
-             entry='logout()', steps=[db('flush()', 'session revoked')], session_only=True,
-             display='Return to sign-in page'),
-        flow('View Unauthorized and Session Expired Pages', 'IV 3.1.6', 'III 3.2.5; FR-02, FR-151',
-             'User', 'AuthenticationController', 'AuthenticationService', 'get_principal(request, db)',
-             entry='me()', steps=[
-                 db('select(AuthSession)', 'session or none'),
-                 alt(('[session expired or missing]', finish('401 unauthorized', 'Show sign-in required')),
-                     ('[authenticated but action denied]', finish('403 forbidden', 'Show unavailable without project disclosure')),
-                     ('[session and permission valid]', finish('Principal', 'Continue to authorized page')))],
-             public=True, terminal_branches=True,
-             display='Show sign-in / unavailable page or continue', trigger='Open a protected page'),
-    ]),
-    dict(folder='02-project-workspace', slug='Project-Workspace', title='Project Workspace', flows=[
-        project('Create Project', 'IV 3.2.2', 'add(project, membership)', entry='create_project(body)', steps=[
-            alt(('[input invalid]', []), ('[else: input valid]', [
-                db('add(project, membership)', 'project and manager membership'),
-                db('record_audit(project created)', 'audit entry'),
-                db('flush()', 'project')]))], actor='User', session_only=True, result='ProjectItem'),
-        project('View Project List and Overview', 'IV 3.2.3', 'list_projects(query)', [], actor='User', session_only=True,
-                trigger='Open projects', choices=[
-                    choice('[project list]', 'list_projects(query)', 'paginated(query)',
-                           [db('execute(query)', 'projects with membership or pending invitation')]),
-                    choice('[project selected]', 'get_project_route(project_id)', 'project_access(principal, project_id)',
-                           [db('get(project)', 'ProjectItem')])]),
-        project('Update Archive or Complete Project', 'IV 3.2.4', 'update_project(project_id, body)', [],
-                trigger='Edit, archive or complete project', choices=[
-                    choice('[edit selected]', 'update_project(project_id, body)', 'ensure_writable_project(project)', [
-                        db('_manage_project(project_id)', 'project'),
-                        alt(('[project archived]', []), ('[else: writable]', [
-                            db('record_audit(project updated)', 'audit entry'),
-                            db('flush()', 'project updated')]))]),
-                    choice('[archive selected]', 'archive_project(project_id)', 'active_run_filter(project)', [
-                        db('_manage_project(project_id)', 'project'),
-                        alt(('[already archived]', []), ('[else: not archived]', [
-                            db('record_audit(project archived)', 'audit entry'),
-                            db('flush()', 'project archived')]))]),
-                    choice('[complete selected]', 'complete_project(project_id)', 'ensure_writable_project(project)', [
-                        db('scalar(active_run_filter)', 'active run count'),
-                        alt(('[archived or active run]', []), ('[else: no active run]', [
-                            db('record_audit(project completed)', 'audit entry'),
-                            db('flush()', 'project completed')]))])]),
-        project('Manage Members and Invitations', 'IV 3.2.5', 'update_project_member_role(project_id, user_id, body)', [],
-                service='MembershipService', participants={'e': ': EmailSender'},
-                trigger='Invite, change role or remove member', choices=[
-                    choice('[invite]', 'add_project_member(project_id, body)', 'ensure_invitable_email(email)', [
-                        db('lock_project_scope(project_id)', 'project locked'),
-                        alt(('[archived or email not invitable]', []), ('[else: invite allowed]', [
-                            db('add(invitation)', 'pending invitation'),
-                            call('s', 'e', '_send_invitation(invitation)', 'accepted')]))]),
-                    choice('[change role]', 'update_project_member_role(project_id, user_id, body)', 'active_manager_count(project)', [
-                        db('_locked_member(project_id, user_id)', 'membership'),
-                        alt(('[archived or last active PM loses role]', []), ('[else: change permitted]', [
-                            db('flush()', 'role updated'),
-                            db('record_audit(member role changed)', 'audit entry')]))]),
-                    choice('[remove member]', 'remove_project_member(project_id, user_id)', 'active_manager_count(project)', [
-                        db('_locked_member(project_id, user_id)', 'membership'),
-                        alt(('[archived or last active PM]', []), ('[else: removal permitted]', [
-                            db('drop_preferences(membership)', 'member removed'),
-                            db('record_audit(member removed)', 'audit entry')]))])]),
-        project('Manage Documents', 'IV 3.2.6', 'store.put(key, file)', [], actor='Researcher', service='DocumentService',
-                participants={'f': ': FileStore'}, trigger='Upload, download or delete document', choices=[
-                    choice('[upload]', 'upload_project_file(project_id, file)', '_check_upload(file)', [
-                        alt(('[archived or file invalid]', []), ('[else: writable and valid]', [
-                            call('s', 'f', 'put(key, file)', 'stored'),
-                            db('add(project_file)', 'file record'),
-                            db('record_audit(file uploaded)', 'audit entry')]))]),
-                    choice('[download]', 'download_project_file(project_id, file_id)', '_get_file(project_id, file_id)', [
-                        db('get(project_file)', 'file record'),
-                        call('s', 'f', 'open(key)', 'file stream')]),
-                    choice('[delete confirmed]', 'delete_project_file(project_id, file_id)', 'ensure_no_legal_hold(project)', [
-                        alt(('[archived or legal hold]', []), ('[else: deletion allowed]', [
-                            db('delete(project_file)', 'file removed'),
-                            db('record_audit(file deleted)', 'audit entry'),
-                            call('s', 'f', 'delete(key)', 'removed')]))])]),
-        project('Manage Project Integrations and Notification Preferences', 'IV 3.2.7', 'patch_section(project, section, values)', [],
-                service='SettingsService', participants={'p': ': PreferenceService'},
-                trigger='Change notification channel or groups', choices=[
-                    choice('[project notification settings]', 'update_project_settings(project_id, section, body)',
-                           'patch_section(project, notifications, values)', [
-                        alt(('[project archived]', []), ('[else: writable]', [
-                            db('save(settings version)', 'ProjectSettingsData')]))]),
-                    choice('[my notification groups]', 'change_my_preferences(project_id, body)', 'patch_preferences(member, body)',
-                           to='p', result='NotificationPreference')]),
-        project('Accept or Decline Invitation', 'IV 3.2.8', 'accept_invitation(invitation_id)', [],
-                actor='User', service='InvitationService', session_only=True, trigger='Respond to invitation', choices=[
-                    choice('[accept]', 'accept_invitation(invitation_id)', 'invite_expired(invitation)', [
-                        db('_locked_invitation(invitation_id)', 'invitation'),
-                        alt(('[expired, cancelled or recipient mismatch]', []), ('[else: valid invitation]', [
-                            db('_answer(invitation, accepted)', 'membership active'),
-                            db('record_audit(invitation accepted)', 'audit entry')]))]),
-                    choice('[decline]', 'decline_invitation(invitation_id)', '_answer(invitation, declined)', [
-                        db('_locked_invitation(invitation_id)', 'invitation'),
-                        alt(('[expired, cancelled or recipient mismatch]', []), ('[else: valid invitation]', [
-                            db('record_audit(invitation declined)', 'invitation declined')]))])]),
-        project('Resend or Cancel Invitation', 'IV 3.2.9', 'resend_project_invitation(project_id, user_id)', [],
-                service='InvitationService', participants={'e': ': EmailSender'},
-                trigger='Resend or cancel pending invitation', choices=[
-                    choice('[resend]', 'resend_project_invitation(project_id, user_id)', 'invite_expired(invitation)', [
-                        db('_locked_member(project_id, user_id)', 'pending membership'),
-                        alt(('[not pending or project archived]', []), ('[else: pending and writable]', [
-                            call('s', 'e', '_send_invitation(invitation)', 'accepted'),
-                            db('record_audit(invitation resent)', 'audit entry')]))]),
-                    choice('[cancel]', 'remove_project_member(project_id, user_id)', 'drop_invitation_notices(membership)', [
-                        db('_locked_member(project_id, user_id)', 'pending membership'),
-                        alt(('[not pending or project archived]', []), ('[else: pending and writable]', [
-                            db('record_audit(invitation cancelled)', 'invitation cancelled')]))])]),
-        project('Transfer Ownership', 'IV 3.2.10', 'ensure_writable_project(project)',
-                entry='transfer_project_ownership(project_id, body)', steps=[
-            db('_owned_project(project_id)', 'project'),
-            alt(('[not owner, archived or inactive target]', []), ('[else: transfer eligible]', [
-                db('get(membership)', 'target member'),
-                db('record_audit(ownership transferred)', 'audit entry'),
-                db('flush()', 'new owner')]))], service='MembershipService'),
-        project('Delete Project', 'IV 3.2.11', 'ensure_no_legal_hold(project)', entry='delete_project(project_id, body)',
-                trigger='Confirm project deletion', participants={'f': ': FileStore'}, steps=[
-            db('_owned_project(project_id)', 'project'),
-            alt(('[not owner, legal hold or active run]', []), ('[else: deletion allowed]', [
-                db('record_audit(project deleted)', 'audit entry'),
-                db('delete_project_rows(project)', 'rows deleted'),
-                call('s', 'f', 'delete(keys)', 'files removed')]))]),
-        project('View Project Activity and Audit Log', 'IV 3.2.12', 'list_activity(project_id, filter)',
-                entry='read_activity(project_id, filter)', trigger='Open activity log', steps=[
-            db('list_activity(project_id, filter)', 'activity page')], actor='Researcher'),
-        project('Configure Project Settings and Monthly Budget', 'IV 3.2.13', 'patch_section(project, section, values)',
-                entry='update_project_settings(project_id, section, body)', trigger='Save project settings',
-                service='SettingsService', steps=[
-            db('_manage_project(project_id)', 'project'),
-            alt(('[invalid or archived]', []), ('[else: valid and writable]', [
-                db('save(settings version)', 'ProjectSettingsData'),
-                db('record_audit(settings changed)', 'audit entry')]))]),
-    ]),
-]
-
-GROUPS += [
-    dict(folder='03-data-management', slug='Data-Management', title='Data Management', flows=[
-        data('Upload Dataset', 'IV 3.3.2', 'create_dataset_with_version(project, name, upload)',
-             entry='create_dataset(project_id, file)', trigger='Upload tabular file', steps=[
-            call('s', 'f', 'receive_csv(file, target)', 'upload or validation error'),
-            alt(('[file invalid]', []), ('[else: valid tabular file]', [
-                db('add(dataset, version)', 'dataset with first version'),
-                db('record_audit(dataset uploaded)', 'audit entry')]))],
-             participants={'f': ': FileStore'}, result='DatasetUpload'),
-        data('View Dataset Detail', 'IV 3.3.3', '_dataset_item(dataset, versions)', entry='get_dataset(dataset_id)',
-             trigger='Open dataset', steps=[
-            db('_get_dataset(dataset_id)', 'dataset'),
-            db('_latest_versions(dataset)', 'versions with profile and columns')], actor='Researcher', result='DatasetItem'),
-        data('Manage Data Connection and Import', 'IV 3.3.4', '_import_csv(connection, source)', [],
-             participants={'k': ': SecretBox', 'x': ': SourceConnector'},
-             trigger='Save connection or import table', choices=[
-                 choice('[save connection]', 'create_connection(project_id, body)', '_check_one_account(body)', [
-                     alt(('[name taken or source not allowed]', []), ('[else: connection valid]', [
-                         call('s', 'k', 'seal(credential)', 'sealed secret'),
-                         db('add(connection)', 'DataConnection'),
-                         db('record_audit(connection created)', 'audit entry')]))]),
-                 choice('[import table]', 'import_dataset(project_id, body)', '_import_csv(connection, source)', [
-                     db('saved_connection(connection_id)', 'connection'),
-                     call('s', 'x', 'open_rows(source, max_rows)', 'rows or source error'),
-                     alt(('[source unreachable or rejected]', []), ('[else: rows read]', [
-                         db('add(dataset, version)', 'imported version')]))])]),
-        data('Rename or Delete Dataset', 'IV 3.3.5', 'update_dataset(dataset_id, body)', [],
-             participants={'f': ': FileStore'}, trigger='Rename or delete dataset', choices=[
-                 choice('[rename]', 'update_dataset(dataset_id, body)', 'name_taken(project, name)', [
-                     db('_get_dataset(dataset_id)', 'dataset'),
-                     alt(('[archived or name taken]', []), ('[else: rename allowed]', [
-                         db('record_audit(dataset renamed)', 'audit entry'),
-                         db('flush()', 'name updated')]))]),
-                 choice('[delete confirmed]', 'delete_dataset(dataset_id)', 'ensure_no_legal_hold(project)', [
-                     db('_get_dataset(dataset_id)', 'dataset'),
-                     alt(('[archived or legal hold]', []), ('[else: deletion allowed]', [
-                         db('_remove_dataset(dataset)', 'dataset deleted'),
-                         call('s', 'f', '_remove_files(keys)', 'files removed')]))])]),
-        data('Upload New Dataset Version', 'IV 3.3.6', 'append_version(dataset, upload)',
-             entry='add_dataset_version(dataset_id, file)', trigger='Upload new file for dataset', steps=[
-            db('_get_dataset(dataset_id)', 'dataset'),
-            call('s', 'f', 'receive_csv(file, target)', 'upload or validation error'),
-            alt(('[invalid or archived]', []), ('[else: valid upload]', [
-                db('add(version)', 'new version; approval pending if required')]))],
-             participants={'f': ': FileStore'}, result='DatasetVersionItem'),
-        data('Download or Preview Dataset Version', 'IV 3.3.7', 'read_rows(version)', [],
-             participants={'f': ': FileStore'}, trigger='Preview or download version', choices=[
-                 choice('[preview]', 'preview_dataset_version(dataset_id, version_id)', 'read_rows(version)', [
-                     db('_get_version(version_id)', 'version'),
-                     call('s', 'f', 'open(key)', 'rows'),
-                     db('record_audit(dataset previewed)', 'audit entry')]),
-                 choice('[download]', 'download_dataset_version(dataset_id, version_id)', 'attachment_headers(version)', [
-                     db('_get_version(version_id)', 'version'),
-                     db('record_audit(dataset downloaded)', 'audit entry'),
-                     call('s', 'f', 'open(key)', 'file stream')])]),
-        data('Browse and Preview Connection Source', 'IV 3.3.8', 'list_tables(schema)', [],
-             participants={'x': ': SourceConnector'}, trigger='Browse or preview source', choices=[
-                 choice('[browse]', 'list_tables(connection_id, schema)', 'reading(connection)', [
-                     db('saved_connection(connection_id)', 'connection'),
-                     call('s', 'x', 'list_tables(schema)', 'tables and files')]),
-                 choice('[preview selected source]', 'preview_source(connection_id, body)', 'require_supported_source(source)', [
-                     db('saved_connection(connection_id)', 'connection'),
-                     alt(('[source not supported]', []), ('[else: supported]', [
-                         call('s', 'x', 'open_rows(source, max_rows)', 'preview rows'),
-                         db('record_audit(source previewed)', 'audit entry')]))])]),
-        data('Rename Test or Delete Data Connection', 'IV 3.3.9', 'test_connection(connection_id)', [],
-             participants={'x': ': SourceConnector'}, trigger='Rename, test or delete connection', choices=[
-                 choice('[rename]', 'rename_connection(connection_id, body)', 'require_owner_or_manager(connection)', [
-                     db('visible_connection(connection_id)', 'connection'),
-                     alt(('[archived, not owner or name taken]', []), ('[else: rename allowed]', [
-                         db('record_audit(connection renamed)', 'audit entry'),
-                         db('flush()', 'name updated')]))]),
-                 choice('[test]', 'test_connection(connection_id)', '_probe(connection)', [
-                     db('visible_connection(connection_id)', 'connection'),
-                     call('s', 'x', 'probe(secret)', 'test result'),
-                     db('record_audit(connection tested)', 'audit entry')]),
-                 choice('[delete confirmed]', 'delete_connection(connection_id)', 'require_owner_or_manager(connection)', [
-                     db('visible_connection(connection_id)', 'connection'),
-                     alt(('[archived or not owner]', []), ('[else: delete allowed]', [
-                         db('delete(connection)', 'connection removed'),
-                         db('record_audit(connection deleted)', 'audit entry')]))])]),
-        data('Connect Google Sheets and Drive', 'IV 3.3.10', 'authorization_url(state)', [],
-             participants={'g': ': GoogleOAuth', 'k': ': SecretBox'},
-             trigger='Connect Google Sheets or Drive', choices=[
-                 choice('[start]', 'google_connection_start(project_id)', 'authorization_url(state)', [
-                     db('add(oauth_state)', 'state saved')]),
-                 choice('[callback]', 'google_connection_callback(code, state)', 'exchange(code)', [
-                     db('scalar(oauth_state)', 'state or none'),
-                     alt(('[state invalid or consent denied]', []), ('[else: consent granted]', [
-                         call('s', 'g', 'request_token(code)', 'token'),
-                         call('s', 'k', 'seal(token)', 'sealed secret'),
-                         db('update(connection)', 'Google connection saved')]))])]),
-    ]),
-    dict(folder='04-research-run-orchestration', slug='Research-Run-Orchestration',
-         title='Research Run Orchestration', flows=[
-        run('Start Research Run', 'IV 3.4.2', 'start_research_run(project, case, dataset_version)', [
-            db('ensure_can_start_run(user_id)', 'eligibility'),
-            alt(('[budget blocked or active run exists]', []), ('[start allowed]', [
-                db('add(run)', 'run'),
-                event('s', 'e', 'start_stage(run, stage, inputs)')]))],
-             entry='create_run(project_id, body)', participants={'e': ': DatasetEngine'}, result='Run or start rejection', display='Show Run Studio or start error'),
-        run('Monitor Run in Run Studio', 'IV 3.4.3', 'get_run(project_id, run_id)', entry='get_run_route(run_id)',
-            trigger='Open run in Run Studio', steps=[
-            db('get_run(project_id, run_id)', 'run with stages and recovery'),
-            loop('[while authorized monitoring is open]', [
-                {'from': 'w', 'to': 'c', 'label': 'stream_run_events(run_id, after)'},
-                {'from': 'c', 'to': 's', 'label': 'event_generator(run, after)'},
-                db('event_query(run, after)', 'new run events'),
-                event('s', 'c', 'event_item(event)'),
-                event('c', 'w', 'server-sent event')])],
-            result='RunItem', display='Show latest run state'),
-        flow('Answer Gate', 'IV 3.4.4', 'III 3.2.3.3; FR-28–30', 'Researcher',
-             'DecisionController', 'DecisionService', 'answer_gate(engine_key, engine_run_id, gate_id, answer)', [
-            db('get_run(project_id, run_id)', 'run'),
-            alt(('[not eligible or gate no longer open]', []), ('[decision accepted]', [
-                call('s', 't', 'answer_gate(engine_key, engine_run_id, gate_id, answer)', 'gate answered')]))],
-             entry='answer_stage_gate(run_id, stage_run_id, gate_id, body)',
-             participants={'t': ': StageEngine'}, trigger='Answer waiting item'),
-        run('Accept Send Back or Rerun Stage', 'IV 3.4.5', 'accept_stage(stage_run, selection)', [],
-            trigger='Accept, send back or rerun stage', choices=[
-                choice('[accept]', 'accept(run_id, stage_run_id, body)', 'accept_stage(stage_run, selection)', [
-                    db('get_run(project_id, run_id)', 'run'),
-                    alt(('[checks or policy reject action]', []), ('[accept eligible version]', [
-                        db('flush_consultations(run)', 'accepted stage')]))]),
-                choice('[send back with reason]', 'send_back_stage(run_id, stage_run_id, body)', 'send_back(stage_run, target_stage_key, note)', [
-                    db('get_run(project_id, run_id)', 'run'),
-                    alt(('[version not reviewable]', []), ('[else: reviewable]', [
-                        db('flush_consultations(run)', 'new draft stage')]))]),
-                choice('[rerun]', 'rerun(run_id, stage_run_id, body)', 'rerun_stage(stage_run, reason)', [
-                    db('ensure_within_budget(project_id)', 'budget check'),
-                    alt(('[run ended or budget blocked]', []), ('[else: rerun allowed]', [
-                        db('flush_consultations(run)', 'rerun scheduled')]))])]),
-        # LOGOS UC-M06-04: cancel goes through Core confirmation; sync reconciles by command ID.
-        run('Cancel and Synchronize Run', 'IV 3.4.6', 'stop_research_run(run)', [],
-            participants={'k': ': StageEngine'}, trigger='Cancel or sync run', choices=[
-            choice('[sync]', 'sync_run(run_id)', 'sync_stage_with_engine(stage_run)', [
-                db('get_run(project_id, run_id)', 'run'),
-                call('s', 'k', 'get_stage(engine_run_id)', 'engine state or lost'),
-                alt(('[engine lost the stage]', [db('apply_run_status(run, failed)', 'run needs intervention')]),
-                    ('[else: engine answered]', [db('apply_run_status(run, engine state)', 'run state updated')]))]),
-            choice('[cancel]', 'stop_run(run_id)', 'stop_research_run(run)', [
-                db('get_run(project_id, run_id)', 'run'),
-                alt(('[run already ended]', []), ('[else: run active]', [
-                    call('s', 'k', 'cancel(engine_run_id)', 'cancel accepted'),
-                    db('append_run_event(run, stopped)', 'run stopped'),
-                    db('record_audit(run stopped)', 'audit entry')]))])]),
-        run('Raise Token Budget', 'IV 3.4.7', 'raise_run_budget(run, amount)', entry='raise_budget(run_id, body)',
-            trigger='Raise run token budget', steps=[
-            db('get_run(project_id, run_id)', 'run'),
-            alt(('[archived or amount invalid]', []), ('[else: raise allowed]', [
-                db('update(run token budget)', 'updated token budget'),
-                db('record_audit(budget raised)', 'audit entry')]))],
-            actor='Project Manager', result='RunItem'),
-        run('View Review Rounds Diffs and Artifacts', 'IV 3.4.8', 'review_history(stage_run)',
-            entry='list_reviews(run_id, stage_run_id)', trigger='Open review rounds', steps=[
-            db('get_run(project_id, run_id)', 'run'),
-            db('review_history(stage_run)', 'review rounds, findings and diffs')]),
-        run('Comment On Run', 'IV 3.4.9', 'add(comment)', entry='create_comment(project_id, body)', trigger='Write comment', steps=[
-            db('get_project_run(project_id, run_id)', 'run anchor'),
-            alt(('[archived or anchor invalid]', []), ('[else: comment allowed]', [
-                db('add(comment)', 'comment'),
-                db('record_audit(comment created)', 'audit entry')]))],
-            service='CommentService', repository='CommentRepository'),
-        run('View Run List', 'IV 3.4.10', 'runs_of(workspace)', entry='list_runs(project_id)', trigger='Open run list', steps=[
-            db('runs_of(workspace)', 'runs and current states')]),
-        run('View Recovery State', 'IV 3.4.11', 'recovery_for(run)', entry='get_run_route(run_id)', trigger='Open recovery state', steps=[
-            db('get_run(project_id, run_id)', 'run, stages and checks'),
-            alt(('[repair within item budget]', [db('_stage_recovery(run, stage)', 'retrying details')]),
-                ('[item share exhausted]', [db('_recovery(run, stage, awaiting)', 'human action required')]),
-                ('[unrecoverable or missing model / key]', [db('_recovery(run, stage, failed)', 'failed technical reason')]))]),
-        run('Download and Compare Artifacts', 'IV 3.4.12', 'download_run_artifact(run_id, artifact_id)', [],
-            participants={'f': ': FileStore'}, trigger='List or download artifact', choices=[
-                choice('[list versions]', 'list_run_artifacts(run_id)', 'get_run(project_id, run_id)', [
-                    db('scalars(artifacts of run)', 'artifact versions')]),
-                choice('[download]', 'download_run_artifact(run_id, artifact_id)', 'ensure_versions_allowed(artifact)', [
-                    db('scalar(artifact)', 'artifact'),
-                    db('record_audit(artifact downloaded)', 'audit entry'),
-                    call('s', 'f', 'open(key)', 'file stream')])]),
-        run('View Iteration Summary', 'IV 3.4.13', 'review_history(stage_run)', entry='list_reviews(run_id, stage_run_id)',
-            trigger='Open iteration summary', steps=[
-            db('review_history(stage_run)', 'iteration summary events')]),
-        run('Edit or Delete Comment', 'IV 3.4.14', 'edit_comment(comment_id, body)', [], service='CommentService',
-            repository='CommentRepository', trigger='Edit or delete own comment', choices=[
-                choice('[edit]', 'edit_comment(comment_id, body)', '_live_comment(comment_id)', [
-                    db('get(comment)', 'comment'),
-                    alt(('[not author or project archived]', []), ('[else: author]', [db('flush()', 'updated comment')]))]),
-                choice('[delete confirmed]', 'delete_comment(comment_id)', '_live_comment(comment_id)', [
-                    db('get(comment)', 'comment'),
-                    alt(('[not author or project archived]', []), ('[else: author]', [
-                        db('record_audit(comment deleted)', 'audit entry'),
-                        db('flush()', 'comment removed')]))])]),
-        flow('Approve Additional Spending', 'IV 3.4.15',
-             'Report7 (3) III 3.2.6; FR-88–93, FR-243–248; SR-03, SR-04', 'Project Manager',
-             'RunController', 'BudgetService', 'ensure_within_budget(project_id)', [],
-             participants={'t': ': RunOrchestrator', 'p': ': NotificationService'}, custom_tree=[
-                 {'from': 't', 'to': 's', 'label': 'ensure_within_budget(project_id)'},
-                 db('_usage(project_id)', 'month usage against budget'),
-                 alt(('[budget limit reached]', [
-                         db('add(spending_alert, limit)', 'alert'),
-                         event('s', 'p', 'notify_project_members(project_id, kind)'),
-                         {'from': 's', 'to': 't', 'label': 'over budget: run waits', 'reply': True}]),
-                     ('[warning threshold reached]', [
-                         db('add(spending_alert, warning)', 'alert'),
-                         event('s', 'p', 'notify_project_members(project_id, kind)'),
-                         {'from': 's', 'to': 't', 'label': 'continue with warning', 'reply': True}]),
-                     ('[else: within budget]', [
-                         {'from': 's', 'to': 't', 'label': 'continue', 'reply': True}])),
-                 {'from': 'u', 'to': 'w', 'label': 'Raise budget or stop run'},
-                 alt(('[raise budget]', [
-                         {'from': 'w', 'to': 'c', 'label': 'raise_budget(run_id, body)'},
-                         guarded('raise budget', [
-                             {'from': 'c', 'to': 's', 'label': 'raise_run_budget(run, amount)'},
-                             db('update(run token budget)', 'budget raised'),
-                             event('s', 't', 'resume(run)'),
-                             finish('RunItem', 'Show work resumed')])]),
-                     ('[stop run]', [
-                         {'from': 'w', 'to': 'c', 'label': 'stop_run(run_id)'},
-                         guarded('stop run', [
-                             {'from': 'c', 'to': 's', 'label': 'stop_research_run(run)'},
-                             db('append_run_event(run, stopped)', 'run stopped'),
-                             finish('RunItem', 'Show run stopped')])]))]),
-        flow('Review and Approve a Release Manifest', 'IV 3.4.16',
-             'Report7 (3) III 3.7; FR-94–96, FR-249–251; BR-62, BR-63, BR-79', 'Reviewer',
-             'RunController', 'DossierService', 'vote(request, voter_user_id, outcome)', [],
-             participants={'t': ': RunOrchestrator'}, custom_tree=[
-                 {'from': 't', 'to': 's', 'label': 'request_approval(project_id, kind, subject_id)'},
-                 db('package_now(run)', 'approval request'),
-                 opt('[package or assets changed]', [
-                     db('request_approval(project_id, kind, subject_id)', 'superseded version')]),
-                 {'from': 's', 'to': 't', 'label': 'approval request', 'reply': True},
-                 {'from': 'u', 'to': 'w', 'label': 'Open Release manifest and vote'},
-                 {'from': 'w', 'to': 'c', 'label': 'vote_on_approval(approval_id, body)'},
-                 guarded('vote on release', [
-                     {'from': 'c', 'to': 's', 'label': 'vote(request, voter_user_id, outcome)'},
-                     db('lock_request(project_id, request_id)', 'approval request'),
-                     alt(('[self-approval not allowed or version superseded]',
-                          finish('Approval rejected', 'Show MSG-52 or superseded notice')),
-                         ('[approval policy satisfied]', [
-                             db('flush()', 'approval'),
-                             finish('Approval', 'Show Release manifest approved')]))])]),
-        flow('Export a Research Dossier', 'IV 3.4.17',
-             'Report7 (3) III 3.7; FR-97, FR-98; BR-64', 'Researcher',
-             'RunController', 'PackageService', 'export_package(run, format)', [],
-             custom_tree=[
-                 {'from': 'u', 'to': 'w', 'label': 'Export package(format)'},
-                 {'from': 'w', 'to': 'c', 'label': 'export_package(run_id, format)'},
-                 guarded('export package', [
-                     {'from': 'c', 'to': 's', 'label': '_built(run)'},
-                     db('get_run(project_id, run_id)', 'run and built package'),
-                     alt(('[package not built or not labelled]', finish('Export rejected', 'Show package not ready')),
-                         ('[else: package ready]', [
-                             {'from': 's', 'to': 's', 'label': 'report_md(), references_bib(), figure_files()'},
-                             db('record_audit(package exported)', 'audit entry'),
-                             finish('zip archive', 'Download package')]))])]),
-        flow('Amend a Research Case', 'IV 3.4.18', 'III 3.2.3; UC-28; FR-17', 'Researcher',
-             'RunController', 'ResearchCaseService', 'amend(run, change, reason)', entry='amend_case(run_id, body)', steps=[
-            db('get_run(project_id, run_id)', 'run and case'),
-            alt(('[archived, run active or reason missing]', []), ('[else: amend allowed]', [
-                db('amend(case, change, reason)', 'amended case version'),
-                db('append_run_event(run, case amended)', 'event appended')]))],
-            repository='ResearchCaseRepository', trigger='Submit case change with reason',
-            result='Case version', display='Show amended case or error'),
-    ]),
-]
+def message(sender, receiver, label, **kw):
+    return {'from': sender, 'to': receiver, 'label': label, **kw}
 
 
-def engine(title, slot, service, operation, steps, **kw):
-    # Stages and the review loop are scheduled by the orchestrator (Start Research Run, FR-14,
-    # FR-71), not started by a user click; the user only sees the published result.
-    kw.setdefault('system_trigger', ': RunOrchestrator')
-    kw.setdefault('display', 'Show stage result and pending decisions')
-    return flow(title, slot, 'IV 3.5; FE-06–11; FR-37–78', 'Researcher',
-                'RunController', service, operation, steps, **kw)
+GROUPS = [{'folder': '01-authentication-account',
+  'slug': 'Authentication-Account',
+  'title': 'Authentication & Account',
+  'flows': [flow(
+    'Sign In With Email Code', 'IV 3.1.2', 'UC-01', 'User', 'Account API', 'Account Operations',
+    'issue_sign_in(db, settings, user)', [], public=True, state='current-state',
+    repository='Account Repository', participants={'e': ': Email Sender'}, custom_tree=[
+        message('u', 'w', 'Enter email and request code'),
+        message('w', 'c', 'start_email_sign_in(body)'),
+        message('c', 's', '_find_user(db, email)'),
+        db('_find_user(db, email)', 'User or none'),
+        opt('[no account and may_sign_up(email)]', [db('add(user)', 'Active account created')]),
+        opt('[active account is available]', [
+            db('lock_user(db, user_id)', 'Locked active account'),
+            db('issue_sign_in(db, settings, user)', 'Code and link token, or none during cooldown'),
+            opt('[a new code was issued]', [
+                event('s', 'e', 'send(to, subject, text, html)')])]),
+        *finish('VerificationPending', 'Show the same pending response for every address'),
+        message('u', 'w', 'Enter the code received by email'),
+        message('w', 'c', 'verify_email_code(body)'),
+        message('c', 's', '_find_user(db, email)'),
+        db('_find_user(db, email)', 'User or none'),
+        alt(('[user missing or suspended]', finish('invalid code', 'Show invalid or expired code')),
+            ('[else]', [
+                db('check_code(db, settings, user, purpose, code)', 'Code validation result'),
+                alt(('[code invalid or expired]', finish('invalid code', 'Show invalid or expired code')),
+                    ('[else]', [
+                        db('start_session(db, response, settings, user)', 'AuthSession; sign-in challenge consumed'),
+                        *finish('SessionResult', 'Show signed-in state')]))]))]),
+            {'title': 'Sign In With Google',
+             'slug': 'Sign-In-With-Google',
+             'slot': 'IV 3.1.3',
+             'source': 'IV 3.1.3; III 3.2.2; FR-146',
+             'actor': 'User',
+             'controller': 'AuthenticationController',
+             'service': 'AuthenticationService',
+             'operation': 'exchange(code)',
+             'trigger': 'Complete Google authorization and return code',
+             'steps': [[{'from': 's', 'to': 'g', 'label': 'request_token(code)'},
+                        {'from': 'g', 'to': 's', 'label': 'GoogleIdentity or error', 'reply': True}],
+                       {'branches': [('[identity invalid or email not verified]', []),
+                                     ('[else: verified email]',
+                                      [[{'from': 's',
+                                         'to': 'd',
+                                         'label': 'find_user(google_subject, email)'},
+                                        {'from': 'd', 'to': 's', 'label': 'user or none', 'reply': True}],
+                                       {'kind': 'opt',
+                                        'guard': '[first sign-in]',
+                                        'body': [[{'from': 's', 'to': 'd', 'label': 'add(user)'},
+                                                  {'from': 'd',
+                                                   'to': 's',
+                                                   'label': 'user',
+                                                   'reply': True}]]},
+                                       [{'from': 's', 'to': 'd', 'label': 'start_session(user)'},
+                                        {'from': 'd',
+                                         'to': 's',
+                                         'label': 'AuthSession',
+                                         'reply': True}]])]}],
+             'public': True,
+             'google_consent': True,
+             'participants': {'g': ': GoogleOAuth'}},
+            {'title': 'Complete Onboarding and Update Profile',
+             'slug': 'Complete-Onboarding-and-Update-Profile',
+             'slot': 'IV 3.1.4',
+             'source': 'IV 3.1.4; III 3.2.3',
+             'actor': 'User',
+             'controller': 'AuthenticationController',
+             'service': 'AccountService',
+             'operation': 'record_profile_update(user, display_name)',
+             'trigger': 'Submit display name or avatar',
+             'steps': [],
+             'session_only': True,
+             'choices': [{'guard': '[profile or first onboarding]',
+                          'entry': 'update_my_profile(body)',
+                          'operation': 'record_profile_update(user, display_name)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'flush()'},
+                                     {'from': 'd',
+                                      'to': 's',
+                                      'label': 'profile saved; onboarded_at set on first save',
+                                      'reply': True}]]},
+                         {'guard': '[avatar]',
+                          'entry': 'upload_my_avatar(file)',
+                          'operation': 'replace_avatar(user, file)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'flush()'},
+                                     {'from': 'd', 'to': 's', 'label': 'avatar saved', 'reply': True}]]}]},
+            {'title': 'Sign Out',
+             'slug': 'Sign-Out',
+             'slot': 'IV 3.1.5',
+             'source': 'IV 3.1.5; III 3.2.4',
+             'actor': 'User',
+             'controller': 'AuthenticationController',
+             'service': 'AuthenticationService',
+             'operation': 'clear_session_cookie(response, settings)',
+             'trigger': 'Sign Out',
+             'steps': [[{'from': 's', 'to': 'd', 'label': 'flush()'},
+                        {'from': 'd', 'to': 's', 'label': 'session revoked', 'reply': True}]],
+             'entry': 'logout()',
+             'session_only': True,
+             'display': 'Return to sign-in page'},
+            {'title': 'View Unauthorized and Session Expired Pages',
+             'slug': 'View-Unauthorized-and-Session-Expired-Pages',
+             'slot': 'IV 3.1.6',
+             'source': 'IV 3.1.6; III 3.2.5; FR-02, FR-151',
+             'actor': 'User',
+             'controller': 'AuthenticationController',
+             'service': 'AuthenticationService',
+             'operation': 'get_principal(request, db)',
+             'trigger': 'Open a protected page',
+             'steps': [[{'from': 's', 'to': 'd', 'label': 'select(AuthSession)'},
+                        {'from': 'd', 'to': 's', 'label': 'session or none', 'reply': True}],
+                       {'branches': [('[session expired or missing]',
+                                      [{'from': 's', 'to': 'c', 'label': '401 unauthorized', 'reply': True},
+                                       {'from': 'c', 'to': 'w', 'label': '401 unauthorized', 'reply': True},
+                                       {'from': 'w',
+                                        'to': 'u',
+                                        'label': 'Show sign-in required',
+                                        'reply': True}]),
+                                     ('[authenticated but action denied]',
+                                      [{'from': 's', 'to': 'c', 'label': '403 forbidden', 'reply': True},
+                                       {'from': 'c', 'to': 'w', 'label': '403 forbidden', 'reply': True},
+                                       {'from': 'w',
+                                        'to': 'u',
+                                        'label': 'Show unavailable without project disclosure',
+                                        'reply': True}]),
+                                     ('[session and permission valid]',
+                                      [{'from': 's', 'to': 'c', 'label': 'Principal', 'reply': True},
+                                       {'from': 'c', 'to': 'w', 'label': 'Principal', 'reply': True},
+                                       {'from': 'w',
+                                        'to': 'u',
+                                        'label': 'Continue to authorized page',
+                                        'reply': True}])]}],
+             'entry': 'me()',
+             'public': True,
+             'terminal_branches': True,
+             'display': 'Show sign-in / unavailable page or continue'}]},
+ {'folder': '02-project-workspace',
+  'slug': 'Project-Workspace',
+  'title': 'Project Workspace',
+  'flows': [{'title': 'Create Project',
+             'slug': 'Create-Project',
+             'slot': 'IV 3.2.2',
+             'source': 'IV 3.2.2; III 3.3.1; IV 3.2',
+             'actor': 'User',
+             'controller': 'ProjectController',
+             'service': 'ProjectService',
+             'operation': 'add(project, membership)',
+             'trigger': 'Create Project',
+             'steps': [{'branches': [('[input invalid]', []),
+                                     ('[else: input valid]',
+                                      [[{'from': 's', 'to': 'd', 'label': 'add(project, membership)'},
+                                        {'from': 'd',
+                                         'to': 's',
+                                         'label': 'project and manager membership',
+                                         'reply': True}],
+                                       [{'from': 's', 'to': 'd', 'label': 'record_audit(project created)'},
+                                        {'from': 'd', 'to': 's', 'label': 'audit entry', 'reply': True}],
+                                       [{'from': 's', 'to': 'd', 'label': 'flush()'},
+                                        {'from': 'd', 'to': 's', 'label': 'project', 'reply': True}]])]}],
+             'entry': 'create_project(body)',
+             'session_only': True,
+             'result': 'ProjectItem'},
+            {'title': 'View Project List and Overview',
+             'slug': 'View-Project-List-and-Overview',
+             'slot': 'IV 3.2.3',
+             'source': 'IV 3.2.3; III 3.3.2; IV 3.2',
+             'actor': 'User',
+             'controller': 'ProjectController',
+             'service': 'ProjectService',
+             'operation': 'list_projects(query)',
+             'trigger': 'Open projects',
+             'steps': [],
+             'session_only': True,
+             'choices': [{'guard': '[project list]',
+                          'entry': 'list_projects(query)',
+                          'operation': 'paginated(query)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'execute(query)'},
+                                     {'from': 'd',
+                                      'to': 's',
+                                      'label': 'projects with membership or pending invitation',
+                                      'reply': True}]]},
+                         {'guard': '[project selected]',
+                          'entry': 'get_project_route(project_id)',
+                          'operation': 'project_access(principal, project_id)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'get(project)'},
+                                     {'from': 'd', 'to': 's', 'label': 'ProjectItem', 'reply': True}]]}]},
+            {'title': 'Update Archive or Complete Project',
+             'slug': 'Update-Archive-or-Complete-Project',
+             'slot': 'IV 3.2.4',
+             'source': 'IV 3.2.4; III 3.3.3; IV 3.2',
+             'actor': 'Project Manager',
+             'controller': 'ProjectController',
+             'service': 'ProjectService',
+             'operation': 'update_project(project_id, body)',
+             'trigger': 'Edit, archive or complete project',
+             'steps': [],
+             'choices': [{'guard': '[edit selected]',
+                          'entry': 'update_project(project_id, body)',
+                          'operation': 'ensure_writable_project(project)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': '_manage_project(project_id)'},
+                                     {'from': 'd', 'to': 's', 'label': 'project', 'reply': True}],
+                                    {'branches': [('[project archived]', []),
+                                                  ('[else: writable]',
+                                                   [[{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'record_audit(project updated)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'audit entry',
+                                                      'reply': True}],
+                                                    [{'from': 's', 'to': 'd', 'label': 'flush()'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'project updated',
+                                                      'reply': True}]])]}]},
+                         {'guard': '[archive selected]',
+                          'entry': 'archive_project(project_id)',
+                          'operation': 'active_run_filter(project)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': '_manage_project(project_id)'},
+                                     {'from': 'd', 'to': 's', 'label': 'project', 'reply': True}],
+                                    {'branches': [('[already archived]', []),
+                                                  ('[else: not archived]',
+                                                   [[{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'record_audit(project archived)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'audit entry',
+                                                      'reply': True}],
+                                                    [{'from': 's', 'to': 'd', 'label': 'flush()'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'project archived',
+                                                      'reply': True}]])]}]},
+                         {'guard': '[complete selected]',
+                          'entry': 'complete_project(project_id)',
+                          'operation': 'ensure_writable_project(project)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'scalar(active_run_filter)'},
+                                     {'from': 'd', 'to': 's', 'label': 'active run count', 'reply': True}],
+                                    {'branches': [('[archived or active run]', []),
+                                                  ('[else: no active run]',
+                                                   [[{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'record_audit(project completed)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'audit entry',
+                                                      'reply': True}],
+                                                    [{'from': 's', 'to': 'd', 'label': 'flush()'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'project completed',
+                                                      'reply': True}]])]}]}]},
+            {'title': 'Manage Members and Invitations',
+             'slug': 'Manage-Members-and-Invitations',
+             'slot': 'IV 3.2.5',
+             'source': 'IV 3.2.5; III 3.3.4; IV 3.2',
+             'actor': 'Project Manager',
+             'controller': 'ProjectController',
+             'service': 'MembershipService',
+             'operation': 'update_project_member_role(project_id, user_id, body)',
+             'trigger': 'Invite, change role or remove member',
+             'steps': [],
+             'participants': {'e': ': EmailSender'},
+             'choices': [{'guard': '[invite]',
+                          'entry': 'add_project_member(project_id, body)',
+                          'operation': 'ensure_invitable_email(email)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'lock_project_scope(project_id)'},
+                                     {'from': 'd', 'to': 's', 'label': 'project locked', 'reply': True}],
+                                    {'branches': [('[archived or email not invitable]', []),
+                                                  ('[else: invite allowed]',
+                                                   [[{'from': 's', 'to': 'd', 'label': 'add(invitation)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'pending invitation',
+                                                      'reply': True}],
+                                                    [{'from': 's',
+                                                      'to': 'e',
+                                                      'label': '_send_invitation(invitation)'},
+                                                     {'from': 'e',
+                                                      'to': 's',
+                                                      'label': 'accepted',
+                                                      'reply': True}]])]}]},
+                         {'guard': '[change role]',
+                          'entry': 'update_project_member_role(project_id, user_id, body)',
+                          'operation': 'active_manager_count(project)',
+                          'steps': [[{'from': 's',
+                                      'to': 'd',
+                                      'label': '_locked_member(project_id, user_id)'},
+                                     {'from': 'd', 'to': 's', 'label': 'membership', 'reply': True}],
+                                    {'branches': [('[archived or last active PM loses role]', []),
+                                                  ('[else: change permitted]',
+                                                   [[{'from': 's', 'to': 'd', 'label': 'flush()'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'role updated',
+                                                      'reply': True}],
+                                                    [{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'record_audit(member role changed)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'audit entry',
+                                                      'reply': True}]])]}]},
+                         {'guard': '[remove member]',
+                          'entry': 'remove_project_member(project_id, user_id)',
+                          'operation': 'active_manager_count(project)',
+                          'steps': [[{'from': 's',
+                                      'to': 'd',
+                                      'label': '_locked_member(project_id, user_id)'},
+                                     {'from': 'd', 'to': 's', 'label': 'membership', 'reply': True}],
+                                    {'branches': [('[archived or last active PM]', []),
+                                                  ('[else: removal permitted]',
+                                                   [[{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'drop_preferences(membership)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'member removed',
+                                                      'reply': True}],
+                                                    [{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'record_audit(member removed)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'audit entry',
+                                                      'reply': True}]])]}]}]},
+            {'title': 'Manage Documents',
+             'slug': 'Manage-Documents',
+             'slot': 'IV 3.2.6',
+             'source': 'IV 3.2.6; III 3.3.5; IV 3.2',
+             'actor': 'Researcher',
+             'controller': 'ProjectController',
+             'service': 'DocumentService',
+             'operation': 'store.put(key, file)',
+             'trigger': 'Upload, download or delete document',
+             'steps': [],
+             'participants': {'f': ': FileStore'},
+             'choices': [{'guard': '[upload]',
+                          'entry': 'upload_project_file(project_id, file)',
+                          'operation': '_check_upload(file)',
+                          'steps': [{'branches': [('[archived or file invalid]', []),
+                                                  ('[else: writable and valid]',
+                                                   [[{'from': 's', 'to': 'f', 'label': 'put(key, file)'},
+                                                     {'from': 'f',
+                                                      'to': 's',
+                                                      'label': 'stored',
+                                                      'reply': True}],
+                                                    [{'from': 's', 'to': 'd', 'label': 'add(project_file)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'file record',
+                                                      'reply': True}],
+                                                    [{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'record_audit(file uploaded)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'audit entry',
+                                                      'reply': True}]])]}]},
+                         {'guard': '[download]',
+                          'entry': 'download_project_file(project_id, file_id)',
+                          'operation': '_get_file(project_id, file_id)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'get(project_file)'},
+                                     {'from': 'd', 'to': 's', 'label': 'file record', 'reply': True}],
+                                    [{'from': 's', 'to': 'f', 'label': 'open(key)'},
+                                     {'from': 'f', 'to': 's', 'label': 'file stream', 'reply': True}]]},
+                         {'guard': '[delete confirmed]',
+                          'entry': 'delete_project_file(project_id, file_id)',
+                          'operation': 'ensure_no_legal_hold(project)',
+                          'steps': [{'branches': [('[archived or legal hold]', []),
+                                                  ('[else: deletion allowed]',
+                                                   [[{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'delete(project_file)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'file removed',
+                                                      'reply': True}],
+                                                    [{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'record_audit(file deleted)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'audit entry',
+                                                      'reply': True}],
+                                                    [{'from': 's', 'to': 'f', 'label': 'delete(key)'},
+                                                     {'from': 'f',
+                                                      'to': 's',
+                                                      'label': 'removed',
+                                                      'reply': True}]])]}]}]},
+            {'title': 'Manage Project Integrations and Notification Preferences',
+             'slug': 'Manage-Project-Integrations-and-Notification-Preferences',
+             'slot': 'IV 3.2.7',
+             'source': 'IV 3.2.7; III 3.3.6; IV 3.2',
+             'actor': 'Project Manager',
+             'controller': 'ProjectController',
+             'service': 'SettingsService',
+             'operation': 'patch_section(project, section, values)',
+             'trigger': 'Change notification channel or groups',
+             'steps': [],
+             'participants': {'p': ': PreferenceService'},
+             'choices': [{'guard': '[project notification settings]',
+                          'entry': 'update_project_settings(project_id, section, body)',
+                          'operation': 'patch_section(project, notifications, values)',
+                          'steps': [{'branches': [('[project archived]', []),
+                                                  ('[else: writable]',
+                                                   [[{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'save(settings version)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'ProjectSettingsData',
+                                                      'reply': True}]])]}]},
+                         {'guard': '[my notification groups]',
+                          'entry': 'change_my_preferences(project_id, body)',
+                          'operation': 'patch_preferences(member, body)',
+                          'steps': [],
+                          'to': 'p',
+                          'result': 'NotificationPreference'}]},
+            {'title': 'Accept or Decline Invitation',
+             'slug': 'Accept-or-Decline-Invitation',
+             'slot': 'IV 3.2.8',
+             'source': 'IV 3.2.8; III 3.3.7; IV 3.2',
+             'actor': 'User',
+             'controller': 'ProjectController',
+             'service': 'InvitationService',
+             'operation': 'accept_invitation(invitation_id)',
+             'trigger': 'Respond to invitation',
+             'steps': [],
+             'session_only': True,
+             'choices': [{'guard': '[accept]',
+                          'entry': 'accept_invitation(invitation_id)',
+                          'operation': 'invite_expired(invitation)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': '_locked_invitation(invitation_id)'},
+                                     {'from': 'd', 'to': 's', 'label': 'invitation', 'reply': True}],
+                                    {'branches': [('[expired, cancelled or recipient mismatch]', []),
+                                                  ('[else: valid invitation]',
+                                                   [[{'from': 's',
+                                                      'to': 'd',
+                                                      'label': '_answer(invitation, accepted)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'membership active',
+                                                      'reply': True}],
+                                                    [{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'record_audit(invitation accepted)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'audit entry',
+                                                      'reply': True}]])]}]},
+                         {'guard': '[decline]',
+                          'entry': 'decline_invitation(invitation_id)',
+                          'operation': '_answer(invitation, declined)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': '_locked_invitation(invitation_id)'},
+                                     {'from': 'd', 'to': 's', 'label': 'invitation', 'reply': True}],
+                                    {'branches': [('[expired, cancelled or recipient mismatch]', []),
+                                                  ('[else: valid invitation]',
+                                                   [[{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'record_audit(invitation declined)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'invitation declined',
+                                                      'reply': True}]])]}]}]},
+            {'title': 'Resend or Cancel Invitation',
+             'slug': 'Resend-or-Cancel-Invitation',
+             'slot': 'IV 3.2.9',
+             'source': 'IV 3.2.9; III 3.3.8; IV 3.2',
+             'actor': 'Project Manager',
+             'controller': 'ProjectController',
+             'service': 'InvitationService',
+             'operation': 'resend_project_invitation(project_id, user_id)',
+             'trigger': 'Resend or cancel pending invitation',
+             'steps': [],
+             'participants': {'e': ': EmailSender'},
+             'choices': [{'guard': '[resend]',
+                          'entry': 'resend_project_invitation(project_id, user_id)',
+                          'operation': 'invite_expired(invitation)',
+                          'steps': [[{'from': 's',
+                                      'to': 'd',
+                                      'label': '_locked_member(project_id, user_id)'},
+                                     {'from': 'd',
+                                      'to': 's',
+                                      'label': 'pending membership',
+                                      'reply': True}],
+                                    {'branches': [('[not pending or project archived]', []),
+                                                  ('[else: pending and writable]',
+                                                   [[{'from': 's',
+                                                      'to': 'e',
+                                                      'label': '_send_invitation(invitation)'},
+                                                     {'from': 'e',
+                                                      'to': 's',
+                                                      'label': 'accepted',
+                                                      'reply': True}],
+                                                    [{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'record_audit(invitation resent)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'audit entry',
+                                                      'reply': True}]])]}]},
+                         {'guard': '[cancel]',
+                          'entry': 'remove_project_member(project_id, user_id)',
+                          'operation': 'drop_invitation_notices(membership)',
+                          'steps': [[{'from': 's',
+                                      'to': 'd',
+                                      'label': '_locked_member(project_id, user_id)'},
+                                     {'from': 'd',
+                                      'to': 's',
+                                      'label': 'pending membership',
+                                      'reply': True}],
+                                    {'branches': [('[not pending or project archived]', []),
+                                                  ('[else: pending and writable]',
+                                                   [[{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'record_audit(invitation cancelled)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'invitation cancelled',
+                                                      'reply': True}]])]}]}]},
+            {'title': 'Transfer Ownership',
+             'slug': 'Transfer-Ownership',
+             'slot': 'IV 3.2.10',
+             'source': 'IV 3.2.10; III 3.3.9; IV 3.2',
+             'actor': 'Project Manager',
+             'controller': 'ProjectController',
+             'service': 'MembershipService',
+             'operation': 'ensure_writable_project(project)',
+             'trigger': 'Transfer Ownership',
+             'steps': [[{'from': 's', 'to': 'd', 'label': '_owned_project(project_id)'},
+                        {'from': 'd', 'to': 's', 'label': 'project', 'reply': True}],
+                       {'branches': [('[not owner, archived or inactive target]', []),
+                                     ('[else: transfer eligible]',
+                                      [[{'from': 's', 'to': 'd', 'label': 'get(membership)'},
+                                        {'from': 'd', 'to': 's', 'label': 'target member', 'reply': True}],
+                                       [{'from': 's',
+                                         'to': 'd',
+                                         'label': 'record_audit(ownership transferred)'},
+                                        {'from': 'd', 'to': 's', 'label': 'audit entry', 'reply': True}],
+                                       [{'from': 's', 'to': 'd', 'label': 'flush()'},
+                                        {'from': 'd', 'to': 's', 'label': 'new owner', 'reply': True}]])]}],
+             'entry': 'transfer_project_ownership(project_id, body)'},
+            {'title': 'Delete Project',
+             'slug': 'Delete-Project',
+             'slot': 'IV 3.2.11',
+             'source': 'IV 3.2.11; III 3.3.10; IV 3.2',
+             'actor': 'Project Manager',
+             'controller': 'ProjectController',
+             'service': 'ProjectService',
+             'operation': 'ensure_no_legal_hold(project)',
+             'trigger': 'Confirm project deletion',
+             'steps': [[{'from': 's', 'to': 'd', 'label': '_owned_project(project_id)'},
+                        {'from': 'd', 'to': 's', 'label': 'project', 'reply': True}],
+                       {'branches': [('[not owner, legal hold or active run]', []),
+                                     ('[else: deletion allowed]',
+                                      [[{'from': 's', 'to': 'd', 'label': 'record_audit(project deleted)'},
+                                        {'from': 'd', 'to': 's', 'label': 'audit entry', 'reply': True}],
+                                       [{'from': 's', 'to': 'd', 'label': 'delete_project_rows(project)'},
+                                        {'from': 'd', 'to': 's', 'label': 'rows deleted', 'reply': True}],
+                                       [{'from': 's', 'to': 'f', 'label': 'delete(keys)'},
+                                        {'from': 'f',
+                                         'to': 's',
+                                         'label': 'files removed',
+                                         'reply': True}]])]}],
+             'entry': 'delete_project(project_id, body)',
+             'participants': {'f': ': FileStore'}},
+            {'title': 'View Project Activity and Audit Log',
+             'slug': 'View-Project-Activity-and-Audit-Log',
+             'slot': 'IV 3.2.12',
+             'source': 'IV 3.2.12; III 3.3.11; IV 3.2',
+             'actor': 'Researcher',
+             'controller': 'ProjectController',
+             'service': 'ProjectService',
+             'operation': 'list_activity(project_id, filter)',
+             'trigger': 'Open activity log',
+             'steps': [[{'from': 's', 'to': 'd', 'label': 'list_activity(project_id, filter)'},
+                        {'from': 'd', 'to': 's', 'label': 'activity page', 'reply': True}]],
+             'entry': 'read_activity(project_id, filter)'},
+            {'title': 'Configure Project Settings and Monthly Budget',
+             'slug': 'Configure-Project-Settings-and-Monthly-Budget',
+             'slot': 'IV 3.2.13',
+             'source': 'IV 3.2.13; III 3.3.12; IV 3.2',
+             'actor': 'Project Manager',
+             'controller': 'ProjectController',
+             'service': 'SettingsService',
+             'operation': 'patch_section(project, section, values)',
+             'trigger': 'Save project settings',
+             'steps': [[{'from': 's', 'to': 'd', 'label': '_manage_project(project_id)'},
+                        {'from': 'd', 'to': 's', 'label': 'project', 'reply': True}],
+                       {'branches': [('[invalid or archived]', []),
+                                     ('[else: valid and writable]',
+                                      [[{'from': 's', 'to': 'd', 'label': 'save(settings version)'},
+                                        {'from': 'd',
+                                         'to': 's',
+                                         'label': 'ProjectSettingsData',
+                                         'reply': True}],
+                                       [{'from': 's', 'to': 'd', 'label': 'record_audit(settings changed)'},
+                                        {'from': 'd',
+                                         'to': 's',
+                                         'label': 'audit entry',
+                                         'reply': True}]])]}],
+             'entry': 'update_project_settings(project_id, section, body)'}]},
+ {'folder': '03-data-management',
+  'slug': 'Data-Management',
+  'title': 'Data Management',
+  'flows': [{'title': 'Upload Dataset',
+             'slug': 'Upload-Dataset',
+             'slot': 'IV 3.3.2',
+             'source': 'IV 3.3.2; III 3.4; IV 3.3; FR-09–12',
+             'actor': 'Researcher',
+             'controller': 'DataController',
+             'service': 'DataService',
+             'operation': 'create_dataset_with_version(project, name, upload)',
+             'trigger': 'Upload tabular file',
+             'steps': [[{'from': 's', 'to': 'f', 'label': 'receive_csv(file, target)'},
+                        {'from': 'f', 'to': 's', 'label': 'upload or validation error', 'reply': True}],
+                       {'branches': [('[file invalid]', []),
+                                     ('[else: valid tabular file]',
+                                      [[{'from': 's', 'to': 'd', 'label': 'add(dataset, version)'},
+                                        {'from': 'd',
+                                         'to': 's',
+                                         'label': 'dataset with first version',
+                                         'reply': True}],
+                                       [{'from': 's', 'to': 'd', 'label': 'record_audit(dataset uploaded)'},
+                                        {'from': 'd',
+                                         'to': 's',
+                                         'label': 'audit entry',
+                                         'reply': True}]])]}],
+             'entry': 'create_dataset(project_id, file)',
+             'participants': {'f': ': FileStore'},
+             'result': 'DatasetUpload'},
+            {'title': 'View Dataset Detail',
+             'slug': 'View-Dataset-Detail',
+             'slot': 'IV 3.3.3',
+             'source': 'IV 3.3.3; III 3.4; IV 3.3; FR-09–12',
+             'actor': 'Researcher',
+             'controller': 'DataController',
+             'service': 'DataService',
+             'operation': '_dataset_item(dataset, versions)',
+             'trigger': 'Open dataset',
+             'steps': [[{'from': 's', 'to': 'd', 'label': '_get_dataset(dataset_id)'},
+                        {'from': 'd', 'to': 's', 'label': 'dataset', 'reply': True}],
+                       [{'from': 's', 'to': 'd', 'label': '_latest_versions(dataset)'},
+                        {'from': 'd',
+                         'to': 's',
+                         'label': 'versions with profile and columns',
+                         'reply': True}]],
+             'entry': 'get_dataset(dataset_id)',
+             'result': 'DatasetItem'},
+            {'title': 'Manage Data Connection and Import',
+             'slug': 'Manage-Data-Connection-and-Import',
+             'slot': 'IV 3.3.4',
+             'source': 'IV 3.3.4; III 3.4; IV 3.3; FR-09–12',
+             'actor': 'Researcher',
+             'controller': 'DataController',
+             'service': 'DataService',
+             'operation': '_import_csv(connection, source)',
+             'trigger': 'Save connection or import table',
+             'steps': [],
+             'participants': {'k': ': SecretBox', 'x': ': SourceConnector'},
+             'choices': [{'guard': '[save connection]',
+                          'entry': 'create_connection(project_id, body)',
+                          'operation': '_check_one_account(body)',
+                          'steps': [{'branches': [('[name taken or source not allowed]', []),
+                                                  ('[else: connection valid]',
+                                                   [[{'from': 's', 'to': 'k', 'label': 'seal(credential)'},
+                                                     {'from': 'k',
+                                                      'to': 's',
+                                                      'label': 'sealed secret',
+                                                      'reply': True}],
+                                                    [{'from': 's', 'to': 'd', 'label': 'add(connection)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'DataConnection',
+                                                      'reply': True}],
+                                                    [{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'record_audit(connection created)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'audit entry',
+                                                      'reply': True}]])]}]},
+                         {'guard': '[import table]',
+                          'entry': 'import_dataset(project_id, body)',
+                          'operation': '_import_csv(connection, source)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'saved_connection(connection_id)'},
+                                     {'from': 'd', 'to': 's', 'label': 'connection', 'reply': True}],
+                                    [{'from': 's', 'to': 'x', 'label': 'open_rows(source, max_rows)'},
+                                     {'from': 'x',
+                                      'to': 's',
+                                      'label': 'rows or source error',
+                                      'reply': True}],
+                                    {'branches': [('[source unreachable or rejected]', []),
+                                                  ('[else: rows read]',
+                                                   [[{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'add(dataset, version)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'imported version',
+                                                      'reply': True}]])]}]}]},
+            {'title': 'Rename or Delete Dataset',
+             'slug': 'Rename-or-Delete-Dataset',
+             'slot': 'IV 3.3.5',
+             'source': 'IV 3.3.5; III 3.4; IV 3.3; FR-09–12',
+             'actor': 'Researcher',
+             'controller': 'DataController',
+             'service': 'DataService',
+             'operation': 'update_dataset(dataset_id, body)',
+             'trigger': 'Rename or delete dataset',
+             'steps': [],
+             'participants': {'f': ': FileStore'},
+             'choices': [{'guard': '[rename]',
+                          'entry': 'update_dataset(dataset_id, body)',
+                          'operation': 'name_taken(project, name)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': '_get_dataset(dataset_id)'},
+                                     {'from': 'd', 'to': 's', 'label': 'dataset', 'reply': True}],
+                                    {'branches': [('[archived or name taken]', []),
+                                                  ('[else: rename allowed]',
+                                                   [[{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'record_audit(dataset renamed)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'audit entry',
+                                                      'reply': True}],
+                                                    [{'from': 's', 'to': 'd', 'label': 'flush()'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'name updated',
+                                                      'reply': True}]])]}]},
+                         {'guard': '[delete confirmed]',
+                          'entry': 'delete_dataset(dataset_id)',
+                          'operation': 'ensure_no_legal_hold(project)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': '_get_dataset(dataset_id)'},
+                                     {'from': 'd', 'to': 's', 'label': 'dataset', 'reply': True}],
+                                    {'branches': [('[archived or legal hold]', []),
+                                                  ('[else: deletion allowed]',
+                                                   [[{'from': 's',
+                                                      'to': 'd',
+                                                      'label': '_remove_dataset(dataset)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'dataset deleted',
+                                                      'reply': True}],
+                                                    [{'from': 's',
+                                                      'to': 'f',
+                                                      'label': '_remove_files(keys)'},
+                                                     {'from': 'f',
+                                                      'to': 's',
+                                                      'label': 'files removed',
+                                                      'reply': True}]])]}]}]},
+            {'title': 'Upload New Dataset Version',
+             'slug': 'Upload-New-Dataset-Version',
+             'slot': 'IV 3.3.6',
+             'source': 'IV 3.3.6; III 3.4; IV 3.3; FR-09–12',
+             'actor': 'Researcher',
+             'controller': 'DataController',
+             'service': 'DataService',
+             'operation': 'append_version(dataset, upload)',
+             'trigger': 'Upload new file for dataset',
+             'steps': [[{'from': 's', 'to': 'd', 'label': '_get_dataset(dataset_id)'},
+                        {'from': 'd', 'to': 's', 'label': 'dataset', 'reply': True}],
+                       [{'from': 's', 'to': 'f', 'label': 'receive_csv(file, target)'},
+                        {'from': 'f', 'to': 's', 'label': 'upload or validation error', 'reply': True}],
+                       {'branches': [('[invalid or archived]', []),
+                                     ('[else: valid upload]',
+                                      [[{'from': 's', 'to': 'd', 'label': 'add(version)'},
+                                        {'from': 'd',
+                                         'to': 's',
+                                         'label': 'new version; approval pending if required',
+                                         'reply': True}]])]}],
+             'entry': 'add_dataset_version(dataset_id, file)',
+             'participants': {'f': ': FileStore'},
+             'result': 'DatasetVersionItem'},
+            {'title': 'Download or Preview Dataset Version',
+             'slug': 'Download-or-Preview-Dataset-Version',
+             'slot': 'IV 3.3.7',
+             'source': 'IV 3.3.7; III 3.4; IV 3.3; FR-09–12',
+             'actor': 'Researcher',
+             'controller': 'DataController',
+             'service': 'DataService',
+             'operation': 'read_rows(version)',
+             'trigger': 'Preview or download version',
+             'steps': [],
+             'participants': {'f': ': FileStore'},
+             'choices': [{'guard': '[preview]',
+                          'entry': 'preview_dataset_version(dataset_id, version_id)',
+                          'operation': 'read_rows(version)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': '_get_version(version_id)'},
+                                     {'from': 'd', 'to': 's', 'label': 'version', 'reply': True}],
+                                    [{'from': 's', 'to': 'f', 'label': 'open(key)'},
+                                     {'from': 'f', 'to': 's', 'label': 'rows', 'reply': True}],
+                                    [{'from': 's', 'to': 'd', 'label': 'record_audit(dataset previewed)'},
+                                     {'from': 'd', 'to': 's', 'label': 'audit entry', 'reply': True}]]},
+                         {'guard': '[download]',
+                          'entry': 'download_dataset_version(dataset_id, version_id)',
+                          'operation': 'attachment_headers(version)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': '_get_version(version_id)'},
+                                     {'from': 'd', 'to': 's', 'label': 'version', 'reply': True}],
+                                    [{'from': 's', 'to': 'd', 'label': 'record_audit(dataset downloaded)'},
+                                     {'from': 'd', 'to': 's', 'label': 'audit entry', 'reply': True}],
+                                    [{'from': 's', 'to': 'f', 'label': 'open(key)'},
+                                     {'from': 'f', 'to': 's', 'label': 'file stream', 'reply': True}]]}]},
+            {'title': 'Browse and Preview Connection Source',
+             'slug': 'Browse-and-Preview-Connection-Source',
+             'slot': 'IV 3.3.8',
+             'source': 'IV 3.3.8; III 3.4; IV 3.3; FR-09–12',
+             'actor': 'Researcher',
+             'controller': 'DataController',
+             'service': 'DataService',
+             'operation': 'list_tables(schema)',
+             'trigger': 'Browse or preview source',
+             'steps': [],
+             'participants': {'x': ': SourceConnector'},
+             'choices': [{'guard': '[browse]',
+                          'entry': 'list_tables(connection_id, schema)',
+                          'operation': 'reading(connection)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'saved_connection(connection_id)'},
+                                     {'from': 'd', 'to': 's', 'label': 'connection', 'reply': True}],
+                                    [{'from': 's', 'to': 'x', 'label': 'list_tables(schema)'},
+                                     {'from': 'x',
+                                      'to': 's',
+                                      'label': 'tables and files',
+                                      'reply': True}]]},
+                         {'guard': '[preview selected source]',
+                          'entry': 'preview_source(connection_id, body)',
+                          'operation': 'require_supported_source(source)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'saved_connection(connection_id)'},
+                                     {'from': 'd', 'to': 's', 'label': 'connection', 'reply': True}],
+                                    {'branches': [('[source not supported]', []),
+                                                  ('[else: supported]',
+                                                   [[{'from': 's',
+                                                      'to': 'x',
+                                                      'label': 'open_rows(source, max_rows)'},
+                                                     {'from': 'x',
+                                                      'to': 's',
+                                                      'label': 'preview rows',
+                                                      'reply': True}],
+                                                    [{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'record_audit(source previewed)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'audit entry',
+                                                      'reply': True}]])]}]}]},
+            {'title': 'Rename Test or Delete Data Connection',
+             'slug': 'Rename-Test-or-Delete-Data-Connection',
+             'slot': 'IV 3.3.9',
+             'source': 'IV 3.3.9; III 3.4; IV 3.3; FR-09–12',
+             'actor': 'Researcher',
+             'controller': 'DataController',
+             'service': 'DataService',
+             'operation': 'test_connection(connection_id)',
+             'trigger': 'Rename, test or delete connection',
+             'steps': [],
+             'participants': {'x': ': SourceConnector'},
+             'choices': [{'guard': '[rename]',
+                          'entry': 'rename_connection(connection_id, body)',
+                          'operation': 'require_owner_or_manager(connection)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'visible_connection(connection_id)'},
+                                     {'from': 'd', 'to': 's', 'label': 'connection', 'reply': True}],
+                                    {'branches': [('[archived, not owner or name taken]', []),
+                                                  ('[else: rename allowed]',
+                                                   [[{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'record_audit(connection renamed)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'audit entry',
+                                                      'reply': True}],
+                                                    [{'from': 's', 'to': 'd', 'label': 'flush()'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'name updated',
+                                                      'reply': True}]])]}]},
+                         {'guard': '[test]',
+                          'entry': 'test_connection(connection_id)',
+                          'operation': '_probe(connection)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'visible_connection(connection_id)'},
+                                     {'from': 'd', 'to': 's', 'label': 'connection', 'reply': True}],
+                                    [{'from': 's', 'to': 'x', 'label': 'probe(secret)'},
+                                     {'from': 'x', 'to': 's', 'label': 'test result', 'reply': True}],
+                                    [{'from': 's', 'to': 'd', 'label': 'record_audit(connection tested)'},
+                                     {'from': 'd', 'to': 's', 'label': 'audit entry', 'reply': True}]]},
+                         {'guard': '[delete confirmed]',
+                          'entry': 'delete_connection(connection_id)',
+                          'operation': 'require_owner_or_manager(connection)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'visible_connection(connection_id)'},
+                                     {'from': 'd', 'to': 's', 'label': 'connection', 'reply': True}],
+                                    {'branches': [('[archived or not owner]', []),
+                                                  ('[else: delete allowed]',
+                                                   [[{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'delete(connection)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'connection removed',
+                                                      'reply': True}],
+                                                    [{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'record_audit(connection deleted)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'audit entry',
+                                                      'reply': True}]])]}]}]},
+            {'title': 'Connect Google Sheets and Drive',
+             'slug': 'Connect-Google-Sheets-and-Drive',
+             'slot': 'IV 3.3.10',
+             'source': 'IV 3.3.10; III 3.4; IV 3.3; FR-09–12',
+             'actor': 'Researcher',
+             'controller': 'DataController',
+             'service': 'DataService',
+             'operation': 'authorization_url(state)',
+             'trigger': 'Connect Google Sheets or Drive',
+             'steps': [],
+             'participants': {'g': ': GoogleOAuth', 'k': ': SecretBox'},
+             'choices': [{'guard': '[start]',
+                          'entry': 'google_connection_start(project_id)',
+                          'operation': 'authorization_url(state)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'add(oauth_state)'},
+                                     {'from': 'd', 'to': 's', 'label': 'state saved', 'reply': True}]]},
+                         {'guard': '[callback]',
+                          'entry': 'google_connection_callback(code, state)',
+                          'operation': 'exchange(code)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'scalar(oauth_state)'},
+                                     {'from': 'd', 'to': 's', 'label': 'state or none', 'reply': True}],
+                                    {'branches': [('[state invalid or consent denied]', []),
+                                                  ('[else: consent granted]',
+                                                   [[{'from': 's',
+                                                      'to': 'g',
+                                                      'label': 'request_token(code)'},
+                                                     {'from': 'g',
+                                                      'to': 's',
+                                                      'label': 'token',
+                                                      'reply': True}],
+                                                    [{'from': 's', 'to': 'k', 'label': 'seal(token)'},
+                                                     {'from': 'k',
+                                                      'to': 's',
+                                                      'label': 'sealed secret',
+                                                      'reply': True}],
+                                                    [{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'update(connection)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'Google connection saved',
+                                                      'reply': True}]])]}]}]}]},
+ {'folder': '08-administration-monitoring',
+  'slug': 'Administration-Monitoring',
+  'title': 'Administration & Monitoring',
+  'flows': [{'title': 'Manage Users',
+             'slug': 'Manage-Users',
+             'slot': 'IV 3.8.2',
+             'source': 'IV 3.8.2; III 3.9; IV 3.8; FE-17',
+             'actor': 'Tenant Admin',
+             'controller': 'AdministrationController',
+             'service': 'AdministrationService',
+             'operation': 'ensure_user_suspension(user)',
+             'trigger': 'Suspend or reactivate user',
+             'steps': [[{'from': 's', 'to': 'd', 'label': 'lock_user(user_id)'},
+                        {'from': 'd', 'to': 's', 'label': 'user', 'reply': True}],
+                       {'branches': [('[last Platform Admin or input invalid]', []),
+                                     ('[else: permitted]',
+                                      [[{'from': 's', 'to': 'd', 'label': 'update(user status)'},
+                                        {'from': 'd', 'to': 's', 'label': 'updated user', 'reply': True}],
+                                       [{'from': 's',
+                                         'to': 'd',
+                                         'label': 'record_audit(user status changed)'},
+                                        {'from': 'd',
+                                         'to': 's',
+                                         'label': 'audit entry',
+                                         'reply': True}]])]}],
+             'entry': 'update_user_status(user_id, body)'},
+            {'title': 'Configure Models and Decision Provider',
+             'slug': 'Configure-Models-and-Decision-Provider',
+             'slot': 'IV 3.8.3',
+             'source': 'IV 3.8.3; III 3.9; IV 3.8; FE-17',
+             'actor': 'Tenant Admin',
+             'controller': 'AdministrationController',
+             'service': 'AdministrationService',
+             'operation': 'put_model(role, body)',
+             'trigger': 'Save or test model',
+             'steps': [],
+             'participants': {'k': ': SecretBox', 'x': ': ModelProvider'},
+             'choices': [{'guard': '[save model]',
+                          'entry': 'put_model(role, body)',
+                          'operation': 'seal(key)',
+                          'steps': [[{'from': 's', 'to': 'k', 'label': 'seal(key)'},
+                                     {'from': 'k', 'to': 's', 'label': 'sealed secret', 'reply': True}],
+                                    [{'from': 's', 'to': 'd', 'label': 'save(ModelProfile)'},
+                                     {'from': 'd', 'to': 's', 'label': 'ModelProfile', 'reply': True}],
+                                    [{'from': 's', 'to': 'd', 'label': 'record_audit(model changed)'},
+                                     {'from': 'd', 'to': 's', 'label': 'audit entry', 'reply': True}]]},
+                         {'guard': '[test model]',
+                          'entry': 'test_model(role, body)',
+                          'operation': 'probe_model(base_url, model, key)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'credential(role)'},
+                                     {'from': 'd', 'to': 's', 'label': 'sealed key', 'reply': True}],
+                                    [{'from': 's', 'to': 'x', 'label': 'post(base_url, model)'},
+                                     {'from': 'x',
+                                      'to': 's',
+                                      'label': 'capability result',
+                                      'reply': True}]]}]},
+            {'title': 'Edit Platform and Engine Settings',
+             'slug': 'Edit-Platform-and-Engine-Settings',
+             'slot': 'IV 3.8.4',
+             'source': 'IV 3.8.4; III 3.9; IV 3.8; FE-17',
+             'actor': 'Tenant Admin',
+             'controller': 'AdministrationController',
+             'service': 'AdministrationService',
+             'operation': 'save_platform_settings(body, user_id)',
+             'trigger': 'Save platform or engine settings',
+             'steps': [],
+             'choices': [{'guard': '[platform]',
+                          'entry': 'put_platform_settings(body)',
+                          'operation': 'save_platform_settings(body, user_id)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'save(platform settings)'},
+                                     {'from': 'd', 'to': 's', 'label': 'updated settings', 'reply': True}],
+                                    [{'from': 's', 'to': 'd', 'label': 'record_audit(settings changed)'},
+                                     {'from': 'd', 'to': 's', 'label': 'audit entry', 'reply': True}]]},
+                         {'guard': '[engine]',
+                          'entry': 'put_engine_settings(engine_key, body)',
+                          'operation': 'save_engine_overrides(engine_key, overrides)',
+                          'steps': [{'branches': [('[overrides invalid for engine schema]', []),
+                                                  ('[else: valid]',
+                                                   [[{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'save(engine overrides)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'updated overrides',
+                                                      'reply': True}],
+                                                    [{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'record_audit(engine settings changed)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'audit entry',
+                                                      'reply': True}]])]}]}]},
+            {'title': 'View Usage Audit Log and Log Monitoring',
+             'slug': 'View-Usage-Audit-Log-and-Log-Monitoring',
+             'slot': 'IV 3.8.5',
+             'source': 'IV 3.8.5; III 3.9; IV 3.8; FE-17',
+             'actor': 'Tenant Admin / Platform Operator',
+             'controller': 'AdministrationController',
+             'service': 'MonitoringService',
+             'operation': 'project_usage(filter)',
+             'trigger': 'Open usage, audit log or logs',
+             'steps': [],
+             'choices': [{'guard': '[usage]',
+                          'entry': 'project_usage(filter)',
+                          'operation': 'project_usage(filter)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'execute(usage by project)'},
+                                     {'from': 'd', 'to': 's', 'label': 'usage metrics', 'reply': True}]]},
+                         {'guard': '[audit log]',
+                          'entry': 'list_audit_events(filter)',
+                          'operation': 'audit_items(rows)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'scalars(audit events)'},
+                                     {'from': 'd', 'to': 's', 'label': 'audit entries', 'reply': True}]]},
+                         {'guard': '[service logs]',
+                          'entry': 'list_monitoring_events(filter)',
+                          'operation': 'event_filters(filter)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'scalars(monitoring events)'},
+                                     {'from': 'd', 'to': 's', 'label': 'log entries', 'reply': True}]]}]},
+            {'title': 'View Admin Overview',
+             'slug': 'View-Admin-Overview',
+             'slot': 'IV 3.8.6',
+             'source': 'IV 3.8.6; III 3.9; IV 3.8; FE-17',
+             'actor': 'Platform Operator',
+             'controller': 'AdministrationController',
+             'service': 'MonitoringService',
+             'operation': 'build_admin_overview(window)',
+             'trigger': 'Open admin overview',
+             'steps': [[{'from': 's', 'to': 'd', 'label': 'build_admin_overview(window)'},
+                        {'from': 'd',
+                         'to': 's',
+                         'label': 'usage, health and recent activity',
+                         'reply': True}]],
+             'entry': 'get_admin_overview(window)'},
+            {'title': 'View and Edit User Detail',
+             'slug': 'View-and-Edit-User-Detail',
+             'slot': 'IV 3.8.7',
+             'source': 'IV 3.8.7; III 3.9; IV 3.8; FE-17',
+             'actor': 'Tenant Admin',
+             'controller': 'AdministrationController',
+             'service': 'AdministrationService',
+             'operation': 'record_profile_update(user, display_name)',
+             'trigger': 'Open or edit user detail',
+             'steps': [],
+             'choices': [{'guard': '[view]',
+                          'entry': 'list_users(query)',
+                          'operation': '_admin_item(user)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'execute(users of tenant)'},
+                                     {'from': 'd',
+                                      'to': 's',
+                                      'label': 'user detail without research content',
+                                      'reply': True}]]},
+                         {'guard': '[edit profile]',
+                          'entry': 'update_user_profile(user_id, body)',
+                          'operation': 'record_profile_update(user, display_name)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': '_tenant_user(user_id)'},
+                                     {'from': 'd', 'to': 's', 'label': 'user', 'reply': True}],
+                                    {'branches': [('[input invalid]', []),
+                                                  ('[else: valid]',
+                                                   [[{'from': 's', 'to': 'd', 'label': 'flush()'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'updated user',
+                                                      'reply': True}]])]}]}]},
+            {'title': 'View All Projects',
+             'slug': 'View-All-Projects',
+             'slot': 'IV 3.8.8',
+             'source': 'IV 3.8.8; III 3.9; IV 3.8; FE-17',
+             'actor': 'Tenant Admin',
+             'controller': 'AdministrationController',
+             'service': 'AdministrationService',
+             'operation': 'project_usage(filter)',
+             'trigger': 'Open all projects',
+             'steps': [[{'from': 's', 'to': 'd', 'label': 'execute(projects with members, usage and runs)'},
+                        {'from': 'd', 'to': 's', 'label': 'metadata only', 'reply': True}]],
+             'entry': 'project_usage(filter)'},
+            {'title': 'Grant or Revoke Tenant Admin',
+             'slug': 'Grant-or-Revoke-Tenant-Admin',
+             'slot': 'IV 3.8.9',
+             'source': 'IV 3.8.9; III 3.2.8.8; LOGOS M01, M05',
+             'actor': 'Tenant Admin',
+             'controller': 'AdministrationController',
+             'service': 'IdentityService',
+             'operation': 'set_member_role(tenant_id, user_id, body)',
+             'trigger': 'Grant or revoke Tenant Admin',
+             'steps': [[{'from': 's', 'to': 'd', 'label': 'lock_user(user_id)'},
+                        {'from': 'd', 'to': 's', 'label': 'user and tenant membership', 'reply': True}],
+                       {'branches': [('[not a member or last Tenant Admin]', []),
+                                     ('[else: eligible]',
+                                      [[{'from': 's',
+                                         'to': 'd',
+                                         'label': 'add(role grant) or delete(role grant)'},
+                                        {'from': 'd', 'to': 's', 'label': 'role changed', 'reply': True}],
+                                       [{'from': 's', 'to': 'd', 'label': 'flush()'},
+                                        {'from': 'd', 'to': 's', 'label': 'saved', 'reply': True}]])]}],
+             'entry': 'set_member_role(tenant_id, user_id, body)'},
+            {'title': 'View System Health and Acknowledge Alerts',
+             'slug': 'View-System-Health-and-Acknowledge-Alerts',
+             'slot': 'IV 3.8.10',
+             'source': 'IV 3.8.10; III 3.9; IV 3.8; FE-17',
+             'actor': 'Platform Operator',
+             'controller': 'AdministrationController',
+             'service': 'MonitoringService',
+             'operation': 'acknowledge_monitoring_alert(alert_id)',
+             'trigger': 'Open health or acknowledge alert',
+             'steps': [],
+             'choices': [{'guard': '[view health]',
+                          'entry': 'get_admin_overview(window)',
+                          'operation': 'build_admin_overview(window)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'build_admin_overview(window)'},
+                                     {'from': 'd',
+                                      'to': 's',
+                                      'label': 'health and active alerts',
+                                      'reply': True}]]},
+                         {'guard': '[acknowledge alert]',
+                          'entry': 'acknowledge_monitoring_alert(alert_id)',
+                          'operation': '_alert_out(alert)',
+                          'steps': [[{'from': 's', 'to': 'd', 'label': 'scalar(alert)'},
+                                     {'from': 'd', 'to': 's', 'label': 'MonitoringAlert', 'reply': True}],
+                                    {'branches': [('[alert resolved or unknown]', []),
+                                                  ('[else: alert active]',
+                                                   [[{'from': 's',
+                                                      'to': 'd',
+                                                      'label': 'record_audit(alert acknowledged)'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'audit entry',
+                                                      'reply': True}],
+                                                    [{'from': 's', 'to': 'd', 'label': 'flush()'},
+                                                     {'from': 'd',
+                                                      'to': 's',
+                                                      'label': 'acknowledged alert',
+                                                      'reply': True}]])]}]}]}]}]
+
+# Current Workspace routes. Names below are checked against the product repository;
+# Repository lifelines are a diagram responsibility boundary, not implemented classes.
+WS = 'services/management/src/management/workspace/'
 
 
-GROUPS += [
-    dict(folder='05-research-engines', slug='Research-Engines', title='Research Engines', flows=[
-        engine('Dataset Stage', 'IV 3.5.2', 'DatasetEngine', 'build(dataset_version)', [
-            db('get(dataset_version)', 'pinned version'),
-            call('s', 'h', 'profile(frame)', 'profile, dictionary and fitness'),
-            call('s', 'q', 'confirm_role(columns)', 'gate opened'),
-            alt(('[confirmation pending]', [db('save(stage waiting)', 'waiting for gate answer')]),
-                ('[confirmed by user]', [
-                    call('s', 'h', 'build_from_table(frame, roles)', 'snapshot with split'),
-                    call('s', 'h', 'check(snapshot)', 'contract result'),
-                    alt(('[contract red]', [db('save(repair tasks)', 'draft with checks red')]),
-                        ('[contract green]', [call('s', 'r', 'verify(snapshot)', 'verified findings'),
-                            db('add(artifact DatasetSnapshot)', 'snapshot for acceptance')]))]))],
-               participants={'h': ': Harness', 'q': ': DecisionService', 'r': ': IndependentReviewService'}),
-        engine('Hypothesis Stage', 'IV 3.5.3', 'HypothesisEngine', 'build_hypothesis_set(snapshot)', [
-            db('get(artifact DatasetSnapshot)', 'snapshot'),
-            call('s', 'l', 'search(query)', 'sources and source failures'),
-            db('build_literature_base(cards)', 'LiteratureBase version'),
-            db('build_hypotheses(literature, snapshot)', 'portfolio draft'),
-            call('s', 'h', 'check_hypotheses(set)', 'check result'),
-            alt(('[invalid hypothesis or weak baseline]', [db('save(repair need)', 'not accepted')]),
-                ('[portfolio valid]', [call('s', 'q', 'check_selected_set(selection)', 'gate opened'),
-                    alt(('[selection pending]', [db('save(stage waiting)', 'no automatic primary choice')]),
-                        ('[user selected at least two and primary]', [db('add(artifact HypothesisSet)', 'selected portfolio')]))]))],
-               participants={'l': ': ScholarlySource', 'h': ': Harness', 'q': ': DecisionService'}),
-        engine('Experiment Design Stage', 'IV 3.5.4 / Figure IV-10',
-               'ExperimentDesignEngine', 'build_analysis_plan(hypothesis_set)', [
-            db('get(artifacts HypothesisSet, DatasetSnapshot)', 'accepted inputs'),
-            db('build_exp_plan(hypotheses)', 'AnalysisPlan draft'),
-            call('s', 'h', 'check_programs(plan)', 'program check result'),
-            call('s', 'h', 'check_estimands(plan)', 'estimand checks'),
-            alt(('[checks red]', [db('save(plan draft)', 'no lock written')]),
-                ('[checks green]', [call('s', 'q', 'lock_options(plan)', 'lock gate opened'),
-                    db('add(artifact AnalysisPlan)', 'plan waiting for user lock')]))],
-               participants={'h': ': Harness', 'q': ': DecisionService'}),
-        engine('Independent Review and Revision Rounds', 'IV 3.5.7',
-               'IndependentReviewService', 'review_version(artifact)', [
-            call('s', 'h', 'check(artifact)', 'contract status'),
-            alt(('[contract red]', [db('save(repair tasks)', 'not ready for review')]),
-                ('[contract green]', [
-                    loop('[initial review, or confirmed blockers remain and revision round < 2]', [
-                        {'kind': 'par', 'branches': [
-                            ('[guard A: fresh isolated context]', call('s', 'g1', 'review_version(artifact)', 'anchored findings')),
-                            ('[guard B: fresh isolated context]', call('s', 'g2', 'review_version(artifact)', 'anchored findings'))]},
-                        call('s', 'h', 'verify(findings)', 'confirmed or rejected findings'),
-                        alt(('[confirmed blockers and round available]', [
-                            call('s', 'm', 'revise(artifact, findings)', 'repaired version'),
-                            call('s', 'h', 'check(artifact)', 'new contract result')]),
-                            ('[no confirmed blocker or round limit reached]', [db('save(review findings)', 'review outcome')]))]),
-                    db('add(review record)', 'version ready for acceptance')]))],
-               participants={'h': ': Harness', 'g1': 'guardA : ReviewerPersona', 'g2': 'guardB : ReviewerPersona', 'm': ': MakerPersona'}),
-        engine('Execution Stage', 'IV 3.5.5 / Figure IV-10',
-               'ExecutionEngine', 'run_confirm(lock)', [
-            db('locked_plan(lock)', 'locked programs and split'),
-            call('s', 'h', 'locked_programs(lock)', 'pipeline check'),
-            alt(('[pipeline violates Lock]', [db('save(deviation request)', 'no silent change')]),
-                ('[locked pipeline valid]', [
-                    call('s', 'x', 'run_world(lock)', 'twin diagnostics'),
-                    call('s', 'x', 'run_bench(lock)', 'dry-run diagnostics; no estimates'),
-                    call('s', 'x', 'run_locked_tool(lock)', 'results stay hidden'),
-                    call('s', 'h', 'locked_results(lock)', 'disclosure eligibility'),
-                    alt(('[disclosure checks fail]', [db('save(rejection)', 'no estimates exposed')]),
-                        ('[manual disclosure and user has not approved]', [db('save(stage waiting)', 'results remain hidden')]),
-                        ('[checks pass and auto or user approved]', [
-                            db('save(disclosed results)', 'disclosed results'),
-                            call('s', 'h', 'build_records(results)', 'verdicts and claim ceiling'),
-                            db('add(artifact EvidenceBundle)', 'EvidenceBundle version')]))]))],
-               participants={'h': ': Harness', 'x': ': IsolatedExecutor'}),
-        engine('Paper Stage', 'IV 3.5.6', 'PaperEngine', 'build_plan(evidence)', [
-            db('get(accepted artifacts)', 'pinned inputs'),
-            call('s', 'h', 'build_evidence(records)', 'tables and figures'),
-            db('save(manuscript draft)', 'PaperPack draft'),
-            call('s', 'h', 'verify_paper(pack)', 'claim and citation result'),
-            alt(('[invalid claim or unresolved citation]', [db('save(repair tasks)', 'draft with checks red')]),
-                ('[contract green]', [call('s', 'r', 'review_version(pack)', 'independent findings'),
-                    db('add(artifact PaperPack)', 'PaperPack version')]))],
-               participants={'h': ': Harness', 'r': ': IndependentReviewService'}),
-        # 2026-11-03: user-facing Must use cases inside the stages (UC-38, UC-40, UC-43).
-        flow('Build Literature Base', 'IV 3.5.8', 'III 3.4; UC-38; FR-43, FR-65; EX-04', 'Researcher',
-             'RunController', 'HypothesisEngine', 'answer_gate(engine_run_id, gate_id, answer)', [],
-             participants={'l': ': ScholarlySource'}, custom_tree=[
-                 {'from': 'u', 'to': 'w', 'label': 'Search literature(query)'},
-                 {'from': 'w', 'to': 'c', 'label': 'answer_stage_gate(run_id, stage_run_id, gate_id, body)'},
-                 guarded('edit literature base', [
-                     {'from': 'c', 'to': 's', 'label': 'answer_gate(engine_run_id, gate_id, answer)'},
-                     call('s', 'l', 'search(query)', 'Metadata, abstracts and source failures'),
-                     db('save(search log)', 'search log entry'),
-                     alt(('[no eligible result]', finish('No eligible result', 'Show empty result and source failures')),
-                         ('[else: results found]', [
-                             db('build_pool(results)', 'screening list'),
-                             finish('Screening list', 'Show studies to screen')]))]),
-                 {'from': 'u', 'to': 'w', 'label': 'Include or exclude studies with reason'},
-                 {'from': 'w', 'to': 'c', 'label': 'answer_stage_gate(run_id, stage_run_id, gate_id, body)'},
-                 guarded('edit literature base', [
-                     {'from': 'c', 'to': 's', 'label': 'screening(decisions)'},
-                     db('build_literature_base(cards)', 'LiteratureBase version'),
-                     finish('LiteratureBase version', 'Show updated Literature Base')])]),
-        flow('Lock an Analysis Plan and Request a Deviation', 'IV 3.5.9',
-             'III 3.5; UC-40; FR-48, FR-49, FR-56, FR-188, FR-189; LI-14', 'Researcher',
-             'RunController', 'ExperimentDesignEngine', 'build_lock(plan)', [],
-             participants={'t': ': RunOrchestrator', 'q': ': DecisionService'}, custom_tree=[
-                 {'from': 'u', 'to': 'w', 'label': 'Lock AnalysisPlan'},
-                 {'from': 'w', 'to': 'c', 'label': 'answer_stage_gate(run_id, stage_run_id, gate_id, body)'},
-                 guarded('lock plan', [
-                     {'from': 'c', 'to': 's', 'label': 'build_lock(plan)'},
-                     db('check_lock(plan)', 'lock eligibility'),
-                     alt(('[checks red or plan already locked]', finish('Lock rejected', 'Show lock error')),
-                         ('[else: checks green and lock request pending]', [
-                             db('add(artifact Lock)', 'immutable Lock'),
-                             event('s', 't', 'apply_engine_event(stage_run, event)'),
-                             finish('Lock', 'Show plan locked')]))]),
-                 {'from': 'u', 'to': 'w', 'label': 'Request change to locked method with reason'},
-                 {'from': 'w', 'to': 'c', 'label': 'answer_stage_gate(run_id, stage_run_id, gate_id, body)'},
-                 guarded('request deviation', [
-                     {'from': 'c', 'to': 's', 'label': 'deviate(lock, change, reason)'},
-                     db('lock_of(plan)', 'Lock and change'),
-                     alt(('[plan not locked or reason missing]', finish('Deviation rejected', 'Show deviation error')),
-                         ('[else: valid deviation]', [
-                             call('s', 'q', 'deviation_type(change)', 'deviation kind'),
-                             db('save(deviation log)', 'deviation pending'),
-                             finish('Deviation pending', 'Show deviation waiting for approval')]))])]),
-        flow('Triage Exploration Candidates', 'IV 3.5.10',
-             'III 3.6; UC-43; FR-57, FR-58, FR-59, FR-206, FR-207, FR-208', 'Researcher',
-             'DecisionController', 'ExecutionEngine', 'answer_gate(engine_run_id, gate_id, answer)', [],
-             participants={'t': ': RunOrchestrator', 'q': ': DecisionService'}, custom_tree=[
-                 {'from': 't', 'to': 's', 'label': 'explore_run(plan)', 'async': True},
-                 db('exploration_part(run)', 'exploration rows only'),
-                 loop('[for each search procedure]', [
-                     db('save(tried ledger)', 'ledger entry'),
-                     opt('[result above current threshold]', [
-                         call('s', 'q', 'explore_open(candidate)', 'candidate gate')])]),
-                 {'from': 'u', 'to': 'w', 'label': 'Open candidate; confirm or reject'},
-                 {'from': 'w', 'to': 'c', 'label': 'answer_stage_gate(run_id, stage_run_id, gate_id, body)'},
-                 guarded('triage candidate', [
-                     {'from': 'c', 'to': 's', 'label': 'answer_gate(engine_run_id, gate_id, answer)'},
-                     db('get(gate)', 'candidate'),
-                     alt(('[item no longer pending]', finish('Triage rejected', 'Show item already decided')),
-                         ('[reject]', [
-                             db('save(rejected candidate)', 'rejected candidate'),
-                             finish('Candidate rejected', 'Show candidate rejected')]),
-                         ('[confirm]', [
-                             db('save(confirmed candidate)', 'candidate with tier'),
-                             finish('Candidate confirmed', 'Show candidate with confirmation tier')]))])]),
-    ]),
-    dict(folder='06-ai-principal-investigator', slug='AI-Principal-Investigator',
-         title='AI Principal Investigator', flows=[
-        pi('View Lab Notebook', 'IV 3.6.5', 'get_run(project_id, run_id)', entry='notebook(run_id)',
-           trigger='Open lab notebook', steps=[
-            db('get_run(project_id, run_id)', 'run'),
-            db('scalars(PiNote of run)', 'notes, proposals and assumptions')]),
-        pi('View PI Overview and Close Report', 'IV 3.6.6', 'get_run(project_id, run_id)', entry='overview(run_id)',
-           trigger='Open PI overview', steps=[
-            db('get_run(project_id, run_id)', 'run progress'),
-            db('scalars(PiConsultation of run)', 'consultations and decisions'),
-            opt('[run ended]', [call('s', 'i', 'propose_next_step(run)', 'proposal from allowed set')])],
-           participants={'i': ': AIPrincipalInvestigator'}),
-        flow('Charter and Directives', 'IV 3.6.2', 'III 3.7.1; FR-31, FR-32', 'Researcher / Project Manager',
-             'DecisionController', 'DecisionService', 'put_charter(run, charter, reason)', [],
-             trigger='Submit charter or directive', choices=[
-                 choice('[charter]', 'write_charter(run_id, body)', 'put_charter(run, charter, reason)', [
-                     db('_writable_run(project_id, run_id)', 'run'),
-                     alt(('[archived or not contributor]', []), ('[else: writable]', [
-                         db('save(charter version)', 'charter recorded'),
-                         db('flush_consultations(run)', 'consultations queued')]))]),
-                 choice('[directive]', 'add_directive(run_id, body)', 'add(directive)', [
-                     db('_writable_run(project_id, run_id)', 'run'),
-                     alt(('[archived or not contributor]', []), ('[else: writable]', [
-                         db('add(directive)', 'directive recorded'),
-                         db('flush()', 'saved')]))])]),
-        flow('Stage Outcome Failure and Close Consultations', 'IV 3.6.3', 'III 3.7.2; NS-03; FR-31, FR-35', 'Project member',
-             'DecisionController', 'DecisionService', 'request_consultation(run, kind, stage_run)', [
-                 db('open_consultation(run, kind, stage_run)', 'consultation'),
-                 call('s', 'i', 'consult(request)', 'advice or failure'),
-                 alt(('[consultation failed]', [db('flush()', 'failure recorded')]),
-                     ('[advice returned]', [db('handle_result(consultation_id, result)', 'consultation result')]))],
-             participants={'i': ': AIPrincipalInvestigator'}, system_trigger=': RunOrchestrator'),
-        flow('Endorse or Retry Consultation', 'IV 3.6.4', 'III 3.7.3; FR-30, FR-177', 'Researcher / Project Manager',
-             'DecisionController', 'DecisionService', 'endorse(consultation, answers)', [],
-                 trigger='Endorse advice or ask again', choices=[
-                     choice('[endorse advice]', 'endorse_consultation(run_id, consultation_id, body)', 'endorse(consultation, answers)', [
-                         db('get(PiConsultation)', 'consultation'),
-                         alt(('[not eligible or advice unavailable]', []), ('[else: eligible]', [
-                             db('save(endorsement)', 'endorsement recorded'),
-                             db('flush_consultations(run)', 'queued')]))]),
-                     choice('[request new consultation]', 'retry_consultation(run_id, consultation_id)', 'retry(consultation_id)', [
-                         db('get(PiConsultation)', 'consultation'),
-                         db('ensure_within_budget(project_id)', 'budget check'),
-                         alt(('[not eligible or budget blocked]', []), ('[else: eligible]', [
-                             db('open_consultation(run, kind)', 'new consultation queued')]))])]),
-    ]),
-    dict(folder='07-notifications-integrations', slug='Notifications-Integrations',
-         title='Notifications & Integrations', flows=[
-        flow('Receive Notifications', 'IV 3.7.2', 'IV 3.7; FR-29, FR-100, FR-255, FR-264', 'Researcher',
-             'CollaborationController', 'NotificationService', 'notify_project_members(project_id, kind)', [
-                     db('effective_section(project, notifications)', 'project notification settings'),
-                     db('add(notifications)', 'notification per recipient'),
-                     event('s', 'p', 'notifications_changed(user_ids)'),
-                     opt('[email enabled for kind]', [
-                         call('s', 'i', 'send(to, subject, text, html)', 'delivery result')])],
-             participants={'p': ': NotificationStream', 'i': ': EmailSender'},
-             system_trigger='Project Event'),
-        flow('View Decision Inbox', 'IV 3.7.6', 'IV 3.6; FR-28, FR-29; ADR-05', 'Researcher',
-             'CollaborationController', 'InboxService', 'collect_inbox(user_id)', entry='read_inbox()',
-             trigger='Open Decision Inbox', session_only=True, steps=[
-                 db('collect_inbox(user_id)', 'open items of every kind, newest first')]),
-        flow('Set Notification Preferences', 'IV 3.7.4', 'III 3.8.3; IV 3.7', 'Researcher',
-             'CollaborationController', 'NotificationPreferenceService', 'patch_preferences(member, body)',
-             entry='change_my_preferences(project_id, body)', trigger='Save notification groups', steps=[
-                 db('require_member(project_id)', 'membership'),
-                 alt(('[invalid groups]', []), ('[else: valid preferences]', [
-                     db('save(preferences)', 'NotificationPreference')]))]),
-        flow('Mark Notifications as Read', 'IV 3.7.5', 'III 3.8.4', 'Researcher',
-             'CollaborationController', 'NotificationService', 'mark_read(notification_id)', [],
-             session_only=True, trigger='Mark notifications as read', choices=[
-                 choice('[one notice]', 'mark_read(notification_id)', '_mine(user_id)', [
-                     db('execute(select notification)', 'notification or none'),
-                     alt(('[not recipient]', []), ('[else: recipient]', [db('flush()', 'read state')]))]),
-                 choice('[all own notices]', 'mark_all_read()', '_mine(user_id)', [
-                     db('execute(update notifications)', 'own read states')])]),
-        flow('View Reviewer Queue', 'IV 3.7.3', 'III 3.8.2; SC-13; FE-15', 'Project member',
-             'CollaborationController', 'ReviewService', 'active_membership(user_id)', entry='my_assignments()',
-             trigger='Open reviewer queue', steps=[
-                 db('scalars(review assignments of user)', 'assignments'),
-                 db('active_membership(user_id, project_id)', 'authorized items')], session_only=True,
-             display='Show items awaiting the user review'),
-    ]),
-    dict(folder='08-administration-monitoring', slug='Administration-Monitoring',
-         title='Administration & Monitoring', flows=[
-        admin('Manage Users', 'IV 3.8.2', 'ensure_user_suspension(user)', entry='update_user_status(user_id, body)',
-              trigger='Suspend or reactivate user', steps=[
-            db('lock_user(user_id)', 'user'),
-            alt(('[last Platform Admin or input invalid]', []), ('[else: permitted]', [
-                db('update(user status)', 'updated user'), db('record_audit(user status changed)', 'audit entry')]))]),
-        admin('Configure Models and Decision Provider', 'IV 3.8.3', 'put_model(role, body)', [],
-              participants={'k': ': SecretBox', 'x': ': ModelProvider'}, trigger='Save or test model', choices=[
-                  choice('[save model]', 'put_model(role, body)', 'seal(key)', [
-                      call('s', 'k', 'seal(key)', 'sealed secret'),
-                      db('save(ModelProfile)', 'ModelProfile'),
-                      db('record_audit(model changed)', 'audit entry')]),
-                  choice('[test model]', 'test_model(role, body)', 'probe_model(base_url, model, key)', [
-                      db('credential(role)', 'sealed key'),
-                      call('s', 'x', 'post(base_url, model)', 'capability result')])]),
-        admin('Edit Platform and Engine Settings', 'IV 3.8.4', 'save_platform_settings(body, user_id)', [],
-              trigger='Save platform or engine settings', choices=[
-                  choice('[platform]', 'put_platform_settings(body)', 'save_platform_settings(body, user_id)', [
-                      db('save(platform settings)', 'updated settings'),
-                      db('record_audit(settings changed)', 'audit entry')]),
-                  choice('[engine]', 'put_engine_settings(engine_key, body)', 'save_engine_overrides(engine_key, overrides)', [
-                      alt(('[overrides invalid for engine schema]', []), ('[else: valid]', [
-                          db('save(engine overrides)', 'updated overrides'),
-                          db('record_audit(engine settings changed)', 'audit entry')]))])]),
-        admin('View Usage Audit Log and Log Monitoring', 'IV 3.8.5', 'project_usage(filter)', [], actor='Tenant Admin / Platform Operator',
-              service='MonitoringService', trigger='Open usage, audit log or logs', choices=[
-                  choice('[usage]', 'project_usage(filter)', 'project_usage(filter)', [
-                      db('execute(usage by project)', 'usage metrics')]),
-                  choice('[audit log]', 'list_audit_events(filter)', 'audit_items(rows)', [
-                      db('scalars(audit events)', 'audit entries')]),
-                  choice('[service logs]', 'list_monitoring_events(filter)', 'event_filters(filter)', [
-                      db('scalars(monitoring events)', 'log entries')])]),
-        admin('View Admin Overview', 'IV 3.8.6', 'build_admin_overview(window)', actor='Platform Operator',
-              entry='get_admin_overview(window)', trigger='Open admin overview', steps=[
-            db('build_admin_overview(window)', 'usage, health and recent activity')],
-              service='MonitoringService'),
-        admin('View and Edit User Detail', 'IV 3.8.7', 'record_profile_update(user, display_name)', [],
-              trigger='Open or edit user detail', choices=[
-                  choice('[view]', 'list_users(query)', '_admin_item(user)', [
-                      db('execute(users of tenant)', 'user detail without research content')]),
-                  choice('[edit profile]', 'update_user_profile(user_id, body)', 'record_profile_update(user, display_name)', [
-                      db('_tenant_user(user_id)', 'user'),
-                      alt(('[input invalid]', []), ('[else: valid]', [
-                          db('flush()', 'updated user')]))])]),
-        admin('View All Projects', 'IV 3.8.8', 'project_usage(filter)', entry='project_usage(filter)', trigger='Open all projects', steps=[
-            db('execute(projects with members, usage and runs)', 'metadata only')]),
-        # LOGOS governance_change: a second Tenant Admin approves; the receipt is applied by M01.
-        flow('Grant or Revoke Tenant Admin', 'IV 3.8.9', 'III 3.2.8.8; LOGOS M01, M05', 'Tenant Admin',
-             'AdministrationController', 'IdentityService', 'set_member_role(tenant_id, user_id, body)',
-             entry='set_member_role(tenant_id, user_id, body)', trigger='Grant or revoke Tenant Admin', steps=[
-                 db('lock_user(user_id)', 'user and tenant membership'),
-                 alt(('[not a member or last Tenant Admin]', []), ('[else: eligible]', [
-                     db('add(role grant) or delete(role grant)', 'role changed'),
-                     db('flush()', 'saved')]))]),
-        admin('View System Health and Acknowledge Alerts', 'IV 3.8.10', 'acknowledge_monitoring_alert(alert_id)', [],
-              actor='Platform Operator', service='MonitoringService',
-              trigger='Open health or acknowledge alert', choices=[
-                  choice('[view health]', 'get_admin_overview(window)', 'build_admin_overview(window)', [
-                      db('build_admin_overview(window)', 'health and active alerts')]),
-                  choice('[acknowledge alert]', 'acknowledge_monitoring_alert(alert_id)', '_alert_out(alert)', [
-                      db('scalar(alert)', 'MonitoringAlert'),
-                      alt(('[alert resolved or unknown]', []), ('[else: alert active]', [
-                          db('record_audit(alert acknowledged)', 'audit entry'),
-                          db('flush()', 'acknowledged alert')]))])]),
-    ]),
-]
+def workspace_flow(title, slot, uc, entry, operation, steps=(), *, module='runs', **kw):
+    kw.setdefault('state', 'current-state')
+    return flow(title, slot, uc, kw.pop('actor', 'Researcher'),
+                f'{module.title()} API', f'{module.title()} Operations', operation, list(steps),
+                entry=entry, code_module=module, **kw)
 
 
-def _slot_key(flow_def):
-    number = re.match(r'IV 3\.(\d+)\.(\d+)', flow_def['slot'])
-    return int(number.group(1)), int(number.group(2))
 
 
-# Tabs and PNG numbers follow the report order (IV 3.x.y), so report figure n is tab n.
-for _group in GROUPS:
-    _group['flows'].sort(key=_slot_key)
+
+def access(body):
+    return guarded(None, body)
+
+
+def request(entry, operation, steps=(), result='Result', actor='u'):
+    def settle(items):
+        # Return once in each final operand; a refusal never falls through.
+        items = list(items)
+        if items and isinstance(items[-1], dict) and 'branches' in items[-1]:
+            last = items[-1]
+            return items[:-1] + [{**last, 'branches': [
+                (guard, settle(body) if body else finish('Rejected', 'Show validation error'))
+                for guard, body in last['branches']]}]
+        if items and isinstance(items[-1], dict) and items[-1].get('reply') and items[-1]['to'] == 'u':
+            return items
+        return [*items, *finish(result, result)]
+
+    protected = [message('c', 's', operation), *settle(steps)]
+    if actor != 'u':
+        def redirect(items):
+            for item in items:
+                if isinstance(item, list):
+                    redirect(item)
+                elif 'branches' in item:
+                    for _, body in item['branches']:
+                        redirect(body)
+                elif item.get('from') == 'w' and item.get('to') == 'u':
+                    item['to'] = actor
+        redirect(protected)
+    result_tree = [message(actor, 'w', entry.split('(')[0].replace('_', ' ').capitalize()),
+                   message('w', 'c', entry), *access(protected)]
+    if actor != 'u':
+        redirect(result_tree)
+    return result_tree
+
+
+START = workspace_flow('Start a Workspace Run', 'IV 3.4.2', 'UC-24',
+    'start_run(project_id, workspace_id, body)', 'start_run(db, app_state, workspace)', [
+        db('runs_of(db, workspace_id)', 'Existing Runs under Workspace lock'),
+        alt(('[another Run is open]', []), ('[else]', [
+            db('append_record(db, workspace_id, kind)', 'run.started; input versions and environment')]))],
+    result='Run: running', display='Show the open Workspace Run')
+
+FINISH = workspace_flow('Finish a Workspace Run', 'IV 3.4.18', 'UC-25',
+    'finish_run(project_id, workspace_id, run_id, body)', 'finish_run(db, workspace, run_id)', [
+        db('ensure_finishable(db, workspace, run)', 'Run open; no running or waiting agent turn'),
+        alt(('[finished, busy or missing ending reason]', []), ('[else]', [
+            db('described_outputs(db, rows)', 'Products, versions and hashes'),
+            db('metrics_of(db, rows, started_at, finished_at)', 'Frozen usage and duration'),
+            db('append_record(db, workspace_id, kind)', 'run.finished; final status, outputs and metrics')]))],
+    result='Run: completed, failed, stopped or abandoned')
+
+START_FINISH = {**START, 'title': 'Start and Finish a Workspace Run',
+    'slug': 'Start-and-Finish-a-Workspace-Run', 'custom_tree': [
+        *request('start_run(project_id, workspace_id, body)', 'start_run(db, app_state, workspace)', [
+            db('runs_of(db, workspace_id)', 'Open Run check under Workspace lock'),
+            alt(('[another Run is open]', finish('RUN_OPEN', 'Finish the existing Run first')),
+                ('[else]', [db('append_record(db, workspace_id, kind)',
+                              'run.started; versioned inputs, environment')]))], result='Run or start error'),
+        opt('[a Run was opened and its work is finished]', [
+            *request('finish_run(project_id, workspace_id, run_id, body)',
+                     'run_of(db, workspace_id, run_id)', [
+                db('ensure_finishable(db, workspace, run)', 'Open Run; no running or waiting turn'),
+                alt(('[busy, finished or ending reason missing]',
+                     finish('Finish rejected', 'Resolve the error before finishing')),
+                    ('[else]', [
+                        alt(('[completed Run requires a handoff]', [
+                            call('c', 's', '_complete_handoff(request, db, workspace, run_id, body, principal)',
+                                 'Published product and completed Run; outputs and metrics frozen')]),
+                            ('[else: no handoff required]', [
+                                db('described_outputs(db, rows)', 'Frozen products and hashes'),
+                                db('metrics_of(db, rows, started_at, finished_at)', 'Frozen metrics'),
+                                db('append_record(db, workspace_id, kind)', 'run.finished; final status')]))]))],
+                result='Finished Run or finish error')])
+    ]}
+
+AGENT_APPROVAL = workspace_flow('Agent Question and Human Approval', 'IV 3.4.4', 'UC-30',
+    'send_turn(project_id, workspace_id, session_id, body)', 'make_runtime(app_state, workspace, session, user_id)',
+    module='agent', participants={'t': ': Turns', 'g': ': Runtime'}, custom_tree=[
+        *request('send_turn(project_id, workspace_id, session_id, body)',
+                 'make_runtime(app_state, workspace, session, user_id)', [
+            call('s', 't', 'start(app_state, session_id, runtime, workspace_id)', 'turn_id')],
+            result='Turn accepted; work continues in background'),
+        call('t', 'g', 'stream(text, turn_id=turn_id)', 'Question or proposed change; saved interruption'),
+        db('flush()', 'AgentSession: waiting_approval; saved run_state'),
+        *request('stream_events(project_id, workspace_id, request)',
+                 'records_after(db, workspace_id, seq, limit)', [
+            db('records_after(db, workspace_id, seq, limit)', 'Question, call_id and change preview')],
+            result='Show question and approval card'),
+        *request('decide_approvals(project_id, workspace_id, session_id, body)',
+                 '_check_answers(runtime, state, answers)', [
+            alt(('[no waiting call, invalid answer or guided prediction missing]',
+                 finish('Decision rejected', 'Correct the response')),
+                ('[else]', [
+                    call('s', 't', 'start(app_state, session_id, runtime, workspace_id)', 'turn_id'),
+                    call('t', 'g', 'resume_stream(state, approve=approve, reject=reject, answers=answers)',
+                         'Only approved calls execute; rejected calls do not execute')]))],
+            result='Decision accepted or validation error')])
+
+LINK = workspace_flow('Hand Off a Product by Link', 'IV 3.4.5', 'UC-32; UC-43; UC-48',
+    'request_link(project_id, body)', 'request_link(db, source, target)', module='links',
+    participant_names={'u': 'Researcher', 'p': 'Project Manager', 'w': ': WebApp', 'c': ': Links API',
+                       'a': ': Authorization', 's': ': Link Operations',
+                       'repo': ': Study Record Repository', 'd': ': Database'},
+    actors=['u', 'p'], custom_tree=[
+        *request('request_link(project_id, body)', 'request_link(db, source, target)', [
+            db('run_of(db, workspace_id, run_id)', 'Completed source Run and published products'),
+            db('_write(db, source, target_id, link_id, version, status, data)',
+               'Link: submitted; product versions and hashes')], result='Submitted Link'),
+        *request('decide_link(project_id, link_id, body)', 'decide(db, study_id, link_id)', [
+            alt(('[PM approves the current request version]', [
+                db('_write(db, source, target_id, link_id, version, status, data)',
+                   'Link: approved; selected versions and conditions')]),
+                ('[PM requests changes or rejects with reason]', [
+                    db('_write(db, source, target_id, link_id, version, status, data)',
+                       'Link: changes_requested or rejected; reason')]))], result='PM decision', actor='p'),
+        opt('[Link approved]', [
+            *request('respond_link(project_id, link_id, body)', 'respond(db, app_state, study_id, link_id)', [
+                alt(('[requester accepts and approved products remain current]', [
+                    db('pin_input(db, target)', 'Approved versions pinned in receiving Workspace'),
+                    opt('[target is not Experiment Design]', [
+                        db('start_run(db, app_state, target)', 'Next target Run: running')]),
+                    db('_write(db, source, target_id, link_id, version, status, data)', 'Link: accepted')]),
+                    ('[requester declines]', [
+                        db('_write(db, source, target_id, link_id, version, status, data)',
+                           'Link: declined; no target Run')]))], result='Link response', actor='u')])])
+
+DESIGN_LOCK = workspace_flow('Submit Design Critic Review and Protocol Lock', 'IV 3.5.7',
+    'UC-44; UC-46; UC-37', 'run_critique(project_id, workspace_id, design_id)',
+    'filled(design)', module='design', participants={'g': ': Design Critic'},
+    participant_names={'u': 'Researcher', 'p': 'Project Manager', 'w': ': WebApp',
+                       'c': ': Design API', 'a': ': Authorization', 's': ': Design Operations',
+                       'repo': ': Study Record Repository', 'd': ': Database', 'g': ': Design Critic'},
+    actors=['u', 'p'], custom_tree=[
+        *request('run_critique(project_id, workspace_id, design_id)', 'filled(design)', [
+            call('s', 'g', 'run_critic(app_state, workspace, design_id, protocol, user_id)',
+                 'Protocol-only findings; independence and Skill provenance'),
+            db('append_record(db, workspace_id, kind)', 'Critique bound to unchanged plan hash')],
+            result='Critique findings or stale-review error'),
+        opt('[Critic finds issues]', [
+            *request('answer_critique(project_id, workspace_id, design_id, body)',
+                     'append_record(db, workspace_id, kind)', [
+                db('append_record(db, workspace_id, kind)', 'Researcher responses to findings')],
+                     result='Responses recorded'),
+            *request('verify_critique_fixes(project_id, workspace_id, design_id)',
+                     'filled(design)', [
+                call('s', 'g', 'verify_fixes(app_state, workspace, design_id, protocol, items, user_id)',
+                     'Fix evidence checked against current Protocol'),
+                db('append_record(db, workspace_id, kind)', 'Verified resolutions')], result='Fix checks')]),
+        *request('submit_design(project_id, workspace_id, design_id)', 'submit_problems(protocol, problems)', [
+            alt(('[blocking problems remain]', finish('DESIGN_BLOCKED', 'Resolve blockers')),
+                ('[else]', [db('create_object(db, workspace)', 'design.protocol: proposed; full Protocol')]))],
+            result='Submission or blocking problems'),
+        opt('[a Protocol version was submitted]', [
+            *request('approve_design(project_id, workspace_id, design_id)', 'lock_hash(protocol)', [
+                alt(('[PM authority, approval separation or sealed-row checks fail]',
+                     finish('Lock refused', 'Return or revise the submitted version')),
+                    ('[else]', [
+                        db('transition(db, study_id, object_id, version, status)', 'Submitted version: approved'),
+                        db('create_object(db, workspace)',
+                           'design.protocol: committed; approved_version and lock_hash')]))],
+                result='Locked Protocol or lock error', actor='p')])])
+
+DRY_RUN = workspace_flow('Run a Design Dry Run', 'IV 3.5.9', 'UC-45',
+    'start_dry_run(project_id, workspace_id, design_id)', 'begin(app_state, writes, workspace, design, made, actor)',
+    module='design', participants={'j': ': DesignJobs', 'k': ': Sandbox'}, custom_tree=[
+        *request('start_dry_run(project_id, workspace_id, design_id)',
+                 'begin(app_state, writes, workspace, design, made, actor)', [
+            alt(('[blocked, already running, already passed or budget exhausted]',
+                 finish('Dry run refused', 'Fix the design or request PM help')),
+                ('[else]', [
+                    call('s', 'j', 'start(app_state, design_workspace_id, design_id, data_workspace_id, protocol, run_source, attempt, actor)',
+                         'job_id'),
+                    db('append_record(db, workspace_id, kind)', 'design.dry_run_started')]))],
+            result='Job accepted or validation error'),
+        opt('[job accepted]', [
+            message('j', 's', 'dry_run(app_state, data_workspace_id, protocol, run_source, attempt, actor)'),
+            # _sandbox belongs to run.py; the callee is the sandbox boundary it controls.
+            call('s', 'k', '_sandbox(app_state, files, timeout_seconds, step)',
+                 'Fit and score development twin; shuffled outcome; holdout remains sealed'),
+            message('s', 'j', 'DryRun: passed, mismatch or failed; provenance and hashes', reply=True),
+            message('j', 'repo', 'append_record(db, workspace_id, kind)'),
+            call('repo', 'd', 'save(records)', 'Record saved'),
+            message('repo', 'j', 'design.dry_run; plan hash and result', reply=True),
+            *request('list_dry_runs(project_id, workspace_id, design_id)', 'design_of(db, workspace_id, design_id)', [
+                db('design_of(db, workspace_id, design_id)', 'Stored dry runs for this design')],
+                result='Show dry-run result and provenance')])])
+
+
+def target(title, slot, uc, items):
+    """System-level target: no invented API or unimplemented backend operation."""
+    return workspace_flow(title, slot, uc, '', '', public=True, state='target-state',
+        participant_names={'u': 'Researcher', 'w': ': OpenAI-Scientist'},
+        custom_tree=items)
+
+
+EXECUTE = target('Run Experiments from the Locked Protocol', 'IV 3.5.5', 'UC-38', [
+    message('u', 'w', 'Request execution of the selected locked Protocol'),
+    alt(('[Protocol locked; input constraints and exposure permit execution]', [
+        message('w', 'u', 'Show estimated cost and recorded experiment configurations', reply=True),
+        message('u', 'w', 'Approve execution'),
+        message('w', 'u', 'Show Runs identified by manifest hash; seeds, folds, data and environment', reply=True),
+        message('w', 'u', 'Return predictions, metrics, logs and hashes for every attempted Run', reply=True)]),
+        ('[else]', [message('w', 'u', 'Explain the blocking constraint; require a revised Protocol', reply=True)]))])
+
+RESULT = target('Read the Result and Its Claim Label', 'IV 3.5.6', 'UC-39', [
+    message('u', 'w', 'Open results for the selected experiment Runs'),
+    message('w', 'u', 'Show comparisons and uncertainty, supporting Runs and deviations', reply=True),
+    alt(('[locked commitment and exposure history support confirmation]', [
+        message('w', 'u', 'Show confirmatory Result within the supported claim level', reply=True)]),
+        ('[else]', [message('w', 'u', 'Show exploratory Result and its limitations', reply=True)]))])
+
+RECOMPUTE = target('Recompute Results and Open the Sealed Holdout Once', 'IV 3.5.10',
+    'UC-40; UC-41', [
+        message('u', 'w', 'Request independent recomputation and reproducibility checks'),
+        message('w', 'u', 'Return metrics recomputed from stored predictions and rerun comparison from the manifest', reply=True),
+        message('u', 'w', 'Request the sealed holdout for the locked Protocol'),
+        alt(('[Protocol locked; holdout unopened; exposure permits confirmation]', [
+            message('w', 'u', 'Open once and permanently record exposure; return held-out Result', reply=True)]),
+            ('[else]', [message('w', 'u', 'Refuse another opening or unsupported confirmatory claim', reply=True)]))])
+
+run_group = dict(folder='04-research-run-orchestration', slug='Workspace-Runs', title='Workspace Runs', flows=[
+    START,
+    workspace_flow('Monitor Workspace Run and Study Record', 'IV 3.4.3', 'UC-24; UC-25',
+        'read_run(project_id, workspace_id, run_id)', 'detail(db, workspace, run)', [
+            db('records_after(db, workspace_id, seq, limit)', 'Versioned Study Records')]),
+    AGENT_APPROVAL, LINK,
+    workspace_flow('Stop a Workspace Run', 'IV 3.4.6', 'UC-27',
+        'finish_run(project_id, workspace_id, run_id, body)', 'finish_run(db, workspace, run_id)', [
+            db('ensure_finishable(db, workspace, run)', 'No running or waiting turn'),
+            alt(('[busy, finished or no stop reason]', []), ('[else]', [
+                db('append_record(db, workspace_id, kind)', 'run.finished: stopped; reason')]))]),
+    workspace_flow('Read Spending Ceiling and Ledger', 'IV 3.4.7', 'UC-51',
+        'get_account(project_id)', '_account_out(db, project_id)', [
+            db('execute(query)', 'Credit account, allocations and usage')], module='credits'),
+    workspace_flow('Read Design Reviews and Artifacts', 'IV 3.4.8', 'UC-44; UC-47',
+        'read_design(project_id, workspace_id, design_id)', 'design_of(db, workspace_id, design_id)', [
+            db('design_of(db, workspace_id, design_id)', 'Current Protocol, review hashes and artifacts')], module='design'),
+    workspace_flow('Create and Open a Workspace', 'IV 3.4.9', 'UC-17',
+        'create_workspace(project_id, body)', 'kind_of(name)', [
+            db('flush()', 'One Workspace per Project and kind'),
+            call('c', 's', 'open_workspace(project_id, workspace_id, body)', 'Selected dataset version opened')], module='workspace'),
+    workspace_flow('View Workspace Run History', 'IV 3.4.10', 'UC-24; UC-25',
+        'list_runs(project_id, workspace_id)', 'runs_of(db, workspace_id)', [
+            db('runs_of(db, workspace_id)', 'Runs in sequence; recorded ending status')]),
+    workspace_flow('Read Phase Progress and Blockers', 'IV 3.4.11', 'UC-26; UC-33',
+        'read_phases(project_id, workspace_id)', 'progress(app_state, workspace, actor)', [
+            db('replay(db, workspace_id, load)', 'Phase criteria and evidence')], module='phases'),
+    workspace_flow('Download and Compare Artifacts', 'IV 3.4.12', 'UC-47',
+        'compare_designs(project_id, workspace_id, left, right)', 'differences(a, b)', [
+            db('design_of(db, workspace_id, design_id)', 'Two selected design versions')], module='design'),
+    workspace_flow('View Workspace Product Lineage', 'IV 3.4.13', 'UC-47',
+        'read_graph(project_id, workspace_id, request)', 'lookup(db, study_id, object_id)', [
+            db('lookup(db, study_id, object_id)', 'Objects, versions, hashes and dependencies')], module='workspace'),
+    workspace_flow('Revise or Withdraw a Link', 'IV 3.4.14', 'UC-32', '', '', [], module='links', choices=[
+        choice('[requester revises after changes_requested]', 'revise_link(project_id, link_id, body)',
+               'revise(db, study_id, link_id)', [
+                   db('_write(db, source, target_id, link_id, version, status, data)', 'New submitted Link version')]),
+        choice('[requester withdraws before response]', 'withdraw_link(project_id, link_id, body)',
+               'withdraw(db, study_id, link_id)', [
+                   db('_write(db, source, target_id, link_id, version, status, data)', 'Link: withdrawn; reason')])]),
+    workspace_flow('Approve Additional Spending', 'IV 3.4.15', 'UC-49; UC-50',
+        'allocate(project_id, body)', 'cap(db, project_id)', [
+            db('flush()', 'Allocation and approval request'),
+            call('c', 's', 'vote_on_approval(approval_id, body)', 'Allocation subject to approval outcome')],
+        actor='Project Manager', module='credits'),
+    workspace_flow('Review and Approve a Release Manifest', 'IV 3.4.16', 'UC-52',
+        'create_manifest(project_id, body)', 'ensure_labelled(assets)', [
+            db('flush()', 'Release Manifest; selected assets, package hash and approval request'),
+            call('c', 's', 'vote_on_approval(approval_id, body)', 'Approval outcome bound to manifest')],
+        actor='Project Manager', module='releases'),
+    workspace_flow('Share an Approved Release Manifest', 'IV 3.4.17', 'UC-53',
+        'create_grant(project_id, manifest_id, body)', '_manifest(db, project_id, manifest_id)', [
+            db('get(ReleaseManifest, manifest_id)', 'Manifest and approval state'),
+            alt(('[manifest not approved]', []), ('[else]', [db('flush()', 'Recipient ShareGrant')]))], module='releases'),
+    FINISH])
+
+design_group = dict(folder='05-research-engines', slug='Workspace-Design-Execution',
+    title='Question Design and Execution Workspaces', flows=[
+    workspace_flow('Prepare Data and Publish a Handoff', 'IV 3.5.2', 'UC-26; UC-28; UC-29; UC-31',
+        'finish_run(project_id, workspace_id, run_id, body)', '_complete_handoff(request, db, workspace, run_id, body, principal)', [
+            db('ensure_finishable(db, workspace, run)', 'No active or waiting turn'),
+            call('s', 'h', 'prepare_completion(app_state, db, workspace, principal, revision, restatement, request_id)',
+                 'Verified data revision; sealed holdout and readiness'),
+            alt(('[review, verification or integrity blockers]', []), ('[else]', [
+                db('create_object(db, workspace)', 'data.handoff: version, hash, constraints and limitations'),
+                db('finish_run(db, workspace, run_id)', 'completed Run with frozen product')]))],
+        participants={'h': ': Data Lifecycle'}),
+    workspace_flow('Develop Hypotheses and Hand the Question', 'IV 3.5.3', 'UC-33; UC-34',
+        'finish_run(project_id, workspace_id, run_id, body)', '_complete_handoff(request, db, workspace, run_id, body, principal)', [
+            db('require_review(db, workspace, run)', 'Final review and current basis'),
+            alt(('[unresolved blockers or stale repairs without evidence]', []), ('[else]', [
+                db('create_object(db, workspace)', 'question.handed; Canvas, evidence and optional hypotheses'),
+                db('finish_run(db, workspace, run_id)', 'completed Run; immutable handoff')]))]),
+    workspace_flow('Create an Experiment Design', 'IV 3.5.4', 'UC-36',
+        'create_design_from_handoff(project_id, workspace_id, link_id, body)', '_create_standard_design(request, db, workspace, principal, title, hypothesis_id, doc)', [
+            db('question_snapshots(db, study_id, link)', 'Accepted question.handed and pinned data'),
+            alt(('[handoff invalid or hypothesis missing]', []), ('[else]', [
+                db('create_object(db, workspace)', 'New design.protocol; steps S1 to S9')]))], module='design'),
+    EXECUTE, RESULT, DESIGN_LOCK,
+    workspace_flow('Build Literature Base from Search', 'IV 3.5.8', 'UC-35',
+        'send_turn(project_id, workspace_id, session_id, body)', 'make_runtime(app_state, workspace, session, user_id)', [
+            call('s', 'g', 'question_search_literature(queries, limit)', 'Source candidates and search provenance'),
+            db('append_record(db, workspace_id, kind)', 'Search log and evidence cards'),
+            call('c', 's', 'add_study_read(project_id, workspace_id, body)', 'Source read and locator recorded')],
+        module='question', participants={'g': ': Literature Search'}),
+    DRY_RUN, RECOMPUTE])
+
+agent_group = dict(folder='06-ai-principal-investigator', slug='Workspace-Agent', title='Workspace Agent', flows=[
+    workspace_flow('Open a Workspace Agent Session', 'IV 3.6.2', 'UC-30',
+        'open_session(project_id, workspace_id, body)', 'flush()', [
+            db('flush()', 'AgentSession: idle; mode and role')], module='workspace'),
+    {**DRY_RUN, 'slot': 'IV 3.6.3'},
+    workspace_flow('Ask the Design Assistant', 'IV 3.6.4', 'UC-42',
+        'ask_assistant(project_id, workspace_id, design_id, body)', 'session_for(db, workspace, design, user_id)', [
+            db('session_for(db, workspace, design, user_id)', 'Session pinned to user and design'),
+            call('s', 't', 'start(app_state, workspace, session, user_id, text)', 'turn_id; background work')],
+        module='design', participants={'t': ': Design Assistant'}),
+    workspace_flow('Read the Study Record', 'IV 3.6.5', 'UC-24; UC-47',
+        'stream_events(project_id, workspace_id, request)', 'records_after(db, workspace_id, seq, limit)', [
+            db('records_after(db, workspace_id, seq, limit)', 'Append-only objects, events, versions and hashes')], module='workspace'),
+    workspace_flow('Pin or Upgrade a Workspace Skill', 'IV 3.6.6', 'UC-57', '', '', module='skills', choices=[
+        choice('[read pinned versions]', 'list_skills(project_id, workspace_id)',
+               'list_skills(app_state, workspace)', [db('execute(query)', 'Pinned versions and offered upgrades')]),
+        choice('[explicitly accept an offered upgrade]', 'upgrade_skill(project_id, workspace_id, name)',
+               'upgrade_skill(app_state, workspace, name)', [db('flush()', 'Updated Workspace Skill pin and provenance')])])])
+
+notifications = dict(folder='07-notifications-integrations', slug='Notifications-Integrations',
+    title='Notifications and Links', flows=[
+    workspace_flow('Receive Notifications', 'IV 3.7.2', 'UC-04',
+        'stream_notifications(request)', '_mine(user_id)', [
+            db('execute(query)', 'Authorized notifications and unread count')], module='notifications', session_only=True),
+    workspace_flow('Approve Return or Reject a Link', 'IV 3.7.3', 'UC-48',
+        'decide_link(project_id, link_id, body)', 'decide(db, study_id, link_id)', [
+            db('current(db, study_id, link_id)', 'Submitted version and requested product snapshots'),
+            alt(('[version stale or reason required]', []), ('[else]', [
+                db('_write(db, source, target_id, link_id, version, status, data)',
+                   'approved, changes_requested or rejected; version-bound PM decision')]))], actor='Project Manager', module='links'),
+    workspace_flow('Set Notification Preferences', 'IV 3.7.4', 'UC-04; UC-14',
+        'change_my_preferences(project_id, body)', 'patch_preferences(member, body)', [
+            db('flush()', 'Notification preferences saved')], module='notifications'),
+    workspace_flow('Mark Notifications as Read', 'IV 3.7.5', 'UC-05', '', '', module='notifications', session_only=True, choices=[
+        choice('[one notification]', 'mark_read(notification_id)', '_mine(user_id)',
+               [db('flush()', 'Owned notification read_at saved')]),
+        choice('[all unread notifications]', 'mark_all_read()', '_mine(user_id)',
+               [db('execute(statement)', 'Owned unread notifications marked read')])]),
+    workspace_flow('View Links and Pending Agent Questions', 'IV 3.7.6', 'UC-30; UC-32; UC-43', '', '', module='workspace', choices=[
+        choice('[Project Links]', 'list_links(project_id)', 'links_of(db, study_id)',
+               [db('links_of(db, study_id)', 'Latest Link decisions and response state')]),
+        choice('[Workspace questions]', 'list_workspaces(project_id)', 'open_questions(app_state, workspace_id)',
+               [db('open_questions(app_state, workspace_id)', 'Deferred questions and blocked tools')])])])
+
+GROUPS[3:3] = [run_group, design_group, agent_group, notifications]
+
+# Apply small code-backed corrections to the retained, still-supported sequences.
+RENAMES = {'find_user(': '_find_user(', 'ensure_user_suspension(': 'ensure_user_suspension_keeps_project_managers('}
+for group in GROUPS:
+    for f in group['flows']:
+        f.setdefault('state', 'current-state')
+        if group['folder'][:2] in ('01', '02', '03', '08'):
+            f['controller'] = {'01': 'Account API', '02': 'Project API', '03': 'Dataset API',
+                               '08': 'Administration API'}[group['folder'][:2]]
+            f['service'] = {'01': 'Account Operations', '02': 'Project Operations',
+                            '03': 'Data Operations', '08': 'Administration Operations'}[group['folder'][:2]]
+        def clean(value):
+            if isinstance(value, str):
+                for before, after in RENAMES.items():
+                    if value.startswith(before):
+                        value = after + value[len(before):]
+                if value.startswith('save(') and value != 'save(records)':
+                    return 'flush()'
+                return value
+            if isinstance(value, list):
+                return [clean(v) for v in value]
+            if isinstance(value, tuple):
+                return tuple(clean(v) for v in value)
+            if isinstance(value, dict):
+                return {k: clean(v) for k, v in value.items()}
+            return value
+        f.update(clean(f))
+
+GROUPS[-1]['flows'][1]['title'] = 'Configure Models and Keys'
+GROUPS[-1]['flows'][1]['slug'] = slug(GROUPS[-1]['flows'][1]['title'])
+GROUPS[-1]['flows'][2] = {**agent_group['flows'][4], 'slot': 'IV 3.8.4'}
+
+LINK['state'] = 'transition'
+
+for group in GROUPS:
+    for item in group['flows']:
+        item.setdefault('repository', 'Study Record Repository' if group['folder'][:2] in ('04', '05', '06')
+                        else group['title'].replace('&', 'and') + ' Repository')
+
+# Split the two role operations rather than labelling one message as two calls.
+role_flow = GROUPS[-1]['flows'][7]
+role_flow['steps'] = [alt(
+    ('[grant Tenant Admin]', [db('add(role_grant)', 'Role grant added')]),
+    ('[revoke Tenant Admin]', [db('delete(role_grant)', 'Role grant removed')]))]
+
+START_FINISH['state'] = 'current-state'
+
+run_group['flows'][6] = workspace_flow('Review an Experiment Design Step', 'IV 3.4.8', 'UC-44',
+    'review_step(project_id, workspace_id, design_id, body)',
+    'start_review(app_state, workspace, design, step, user_id)', module='design',
+    participants={'j': ': Design Review Job', 'm': ': Methodologist', 'k': ': Skeptic'}, custom_tree=[
+        *request('review_step(project_id, workspace_id, design_id, body)',
+                 'start_review(app_state, workspace, design, step, user_id)',
+                 result='Review queued for the selected step and Protocol hash'),
+        message('j', 's', 'review_step(app_state, workspace, design, protocol, step, user_id)'),
+        call('s', 'm', 'run(text, turn_id=turn_id)', 'Checked proposals within the permitted fields'),
+        call('s', 'k', 'run(text, turn_id=turn_id)', 'Challenges to the proposals and step rationale'),
+        message('s', 'j', 'Review findings; model and Skill provenance', reply=True),
+        message('j', 'repo', 'append_record(db, workspace_id, kind)'),
+        call('repo', 'd', 'save(records)', 'Review saved with its Protocol hash'),
+        message('repo', 'j', 'Review recorded; researcher decides whether to apply proposals', reply=True)])
+# Abbreviated arguments retain the real callee's parameter names.
+for item in agent_group['flows']:
+    def session_arguments(value):
+        if isinstance(value, str):
+            return value.replace('session_for(db, workspace, design, user_id)',
+                                 'session_for(app_state, workspace, user_id, design_id)')
+        if isinstance(value, list):
+            return [session_arguments(v) for v in value]
+        if isinstance(value, tuple):
+            return tuple(session_arguments(v) for v in value)
+        if isinstance(value, dict):
+            return {k: session_arguments(v) for k, v in value.items()}
+        return value
+    item.update(session_arguments(item))

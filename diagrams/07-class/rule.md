@@ -1,5 +1,9 @@
 # Rule: Class Diagram
 
+## Override cho redraw Workspace ngày 2026-12-12
+
+Brief trực tiếp của người dùng quyết định phạm vi lần này: thay ba subject hệ cũ bằng Workspace Run and Link, Workspace Kinds and PhasePlan, Workspace Agent and Skill Registry; giữ nguyên năm tab còn lại và ghi kết quả đối chiếu code trong [thuyết minh](Class-Diagrams-design.md#2026-12-12--workspace-redraw-and-code-audit). Ba tab mới là current-state class structure; Execution là target-state chưa hoàn tất. Tên class PascalCase và thành viên snake_case lấy từ code thật; không tạo class facade cho module function. Dùng lại hộp, ngăn, màu, font và grammar phân tầng hiện có; đường nối mới vuông góc, không ghi chú trên canvas. Giữ tám tab và tên file chung; chỉ đổi tên hiển thị ba tab. Không export PNG trong task này; controller chịu trách nhiệm render/export. Không đọc `report/*.md` hay handoff legacy để suy nội dung mới. Các chỉ dẫn lịch sử phía dưới về ưu tiên report, camelCase, connector chéo hoặc export PNG không áp dụng cho ba tab redraw.
+
 Chuẩn: UML 2.5.1, §7 Common Structure, §9 Classification, §10 Simple Classifiers và §11 Structured Classifiers. Vị trí trong report: IV 3.1.1 … IV 3.8.1, một diagram cho mỗi nhóm feature. Áp dụng thêm [quy tắc chung](../README.md#common-rules-bắt-buộc-cho-mọi-diagram).
 
 ## Mục đích và phạm vi

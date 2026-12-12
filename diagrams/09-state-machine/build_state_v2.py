@@ -1,150 +1,271 @@
-"""State Machine Diagrams v2: redraws the Project, Research Run and AI PI tabs from the LOGOS code.
+"""Build the current Workspace lifecycles in the existing Report 7 drawing style.
 
-usage: python3 build_state_v2.py   (reads ../State-Machine-Diagrams.drawio, writes ./State-Machine-Diagrams.drawio)
-
-Sources (logos/services/management/src/management):
-- Project: projects/project_status.py (derived status), projects/router/projects.py (complete, reopen,
-  archive, restore)
-- Research run: research/models.py, research/stage_runs.py, research/orchestrator.py (budget, stop, reopen)
-- AI PI consultation: research/pi/service.py, research/pi/apply.py
-Other tabs are copied from v1; tab 7 only loses the "(proposed)" mark on the retry.
+Run: python3 diagrams/09-state-machine/build_state_v2.py
+The approved email sign-in drawing is retained; seven other pages are code-backed.
+See State-Machine-Diagrams-design.md for source paths and implementation gaps.
 """
-import xml.etree.ElementTree as E
 from pathlib import Path
-
-import fix_state_uml
+import xml.etree.ElementTree as E
 
 HERE = Path(__file__).resolve().parent
 BASE = 'html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;'
 STATE = BASE + 'rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;'
 START = BASE + 'ellipse;fillColor=#000000;fontSize=12;'
 END = BASE + 'ellipse;shape=endState;fillColor=#000000;fontSize=12;'
-EDGE = (BASE + 'edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;'
-        'endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;')
+CHOICE = BASE + 'rhombus;whiteSpace=wrap;fontSize=12;'
+EDGE = (BASE + 'edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;'
+        'endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;')
 W, H = 170, 50
 
 
 class Page:
-    def __init__(self):
+    def __init__(self, source=''):
         self.root = E.Element('root')
         E.SubElement(self.root, 'mxCell', id='0')
         E.SubElement(self.root, 'mxCell', id='1', parent='0')
-        self.n = 0
+        self.n, self.source = 0, source
 
     def node(self, id_, text, x, y, style=STATE, w=W, h=H):
         c = E.SubElement(self.root, 'mxCell', id=id_, value=text, style=style, vertex='1', parent='1')
         E.SubElement(c, 'mxGeometry', x=str(x), y=str(y), width=str(w), height=str(h), **{'as': 'geometry'})
+        return c
 
     def start(self, x, y):
-        self.node('start', '', x - 9, y, START, 18, 18)
+        self.node('start', '', x - 10, y, START, 20, 20)
 
     def end(self, id_, x, y):
-        self.node(id_, '', x - 11, y, END, 22, 22)
+        self.node(id_, '', x - 10, y, END, 20, 20)
 
-    def edge(self, a, b, text='', exit_=None, entry=None, pts=()):
-        st = EDGE
-        if exit_:
-            st += f'exitX={exit_[0]};exitY={exit_[1]};exitDx=0;exitDy=0;'
-        if entry:
-            st += f'entryX={entry[0]};entryY={entry[1]};entryDx=0;entryDy=0;'
+    def edge(self, a, b, text='', exit_=(.5, 1), entry=(.5, 0), pts=(), offset=(0, 0), pos=0, ref=''):
+        st = EDGE + f'exitX={exit_[0]};exitY={exit_[1]};exitDx=0;exitDy=0;entryX={entry[0]};entryY={entry[1]};entryDx=0;entryDy=0;'
         self.n += 1
-        c = E.SubElement(self.root, 'mxCell', id=f'e{self.n}', value=text, style=st, edge='1', parent='1',
-                         source=a, target=b)
-        g = E.SubElement(c, 'mxGeometry', relative='1', **{'as': 'geometry'})
+        c = E.SubElement(self.root, 'mxCell', id=f'e{self.n}', value=text, style=st, edge='1', parent='1', source=a, target=b)
+        c.set('source-ref', ref or self.source)
+        c.set('transition-spec', text)
+        g = E.SubElement(c, 'mxGeometry', x=str(pos), relative='1', **{'as': 'geometry'})
         if pts:
             arr = E.SubElement(g, 'Array', **{'as': 'points'})
             for px, py in pts:
                 E.SubElement(arr, 'mxPoint', x=str(px), y=str(py))
+        if offset != (0, 0):
+            E.SubElement(g, 'mxPoint', x=str(offset[0]), y=str(offset[1]), **{'as': 'offset'})
+        return c
 
 
 def project():
-    p = Page()
-    cx = 300  # centre column
-    p.start(cx, 40)
-    p.node('draft', 'Draft', cx - W / 2, 100)
-    p.node('ready', 'Data ready', cx - W / 2, 240)
-    p.node('researching', 'Researching', cx - W / 2, 380)
-    p.node('review', 'Needs review', 560, 380)
-    p.node('completed', 'Completed', 560, 240)
-    p.node('archived', 'Archived\n(read-only)', 560, 100)
+    p = Page('projects/project_status.py; projects/router/projects.py')
+    p.start(300, 40)
+    for id_, x, y in [('draft', 215, 100), ('data_ready', 215, 270), ('researching', 215, 450), ('needs_review', 700, 450), ('completed', 700, 270)]:
+        p.node(id_, id_, x, y)
     p.edge('start', 'draft')
-    p.edge('draft', 'ready', 'dataset version added')
-    p.edge('ready', 'researching', 'run started', (0.3, 1), (0.3, 0))
-    p.edge('researching', 'ready', 'run ended', (0.7, 0), (0.7, 1))
-    p.edge('researching', 'review', 'stage awaits review', (1, 0.3), (0, 0.3))
-    p.edge('review', 'researching', 'review answered', (0, 0.7), (1, 0.7))
-    p.edge('ready', 'completed', 'marked complete\n[no active run]', (1, 0.3), (0, 0.3))
-    p.edge('completed', 'ready', 'reopened', (0, 0.7), (1, 0.7))
-    p.edge('completed', 'archived', 'archived', (0.3, 0), (0.3, 1))
-    p.edge('archived', 'completed', 'restored', (0.7, 1), (0.7, 0))
+    p.edge('draft', 'data_ready', 'refresh_project_status\n[has_data; no active run]', (.3, 1), (.3, 0), offset=(-85, 0))
+    p.edge('data_ready', 'draft', 'refresh_project_status\n[no data; no active run]', (.7, 0), (.7, 1), offset=(90, 0))
+    p.edge('data_ready', 'researching', 'refresh_project_status\n[active run; not awaiting_review]', (.3, 1), (.3, 0), offset=(-110, 0))
+    p.edge('researching', 'data_ready', 'refresh_project_status\n[no active run; has_data]', (.7, 0), (.7, 1), offset=(110, 0))
+    p.edge('researching', 'needs_review', 'refresh_project_status [awaiting_review]', (1, .3), (0, .3), offset=(0, -15))
+    p.edge('needs_review', 'researching', 'refresh_project_status [active; not awaiting_review]', (0, .7), (1, .7), offset=(0, 20))
+    p.edge('needs_review', 'data_ready', 'refresh_project_status\n[no active run; has_data]', (.5, 1), (0, .7), [(785, 650), (150, 650), (150, 305)], offset=(0, 15), pos=-.45)
+    p.edge('data_ready', 'completed', 'complete_project [no active run]', (1, .3), (0, .3), offset=(0, -15))
+    p.edge('completed', 'data_ready', 'reopen_project [has_data; no active run]', (0, .7), (1, .7), offset=(0, 18))
+    p.edge('draft', 'completed', 'complete_project [no active run]', (1, .3), (.5, 0), [(785, 115)], offset=(0, -15), pos=-.45)
+    p.edge('completed', 'draft', 'reopen_project [no data; no active run]', (.7, 0), (.7, 0), [(819, 60), (334, 60)], offset=(0, -15))
     return p
 
 
 def run():
-    p = Page()
-    p.node('start', '', 152, 256, START, 18, 18)
-    p.node('queued', 'Queued', 240, 240)
-    p.node('running', 'Running', 515, 240)
-    p.node('review', 'Awaiting review', 820, 240)
-    p.node('paused', 'Paused', 240, 90)
-    p.node('budget', 'Budget exceeded', 820, 90)
-    p.node('stopped', 'Stopped', 240, 370)
-    p.node('failed', 'Failed', 515, 470)
-    p.node('completed', 'Completed', 820, 470)
-    p.edge('start', 'queued')
-    p.edge('queued', 'running', 'stage started')
-    p.edge('running', 'review', 'gate opened', (1, 0.3), (0, 0.3))
-    p.edge('review', 'running', 'reviewer decided', (0, 0.7), (1, 0.7))
-    p.edge('running', 'paused', 'paused', (0.15, 0), (1, 0.8), [(540.5, 130)])
-    p.edge('paused', 'running', 'resumed', (1, 0.4), (0.35, 0), [(574.5, 110)])
-    p.edge('running', 'budget', 'budget used up', (0.85, 0), (0, 0.8), [(659.5, 130)])
-    p.edge('budget', 'running', 'budget raised', (0, 0.4), (0.65, 0), [(625.5, 110)])
-    p.edge('running', 'stopped', 'run stopped', (0.2, 1), (1, 0.5), [(549, 395)])
-    p.edge('running', 'failed', 'stage failed')
-    p.edge('review', 'completed', 'last stage accepted')
-    for s, x, y in (('stopped', 325, 470), ('failed', 600, 570), ('completed', 905, 570)):
-        p.end(f'{s}-end', x, y)
-        p.edge(s, f'{s}-end')
+    p = Page('workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run')
+    p.start(530, 40)
+    p.node('running', 'running', 445, 120)
+    for id_, x in [('abandoned', 40), ('stopped', 310), ('failed', 580), ('completed', 850)]:
+        p.node(id_, id_, x, 400)
+        p.end(id_ + '-end', x + 85, 520)
+        p.edge(id_, id_ + '-end')
+    p.edge('start', 'running', '/ start_run', offset=(65, 0))
+    # Each end requires ensure_finishable: no running/waiting_approval session remains.
+    for id_, port, x, y in [('abandoned', .1, 125, 230), ('stopped', .35, 395, 300), ('failed', .65, 665, 300), ('completed', .9, 935, 230)]:
+        p.edge('running', id_, f'finish_run [status = {id_}]\n/ freeze outputs and metrics', (port, 1), (.5, 0), [(445 + 170 * port, y), (x, y)], offset=(0, -18), pos=0)
+    for c in p.root.findall('mxCell'):
+        if c.get('source') == 'running':
+            c.set('transition-spec', c.get('value') + '; guard: no busy AgentSession; non-completed endings require reason')
     return p
 
 
-def pi():
-    p = Page()
-    p.start(300, 40)
-    p.node('queued', 'Queued', 215, 100)
-    p.node('sent', 'Sent to AI PI', 215, 230)
-    p.node('decided', 'Decided', 20, 380)
-    p.node('awaiting', 'Awaiting researcher', 410, 380)
-    p.node('failed', 'Failed', 600, 230)
-    p.node('applied', 'Applied', 20, 540)
-    p.node('stale', 'Stale', 215, 540)
-    p.node('endorsed', 'Endorsed', 410, 540)
-    p.node('overridden', 'Decided by researcher', 600, 540)
-    p.edge('start', 'queued')
-    p.edge('queued', 'sent', 'request sent')
-    p.edge('sent', 'decided', 'PI decides', (0.3, 1), (0.5, 0), [(266, 330), (105, 330)])
-    p.edge('sent', 'awaiting', 'PI hands over', (0.7, 1), (0.5, 0), [(334, 330), (495, 330)])
-    p.edge('sent', 'failed', 'PI cannot decide')
-    p.edge('decided', 'applied', 'decision applied')
-    p.edge('decided', 'stale', 'run moved on', (1, 0.8), (0.5, 0), [(300, 420)])
-    p.edge('awaiting', 'endorsed', 'researcher endorses')
-    p.edge('failed', 'overridden', 'researcher decides', (0.7, 1), (0.7, 0))
-    for s, x in (('applied', 105), ('stale', 300), ('endorsed', 495), ('overridden', 685)):
-        p.end(f'{s}-end', x, 650)
-        p.edge(s, f'{s}-end')
+def protocol():
+    p = Page('workspace/design/service.py: Design.status, EDITABLE; workspace/design/routes.py: create_design, submit_design, approve_design, return_design')
+    p.start(400, 40)
+    p.node('draft', 'draft', 315, 120)
+    p.node('proposed', 'proposed', 315, 330)
+    p.node('rejected', 'rejected', 30, 540)
+    p.node('committed', 'committed', 770, 330)
+    p.edge('start', 'draft', '/ create_design', offset=(70, 0))
+    p.edge('draft', 'proposed', 'submit_design [no blockers]\n/ create proposed version', offset=(110, 0))
+    p.edge('proposed', 'rejected', 'return_design / record reason', (.2, 1), (.5, 0), [(349, 470), (115, 470)], offset=(0, -15))
+    p.edge('rejected', 'proposed', 'submit_design [no blockers]\n/ create new version', (0, .4), (0, .4), [(0, 560), (0, 350)], offset=(-100, 0))
+    p.edge('proposed', 'committed', 'approve_design [lock allowed]\n/ approve; commit locked version', (1, .6), (0, .6), offset=(0, 24))
+    p.edge('committed', 'proposed', 'submit_design [deviation; no blockers]\n/ create proposed version', (.5, 0), (.8, 0), [(855, 240), (451, 240)], offset=(0, -20))
     return p
 
 
-tree = E.parse(HERE / 'State-Machine-Diagrams.drawio')
-pages = tree.getroot().findall('diagram')
-for idx, fn in ((1, project), (3, run), (5, pi)):
-    model = pages[idx].find('mxGraphModel')
-    model.remove(model.find('root'))
-    model.append(fn().root)
-for c in pages[6].iter('mxCell'):
-    if c.get('value') and '(proposed)' in c.get('value'):
-        c.set('value', c.get('value').replace(' (proposed)', '').replace('(proposed)', '').strip())
-out = HERE / 'State-Machine-Diagrams.drawio'
-tree.write(out, encoding='utf-8', xml_declaration=True)
-fix_state_uml.fix(out)  # UML 2 guards, dataset approval page, Research Engines composite
-print('written', out)
+def link():
+    p = Page('workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond')
+    p.start(530, 40)
+    for id_, x, y in [('submitted', 445, 130), ('changes_requested', 40, 320), ('rejected', 850, 320), ('approved', 445, 500), ('withdrawn', 40, 700), ('accepted', 445, 850), ('declined', 850, 700)]:
+        p.node(id_, id_, x, y)
+    p.edge('start', 'submitted', '/ request_link', offset=(70, 0))
+    p.edge('submitted', 'changes_requested', 'decide [decision = request_changes]\n/ record reason', (.2, 1), (.5, 0), [(479, 250), (125, 250)], offset=(0, -18))
+    p.edge('submitted', 'rejected', 'decide [decision = reject] / record reason', (.8, 1), (.5, 0), [(581, 250), (935, 250)], offset=(0, -18))
+    p.edge('submitted', 'approved', 'decide [decision = approve]\n/ record approved version', (.5, 1), (.5, 0), offset=(100, 0))
+    p.edge('changes_requested', 'submitted', 'revise / new submission', (0, .5), (0, .5), [(0, 345), (0, 155)], offset=(0, -15), pos=.5)
+    p.edge('approved', 'accepted', 'respond [accept]\n/ pin approved inputs', (.5, 1), (.5, 0), offset=(90, 0))
+    p.edge('approved', 'declined', 'respond [not accept] / start nothing', (1, .5), (.5, 0), [(935, 525)], offset=(0, -18), pos=-.5)
+    p.edge('changes_requested', 'withdrawn', 'withdraw [requester or manager]', (.5, 1), (.5, 0), offset=(-105, 0))
+    p.edge('submitted', 'withdrawn', 'withdraw [requester or manager]', (0, .8), (1, .2), [(300, 170), (300, 710)], offset=(-15, 0), pos=.25)
+    p.edge('approved', 'withdrawn', 'withdraw [requester or manager]', (0, .8), (1, .8), [(350, 540), (350, 740)], offset=(15, 0))
+    for id_, x, y in [('withdrawn', 125, 820), ('rejected', 1100, 335), ('accepted', 530, 970), ('declined', 935, 820)]:
+        p.end(id_ + '-end', x, y)
+        if id_ == 'rejected':
+            p.edge(id_, id_ + '-end', exit_=(1, .5), entry=(0, .5))
+        else:
+            p.edge(id_, id_ + '-end')
+    return p
+
+
+def dataset():
+    import fix_state_uml
+    p = Page('datasets/approval_state.py; datasets/approval.py')
+    p.root = fix_state_uml.dataset_page()
+    for c in p.root.findall('mxCell'):
+        if c.get('vertex') == '1' and c.get('id') in ('pending', 'approved', 'rejected'):
+            c.set('value', c.get('id'))
+        if c.get('edge') == '1':
+            c.set('source-ref', p.source)
+            v = c.get('value') or ''
+            v = v.replace('[yes]', '[approval_required and\nnot is_active_manager]')
+            v = v.replace('manager approves', 'decide_dataset_approval [decision = approve]')
+            v = v.replace('manager rejects', 'decide_dataset_approval [decision = reject]')
+            v = v.replace('researcher adds version', 'settle_new_version').replace('[approval on]', '[approval_required; not manager]')
+            if c.get('source') == 'start':
+                v = '/ settle_new_dataset'
+            c.set('value', v)
+            c.set('transition-spec', v)
+    return p
+
+
+def email():
+    p = Page('notifications/email_dispatch.py: send_pending, _send_one, _message; MAX_ATTEMPTS = 3')
+    p.start(400, 40)
+    for id_, x, y in [('pending', 315, 120), ('sending', 315, 330), ('sent', 650, 540), ('failed', 315, 720), ('skipped', 20, 330)]:
+        p.node(id_, id_, x, y)
+    p.node('delivery', 'Delivered?', 310, 500, CHOICE, 180, 80)
+    p.edge('start', 'pending')
+    p.edge('pending', 'sending', '_send_one [message != None]\n/ attempts += 1', offset=(100, 0))
+    p.edge('pending', 'skipped', '_send_one [message = None]', (0, .5), (.5, 0), [(105, 145)], offset=(0, -18), pos=-.35)
+    p.edge('sending', 'delivery', 'send / receive result', offset=(95, 0))
+    p.edge('delivery', 'sent', '[sent]', (1, .5), (0, .5), [(570, 540), (570, 565)], offset=(0, -18))
+    p.edge('delivery', 'failed', '[not sent; attempts >= MAX_ATTEMPTS]', (.5, 1), (.5, 0), offset=(145, 0))
+    p.edge('delivery', 'pending', '[else] / retry', (0, .5), (0, .8), [(250, 540), (250, 160)], offset=(-65, 0))
+    p.edge('pending', 'skipped', 'send_pending [preparation error]', (0, .8), (0, .5), [(0, 160), (0, 355)], offset=(0, -20), pos=-.4)
+    for id_, x, y in [('sent', 735, 670), ('failed', 400, 850), ('skipped', 105, 460)]:
+        p.end(id_ + '-end', x, y)
+        p.edge(id_, id_ + '-end')
+    return p
+
+
+def alert():
+    p = Page('monitoring/alerts.py: MonitoringAlertEvaluator.evaluate; monitoring/models.py: MonitoringAlert')
+    p.start(400, 40)
+    p.node('active', 'active', 315, 130)
+    p.node('resolved', 'resolved', 315, 340)
+    p.end('resolved-end', 400, 480)
+    p.edge('start', 'active', '/ create alert', offset=(70, 0))
+    p.edge('active', 'active', 'acknowledge_monitoring_alert\n/ record acknowledged_at', (1, .7), (1, .3), [(650, 165), (650, 145)], offset=(100, 0), ref='monitoring/router/admin_log_monitoring.py: acknowledge_monitoring_alert')
+    p.edge('active', 'resolved', 'evaluate [error_rate <= recovery]\n/ set resolved_at; clear active_key', offset=(130, 0))
+    p.edge('resolved', 'resolved-end')
+    return p
+
+
+def write_tree(tree, path):
+    E.indent(tree, space='  ')
+    tree.write(path, encoding='utf-8', xml_declaration=True)
+    print(path)
+
+
+def write_mermaid():
+    """Regenerate the textual companion from the editable graphs; no image export."""
+    import re
+    lines = ['# State Machine Diagrams - current Workspace lifecycles', '',
+             'Generated from both editable files. Draw.io remains the geometry source.', '',
+             'Scope and code gaps: [design inventory](State-Machine-Diagrams-design.md).', '']
+    for filename in ('State-Machine-Diagrams.drawio', 'State-Machine-Workspace.drawio'):
+        path = HERE / filename
+        for d in E.parse(path).getroot().findall('diagram'):
+            lines += [f'## {filename} / {d.get("name")}', '', '```mermaid', 'stateDiagram-v2']
+            vertices = {c.get('id'): c for c in d.findall('.//mxCell') if c.get('vertex') == '1'}
+            aliases = {}
+            for key, c in vertices.items():
+                style = c.get('style', '')
+                alias = 's_' + re.sub(r'[^a-zA-Z0-9_]', '_', key)
+                if 'ellipse;' in style:
+                    alias = '[*]'
+                aliases[key] = alias
+            def emit(parent, indent):
+                for key, c in vertices.items():
+                    if c.get('parent') != parent or aliases[key] == '[*]':
+                        continue
+                    alias = aliases[key]
+                    text = c.get('value', '').replace('"', "'").replace('\n', ' ')
+                    if 'rhombus;' in c.get('style', ''):
+                        lines.append(f'{indent}state {alias} <<choice>>')
+                    elif any(v.get('parent') == key for v in vertices.values()):
+                        lines.append(f'{indent}state "{text}" as {alias} {{')
+                        emit(key, indent + '    ')
+                        lines.append(indent + '}')
+                    else:
+                        lines.append(f'{indent}state "{text}" as {alias}')
+            emit('1', '    ')
+            for c in d.findall('.//mxCell'):
+                if c.get('edge') != '1':
+                    continue
+                text = c.get('value', '').replace('\n', ' ')
+                suffix = ': ' + text if text else ''
+                lines.append(f'    {aliases[c.get("source")]} --> {aliases[c.get("target")]}{suffix}')
+            lines += ['```', '']
+    (HERE / 'State-Machine-Diagrams-Mermaid.md').write_text('\n'.join(lines))
+
+
+def build():
+    path = HERE / 'State-Machine-Diagrams.drawio'
+    tree = E.parse(path)
+    pages = tree.getroot().findall('diagram')
+    if len(pages) != 8:
+        raise ValueError('Expected the eight existing Report 7 tabs')
+    definitions = [(1, 'Project Workspace', 'project', project), (2, 'Data Management', 'data-management', dataset), (3, 'Workspace Run', 'workspace-run', run), (4, 'Design Protocol', 'design-protocol', protocol), (5, 'Link', 'link', link), (6, 'Notifications & Integrations', 'notifications-integrations', email), (7, 'Administration & Monitoring', 'administration-monitoring', alert)]
+    for idx, name, key, factory in definitions:
+        d = pages[idx]
+        for attr in list(d.attrib):
+            if attr not in ('name', 'id', 'reference-style'):
+                del d.attrib[attr]
+        d.set('name', name)
+        d.set('id', key)
+        d.set('scope-status', 'current-state')
+        p = factory()
+        d.set('source-ref', p.source)
+        model = d.find('mxGraphModel')
+        model.remove(model.find('root'))
+        model.append(p.root)
+    # This tab models a sign-in attempt, not User.status.
+    auth = pages[0]
+    auth.set('scope-status', 'current-state')
+    auth.set('source-ref', 'identity/router/auth.py: start_email_sign_in, verify_email_code; identity/one_time_codes.py: check_code')
+    for c in auth.findall('.//mxCell'):
+        if c.get('source') == 'valid-code':
+            c.set('value', '[code valid and usable]' if c.get('target') == 'signed-in' else '[else]')
+            c.set('transition-spec', c.get('value'))
+            for attr in ('branch-answer', 'guard-expression'):
+                c.attrib.pop(attr, None)
+    write_tree(tree, path)
+    write_mermaid()
+
+
+if __name__ == '__main__':
+    build()

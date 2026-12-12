@@ -1,5 +1,5 @@
 {
-  "source": "FA26SE115_Report7.md, 31/10; I section 6.1 and II section 1.1",
+  "source": "Report 7 main-2 layout identifiers; current content: LOGOS Workspace brief, UC map New heading, workspace code and logos-final target direction (2026-12-12)",
   "modules": [
     {
       "id": "FE-01",
@@ -706,141 +706,144 @@
     {
       "actor": "Reviewer",
       "direction": "in",
-      "label": "Review comments, correction findings and research dossier approval decisions",
-      "id": "support-0"
+      "label": "Design review findings and revision requests",
+      "id": "support-0",
+      "text": "Design review findings and revision requests"
     },
     {
       "actor": "Researcher",
       "direction": "in",
-      "label": "Hypothesis selections, plan locking and methodological change decisions",
-      "id": "support-1"
+      "label": "Question selections and data handoff decisions",
+      "id": "support-1",
+      "text": "Question selections and data handoff decisions"
     },
     {
       "actor": "Researcher",
       "direction": "in",
-      "label": "Journal profile approvals and research dossier export requests",
-      "id": "support-2"
+      "label": "Link requests, responses and sharing requests",
+      "id": "support-2",
+      "text": "Link requests, responses and sharing requests"
     },
     {
-      "actor": "AI / LLM Provider",
+      "actor": "9Router",
       "direction": "out",
-      "label": "Research coordination inference requests",
+      "label": "Workspace agent inference requests",
       "id": "support-3-1",
-      "text": "Model inference requests for research coordination and research stages"
+      "text": "Workspace agent inference requests"
     },
     {
-      "actor": "AI / LLM Provider",
+      "actor": "9Router",
       "direction": "out",
-      "label": "Research stage generation requests",
+      "label": "Design Assistant generation requests",
       "id": "support-3-2",
-      "text": "Model inference requests for research coordination and research stages"
+      "text": "Design Assistant generation requests"
     },
     {
-      "actor": "AI / LLM Provider",
+      "actor": "9Router",
       "direction": "out",
-      "label": "Independent model review requests",
+      "label": "Independent Critic and reviewer requests",
       "id": "support-3-3",
-      "text": "Model inference requests for research coordination and research stages"
+      "text": "Independent Critic and reviewer requests"
     },
     {
-      "actor": "AI / LLM Provider",
+      "actor": "9Router",
       "direction": "in",
-      "label": "Research coordination responses",
+      "label": "Workspace agent responses",
       "id": "support-4-1",
-      "text": "Model responses, generated proposals and review findings"
+      "text": "Workspace agent responses"
     },
     {
-      "actor": "AI / LLM Provider",
+      "actor": "9Router",
       "direction": "in",
-      "label": "Generated research stage proposals",
+      "label": "Design Assistant proposals",
       "id": "support-4-2",
-      "text": "Model responses, generated proposals and review findings"
+      "text": "Design Assistant proposals"
     },
     {
-      "actor": "AI / LLM Provider",
+      "actor": "9Router",
       "direction": "in",
-      "label": "Independent model review findings",
+      "label": "Independent Critic and review findings",
       "id": "support-4-3",
-      "text": "Model responses, generated proposals and review findings"
+      "text": "Independent Critic and review findings"
     },
     {
-      "actor": "Literature & Evidence Sources",
+      "actor": "Literature Sources",
       "direction": "out",
-      "label": "Literature discovery queries",
+      "label": "Literature search and citation queries",
       "id": "support-5-1",
-      "text": "Literature discovery, evidence and citation-verification queries"
+      "text": "Literature search and citation queries"
     },
     {
-      "actor": "Literature & Evidence Sources",
+      "actor": "Literature Sources",
       "direction": "out",
-      "label": "Evidence and citation verification queries",
+      "label": "Paper and reference lookup requests",
       "id": "support-5-2",
-      "text": "Literature discovery, evidence and citation-verification queries"
+      "text": "Paper and reference lookup requests"
     },
     {
-      "actor": "Literature & Evidence Sources",
+      "actor": "Literature Sources",
       "direction": "in",
-      "label": "Permitted references and bibliographic metadata",
+      "label": "Paper records, abstracts and source metadata",
       "id": "support-6-1",
-      "text": "Permitted references, metadata and supporting evidence"
+      "text": "Paper records, abstracts and source metadata"
     },
     {
-      "actor": "Literature & Evidence Sources",
+      "actor": "Literature Sources",
       "direction": "in",
-      "label": "Supporting evidence and citation verification results",
+      "label": "Citation links and reference records",
       "id": "support-6-2",
-      "text": "Permitted references, metadata and supporting evidence"
+      "text": "Citation links and reference records"
     },
     {
       "actor": "External Data Sources",
       "direction": "out",
       "label": "Authorized source browsing requests",
       "id": "support-7-1",
-      "text": "Authorized source browsing, preview and dataset import requests"
+      "text": "Authorized source browsing requests"
     },
     {
       "actor": "External Data Sources",
       "direction": "out",
       "label": "Dataset preview requests",
       "id": "support-7-2",
-      "text": "Authorized source browsing, preview and dataset import requests"
+      "text": "Dataset preview requests"
     },
     {
       "actor": "External Data Sources",
       "direction": "out",
       "label": "Dataset import requests",
       "id": "support-7-3",
-      "text": "Authorized source browsing, preview and dataset import requests"
+      "text": "Dataset import requests"
     },
     {
       "actor": "External Data Sources",
       "direction": "in",
       "label": "Source listings and metadata",
       "id": "support-8-1",
-      "text": "Dataset content, versions, schema and source metadata"
+      "text": "Source listings and metadata"
     },
     {
       "actor": "External Data Sources",
       "direction": "in",
       "label": "Dataset previews and schema",
       "id": "support-8-2",
-      "text": "Dataset content, versions, schema and source metadata"
+      "text": "Dataset previews and schema"
     },
     {
       "actor": "External Data Sources",
       "direction": "in",
       "label": "Dataset content and version metadata",
       "id": "support-8-3",
-      "text": "Dataset content, versions, schema and source metadata"
+      "text": "Dataset content and version metadata"
     },
     {
       "actor": "Project Manager",
       "direction": "in",
-      "label": "Research dossier approval decisions",
+      "label": "Link decisions, Protocol locks and Release approvals",
       "source_ids": [
         "FE-14.2"
       ],
-      "text": "Allow Reviewers or Project Managers to approve Dossiers according to project approval policies.",
+      "text": "Link decisions, Protocol locks and Release approvals",
       "wbs": "10.1",
       "id": "support-9"
     }
@@ -866,7 +869,7 @@
       "actor": "Project Manager",
       "direction": "in",
       "label": "Project management requests",
-      "text": "Create, manage, and archive research project workspaces.",
+      "text": "Project management requests",
       "wbs": "2.3–2.4"
     },
     {
@@ -877,7 +880,7 @@
       "actor": "Project Manager",
       "direction": "in",
       "label": "Member and invitation management requests",
-      "text": "Invite members, assign project roles, and manage access permissions.",
+      "text": "Member and invitation management requests",
       "wbs": "2.3–2.4"
     },
     {
@@ -888,7 +891,7 @@
       "actor": "Project Manager",
       "direction": "in",
       "label": "Project governance and notification settings",
-      "text": "Configure project budgets, approval policies, AI autonomy settings, and notifications.",
+      "text": "Project governance and notification settings",
       "wbs": "2.3–2.4"
     },
     {
@@ -898,8 +901,8 @@
       ],
       "actor": "Project Manager",
       "direction": "out",
-      "label": "Project activity records and archived workspaces",
-      "text": "Maintain project activity logs and provide read-only access to archived projects.",
+      "label": "Project activity records and archived Projects",
+      "text": "Project activity records and archived Projects",
       "wbs": "2.3–2.4"
     },
     {
@@ -913,7 +916,7 @@
       "actor": "Researcher",
       "direction": "in",
       "label": "Dataset, source and version management requests",
-      "text": "Upload and import tabular datasets from files and authorized external data sources. | Manage dataset versions and associate specific versions with research analyses. | Manage data connections and storage locations, including platform-hosted and local datasets. | Control dataset access and protect data connection credentials.",
+      "text": "Dataset, source and version management requests",
       "wbs": "3.1–3.2"
     },
     {
@@ -923,8 +926,8 @@
       ],
       "actor": "Researcher",
       "direction": "in",
-      "label": "Research cases and research objectives",
-      "text": "Create Research Cases with objectives, context, constraints, and references, with optional initial datasets.",
+      "label": "Workspace creation, inputs and research objectives",
+      "text": "Workspace creation, inputs and research objectives",
       "wbs": "4.1–4.4"
     },
     {
@@ -935,8 +938,8 @@
       ],
       "actor": "Researcher",
       "direction": "in",
-      "label": "Run control and dataset selection requests",
-      "text": "Coordinate Research Runs across five stages: Dataset, Hypothesis, Experiment Design, Execution, and Paper. | Discover available project or public datasets and enforce one active Research Run per project.",
+      "label": "Workspace Run start, finish and stop requests",
+      "text": "Workspace Run start, finish and stop requests",
       "wbs": "4.1–4.4"
     },
     {
@@ -947,8 +950,8 @@
       ],
       "actor": "Researcher",
       "direction": "out",
-      "label": "Run progress, artifacts and completion recommendations",
-      "text": "Track research progress, stage outcomes, artifact versions, and changes affecting subsequent stages. | Support run cancellation, completion tracking, and recommendations for subsequent research activities.",
+      "label": "Workspace Run progress, outputs and metrics",
+      "text": "Workspace Run progress, outputs and metrics",
       "wbs": "4.1–4.4"
     },
     {
@@ -958,8 +961,8 @@
       ],
       "actor": "Researcher",
       "direction": "in",
-      "label": "Research automation settings",
-      "text": "Configure AI autonomy using Co-work, Milestones, and Autopilot modes.",
+      "label": "Workspace Skill pinning and upgrade decisions",
+      "text": "Workspace Skill pinning and upgrade decisions",
       "wbs": "5.1–5.2"
     },
     {
@@ -970,8 +973,8 @@
       ],
       "actor": "Researcher",
       "direction": "in",
-      "label": "Research approvals and automated decision overrides",
-      "text": "Require Researcher approval for critical decisions, including hypothesis selection, data structure confirmation, and analysis plan locking. | Allow Researchers to confirm or override AI decisions and review decision histories through the Decision Log.",
+      "label": "Agent answers and proposed-change approvals",
+      "text": "Agent answers and proposed-change approvals",
       "wbs": "5.1–5.2"
     },
     {
@@ -982,8 +985,8 @@
       ],
       "actor": "Researcher",
       "direction": "out",
-      "label": "Pending decisions and automated research recommendations",
-      "text": "Manage research questions, approval requests, and pending decisions through a centralized Decision Inbox. | Enable AI PI to recommend actions and make provisional decisions on permitted tasks during unattended Autopilot operation.",
+      "label": "Agent questions and proposed changes",
+      "text": "Agent questions and proposed changes",
       "wbs": "5.1–5.2"
     },
     {
@@ -997,8 +1000,8 @@
       ],
       "actor": "Researcher",
       "direction": "out",
-      "label": "Dataset quality assessments and preparation recommendations",
-      "text": "Analyze dataset structure, characteristics, and overall data quality. | Detects missing values, duplicates, class imbalance, dataset shifts, and potential data leakage. | Recommend data cleaning and partitioning strategies based on dataset structure, sample size, and research objectives. | Assess dataset suitability for research questions and suggest feasible research directions. | Generate a DatasetSnapshot containing data profiles, preparation strategies, and identified limitations.",
+      "label": "Data profiles, findings and cleaning previews",
+      "text": "Data profiles, findings and cleaning previews",
       "wbs": "6.1–6.2"
     },
     {
@@ -1009,8 +1012,8 @@
       ],
       "actor": "Researcher",
       "direction": "out",
-      "label": "Literature collection, evidence synthesis and research gaps",
-      "text": "Search, screen, and organize scientific literature from accessible academic sources within the Literature Base. | Synthesize scientific evidence, analyze related studies, and identify research gaps.",
+      "label": "Research Canvas, literature and evidence synthesis",
+      "text": "Research Canvas, literature and evidence synthesis",
       "wbs": "6.3–6.4"
     },
     {
@@ -1022,8 +1025,8 @@
       ],
       "actor": "Researcher",
       "direction": "out",
-      "label": "Testable hypotheses, selection requests and evidence links",
-      "text": "Generate testable hypotheses with defined variables, comparators, evaluation metrics, and falsification criteria. | Evaluate hypothesis testability and allow researchers to select primary and secondary hypotheses. | Generate a HypothesisSet linking selected hypotheses to their supporting scientific evidence.",
+      "label": "Candidate questions, hypotheses and critique",
+      "text": "Candidate questions, hypotheses and critique",
       "wbs": "6.3–6.4"
     },
     {
@@ -1036,8 +1039,8 @@
       ],
       "actor": "Researcher",
       "direction": "out",
-      "label": "Analysis plans, methods and validation results",
-      "text": "Develop an AnalysisPlan based on accepted research hypotheses and dataset information. | Recommend analytical methods, models, baselines, and evaluation metrics appropriate to the research objectives. | Define data processing procedures, hypothesis testing methods, and robustness assessments. | Identify methodological risks and validate analysis plans through preliminary testing before execution.",
+      "label": "Experiment designs, Protocols and validation results",
+      "text": "Experiment designs, Protocols and validation results",
       "wbs": "7.1–7.3"
     },
     {
@@ -1047,8 +1050,8 @@
       ],
       "actor": "Researcher",
       "direction": "out",
-      "label": "Plan review, locking and change approval requests",
-      "text": "Allow Researchers to review and lock analysis plans while tracking subsequent methodological changes.",
+      "label": "Design review, submission and dry-run results",
+      "text": "Design review, submission and dry-run results",
       "wbs": "7.1–7.3"
     },
     {
@@ -1059,8 +1062,8 @@
       ],
       "actor": "Researcher",
       "direction": "out",
-      "label": "Execution records, additional analyses and deviations",
-      "text": "Execute experiments according to locked AnalysisPlans within a controlled environment. | Track additional analyses, methodological deviations, and experimental exploration history.",
+      "label": "Run manifests, predictions, metrics and logs",
+      "text": "Run manifests, predictions, metrics and logs",
       "wbs": "8.1–8.5"
     },
     {
@@ -1070,8 +1073,8 @@
       ],
       "actor": "Researcher",
       "direction": "out",
-      "label": "Confirmatory results and disclosure status",
-      "text": "Enforce analysis procedures and separate exploratory findings from confirmatory results until authorized disclosure.",
+      "label": "Result claim labels and holdout exposure history",
+      "text": "Result claim labels and holdout exposure history",
       "wbs": "8.1–8.5"
     },
     {
@@ -1082,8 +1085,8 @@
       ],
       "actor": "Researcher",
       "direction": "out",
-      "label": "Research evidence packages, verdicts and reproducibility results",
-      "text": "Evaluate hypotheses through statistical verdicts, evidence grades, and permitted claim levels. | Verify result reproducibility and compile findings, tables, figures, and supporting records into an EvidenceBundle.",
+      "label": "Result evidence, deviations and reproducibility",
+      "text": "Result evidence, deviations and reproducibility",
       "wbs": "8.1–8.5"
     },
     {
@@ -1095,8 +1098,8 @@
       ],
       "actor": "Researcher",
       "direction": "out",
-      "label": "Manuscript packages with tables, figures and references",
-      "text": "Generate scientific manuscripts following the IMRaD structure using verified research outputs. | Integrate validated statistics, tables, and figures from the EvidenceBundle. | Generate a PaperPack containing the manuscript, references, figures, tables, and supporting review information.",
+      "label": "Published data and question handoffs",
+      "text": "Published data and question handoffs",
       "wbs": "9.3"
     },
     {
@@ -1107,8 +1110,8 @@
       ],
       "actor": "Researcher",
       "direction": "out",
-      "label": "Citation, claim and reporting check results",
-      "text": "Manage citations and verify consistency between scientific claims, conclusions, and supporting evidence. | Check claim limitations, study limitations, and compliance with relevant reporting checklists.",
+      "label": "Claim limits and evidence check results",
+      "text": "Claim limits and evidence check results",
       "wbs": "9.3"
     },
     {
@@ -1119,8 +1122,8 @@
       ],
       "actor": "Reviewer",
       "direction": "out",
-      "label": "Independent review reports",
-      "text": "Conduct independent reviews of research artifacts at each research stage. | Use specialized AI reviewers to assess data quality, methodologies, evidence, and scientific reasoning.",
+      "label": "Independent design review reports",
+      "text": "Independent design review reports",
       "wbs": "9.1–9.2"
     },
     {
@@ -1131,8 +1134,8 @@
       ],
       "actor": "Reviewer",
       "direction": "out",
-      "label": "Review findings, revision history and unresolved risks",
-      "text": "Detect, classify, and verify review findings before requesting corrections. | Manage revision cycles, document unresolved risks, and evaluate reviewer performance through benchmarks.",
+      "label": "Review findings, revision history and open risks",
+      "text": "Review findings, revision history and open risks",
       "wbs": "9.1–9.2"
     },
     {
@@ -1140,10 +1143,10 @@
       "source_ids": [
         "FE-12.1"
       ],
-      "actor": "Local Node",
+      "actor": "Sandbox",
       "direction": "out",
-      "label": "Project pairing and local analysis requests",
-      "text": "Connect Local Nodes to research projects for data analysis at their original storage locations.",
+      "label": "Code execution and design dry-run requests",
+      "text": "Code execution and design dry-run requests",
       "wbs": "3.3–3.4"
     },
     {
@@ -1151,10 +1154,10 @@
       "source_ids": [
         "FE-12.2"
       ],
-      "actor": "Local Node",
+      "actor": "Sandbox",
       "direction": "in",
-      "label": "Approved aggregate results",
-      "text": "Restrict data sharing to approved aggregate statistics without transferring raw data.",
+      "label": "Run outputs, logs and execution status",
+      "text": "Run outputs, logs and execution status",
       "wbs": "3.3–3.4"
     },
     {
@@ -1162,10 +1165,10 @@
       "source_ids": [
         "FE-12.3"
       ],
-      "actor": "Local Node",
+      "actor": "Sandbox",
       "direction": "out",
-      "label": "Disclosure policies and aggregate release decisions",
-      "text": "Manage disclosure policies, release approvals, and data release histories.",
+      "label": "Versioned inputs and sealed-data restrictions",
+      "text": "Versioned inputs and sealed-data restrictions",
       "wbs": "3.3–3.4"
     },
     {
@@ -1173,10 +1176,10 @@
       "source_ids": [
         "FE-12.4"
       ],
-      "actor": "Local Node",
+      "actor": "Sandbox",
       "direction": "out",
-      "label": "Node connectivity checks and access revocations",
-      "text": "Monitor Local Node connectivity and support access revocation.",
+      "label": "Kernel lifecycle and cancellation requests",
+      "text": "Kernel lifecycle and cancellation requests",
       "wbs": "3.3–3.4"
     },
     {
@@ -1186,8 +1189,8 @@
       ],
       "actor": "Project Manager",
       "direction": "in",
-      "label": "Run and project budget settings",
-      "text": "Set AI token budgets for individual Research Runs and monthly project budgets.",
+      "label": "Project budget settings",
+      "text": "Project budget settings",
       "wbs": "5.3"
     },
     {
@@ -1199,7 +1202,7 @@
       "actor": "Project Manager",
       "direction": "out",
       "label": "Resource usage, cost history and budget alerts",
-      "text": "Monitor resource consumption, track costs, and issue budget threshold alerts. | Maintain cost histories and enforce AI resource usage limits.",
+      "text": "Resource usage, cost history and budget alerts",
       "wbs": "5.3"
     },
     {
@@ -1210,7 +1213,7 @@
       "actor": "Project Manager",
       "direction": "in",
       "label": "Additional spending approval decisions",
-      "text": "Require Project Manager approval for additional spending when project budget limits are reached.",
+      "text": "Additional spending approval decisions",
       "wbs": "5.3"
     },
     {
@@ -1221,8 +1224,8 @@
       ],
       "actor": "Reviewer",
       "direction": "out",
-      "label": "Research dossiers, versions and approval status",
-      "text": "Generate Research Dossiers from accepted EvidenceBundles and PaperPacks. | Manage Dossier versions and require renewed approval when accepted research content changes.",
+      "label": "Design submissions and version history",
+      "text": "Design submissions and version history",
       "wbs": "10.1"
     },
     {
@@ -1232,8 +1235,8 @@
       ],
       "actor": "Reviewer",
       "direction": "out",
-      "label": "Research dossier approval requests",
-      "text": "Allow Reviewers or Project Managers to approve Dossiers according to project approval policies.",
+      "label": "Design step review requests",
+      "text": "Design step review requests",
       "wbs": "10.1"
     },
     {
@@ -1243,8 +1246,8 @@
       ],
       "actor": "Reviewer",
       "direction": "out",
-      "label": "Approved research dossier exports and export history",
-      "text": "Enable authorized export of approved Dossiers and maintain export histories.",
+      "label": "Review artifacts and comparison reports",
+      "text": "Review artifacts and comparison reports",
       "wbs": "10.1"
     },
     {
@@ -1278,7 +1281,7 @@
       "actor": "Platform Admin",
       "direction": "in",
       "label": "User account administration requests",
-      "text": "Manage user accounts, AI model configurations, and system settings.",
+      "text": "User account administration requests",
       "wbs": "12.1–12.2"
     },
     {
@@ -1288,8 +1291,8 @@
       ],
       "actor": "Platform Admin",
       "direction": "in",
-      "label": "Language model configuration requests",
-      "text": "Manage user accounts, AI model configurations, and system settings.",
+      "label": "9Router model configuration requests",
+      "text": "9Router model configuration requests",
       "wbs": "12.1–12.2"
     },
     {
@@ -1300,7 +1303,7 @@
       "actor": "Platform Admin",
       "direction": "in",
       "label": "Service connection and access credential settings",
-      "text": "Manage AI service connections, access credentials, and default resource limits.",
+      "text": "Service connection and access credential settings",
       "wbs": "12.1–12.2"
     },
     {
@@ -1312,7 +1315,7 @@
       "actor": "Platform Admin",
       "direction": "in",
       "label": "Platform settings and default resource limits",
-      "text": "Manage user accounts, AI model configurations, and system settings. | Manage AI service connections, access credentials, and default resource limits.",
+      "text": "Platform settings and default resource limits",
       "wbs": "12.1–12.2"
     },
     {
@@ -1323,7 +1326,7 @@
       "actor": "Platform Admin",
       "direction": "out",
       "label": "System health status",
-      "text": "Monitor system health, audit logs, and resource usage.",
+      "text": "System health status",
       "wbs": "12.1–12.2"
     },
     {
@@ -1334,7 +1337,7 @@
       "actor": "Platform Admin",
       "direction": "out",
       "label": "System audit logs",
-      "text": "Monitor system health, audit logs, and resource usage.",
+      "text": "System audit logs",
       "wbs": "12.1–12.2"
     },
     {
@@ -1345,7 +1348,7 @@
       "actor": "Platform Admin",
       "direction": "out",
       "label": "Resource usage reports",
-      "text": "Monitor system health, audit logs, and resource usage.",
+      "text": "Resource usage reports",
       "wbs": "12.1–12.2"
     },
     {
@@ -1355,8 +1358,8 @@
       ],
       "actor": "Platform Admin",
       "direction": "out",
-      "label": "Research run metrics and model reviewer performance",
-      "text": "Track Research Run operational metrics and AI reviewer performance.",
+      "label": "Workspace Run metrics",
+      "text": "Workspace Run metrics",
       "wbs": "12.1–12.2"
     },
     {
@@ -1367,8 +1370,8 @@
       ],
       "actor": "Researcher",
       "direction": "out",
-      "label": "Journal style analysis and versioned journal profiles",
-      "text": "Analyze authorized sample articles to identify journal structures, writing styles, and presentation characteristics. | Generate versioned Journal Profiles with source references, distinguishing observed conventions from publisher requirements.",
+      "label": "Release manifests, versions and approval status",
+      "text": "Release manifests, versions and approval status",
       "wbs": "10.2"
     },
     {
@@ -1378,8 +1381,8 @@
       ],
       "actor": "Researcher",
       "direction": "out",
-      "label": "Journal profile approval requests",
-      "text": "Allow Researchers to approve and apply Journal Profiles during manuscript preparation without altering scientific claims.",
+      "label": "Link decisions and acceptance requests",
+      "text": "Link decisions and acceptance requests",
       "wbs": "10.2"
     },
     {
@@ -1391,8 +1394,8 @@
       ],
       "actor": "Researcher",
       "direction": "in",
-      "label": "Machine learning comparison requests and evaluation settings",
-      "text": "Design comparative studies of Machine Learning methods using the same dataset. | Support hyperparameter optimization, ensemble learning, stacking, ablation studies, and budget-aware evaluations. | Enforce fair comparison conditions through consistent data partitions, repeated trials, and comparable tuning budgets.",
+      "label": "Experiment setup and evaluation requests",
+      "text": "Experiment setup and evaluation requests",
       "wbs": "10.3"
     },
     {
@@ -1402,8 +1405,8 @@
       ],
       "actor": "Researcher",
       "direction": "out",
-      "label": "Machine learning performance, stability and comparison results",
-      "text": "Evaluate performance, stability, and reliability while preserving results that do not demonstrate methodological superiority.",
+      "label": "Result comparisons and uncertainty",
+      "text": "Result comparisons and uncertainty",
       "wbs": "10.3"
     },
     {
@@ -1414,8 +1417,8 @@
       ],
       "actor": "Researcher",
       "direction": "out",
-      "label": "Scientific claim records and independent evidence history",
-      "text": "Track the testing history and evidence status of scientific claims across multiple Research Runs. | Aggregate evidence from independent datasets while preventing duplicate evidence from shared observations.",
+      "label": "Study Record versions, hashes and provenance",
+      "text": "Study Record versions, hashes and provenance",
       "wbs": "10.4"
     },
     {
@@ -1425,8 +1428,8 @@
       ],
       "actor": "Researcher",
       "direction": "out",
-      "label": "Automated forecasts and accuracy evaluation",
-      "text": "Record AI forecasts before analysis plan locking and evaluate forecast accuracy after experimental results become available.",
+      "label": "Pinned Skills and available upgrades",
+      "text": "Pinned Skills and available upgrades",
       "wbs": "10.4"
     },
     {
@@ -1436,8 +1439,8 @@
       ],
       "actor": "Researcher",
       "direction": "out",
-      "label": "Independent replication results",
-      "text": "Support replication studies using independent datasets to assess the consistency of research conclusions.",
+      "label": "Independent metric and reproducibility checks",
+      "text": "Independent metric and reproducibility checks",
       "wbs": "10.4"
     },
     {
@@ -1447,8 +1450,8 @@
       ],
       "actor": "Researcher",
       "direction": "out",
-      "label": "Known-outcome benchmark results",
-      "text": "Evaluate error detection and evidence reliability through research benchmarks with known outcomes.",
+      "label": "Reserved layout slot (not rendered)",
+      "text": "Reserved layout slot (not rendered)",
       "wbs": "10.4"
     }
   ],
@@ -1458,10 +1461,17 @@
     "FE-01.3",
     "FE-15.1",
     "FE-15.2",
-    "FE-15.3"
+    "FE-15.3",
+    "FE-20.5"
   ],
   "actor_display_names": {
-    "AI / LLM Provider": "Large Language Model Provider",
-    "Platform Admin": "Platform Administrator"
-  }
+    "Researcher": "Researcher",
+    "9Router": "9Router",
+    "Sandbox": "Sandbox",
+    "Literature Sources": "Literature Sources\nOpenAlex · Crossref\narXiv · Semantic Scholar"
+  },
+  "modules_note": "modules is the historical Report 7 identifier inventory only. Rendered content comes from compact_flows and extra_flows below; their IDs retain the existing routing slots, not legacy feature semantics.",
+  "layout_reserved_source_ids": [
+    "FE-20.5"
+  ]
 }

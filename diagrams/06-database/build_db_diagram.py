@@ -1,9 +1,10 @@
-"""Physical database diagram (.drawio) from a psql dump of information_schema.
+"""Physical database diagram (.drawio) from the current model schema snapshot.
 
 usage: build_db_diagram.py cols.txt keys.txt out.drawio
-cols.txt: table|column|type|nullable   keys.txt: table|column|PRIMARY KEY or FOREIGN KEY|ref_table
+cols.txt: table|column|type|nullable
+keys.txt: table|column|PRIMARY KEY, FOREIGN KEY or UNIQUE|ref_table|ref_column|on_delete|constraint
 
-Tables sit in columns by business area. Lines run on a 20 px grid from the FK row to the referenced
+Tables sit in columns by business area. Lines run on a 10 px grid from the FK row to the referenced
 table, never through a table and never along a segment another line already uses (A* router, as in
 diagrams/03-conceptual-erd/build_erd.py).
 """
@@ -19,23 +20,28 @@ for line in open(cols):
     t, c, ty, nul = line.rstrip('\n').split('|')
     tables[t].append((c, ty))
     nullable[(t, c)] = nul == 'YES'
-pk, fk, edges = set(), set(), []
+pk, fk, uk, edges = set(), set(), set(), []
+references = {}
 for line in open(keys):
-    t, c, kind, ref = line.rstrip('\n').split('|')
+    fields = line.rstrip('\n').split('|')
+    t, c, kind, ref = fields[:4]
     if kind == 'PRIMARY KEY':
         pk.add((t, c))
-    elif (t, c, ref) not in edges:
+    elif kind == 'UNIQUE':
+        uk.add((t, c))
+    elif kind == 'FOREIGN KEY' and (t, c, ref) not in edges:
         fk.add((t, c))
         edges.append((t, c, ref))
+        references[(t, c, ref)] = fields[4:]
 
 # columns of the layout, by business area, top to bottom
-LAYOUT = [  # six columns, one business area per column
+LAYOUT = [  # one business area per column
     ['tenants', 'tenant_memberships', 'user_platform_roles', 'auth_sessions', 'email_otps',
      'google_connection_grants', 'audit_events', 'audit_chain_heads', 'audit_checkpoints', 'incidents',
      'legal_holds', 'pending_purges'],
     ['projects', 'project_memberships', 'notification_preferences', 'spending_alerts', 'project_files',
      'project_records', 'datasets', 'dataset_versions', 'dataset_classifications', 'data_use_grants',
-     'data_connections', 'runners', 'runner_jobs', 'cloud_worker_seen'],
+     'dataset_column_classifications', 'data_connections', 'runners', 'runner_jobs', 'cloud_worker_seen'],
     ['users', 'research_contexts', 'research_runs', 'comments', 'notifications', 'notification_emails',
      'cost_entries', 'cost_ledger_start', 'budget_accounts', 'budget_allocations', 'budget_holds'],
     ['stage_runs', 'stage_decisions', 'run_gates', 'run_events', 'run_artifacts', 'research_seals',
@@ -46,6 +52,9 @@ LAYOUT = [  # six columns, one business area per column
     ['exploration_notes', 'conflict_declarations', 'review_assignments', 'text_translations', 'domain_events',
      'domain_event_cursors', 'monitoring_events', 'monitoring_alerts', 'monitoring_capture_gaps',
      'monitoring_worker_states'],
+    ['workspaces', 'workspace_inputs', 'study_records', 'agent_sessions', 'agent_memory_sessions',
+     'agent_memory_items', 'skills', 'skill_versions', 'workspace_skill_pins', 'skill_version_phases',
+     'writing_document_versions', 'writing_bank_journals', 'writing_bank_contexts'],
 ]
 # an edition of the report may drop tables (the one without the Local Node has no runners); a layout entry
 # with no table is skipped, while a table with no layout entry is an error
@@ -55,10 +64,15 @@ if unplaced:
 LAYOUT = [[t for t in c if t in tables] for c in LAYOUT]
 
 # HEAD + ROW / 2 is a multiple of G, so every row centre lies on the routing grid
-G, W, ROW, HEAD, GAPX, GAPY, M = 20, 300, 20, 30, 400, 160, 60
+G, W, ROW, HEAD, GAPX, GAPY, M = 10, 300, 20, 30, 400, 160, 60
 TOP = 400  # free lanes above the tables
 # heavily referenced tables are wider, so every incoming line gets its own point on the top or bottom side
-WIDE = {'users': 700, 'projects': 420, 'research_runs': 560, 'stage_runs': 420}
+WIDE = {'users': 1000, 'projects': 420, 'research_runs': 560, 'stage_runs': 420}
+# Preserve the table grammar while giving long names/types their actual text width.
+NAME_WIDTH = {t: max(150, max(len(c) for c, _ in rows) * 7 + 12) for t, rows in tables.items()}
+TYPE_WIDTH = {t: max(120, max(len(ty) for _, ty in rows) * 6 + 30) for t, rows in tables.items()}
+WIDE = {t: max(WIDE.get(t, W), ((64 + NAME_WIDTH[t] + TYPE_WIDTH[t] + G - 1) // G) * G)
+        for t in tables}
 boxes, x = {}, M
 for column in LAYOUT:
     y, cw = TOP, max(WIDE.get(t, W) for t in column)
@@ -99,7 +113,7 @@ def dst_ports(t):
     return [p for p in out if p[0] not in taken and not used.get(p[0]) and p[0] not in reserved]
 
 
-def route(t, c, r, share=False):
+def route(t, c, r):
     starts, goals = src_ports(t, c), {p[0]: p for p in dst_ports(r)}
     own = {p[0] for p in starts}
     tx, ty, tw, th = boxes[r]
@@ -132,7 +146,7 @@ def route(t, c, r, share=False):
             if q in taken or (q in reserved and q not in own):
                 continue
             overlap = ax in used.get(pt, ()) or ax in used.get(q, ())
-            if overlap and not share:
+            if overlap:
                 continue
             nc = cost + 1 + (4 if nd != d else 0) + (12 if used.get(q) else 0) + (60 if overlap else 0)
             ns = (q, nd)
@@ -140,9 +154,6 @@ def route(t, c, r, share=False):
                 best[ns] = nc
                 prev[ns] = st
                 heapq.heappush(heap, (nc + hdist(q), nc, ns, rel0))
-    if not share:
-        print(f'shared lane: {t}.{c} -> {r}')
-        return route(t, c, r, share=True)
     sys.exit(f'no route {t}.{c} -> {r}')
 
 
@@ -162,14 +173,15 @@ for t, (x, y, w, h) in boxes.items():
                  f'childLayout=tableLayout;fontStyle=1;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" '
                  f'vertex="1" parent="1"><mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry"/></mxCell>')
     for n, (c, ty) in enumerate(tables[t]):
-        tag = 'PK' if (t, c) in pk else 'FK' if (t, c) in fk else ''
+        tag = '/'.join(label for label, members in [('PK', pk), ('FK', fk), ('UK', uk)] if (t, c) in members)
         ty = SHORT.get(ty, ty) + ('' if nullable[(t, c)] else ' NN')
         style = 'fontStyle=1;' if tag == 'PK' else 'fontStyle=2;' if tag == 'FK' else ''
         rid = f'r_{t}_{c}'
         cells.append(f'<mxCell id="{rid}" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;'
                      f'collapsible=0;dropTarget=0;top=0;left=0;right=0;bottom=0;" vertex="1" parent="t_{t}">'
                      f'<mxGeometry y="{HEAD + n * ROW}" width="{w}" height="{ROW}" as="geometry"/></mxCell>')
-        for k, (val, cx, cw) in enumerate(((tag, 0, 34), (escape(c), 34, 150), (escape(ty), 184, w - 184))):
+        for k, (val, cx, cw) in enumerate(((tag, 0, 64), (escape(c), 64, NAME_WIDTH[t]),
+                                         (escape(ty), 64 + NAME_WIDTH[t], w - 64 - NAME_WIDTH[t]))):
             cells.append(f'<mxCell id="{rid}_{k}" value="{val}" style="shape=partialRectangle;connectable=0;fillColor=none;'
                          f'top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;{style}" vertex="1" '
                          f'parent="{rid}"><mxGeometry x="{cx}" width="{cw}" height="{ROW}" as="geometry">'
@@ -190,10 +202,12 @@ for n, (t, c, r) in enumerate(sorted(edges, key=span)):
     bends = [p for i, p in enumerate(path) if i in (0, len(path) - 1)
              or (path[i - 1][0] == p[0]) != (p[0] == path[i + 1][0])]
     one = 'ERzeroToOne' if nullable[(t, c)] else 'ERmandOne'
+    ref_column, on_delete, *_ = references[(t, c, r)] or ['id', 'NO ACTION']
+    description = escape(f'{t}.{c} -> {r}.{ref_column}; ON DELETE {on_delete}')
     cells.append(f'<mxCell id="e{n}" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;'
                  f'exitX={ex:.4f};exitY={ey:.4f};exitDx=0;exitDy=0;entryX={nx:.4f};entryY={ny:.4f};entryDx=0;entryDy=0;'
                  f'startArrow=ERmany;endArrow={one};startFill=0;endFill=0;strokeColor=#555555;" edge="1" parent="1" '
-                 f'source="t_{t}" target="t_{r}"><mxGeometry relative="1" as="geometry"><Array as="points">'
+                 f'source="t_{t}" target="t_{r}" tooltip="{description}"><mxGeometry relative="1" as="geometry"><Array as="points">'
                  + ''.join(f'<mxPoint x="{x}" y="{y}"/>' for x, y in bends) + '</Array></mxGeometry></mxCell>')
 xml = ('<mxfile><diagram name="Database Diagram"><mxGraphModel grid="1" gridSize="10"><root><mxCell id="0"/>'
        '<mxCell id="1" parent="0"/>' + ''.join(cells) + '</root></mxGraphModel></diagram></mxfile>')

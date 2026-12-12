@@ -903,4 +903,6 @@ def write_design(mx):
 
 
 if __name__ == '__main__':
-    build()
+    # The current code-backed builder owns regeneration; helpers above retain the legacy style.
+    from build_state_v2 import build as build_current
+    build_current()

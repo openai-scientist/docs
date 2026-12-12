@@ -1,54 +1,62 @@
-# Rule: Context Diagram v2 — Whole Product
+# Rule: Context Diagram — OpenAI-Scientist Workspaces
 
-## Phạm vi
+## Phạm vi và nguồn
 
-Bản v2 là context view một page cho toàn bộ product FE–BE–LOGOS. Mức trừu tượng
-là context, không phải package, component hoặc use case. Hệ thống trung tâm bao
-gồm frontend, Platform API/backend và Scientific Core/LOGOS; các lớp này chỉ
-được ghi trong mô tả của ellipse, không tách thành các node nội bộ.
+Một page context **target-state** cho toàn product FE–Platform API–Scientific
+Core/LOGOS. System trung tâm tên **OpenAI-Scientist**. Bốn Workspace là Data,
+Question & Hypothesis, Experiment Design và Execution; mỗi Run là một phiên
+làm việc, handoff giữa Workspace qua Link đã duyệt và ghim phiên bản/hash.
 
-## Nguồn bắt buộc
+- Semantics: brief Workspace và UC map “New heading” ngày 2026-12-12;
+  Execution theo `logos-final.txt`, D9–D11 và “4 · Thực thi”.
+- Code đối chiếu: `logos/services/management/src/management/workspace/`,
+  `packages/agent/src/logos_agent/config.py` và
+  `packages/question/src/logos_question/literature/search.py`.
+- Chi tiết nguồn và mismatch: [`README.md`](README.md).
+- Layout baseline: page `main-2` hiện có; dữ liệu builder tại
+  [`functional_scope.json`](functional_scope.json). Không lấy semantics từ
+  inventory `modules` lịch sử trong JSON.
 
-- FE product surface: `ai-research-platform-fe/src/app`, `src/lib/api`,
-  `src/lib/realtime`, `src/lib/auth`.
-- Backend/runtime: `logos/services/management`, `services/oversight`,
-  `services/runner`, `stages/*`, `packages/*`.
-- Role, boundary và authority đích: `LOGOS_Platform/01-san-pham`,
-  `02-kien-truc`, `05-xuyen-he-thong`, `06-kiem-chung`, `08-ban-giao`.
-- Style/layout baseline: `diagrams/12-context/System-Context-Diagram.drawio`
-  page `main-2`; không sửa file legacy.
+## Style và nội dung
 
-## Quy tắc style và nội dung
+- Giữ grammar cũ: một ellipse trung tâm, participant/external là rectangle,
+  tên đậm, Arial, nền trắng, line đen và route vuông góc. Giữ tọa độ, kích
+  thước, port và route của các cell có sẵn; chỉ đổi nội dung.
+- Ellipse chỉ ghi tên product; FE, backend và Scientific Core nằm bên trong
+  boundary, không thành các node riêng. Không có title hay note trên canvas.
+- Giữ năm role: Platform Operator, Tenant Admin, Project Manager, Researcher
+  và Reviewer. Project Manager quyết Link và khóa Protocol; Researcher trả lời
+  agent, duyệt thay đổi, quản lý Run và Link; Reviewer phản biện thiết kế.
+- External gồm **9Router**, **Literature Sources** (OpenAlex, Crossref, arXiv,
+  Semantic Scholar), **External Data Sources**, **Sandbox**. Không vẽ trực tiếp
+  model provider sau 9Router. Semantic Scholar phụ thuộc key, không bảo đảm
+  nguồn luôn khả dụng.
+- Có **68 luồng, 10 node**: 64 lane cũ với vocabulary Workspace/Run/Link mới,
+  cộng bốn lane Sandbox ở vị trí Local Node cũ của builder. Không phục hồi
+  benchmark. Slot layout rỗng chỉ tồn tại trong phép tính, không hiển thị.
+- Không dùng Research Run như pipeline tự động hoặc AI PI orchestration.
+  Các output chính là data handoff, Research Canvas, question handoff,
+  Protocol, Run/Result, Study Record và Link; Skills ghim theo Workspace.
+- Execution thể hiện target: manifest, predictions, metrics, logs, Result
+  có claim label, independent recompute, reproducibility và holdout exposure.
+  Không diễn giải nội dung đó thành trạng thái code đã hoàn thiện.
+- Link accept/decline do requester thực hiện theo code; quy tắc này thay thế
+  quy tắc Link trong brief.
+- Connector label dùng tiếng Anh, mô tả request, decision, input hoặc result.
+  Một chiều cho mỗi edge; trao đổi hai chiều có hai cạnh với nhãn riêng.
+- Endpoint attach đúng participant/ellipse, không dangling, không xuyên node
+  khác hoặc chồng route. Tenant Admin giữ lane riêng phía trên trái.
+- Một file, một page `main-2`; không đổi tên file. Không export PNG trong task
+  này; controller export Draw.io và kiểm render sau cùng.
 
-- Giữ grammar v1: một ellipse trung tâm, participant/external system là
-  rectangle, tên đậm, line đen và route vuông góc.
-- Hệ thống trung tâm phải thể hiện đủ FE, Platform API/backend và Scientific
-  Core/LOGOS trong description.
-- Role đích gồm Platform Operator, Tenant Admin, Project Manager, Researcher
-  (Student) và Reviewer.
-- External context gồm Literature & Evidence Services, External Data Sources,
-  Local Node và AI Model Providers.
-- Giữ đủ 64 trao đổi source-backed (69 của page `main-2` v1, bỏ 4 luồng FE-12 Local Node và luồng benchmark); không tự rút gọn
-  thành bộ flow mới. Chỉ sửa label/role cần thiết cho vocabulary đích; không đưa
-  route FE, package, class hoặc mã requirement lên hình.
-- Mỗi connector label là tiếng Anh, mô tả request, data, decision hoặc result;
-  không dùng nhãn mơ hồ như `Data`, `Uses` hoặc `Process`.
-- Mũi tên một chiều theo hướng trao đổi; nếu có hai chiều thì dùng hai cạnh
-  riêng với nhãn riêng.
-- Mỗi endpoint phải attach đúng rectangle/ellipse; không dangling, không đi
-  xuyên participant khác, không đè route. Tenant Admin là node bổ sung nên phải
-  dùng lane riêng phía trên trái, tách khỏi Project Manager và Researcher.
-  Giữ khoảng cách đủ để label đọc được.
-- Không có title/label chung ở góc trái canvas.
-- Một page và một PNG export duy nhất trong `v2/`.
+## Validation
 
-## Validation tối thiểu
-
-- `python3 -m py_compile build_context_diagram.py`
-- `python3 build_context_diagram.py`
-- `xmllint --noout System-Context-Diagram.drawio`
-- Export PNG bằng Draw.io sau lần sinh cuối và kiểm tra trực quan.
-- Extractor xác nhận một page, 10 node (1 system + 9 participants), 64 edge,
-  0 dangling edge và không có nhãn mã FE/M01–M12.
-- Kiểm tra route xác nhận không có edge cắt/đè edge khác và không có route đi
-  xuyên node ngoài endpoint; kiểm tra render thủ công và `git diff --check`.
+- `python3 -m py_compile diagrams/12-context/build_context_diagram.py`.
+- `python3 diagrams/12-context/build_context_diagram.py` chạy không lỗi.
+- `xmllint --noout diagrams/12-context/System-Context-Diagram.drawio`.
+- Extractor: một page, 10 node, 68 edge, không dangling edge; không nhãn mã FE
+  hoặc module trên canvas. Flow count chỉ tính edge thực sự được render.
+- So sánh geometry/style/endpoint của các cell có sẵn với source trước sửa;
+  kiểm route vuông góc, giao cắt, chồng cạnh và xuyên node.
+- `git diff --check -- diagrams/12-context`; kiểm render do controller thực
+  hiện sau export. Không báo đã kiểm render nếu chỉ kiểm XML/geometry.

@@ -2,6 +2,14 @@
 
 Chuẩn: UML 2.5.1, mục 17 Interactions. Mẫu SEP490 Report 4 mục 3.x.y (feature có cùng cấu trúc thì vẽ một lần). Vị trí: IV 3.x.2 trở đi. Áp dụng thêm [quy tắc chung](../README.md#common-rules-bắt-buộc-cho-mọi-diagram).
 
+## Đợt redraw Workspace ngày 2026-12-12
+
+Theo brief được giao, nội dung hiện hành lấy từ code và bốn tài liệu Workspace được dẫn trong [inventory](Sequence-Groups-design.md), cùng UC map và final direction của đợt Report 7. Các dẫn chiếu report legacy phía dưới chỉ còn giải thích lịch sử style, không quyết định nghiệp vụ mới. Giữ 8 nhóm / 71 tab, 5 tab Report 7 và trang Email Code standalone; giữ page ID, style và ngoại lệ không có frame ngoài. Ba tên file mâu thuẫn với nội dung mới được đổi và liệt kê trong inventory; tên folder giữ nguyên.
+
+Mỗi page được phân loại `current-state`, `target-state` hoặc `transition` trong inventory. Execution dùng system sequence ở mức hành động người dùng/phản hồi vì API đích chưa hoàn tất; không đặt tên hàm backend chưa tồn tại. Link ghi requester accept/decline sau phê duyệt, theo quyền được xác minh trong code; chỉ dẫn này thay thế quy tắc Link trong brief. Mọi message gọi backend khác dùng tên hàm `snake_case` kiểm trong code; lifeline ghi `: Name`; Database chỉ nhận `query(criteria)` hoặc `save(records)` qua Repository.
+
+Không xuất PNG trong đợt này: controller sẽ export bằng draw.io. PNG cũ không chứng minh nội dung hiện tại đã render. Chạy cả ba builder, validator và `xmllint --noout`; kết quả và giới hạn kiểm tra nằm trong inventory. Không sửa report, folder khác hoặc commit.
+
 ## Mục đích và phạm vi
 Thể hiện thứ tự tương tác để thực hiện **một** use case hoặc chức năng, gồm luồng chính và các nhánh lỗi quan trọng. Theo yêu cầu người dùng, bộ hiện tại gồm **8 folder / 8 file draw.io chính**, mỗi nhóm feature một file và mỗi sequence một tab; PNG riêng theo tab. Xem [inventory](Sequence-Groups-design.md). Email Code standalone và tab đầu nhóm Authentication dùng cùng model, đã bổ sung Repository theo phản hồi mới.
 

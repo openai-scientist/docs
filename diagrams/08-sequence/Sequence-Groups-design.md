@@ -1,122 +1,234 @@
-# Sequence Diagrams — 8 nhóm Authentication đến Administration
+# OpenAI-Scientist sequence diagrams
 
-Mỗi folder có một file draw.io chính; mỗi tab là một sequence riêng. PNG được xuất theo tab.
+Updated 2026-12-12. Scope: 8 grouped editable files with 71 tabs, the existing 5 Report 7 tabs, and the standalone Email Code page. File and tab counts and page IDs are preserved. Folder names remain stable for integration; three contradictory file names are changed below.
 
-Nguồn: `C:/Users/ADMIN/Downloads/FA26SE115_Report7 (1).md`, SHA256 `6bad0be599dcbe7a7137c630060cef5c6d156a5e1b6a4feae72c35c5df86f2fb`. Nội dung theo III và IV của snapshot này; đối chiếu [Report III](../../report/03-software-requirements-specification.md), [Report IV](../../report/04-software-design-document.md) và [thiết kế class](../07-class/Class-Diagrams-design.md).
+This inventory supersedes the previous Report 7 sequence inventory. The redraw follows the supplied Workspace diagram brief and UC map. No file outside `diagrams/08-sequence` is changed by this task. No commit or PNG export is included.
 
-Đây là thiết kế đề xuất để duyệt, không phải reverse-engineering hoặc xác nhận runtime. Operation có trên Class Diagram được dùng lại; nhãn hành vi chưa có operation được giữ ở mức khái niệm, không tự tạo endpoint, DTO hoặc HTTP status. Theo yêu cầu người dùng, mọi tương tác dữ liệu đi qua Repository: Service → Repository → Database, reply theo chiều ngược lại. Repository là phân tách trách nhiệm thiết kế của bộ sequence này, không khẳng định đã có trong BE hoặc Class Diagram hiện tại. Không đổi Class Diagram hay BE trong đợt sửa này.
+## State and sources
 
-Email Code trong tab đầu Authentication và bản standalone dùng cùng model có Repository; giữ luồng nghiệp vụ đã duyệt. Không khung ngoài, nền trắng, actor bên trái, tên actor hạ cách chân, reply nét đứt về caller, guard có hàng riêng; không dùng activation lồng dài qua opt. Khổ preview theo nội dung, chưa chứng minh phù hợp in A4/Word.
+- Current state: account, Project, datasets and connections, Workspace Runs, Data and Question handoffs, Workspace Agent, Design, notifications, Skills, budgets, releases and administration. Backend names are checked against production Python source; the focused Workspace route implementations were read directly.
+- Transition: Hand Off a Product by Link shows the receiving Researcher accepting or declining, as required by the brief. Current `respond_link` / `links.respond` instead authorizes the requester. This permission difference is deliberate and remains unimplemented.
+- Target state: the three Execution system sequences describe UC-38 to UC-41 from the final direction. Their only participants are Researcher and OpenAI-Scientist. They use user actions and system responses because the complete Workspace API does not exist; no backend function, endpoint, or class is invented for it.
+- Repository lifelines remain a design responsibility boundary, as in the approved style. Current routers often use SQLAlchemy directly. Repository to Database messages are exclusively `query(criteria)` or `save(records)`; the diagram does not claim these repositories exist as backend classes.
+- Displayed arguments are abbreviated for readability. Static validation proves function names occur in production source; it does not validate Python call signatures or execute requests.
 
-## Xử lý caption cũ và giới hạn
+Authoritative product docs, read in this task:
 
-- Caption Answer Gate được ánh xạ sang Answer Decision Inbox Item (FR-28–30).
-- Caption Accept/Send Back/Rerun được thể hiện bằng acceptance, revision và version mới; không mở lại accepted object để sửa.
-- Pause/Resume/Stop/Abandon dùng Cancel and Synchronize Run theo state model IV 3.4; không tạo state paused hoặc resurrect ended run.
-- Charter/Directives, Stage Outcome/Failure/Close Consultations và Endorse/Retry Consultation có tab riêng theo III 3.7.1–3.7.3; không đồng nhất với action policy hoặc tentative decision.
-- Reviewer Queue có tab riêng theo III 3.8.2 và SC-13; không đồng nhất với Decision Inbox. Các bước nội bộ là đề xuất thiết kế.
-- Execution và Paper thêm theo IV 3.5 (FE-09/10); Local Job thêm theo Figure IV-12. Experiment Design và Execution cùng đối chiếu Figure IV-10.
-- Các lựa chọn dùng alt riêng; không ghép Rename/Test/Delete thành một message có dấu /. Read không biến thành write, lỗi không rơi tiếp vào nhánh thành công.
-- Quyền project được kiểm tra trước khi đọc/ghi; Sign In/Invitation và Platform Admin dùng đúng scope. Admin project list chỉ trả metadata. Secret chỉ trả reference; không đưa khóa vào log/output.
-- Engine pages mô tả lifecycle dưới một request điều phối, không quy định giao thức HTTP chờ job hoàn thành. Run Start trả Run trước, stage chạy nền và kết quả theo dõi ở tab Monitor; event bất đồng bộ dùng đầu mở.
-- Handle Must-Ask và Receive Notifications bắt đầu từ event hệ thống trong context run/project đã được xác thực, không phụ thuộc user đang mở UI. UI chỉ nhận update khi connected và authorized; quyền trả lời được kiểm tra riêng trong tab answer/confirm.
-- Không thêm FE-18/19/20 sau MVP hoặc tự giải quyết các khác biệt requirement chưa được chốt. Placeholder Report7 và requirement gốc không sửa.
-- Bổ sung 2026-11-03 theo `C:/Users/ADMIN/Downloads/FA26SE115_Report7 (3).md` (Phần III đã tái cấu trúc ở bản (2)): Pair a Local Node, Handle an Offline or Revoked Local Node, Approve Additional Spending, Review and Approve a Research Dossier, Export a Research Dossier. Cột nguồn của các tab này ghi "Report7 (3)"; các tab khác vẫn theo snapshot hash bên trên. Local Node và Dossier là thiết kế đề xuất, chưa có bảng tương ứng trong Database Design của report.
-- Execution Stage dùng thuật ngữ disclosure của Report7 (2)/(3) thay cho unseal/envelope; nội dung luồng không đổi.
-- Rà soát 2026-11-03 theo rule.md: Repository → Database ghi `Query records` hoặc `Write records` theo động từ đầu mệnh đề, không còn nhãn ghép "Read / persist"; mỗi operand lỗi của `alt` cuối trả lỗi riêng về UI thay cho operand rỗng; ghi log quyết định chỉ còn trong nhánh thành công (Accept/Revise/Rerun, Confirm/Overturn). Các stage engine, Independent Review và Execute Local Job bắt đầu từ trigger hệ thống, khớp Start Research Run, FR-14, FR-71.
-- Bổ sung 2026-11-03 (phương án a: FE-18/19/20 giữ sau MVP, không vẽ): 5 tab cho use case Must chưa có sequence — Amend a Research Case (UC-28), Build Literature Base (UC-38), Lock an Analysis Plan and Request a Deviation (UC-40), Triage Exploration Candidates (UC-43), Run Reviewer Benchmark (UC-65). Slot IV giả định report đã áp FIX-01…FIX-19.
-- Đồng bộ class 2026-11-03: mọi message gọi vào controller/service là operation có trong [class model](../07-class/class_model.py). Tab có nhiều lựa chọn dùng `choices`: mỗi operand gọi operation riêng của controller và service. Luồng hệ thống đẩy cập nhật bằng `pushUpdate(event)`. Tab sắp theo số mục IV 3.x.y nên PNG số n ứng với mục 3.x.(n+1). Đổi tên: Answer Gate, Accept Send Back or Rerun Stage, Experiment Design Stage, View Decision Inbox, Manage Project Integrations and Notification Preferences; AI PI thêm slot 3.6.7–3.6.9, Decision Inbox là 3.7.6.
-- Vừa trang A4 2026-11-03: mỗi sequence là một hình duy nhất, tỉ lệ cao/rộng ≤ 1.41 (A4 dọc). Sequence vừa A4 giữ khoảng dòng gốc (message 54 px, guard 70 px, viền fragment 26/48 px); chỉ 22 tab vượt A4 mới nén (message 32 px, guard 38 px, viền fragment 16/26 px), vẫn vượt thì giãn khoảng cách lifeline (290 → tối đa 480 px). Nhãn dài xuống dòng (+15 px mỗi dòng); không tách hình, không bỏ nhánh. Update/Archive/Complete gộp lưu và ghi audit thành một lần ghi.
+- [workspace-architecture-review.md](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/docs/workspace-architecture-review.md>)
+- [workspace-handoff-contract.md](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/docs/workspace-handoff-contract.md>)
+- [hypothesis-workspace-method.md](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/docs/hypothesis-workspace-method.md>)
+- [frontend-handoff.md](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/docs/frontend-handoff.md>)
 
-## Tái tạo
+Primary source files:
 
-`python diagrams/08-sequence/build_sequence_groups.py` (Python stdlib). Nguồn flow: [sequence_flows.py](sequence_flows.py); layout: [builder](build_sequence_groups.py). Export PNG bằng draw.io CLI `-x -f png -s 2 -b 20 -p <tab 1-based> -o <PNG> <drawio>`.
+- [workspace/runs_routes.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/workspace/runs_routes.py>)
+- [workspace/runs.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/workspace/runs.py>)
+- [workspace/router.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/workspace/router.py>)
+- [workspace/turns.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/workspace/turns.py>)
+- [workspace/links_routes.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/workspace/links_routes.py>)
+- [workspace/links.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/workspace/links.py>)
+- [workspace/design/routes.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/workspace/design/routes.py>)
+- [workspace/design/run.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/workspace/design/run.py>)
+- [workspace/design/critic.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/workspace/design/critic.py>)
+- [workspace/design/review.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/workspace/design/review.py>)
+- [workspace/design/intake.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/workspace/design/intake.py>)
+- [workspace/design/assistant.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/workspace/design/assistant.py>)
+- [workspace/data/lifecycle_routes.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/workspace/data/lifecycle_routes.py>)
+- [workspace/question/routes.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/workspace/question/routes.py>)
+- [workspace/question/agent.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/workspace/question/agent.py>)
+- [workspace/skill_context.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/workspace/skill_context.py>)
+- [identity/router/auth.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/identity/router/auth.py>)
+- [projects/router/projects.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/projects/router/projects.py>)
+- [datasets/router.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/datasets/router.py>)
+- [notifications/router.py](</Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos/services/management/src/management/notifications/router.py>)
 
-Ngoại lệ export: tab có `pageHeight` lớn hơn 2700 px dùng `-s 1` (100%), vì native exporter cắt phần cuối khi xuất trang dài ở scale 2; các tab còn lại dùng `-s 2`. Kiểm tra trực quan đến message cuối. Giữ nguyên geometry/cỡ chữ trong editable.
+## Report 7 pages and PNG destinations
 
-## Inventory
+All five pages keep IDs `report7-1` through `report7-5`. Existing Figure PNGs are stale until the controller exports them from the updated editable file.
 
-| Nhóm / file | Tab | Sequence / PNG | Nguồn Report7 |
+| Figure | Tab | New interaction | PNG destination |
 |---|---:|---|---|
-| [Authentication & Account](01-authentication-account/Sequence-Diagrams-Authentication-Account.drawio) | 1 | [Sign In With Email Code](01-authentication-account/01-Sign-In-With-Email-Code.png) | IV 3.1.2; III 3.2.1; FR-01 |
-| [Authentication & Account](01-authentication-account/Sequence-Diagrams-Authentication-Account.drawio) | 2 | [Sign In With Google](01-authentication-account/02-Sign-In-With-Google.png) | IV 3.1.3; III 3.2.2; FR-146 |
-| [Authentication & Account](01-authentication-account/Sequence-Diagrams-Authentication-Account.drawio) | 3 | [Complete Onboarding and Update Profile](01-authentication-account/03-Complete-Onboarding-and-Update-Profile.png) | IV 3.1.4; III 3.2.3 |
-| [Authentication & Account](01-authentication-account/Sequence-Diagrams-Authentication-Account.drawio) | 4 | [Sign Out](01-authentication-account/04-Sign-Out.png) | IV 3.1.5; III 3.2.4 |
-| [Authentication & Account](01-authentication-account/Sequence-Diagrams-Authentication-Account.drawio) | 5 | [View Unauthorized and Session Expired Pages](01-authentication-account/05-View-Unauthorized-and-Session-Expired-Pages.png) | IV 3.1.6; III 3.2.5; FR-02, FR-151 |
-| [Project Workspace](02-project-workspace/Sequence-Diagrams-Project-Workspace.drawio) | 1 | [Create Project](02-project-workspace/01-Create-Project.png) | IV 3.2.2; III 3.3.1; IV 3.2 |
-| [Project Workspace](02-project-workspace/Sequence-Diagrams-Project-Workspace.drawio) | 2 | [View Project List and Overview](02-project-workspace/02-View-Project-List-and-Overview.png) | IV 3.2.3; III 3.3.2; IV 3.2 |
-| [Project Workspace](02-project-workspace/Sequence-Diagrams-Project-Workspace.drawio) | 3 | [Update Archive or Complete Project](02-project-workspace/03-Update-Archive-or-Complete-Project.png) | IV 3.2.4; III 3.3.3; IV 3.2 |
-| [Project Workspace](02-project-workspace/Sequence-Diagrams-Project-Workspace.drawio) | 4 | [Manage Members and Invitations](02-project-workspace/04-Manage-Members-and-Invitations.png) | IV 3.2.5; III 3.3.4; IV 3.2 |
-| [Project Workspace](02-project-workspace/Sequence-Diagrams-Project-Workspace.drawio) | 5 | [Manage Documents](02-project-workspace/05-Manage-Documents.png) | IV 3.2.6; III 3.3.5; IV 3.2 |
-| [Project Workspace](02-project-workspace/Sequence-Diagrams-Project-Workspace.drawio) | 6 | [Manage Project Integrations and Notification Preferences](02-project-workspace/06-Manage-Project-Integrations-and-Notification-Preferences.png) | IV 3.2.7; III 3.3.6; IV 3.2 |
-| [Project Workspace](02-project-workspace/Sequence-Diagrams-Project-Workspace.drawio) | 7 | [Accept or Decline Invitation](02-project-workspace/07-Accept-or-Decline-Invitation.png) | IV 3.2.8; III 3.3.7; IV 3.2 |
-| [Project Workspace](02-project-workspace/Sequence-Diagrams-Project-Workspace.drawio) | 8 | [Resend or Cancel Invitation](02-project-workspace/08-Resend-or-Cancel-Invitation.png) | IV 3.2.9; III 3.3.8; IV 3.2 |
-| [Project Workspace](02-project-workspace/Sequence-Diagrams-Project-Workspace.drawio) | 9 | [Transfer Ownership](02-project-workspace/09-Transfer-Ownership.png) | IV 3.2.10; III 3.3.9; IV 3.2 |
-| [Project Workspace](02-project-workspace/Sequence-Diagrams-Project-Workspace.drawio) | 10 | [Delete Project](02-project-workspace/10-Delete-Project.png) | IV 3.2.11; III 3.3.10; IV 3.2 |
-| [Project Workspace](02-project-workspace/Sequence-Diagrams-Project-Workspace.drawio) | 11 | [View Project Activity and Audit Log](02-project-workspace/11-View-Project-Activity-and-Audit-Log.png) | IV 3.2.12; III 3.3.11; IV 3.2 |
-| [Project Workspace](02-project-workspace/Sequence-Diagrams-Project-Workspace.drawio) | 12 | [Configure Project Settings and Monthly Budget](02-project-workspace/12-Configure-Project-Settings-and-Monthly-Budget.png) | IV 3.2.13; III 3.3.12; IV 3.2 |
-| [Data Management](03-data-management/Sequence-Diagrams-Data-Management.drawio) | 1 | [Upload Dataset](03-data-management/01-Upload-Dataset.png) | IV 3.3.2; III 3.4; IV 3.3; FR-09–12 |
-| [Data Management](03-data-management/Sequence-Diagrams-Data-Management.drawio) | 2 | [View Dataset Detail](03-data-management/02-View-Dataset-Detail.png) | IV 3.3.3; III 3.4; IV 3.3; FR-09–12 |
-| [Data Management](03-data-management/Sequence-Diagrams-Data-Management.drawio) | 3 | [Manage Data Connection and Import](03-data-management/03-Manage-Data-Connection-and-Import.png) | IV 3.3.4; III 3.4; IV 3.3; FR-09–12 |
-| [Data Management](03-data-management/Sequence-Diagrams-Data-Management.drawio) | 4 | [Rename or Delete Dataset](03-data-management/04-Rename-or-Delete-Dataset.png) | IV 3.3.5; III 3.4; IV 3.3; FR-09–12 |
-| [Data Management](03-data-management/Sequence-Diagrams-Data-Management.drawio) | 5 | [Upload New Dataset Version](03-data-management/05-Upload-New-Dataset-Version.png) | IV 3.3.6; III 3.4; IV 3.3; FR-09–12 |
-| [Data Management](03-data-management/Sequence-Diagrams-Data-Management.drawio) | 6 | [Download or Preview Dataset Version](03-data-management/06-Download-or-Preview-Dataset-Version.png) | IV 3.3.7; III 3.4; IV 3.3; FR-09–12 |
-| [Data Management](03-data-management/Sequence-Diagrams-Data-Management.drawio) | 7 | [Browse and Preview Connection Source](03-data-management/07-Browse-and-Preview-Connection-Source.png) | IV 3.3.8; III 3.4; IV 3.3; FR-09–12 |
-| [Data Management](03-data-management/Sequence-Diagrams-Data-Management.drawio) | 8 | [Rename Test or Delete Data Connection](03-data-management/08-Rename-Test-or-Delete-Data-Connection.png) | IV 3.3.9; III 3.4; IV 3.3; FR-09–12 |
-| [Data Management](03-data-management/Sequence-Diagrams-Data-Management.drawio) | 9 | [Connect Google Sheets and Drive](03-data-management/09-Connect-Google-Sheets-and-Drive.png) | IV 3.3.10; III 3.4; IV 3.3; FR-09–12 |
-| [Data Management](03-data-management/Sequence-Diagrams-Data-Management.drawio) | 10 | [Pair a Local Node and Register Local Data](03-data-management/10-Pair-a-Local-Node-and-Register-Local-Data.png) | IV 3.3.11; Report7 (3) III 3.8; FR-79–87, FR-110, FR-230–242 |
-| [Data Management](03-data-management/Sequence-Diagrams-Data-Management.drawio) | 11 | [Execute Local Job and Release Aggregate](03-data-management/11-Execute-Local-Job-and-Release-Aggregate.png) | IV 3.3.12; Report7 (3) III 3.8; FR-79–87, FR-110, FR-230–242; Figure IV-12 |
-| [Data Management](03-data-management/Sequence-Diagrams-Data-Management.drawio) | 12 | [Handle an Offline or Revoked Local Node](03-data-management/12-Handle-an-Offline-or-Revoked-Local-Node.png) | IV 3.3.13; Report7 (3) III 3.8; FR-79–87, FR-110, FR-230–242 |
-| [Research Run Orchestration](04-research-run-orchestration/Sequence-Diagrams-Research-Run-Orchestration.drawio) | 1 | [Start Research Run](04-research-run-orchestration/01-Start-Research-Run.png) | IV 3.4.2; III 3.5; IV 3.4 |
-| [Research Run Orchestration](04-research-run-orchestration/Sequence-Diagrams-Research-Run-Orchestration.drawio) | 2 | [Monitor Run in Run Studio](04-research-run-orchestration/02-Monitor-Run-in-Run-Studio.png) | IV 3.4.3; III 3.5; IV 3.4 |
-| [Research Run Orchestration](04-research-run-orchestration/Sequence-Diagrams-Research-Run-Orchestration.drawio) | 3 | [Answer Gate](04-research-run-orchestration/03-Answer-Gate.png) | IV 3.4.4; III 3.2.3.3; FR-28–30 |
-| [Research Run Orchestration](04-research-run-orchestration/Sequence-Diagrams-Research-Run-Orchestration.drawio) | 4 | [Accept Send Back or Rerun Stage](04-research-run-orchestration/04-Accept-Send-Back-or-Rerun-Stage.png) | IV 3.4.5; III 3.5; IV 3.4 |
-| [Research Run Orchestration](04-research-run-orchestration/Sequence-Diagrams-Research-Run-Orchestration.drawio) | 5 | [Cancel and Synchronize Run](04-research-run-orchestration/05-Cancel-and-Synchronize-Run.png) | IV 3.4.6; III 3.5; IV 3.4 |
-| [Research Run Orchestration](04-research-run-orchestration/Sequence-Diagrams-Research-Run-Orchestration.drawio) | 6 | [Raise Token Budget](04-research-run-orchestration/06-Raise-Token-Budget.png) | IV 3.4.7; III 3.5; IV 3.4 |
-| [Research Run Orchestration](04-research-run-orchestration/Sequence-Diagrams-Research-Run-Orchestration.drawio) | 7 | [View Review Rounds Diffs and Artifacts](04-research-run-orchestration/07-View-Review-Rounds-Diffs-and-Artifacts.png) | IV 3.4.8; III 3.5; IV 3.4 |
-| [Research Run Orchestration](04-research-run-orchestration/Sequence-Diagrams-Research-Run-Orchestration.drawio) | 8 | [Comment On Run](04-research-run-orchestration/08-Comment-On-Run.png) | IV 3.4.9; III 3.5; IV 3.4 |
-| [Research Run Orchestration](04-research-run-orchestration/Sequence-Diagrams-Research-Run-Orchestration.drawio) | 9 | [View Run List](04-research-run-orchestration/09-View-Run-List.png) | IV 3.4.10; III 3.5; IV 3.4 |
-| [Research Run Orchestration](04-research-run-orchestration/Sequence-Diagrams-Research-Run-Orchestration.drawio) | 10 | [View Recovery State](04-research-run-orchestration/10-View-Recovery-State.png) | IV 3.4.11; III 3.5; IV 3.4 |
-| [Research Run Orchestration](04-research-run-orchestration/Sequence-Diagrams-Research-Run-Orchestration.drawio) | 11 | [Download and Compare Artifacts](04-research-run-orchestration/11-Download-and-Compare-Artifacts.png) | IV 3.4.12; III 3.5; IV 3.4 |
-| [Research Run Orchestration](04-research-run-orchestration/Sequence-Diagrams-Research-Run-Orchestration.drawio) | 12 | [View Iteration Summary](04-research-run-orchestration/12-View-Iteration-Summary.png) | IV 3.4.13; III 3.5; IV 3.4 |
-| [Research Run Orchestration](04-research-run-orchestration/Sequence-Diagrams-Research-Run-Orchestration.drawio) | 13 | [Edit or Delete Comment](04-research-run-orchestration/13-Edit-or-Delete-Comment.png) | IV 3.4.14; III 3.5; IV 3.4 |
-| [Research Run Orchestration](04-research-run-orchestration/Sequence-Diagrams-Research-Run-Orchestration.drawio) | 14 | [Approve Additional Spending](04-research-run-orchestration/14-Approve-Additional-Spending.png) | IV 3.4.15; Report7 (3) III 3.2.6; FR-88–93, FR-243–248; SR-03, SR-04 |
-| [Research Run Orchestration](04-research-run-orchestration/Sequence-Diagrams-Research-Run-Orchestration.drawio) | 15 | [Review and Approve a Research Dossier](04-research-run-orchestration/15-Review-and-Approve-a-Research-Dossier.png) | IV 3.4.16; Report7 (3) III 3.7; FR-94–96, FR-249–251; BR-62, BR-63, BR-79 |
-| [Research Run Orchestration](04-research-run-orchestration/Sequence-Diagrams-Research-Run-Orchestration.drawio) | 16 | [Export a Research Dossier](04-research-run-orchestration/16-Export-a-Research-Dossier.png) | IV 3.4.17; Report7 (3) III 3.7; FR-97, FR-98; BR-64 |
-| [Research Run Orchestration](04-research-run-orchestration/Sequence-Diagrams-Research-Run-Orchestration.drawio) | 17 | [Amend a Research Case](04-research-run-orchestration/17-Amend-a-Research-Case.png) | IV 3.4.18; III 3.2.3; UC-28; FR-17 |
-| [Research Engines](05-research-engines/Sequence-Diagrams-Research-Engines.drawio) | 1 | [Dataset Stage](05-research-engines/01-Dataset-Stage.png) | IV 3.5.2; IV 3.5; FE-06–11; FR-37–78 |
-| [Research Engines](05-research-engines/Sequence-Diagrams-Research-Engines.drawio) | 2 | [Hypothesis Stage](05-research-engines/02-Hypothesis-Stage.png) | IV 3.5.3; IV 3.5; FE-06–11; FR-37–78 |
-| [Research Engines](05-research-engines/Sequence-Diagrams-Research-Engines.drawio) | 3 | [Experiment Design Stage](05-research-engines/03-Experiment-Design-Stage.png) | IV 3.5.4 / Figure IV-10; IV 3.5; FE-06–11; FR-37–78 |
-| [Research Engines](05-research-engines/Sequence-Diagrams-Research-Engines.drawio) | 4 | [Execution Stage](05-research-engines/04-Execution-Stage.png) | IV 3.5.5 / Figure IV-10; IV 3.5; FE-06–11; FR-37–78 |
-| [Research Engines](05-research-engines/Sequence-Diagrams-Research-Engines.drawio) | 5 | [Paper Stage](05-research-engines/05-Paper-Stage.png) | IV 3.5.6; IV 3.5; FE-06–11; FR-37–78 |
-| [Research Engines](05-research-engines/Sequence-Diagrams-Research-Engines.drawio) | 6 | [Independent Review and Revision Rounds](05-research-engines/06-Independent-Review-and-Revision-Rounds.png) | IV 3.5.7; IV 3.5; FE-06–11; FR-37–78 |
-| [Research Engines](05-research-engines/Sequence-Diagrams-Research-Engines.drawio) | 7 | [Build Literature Base](05-research-engines/07-Build-Literature-Base.png) | IV 3.5.8; III 3.4; UC-38; FR-43, FR-65; EX-04 |
-| [Research Engines](05-research-engines/Sequence-Diagrams-Research-Engines.drawio) | 8 | [Lock an Analysis Plan and Request a Deviation](05-research-engines/08-Lock-an-Analysis-Plan-and-Request-a-Deviation.png) | IV 3.5.9; III 3.5; UC-40; FR-48, FR-49, FR-56, FR-188, FR-189; LI-14 |
-| [Research Engines](05-research-engines/Sequence-Diagrams-Research-Engines.drawio) | 9 | [Triage Exploration Candidates](05-research-engines/09-Triage-Exploration-Candidates.png) | IV 3.5.10; III 3.6; UC-43; FR-57, FR-58, FR-59, FR-206, FR-207, FR-208 |
-| [AI Principal Investigator](06-ai-principal-investigator/Sequence-Diagrams-AI-Principal-Investigator.drawio) | 1 | [Charter and Directives](06-ai-principal-investigator/01-Charter-and-Directives.png) | IV 3.6.2; III 3.7.1; FR-31, FR-32 |
-| [AI Principal Investigator](06-ai-principal-investigator/Sequence-Diagrams-AI-Principal-Investigator.drawio) | 2 | [Stage Outcome Failure and Close Consultations](06-ai-principal-investigator/02-Stage-Outcome-Failure-and-Close-Consultations.png) | IV 3.6.3; III 3.7.2; NS-03; FR-31, FR-35 |
-| [AI Principal Investigator](06-ai-principal-investigator/Sequence-Diagrams-AI-Principal-Investigator.drawio) | 3 | [Endorse or Retry Consultation](06-ai-principal-investigator/03-Endorse-or-Retry-Consultation.png) | IV 3.6.4; III 3.7.3; FR-30, FR-177 |
-| [AI Principal Investigator](06-ai-principal-investigator/Sequence-Diagrams-AI-Principal-Investigator.drawio) | 4 | [View Lab Notebook](06-ai-principal-investigator/04-View-Lab-Notebook.png) | IV 3.6.5; IV 3.6; FR-25–36, FR-262–266 |
-| [AI Principal Investigator](06-ai-principal-investigator/Sequence-Diagrams-AI-Principal-Investigator.drawio) | 5 | [View PI Overview and Close Report](06-ai-principal-investigator/05-View-PI-Overview-and-Close-Report.png) | IV 3.6.6; IV 3.6; FR-25–36, FR-262–266 |
-| [AI Principal Investigator](06-ai-principal-investigator/Sequence-Diagrams-AI-Principal-Investigator.drawio) | 6 | [Configure Action Policy](06-ai-principal-investigator/06-Configure-Action-Policy.png) | IV 3.6.7; IV 3.6; FR-25–36, FR-262–266 |
-| [AI Principal Investigator](06-ai-principal-investigator/Sequence-Diagrams-AI-Principal-Investigator.drawio) | 7 | [Handle Must-Ask and Tentative Decisions](06-ai-principal-investigator/07-Handle-Must-Ask-and-Tentative-Decisions.png) | IV 3.6.8; IV 3.6; FR-25–36, FR-262–266 |
-| [AI Principal Investigator](06-ai-principal-investigator/Sequence-Diagrams-AI-Principal-Investigator.drawio) | 8 | [Confirm or Overturn Tentative Decision](06-ai-principal-investigator/08-Confirm-or-Overturn-Tentative-Decision.png) | IV 3.6.9; IV 3.6; FR-25–36, FR-262–266 |
-| [Notifications & Integrations](07-notifications-integrations/Sequence-Diagrams-Notifications-Integrations.drawio) | 1 | [Receive Notifications](07-notifications-integrations/01-Receive-Notifications.png) | IV 3.7.2; IV 3.7; FR-29, FR-100, FR-255, FR-264 |
-| [Notifications & Integrations](07-notifications-integrations/Sequence-Diagrams-Notifications-Integrations.drawio) | 2 | [View Reviewer Queue](07-notifications-integrations/02-View-Reviewer-Queue.png) | IV 3.7.3; III 3.8.2; SC-13; FE-15 |
-| [Notifications & Integrations](07-notifications-integrations/Sequence-Diagrams-Notifications-Integrations.drawio) | 3 | [Set Notification Preferences](07-notifications-integrations/03-Set-Notification-Preferences.png) | IV 3.7.4; III 3.8.3; IV 3.7 |
-| [Notifications & Integrations](07-notifications-integrations/Sequence-Diagrams-Notifications-Integrations.drawio) | 4 | [Mark Notifications as Read](07-notifications-integrations/04-Mark-Notifications-as-Read.png) | IV 3.7.5; III 3.8.4 |
-| [Notifications & Integrations](07-notifications-integrations/Sequence-Diagrams-Notifications-Integrations.drawio) | 5 | [View Decision Inbox](07-notifications-integrations/05-View-Decision-Inbox.png) | IV 3.7.6; IV 3.6; FR-28, FR-29; ADR-05 |
-| [Administration & Monitoring](08-administration-monitoring/Sequence-Diagrams-Administration-Monitoring.drawio) | 1 | [Manage Users](08-administration-monitoring/01-Manage-Users.png) | IV 3.8.2; III 3.9; IV 3.8; FE-17 |
-| [Administration & Monitoring](08-administration-monitoring/Sequence-Diagrams-Administration-Monitoring.drawio) | 2 | [Configure Models and Decision Provider](08-administration-monitoring/02-Configure-Models-and-Decision-Provider.png) | IV 3.8.3; III 3.9; IV 3.8; FE-17 |
-| [Administration & Monitoring](08-administration-monitoring/Sequence-Diagrams-Administration-Monitoring.drawio) | 3 | [Edit Platform and Engine Settings](08-administration-monitoring/03-Edit-Platform-and-Engine-Settings.png) | IV 3.8.4; III 3.9; IV 3.8; FE-17 |
-| [Administration & Monitoring](08-administration-monitoring/Sequence-Diagrams-Administration-Monitoring.drawio) | 4 | [View Usage Audit Log and Log Monitoring](08-administration-monitoring/04-View-Usage-Audit-Log-and-Log-Monitoring.png) | IV 3.8.5; III 3.9; IV 3.8; FE-17 |
-| [Administration & Monitoring](08-administration-monitoring/Sequence-Diagrams-Administration-Monitoring.drawio) | 5 | [View Admin Overview](08-administration-monitoring/05-View-Admin-Overview.png) | IV 3.8.6; III 3.9; IV 3.8; FE-17 |
-| [Administration & Monitoring](08-administration-monitoring/Sequence-Diagrams-Administration-Monitoring.drawio) | 6 | [View and Edit User Detail](08-administration-monitoring/06-View-and-Edit-User-Detail.png) | IV 3.8.7; III 3.9; IV 3.8; FE-17 |
-| [Administration & Monitoring](08-administration-monitoring/Sequence-Diagrams-Administration-Monitoring.drawio) | 7 | [View All Projects](08-administration-monitoring/07-View-All-Projects.png) | IV 3.8.8; III 3.9; IV 3.8; FE-17 |
-| [Administration & Monitoring](08-administration-monitoring/Sequence-Diagrams-Administration-Monitoring.drawio) | 8 | [Grant or Revoke Tenant Admin](08-administration-monitoring/08-Grant-or-Revoke-Tenant-Admin.png) | IV 3.8.9; III 3.2.8.8; LOGOS M01, M05 |
-| [Administration & Monitoring](08-administration-monitoring/Sequence-Diagrams-Administration-Monitoring.drawio) | 9 | [View System Health and Acknowledge Alerts](08-administration-monitoring/09-View-System-Health-and-Acknowledge-Alerts.png) | IV 3.8.10; III 3.9; IV 3.8; FE-17 |
-| [Administration & Monitoring](08-administration-monitoring/Sequence-Diagrams-Administration-Monitoring.drawio) | 10 | [Run Reviewer Benchmark](08-administration-monitoring/10-Run-Reviewer-Benchmark.png) | IV 3.8.11; III 3.2.5; UC-65; FR-77, FR-134–138, FR-229, FR-259 |
+| 26 | 1 | Start and Finish a Workspace Run | `report7/Figure-26.png` |
+| 27 | 2 | Agent Question and Human Approval | `report7/Figure-27.png` |
+| 28 | 3 | Hand Off a Product by Link | `report7/Figure-28.png` |
+| 29 | 4 | Submit Design Critic Review and Protocol Lock | `report7/Figure-29.png` |
+| 30 | 5 | Run a Design Dry Run | `report7/Figure-30.png` |
 
-## Validation
+## File names changed
 
-Kết quả chạy thực tế ghi trong changelog. Validator XML/geometry không thay thế export và xem PNG. Chưa chèn vào Word, chưa kiểm tra in A4 hoặc runtime nghiệp vụ.
+Group directories remain unchanged. Only the `.drawio` file names below changed; old PNGs remain untouched.
+
+| Previous file | Replacement file |
+|---|---|
+| `04-research-run-orchestration/Sequence-Diagrams-Research-Run-Orchestration.drawio` | [Workspace-Runs](04-research-run-orchestration/Sequence-Diagrams-Workspace-Runs.drawio) |
+| `05-research-engines/Sequence-Diagrams-Research-Engines.drawio` | [Workspace-Design-Execution](05-research-engines/Sequence-Diagrams-Workspace-Design-Execution.drawio) |
+| `06-ai-principal-investigator/Sequence-Diagrams-AI-Principal-Investigator.drawio` | [Workspace-Agent](06-ai-principal-investigator/Sequence-Diagrams-Workspace-Agent.drawio) |
+
+## Group tab inventory
+
+Every row retains its original numeric page ID. The former slot is listed to make report remapping reviewable. PNG names in this folder still describe the previous content and are not validation evidence.
+
+### Authentication & Account
+
+[Authentication-Account](01-authentication-account/Sequence-Diagrams-Authentication-Account.drawio), 5 tabs.
+
+| Tab | Previous slot | Current interaction | State / UC |
+|---:|---|---|---|
+| 1 | Sign In With Email Code | Sign In With Email Code | current-state; UC-01 |
+| 2 | Sign In With Google | Sign In With Google | current-state; retained supported feature |
+| 3 | Complete Onboarding and Update Profile | Complete Onboarding and Update Profile | current-state; retained supported feature |
+| 4 | Sign Out | Sign Out | current-state; retained supported feature |
+| 5 | View Unauthorized and Session Expired Pages | View Unauthorized and Session Expired Pages | current-state; retained supported feature |
+
+### Project Workspace
+
+[Project-Workspace](02-project-workspace/Sequence-Diagrams-Project-Workspace.drawio), 12 tabs.
+
+| Tab | Previous slot | Current interaction | State / UC |
+|---:|---|---|---|
+| 1 | Create Project | Create Project | current-state; retained supported feature |
+| 2 | View Project List and Overview | View Project List and Overview | current-state; retained supported feature |
+| 3 | Update Archive or Complete Project | Update Archive or Complete Project | current-state; retained supported feature |
+| 4 | Manage Members and Invitations | Manage Members and Invitations | current-state; retained supported feature |
+| 5 | Manage Documents | Manage Documents | current-state; retained supported feature |
+| 6 | Manage Project Integrations and Notification Preferences | Manage Project Integrations and Notification Preferences | current-state; retained supported feature |
+| 7 | Accept or Decline Invitation | Accept or Decline Invitation | current-state; retained supported feature |
+| 8 | Resend or Cancel Invitation | Resend or Cancel Invitation | current-state; retained supported feature |
+| 9 | Transfer Ownership | Transfer Ownership | current-state; retained supported feature |
+| 10 | Delete Project | Delete Project | current-state; retained supported feature |
+| 11 | View Project Activity and Audit Log | View Project Activity and Audit Log | current-state; retained supported feature |
+| 12 | Configure Project Settings and Monthly Budget | Configure Project Settings and Monthly Budget | current-state; retained supported feature |
+
+### Data Management
+
+[Data-Management](03-data-management/Sequence-Diagrams-Data-Management.drawio), 9 tabs.
+
+| Tab | Previous slot | Current interaction | State / UC |
+|---:|---|---|---|
+| 1 | Upload Dataset | Upload Dataset | current-state; retained supported feature |
+| 2 | View Dataset Detail | View Dataset Detail | current-state; retained supported feature |
+| 3 | Manage Data Connection and Import | Manage Data Connection and Import | current-state; retained supported feature |
+| 4 | Rename or Delete Dataset | Rename or Delete Dataset | current-state; retained supported feature |
+| 5 | Upload New Dataset Version | Upload New Dataset Version | current-state; retained supported feature |
+| 6 | Download or Preview Dataset Version | Download or Preview Dataset Version | current-state; retained supported feature |
+| 7 | Browse and Preview Connection Source | Browse and Preview Connection Source | current-state; retained supported feature |
+| 8 | Rename Test or Delete Data Connection | Rename Test or Delete Data Connection | current-state; retained supported feature |
+| 9 | Connect Google Sheets and Drive | Connect Google Sheets and Drive | current-state; retained supported feature |
+
+### Workspace Runs
+
+[Workspace-Runs](04-research-run-orchestration/Sequence-Diagrams-Workspace-Runs.drawio), 17 tabs.
+
+| Tab | Previous slot | Current interaction | State / UC |
+|---:|---|---|---|
+| 1 | Start Research Run | Start a Workspace Run | current-state; UC-24 |
+| 2 | Monitor Run in Run Studio | Monitor Workspace Run and Study Record | current-state; UC-24; UC-25 |
+| 3 | Answer Gate | Agent Question and Human Approval | current-state; UC-30 |
+| 4 | Accept Send Back or Rerun Stage | Hand Off a Product by Link | transition; UC-32; UC-43; UC-48 |
+| 5 | Cancel and Synchronize Run | Stop a Workspace Run | current-state; UC-27 |
+| 6 | Raise Token Budget | Read Spending Ceiling and Ledger | current-state; UC-51 |
+| 7 | View Review Rounds Diffs and Artifacts | Review an Experiment Design Step | current-state; UC-44 |
+| 8 | Comment On Run | Create and Open a Workspace | current-state; UC-17 |
+| 9 | View Run List | View Workspace Run History | current-state; UC-24; UC-25 |
+| 10 | View Recovery State | Read Phase Progress and Blockers | current-state; UC-26; UC-33 |
+| 11 | Download and Compare Artifacts | Download and Compare Artifacts | current-state; UC-47 |
+| 12 | View Iteration Summary | View Workspace Product Lineage | current-state; UC-47 |
+| 13 | Edit or Delete Comment | Revise or Withdraw a Link | current-state; UC-32 |
+| 14 | Approve Additional Spending | Approve Additional Spending | current-state; UC-49; UC-50 |
+| 15 | Review and Approve a Release Manifest | Review and Approve a Release Manifest | current-state; UC-52 |
+| 16 | Export a Research Dossier | Share an Approved Release Manifest | current-state; UC-53 |
+| 17 | Amend a Research Case | Finish a Workspace Run | current-state; UC-25 |
+
+### Question Design and Execution Workspaces
+
+[Workspace-Design-Execution](05-research-engines/Sequence-Diagrams-Workspace-Design-Execution.drawio), 9 tabs.
+
+| Tab | Previous slot | Current interaction | State / UC |
+|---:|---|---|---|
+| 1 | Dataset Stage | Prepare Data and Publish a Handoff | current-state; UC-26; UC-28; UC-29; UC-31 |
+| 2 | Hypothesis Stage | Develop Hypotheses and Hand the Question | current-state; UC-33; UC-34 |
+| 3 | Experiment Design Stage | Create an Experiment Design | current-state; UC-36 |
+| 4 | Execution Stage | Run Experiments from the Locked Protocol | target-state; UC-38 |
+| 5 | Paper Stage | Read the Result and Its Claim Label | target-state; UC-39 |
+| 6 | Independent Review and Revision Rounds | Submit Design Critic Review and Protocol Lock | current-state; UC-44; UC-46; UC-37 |
+| 7 | Build Literature Base | Build Literature Base from Search | current-state; UC-35 |
+| 8 | Lock an Analysis Plan and Request a Deviation | Run a Design Dry Run | current-state; UC-45 |
+| 9 | Triage Exploration Candidates | Recompute Results and Open the Sealed Holdout Once | target-state; UC-40; UC-41 |
+
+### Workspace Agent
+
+[Workspace-Agent](06-ai-principal-investigator/Sequence-Diagrams-Workspace-Agent.drawio), 5 tabs.
+
+| Tab | Previous slot | Current interaction | State / UC |
+|---:|---|---|---|
+| 1 | Charter and Directives | Open a Workspace Agent Session | current-state; UC-30 |
+| 2 | Stage Outcome Failure and Close Consultations | Run a Design Dry Run | current-state; UC-45 |
+| 3 | Endorse or Retry Consultation | Ask the Design Assistant | current-state; UC-42 |
+| 4 | View Lab Notebook | Read the Study Record | current-state; UC-24; UC-47 |
+| 5 | View PI Overview and Close Report | Pin or Upgrade a Workspace Skill | current-state; UC-57 |
+
+### Notifications and Links
+
+[Notifications-Integrations](07-notifications-integrations/Sequence-Diagrams-Notifications-Integrations.drawio), 5 tabs.
+
+| Tab | Previous slot | Current interaction | State / UC |
+|---:|---|---|---|
+| 1 | Receive Notifications | Receive Notifications | current-state; UC-04 |
+| 2 | View Reviewer Queue | Approve Return or Reject a Link | current-state; UC-48 |
+| 3 | Set Notification Preferences | Set Notification Preferences | current-state; UC-04; UC-14 |
+| 4 | Mark Notifications as Read | Mark Notifications as Read | current-state; UC-05 |
+| 5 | View Decision Inbox | View Links and Pending Agent Questions | current-state; UC-30; UC-32; UC-43 |
+
+### Administration & Monitoring
+
+[Administration-Monitoring](08-administration-monitoring/Sequence-Diagrams-Administration-Monitoring.drawio), 9 tabs.
+
+| Tab | Previous slot | Current interaction | State / UC |
+|---:|---|---|---|
+| 1 | Manage Users | Manage Users | current-state; retained supported feature |
+| 2 | Configure Models and Decision Provider | Configure Models and Keys | current-state; retained supported feature |
+| 3 | Edit Platform and Engine Settings | Pin or Upgrade a Workspace Skill | current-state; UC-57 |
+| 4 | View Usage Audit Log and Log Monitoring | View Usage Audit Log and Log Monitoring | current-state; retained supported feature |
+| 5 | View Admin Overview | View Admin Overview | current-state; retained supported feature |
+| 6 | View and Edit User Detail | View and Edit User Detail | current-state; retained supported feature |
+| 7 | View All Projects | View All Projects | current-state; retained supported feature |
+| 8 | Grant or Revoke Tenant Admin | Grant or Revoke Tenant Admin | current-state; retained supported feature |
+| 9 | View System Health and Acknowledge Alerts | View System Health and Acknowledge Alerts | current-state; retained supported feature |
+
+## Style and lifecycle details
+
+- The existing builder layout is retained: white background, black 1 px strokes, Arial 12, actor figures, rectangular headers, dashed lifelines, activation bars, filled synchronous calls, open asynchronous arrows, dashed open replies, numbered messages and combined fragments. No outer frame is added, following this folder's approved exception. There are no canvas notes.
+- Start records exact input versions, environment and lineage and refuses a second open Run. Finish refuses a running or waiting agent turn and freezes outputs and metrics. Non-completed endings require a reason. Handoff completion follows the Workspace-specific publication gate; a new Run is required for later work.
+- Link records the submitted product versions and hashes, a version-bound PM decision, acceptance or decline, and target pins. Data to Question acceptance starts a new target Run. Question to Design acceptance receives the snapshot without automatically starting a Design Run. Revision and withdrawal have their own existing tab.
+- Design advisory review runs Methodologist then Skeptic. Independent S9 Critic reads only the Protocol, keeps Skill and model provenance, and records a plan hash. Submission reports blockers and stores the full proposed Protocol. PM lock creates a committed version with approved_version and lock_hash, subject to separation of approval and sealed-row constraints.
+- Dry run returns a job ID before completion. Its background job uses development data with a shuffled outcome in the sandbox, retains the sealed holdout, and records the result, plan hash, data/code/environment provenance and leakage checks. Results are read after job acceptance.
+
+## Known implementation gaps and verification limits
+
+1. Link response actor differs as described above. The canvas follows the brief; code is read-only.
+2. Design lock is currently a direct per-design workflow. It is not formally tied to finishing a Workspace Run, and the registry does not publish a Design-to-Execution Link product. The redraw does not depict that integration as working.
+3. Execution experiment expansion, manifest-identified Runs, independent recomputation, reproducibility, Result labels and one-time post-lock holdout opening are target behaviour. Existing low-level/legacy utilities are not evidence that the complete Workspace flow is implemented.
+4. A Critic without an independent model can currently return an explicit independence limitation. The diagrams retain the independence result rather than claiming every review used another model. Runtime request handling and concurrency/restart recovery are not exercised by this documentation task.
+5. The retained Release Manifest and sharing endpoints still build packages from legacy run records. Their code-backed flow remains valid for that endpoint; integration with new Workspace products is not asserted.
+6. No PNG was exported and no rendered-image or A4/Word check was performed. Existing PNGs are stale. Bounds and connector checks below are structural checks, not a claim of visual render approval.
+
+## Rebuild and validation
+
+```sh
+python3 diagrams/08-sequence/build_sequence_groups.py
+python3 diagrams/08-sequence/build_sequence_groups.py report7
+python3 diagrams/08-sequence/build_sign_in_with_email_code.py
+python3 diagrams/08-sequence/validate_sequence_groups.py
+```
+
+Validation completed on 2026-12-12:
+
+- All three builders completed without errors and without PNG output.
+- `xmllint --noout` passed on all 10 changed `.drawio` files.
+- The validator passed for 71 group tabs, 5 Report 7 tabs and the standalone page: deterministic source/model equality, stable page counts, complete numbering, reference integrity, lifeline names, page bounds, horizontal messages, and Repository/Database boundaries.
+- 229 distinct backend function names were located in production source. ORM and external connector boundary methods have an explicit allowlist.
+- `git diff --check -- diagrams/08-sequence` passed. Local Markdown links were checked; no link targets a removed editable file.
+
+## Changes in this redraw
+
+2026-12-12: replaced old orchestration, engine and AI PI sequence content with Workspace Runs, product Links, agent approvals and Design workflows; retained and checked supported account/Project/data/admin flows; preserved 10 editable files and 77 pages; updated the 5 report-page mappings and 3 file names. Sources and validation are listed above. Root requirements, report files, other diagram folders and the root changelog are outside the assigned scope; no commit is performed.

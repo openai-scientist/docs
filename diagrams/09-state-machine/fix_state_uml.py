@@ -129,6 +129,9 @@ def fix(path):
     tree = E.parse(path)
     pages = tree.getroot().findall('diagram')
     for d in pages:
+        # Current pages already encode code-backed lifecycle guards and geometry.
+        if d.get('scope-status') == 'current-state':
+            continue
         model = d.find('mxGraphModel')
         if d.get('name') == 'Data Management':
             model.remove(model.find('root'))

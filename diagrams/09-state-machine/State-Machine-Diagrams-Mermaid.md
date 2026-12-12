@@ -1,183 +1,229 @@
-# State Machine Diagrams — Mermaid
+# State Machine Diagrams - current Workspace lifecycles
 
-Mỗi khối bên dưới là một state diagram độc lập, tương ứng một tab trong [file draw.io](State-Machine-Diagrams.drawio). Sao chép từng khối vào trình hỗ trợ Mermaid để vẽ. Mermaid tự sắp xếp nên vị trí đường nối có thể khác ảnh gốc.
+Generated from both editable files. Draw.io remains the geometry source.
 
-Các nhãn được giữ ngắn như hình; nhánh choice ghi điều kiện đầy đủ. Chi tiết guard, effect, reason/result và giới hạn thiết kế xem [thuyết minh và bảng transition](State-Machine-Diagrams-design.md). Dataset available và notification unread/read là trạng thái khái niệm. Local Node và email retry là thiết kế dự kiến, không xác nhận runtime.
+Scope and code gaps: [design inventory](State-Machine-Diagrams-design.md).
 
-## 1. Authentication & Account
+## State-Machine-Diagrams.drawio / Authentication & Account
 
 ```mermaid
 stateDiagram-v2
-    state "Signed out" as signed_out
-    state "Awaiting email code" as awaiting
-    state valid <<choice>>
-    state "Signed in" as signed_in
-    [*] --> signed_out
-    signed_out --> awaiting : Code requested / send one-time code
-    awaiting --> valid : code submitted
-    valid --> awaiting : [No] code incorrect or expired
-    valid --> signed_in : [Yes] code correct and unexpired
-    signed_in --> [*]
+    state "Signed out" as s_signed_out
+    state "Awaiting email code" as s_awaiting_code
+    state s_valid_code <<choice>>
+    state "Signed in" as s_signed_in
+    [*] --> s_signed_out
+    s_signed_out --> s_awaiting_code: code requested
+    s_awaiting_code --> s_valid_code: code submitted
+    s_valid_code --> s_awaiting_code: [else]
+    s_valid_code --> s_signed_in: [code valid and usable]
+    s_signed_in --> [*]
 ```
 
-## 2. Project Workspace
+## State-Machine-Diagrams.drawio / Project Workspace
 
 ```mermaid
 stateDiagram-v2
-    direction TB
-    state "Active" as s_active
-    state "Completed" as s_completed
-    state "Archived (read-only)" as s_archived
-    [*] --> s_active
-    s_active --> s_completed : marked completed
-    s_completed --> s_archived : archived
-    s_active --> s_archived : archived
-    s_active --> s_active : project updated
-    s_archived --> [*]
+    state "draft" as s_draft
+    state "data_ready" as s_data_ready
+    state "researching" as s_researching
+    state "needs_review" as s_needs_review
+    state "completed" as s_completed
+    [*] --> s_draft
+    s_draft --> s_data_ready: refresh_project_status [has_data; no active run]
+    s_data_ready --> s_draft: refresh_project_status [no data; no active run]
+    s_data_ready --> s_researching: refresh_project_status [active run; not awaiting_review]
+    s_researching --> s_data_ready: refresh_project_status [no active run; has_data]
+    s_researching --> s_needs_review: refresh_project_status [awaiting_review]
+    s_needs_review --> s_researching: refresh_project_status [active; not awaiting_review]
+    s_needs_review --> s_data_ready: refresh_project_status [no active run; has_data]
+    s_data_ready --> s_completed: complete_project [no active run]
+    s_completed --> s_data_ready: reopen_project [has_data; no active run]
+    s_draft --> s_completed: complete_project [no active run]
+    s_completed --> s_draft: reopen_project [no data; no active run]
 ```
 
-## 3. Data Management
+## State-Machine-Diagrams.drawio / Data Management
 
 ```mermaid
 stateDiagram-v2
-    direction TB
-    state "Unpaired" as unpaired
-    state "Paired (online)" as online
-    state "Paired (offline)" as offline
-    state "Revoked" as revoked
-    [*] --> unpaired
-    unpaired --> online : Pairing succeeds
-    online --> offline : connection lost
-    offline --> online : Node reconnects
-    online --> revoked : Pairing revoked
-    offline --> revoked : Pairing revoked
-    revoked --> [*]
+    state s_choice <<choice>>
+    state "pending" as s_pending
+    state "approved" as s_approved
+    state "rejected" as s_rejected
+    [*] --> s_choice: / settle_new_dataset
+    s_choice --> s_pending: [approval_required and not is_active_manager]
+    s_choice --> s_approved: [else]
+    s_pending --> s_approved: decide_dataset_approval [decision = approve]
+    s_approved --> s_pending: settle_new_version [approval_required; not manager]
+    s_pending --> s_rejected: decide_dataset_approval [decision = reject]
+    s_rejected --> s_pending: settle_new_version [approval_required; not manager]
+    s_approved --> s_rejected: decide_dataset_approval [decision = reject]
+    s_rejected --> s_approved: decide_dataset_approval [decision = approve]
 ```
 
-## 4. Research Run Orchestration
+## State-Machine-Diagrams.drawio / Workspace Run
 
 ```mermaid
 stateDiagram-v2
-    direction TB
-    state "Running" as s_running
-    state "Waiting" as s_waiting
-    state "Ended" as s_ended
-    [*] --> s_running
-    s_running --> s_waiting : Decision blocks work
-    s_running --> s_waiting : Node offline
-    s_running --> s_waiting : Budget limit reached
-    s_waiting --> s_running : Decision answered
-    s_waiting --> s_running : Node reconnects
-    s_waiting --> s_running : Spending approved or budget raised
-    s_running --> s_ended : All stages accepted
-    s_waiting --> s_ended : Pinned wait expires
-    s_waiting --> s_ended : Budget review declined or expired
-    s_ended --> [*]
-    s_running --> s_ended : Run cancelled
-    s_waiting --> s_ended : Run cancelled
-    s_running --> s_ended : Technical failure
-    s_waiting --> s_ended : Technical failure
+    state "running" as s_running
+    state "abandoned" as s_abandoned
+    state "stopped" as s_stopped
+    state "failed" as s_failed
+    state "completed" as s_completed
+    s_abandoned --> [*]
+    s_stopped --> [*]
+    s_failed --> [*]
+    s_completed --> [*]
+    [*] --> s_running: / start_run
+    s_running --> s_abandoned: finish_run [status = abandoned] / freeze outputs and metrics
+    s_running --> s_stopped: finish_run [status = stopped] / freeze outputs and metrics
+    s_running --> s_failed: finish_run [status = failed] / freeze outputs and metrics
+    s_running --> s_completed: finish_run [status = completed] / freeze outputs and metrics
 ```
 
-## 5. Research Engines
+## State-Machine-Diagrams.drawio / Design Protocol
 
 ```mermaid
 stateDiagram-v2
-    direction TB
-    state "Draft" as s_draft
-    state s_checks <<choice>>
-    state "Checks failed" as s_red
-    state "Checks passed" as s_green
-    state "Under review" as s_review
-    state "Ready for acceptance" as s_ready
-    state "Accepted" as s_accepted
-    state "Locked (AnalysisPlan)" as s_locked
-    state "Stale" as s_stale
-    [*] --> s_draft : / round := 0
-    s_draft --> s_checks : checks completed
-    s_checks --> s_red : [at least one contract item red]
-    s_checks --> s_green : [all contract items green]
-    s_red --> s_checks : Checks rerun
-    s_green --> s_checks : contract check changed
-    s_green --> s_review : review started
-    s_review --> s_checks : Revision checked [round < 2]
-    s_review --> s_ready : review completed
-    s_ready --> s_accepted : Object accepted
-    s_accepted --> s_locked : Plan locked [AnalysisPlan]
-    s_draft --> s_stale : New upstream version
-    s_red --> s_stale : New upstream version
-    s_green --> s_stale : New upstream version
-    s_review --> s_stale : New upstream version
-    s_ready --> s_stale : New upstream version
-    s_accepted --> s_stale : New upstream version
-    s_locked --> s_stale : New upstream version
+    state "draft" as s_draft
+    state "proposed" as s_proposed
+    state "rejected" as s_rejected
+    state "committed" as s_committed
+    [*] --> s_draft: / create_design
+    s_draft --> s_proposed: submit_design [no blockers] / create proposed version
+    s_proposed --> s_rejected: return_design / record reason
+    s_rejected --> s_proposed: submit_design [no blockers] / create new version
+    s_proposed --> s_committed: approve_design [lock allowed] / approve; commit locked version
+    s_committed --> s_proposed: submit_design [deviation; no blockers] / create proposed version
 ```
 
-## 6. AI Principal Investigator
+## State-Machine-Diagrams.drawio / Link
 
 ```mermaid
 stateDiagram-v2
-    direction TB
-    state "Pending user decision" as s_pending
-    state "Tentatively decided (awaiting user review)" as s_tentative
-    state s_confirms <<choice>>
-    state "Confirmed" as s_confirmed
-    state "Overturned" as s_overturned
-    state "Answered" as s_answered
-    state "Closed unanswered (pinned wait deadline)" as s_unanswered
-    state "Expired unanswered (spending deadline)" as s_spending_expired
-    state "Closed (run cancelled)" as s_closed_cancelled
+    state "submitted" as s_submitted
+    state "changes_requested" as s_changes_requested
+    state "rejected" as s_rejected
+    state "approved" as s_approved
+    state "withdrawn" as s_withdrawn
+    state "accepted" as s_accepted
+    state "declined" as s_declined
+    [*] --> s_submitted: / request_link
+    s_submitted --> s_changes_requested: decide [decision = request_changes] / record reason
+    s_submitted --> s_rejected: decide [decision = reject] / record reason
+    s_submitted --> s_approved: decide [decision = approve] / record approved version
+    s_changes_requested --> s_submitted: revise / new submission
+    s_approved --> s_accepted: respond [accept] / pin approved inputs
+    s_approved --> s_declined: respond [not accept] / start nothing
+    s_changes_requested --> s_withdrawn: withdraw [requester or manager]
+    s_submitted --> s_withdrawn: withdraw [requester or manager]
+    s_approved --> s_withdrawn: withdraw [requester or manager]
+    s_withdrawn --> [*]
+    s_rejected --> [*]
+    s_accepted --> [*]
+    s_declined --> [*]
+```
+
+## State-Machine-Diagrams.drawio / Notifications & Integrations
+
+```mermaid
+stateDiagram-v2
+    state "pending" as s_pending
+    state "sending" as s_sending
+    state "sent" as s_sent
+    state "failed" as s_failed
+    state "skipped" as s_skipped
+    state s_delivery <<choice>>
     [*] --> s_pending
-    s_pending --> s_answered : authorized user answers
-    s_pending --> s_tentative : AI PI decides [eligible]
-    s_tentative --> s_confirms : Decision submitted
-    s_confirms --> s_confirmed : [submitted decision is confirm]
-    s_confirms --> s_overturned : [submitted decision is overturn]
-    s_pending --> s_unanswered : Pinned deadline expires
-    s_pending --> s_spending_expired : Spending deadline expires
-    s_pending --> s_closed_cancelled : run cancelled
-    s_tentative --> s_closed_cancelled : run cancelled
-    s_answered --> [*]
-    s_unanswered --> [*]
-    s_spending_expired --> [*]
-    s_confirmed --> [*]
-    s_overturned --> [*]
-    s_closed_cancelled --> [*]
+    s_pending --> s_sending: _send_one [message != None] / attempts += 1
+    s_pending --> s_skipped: _send_one [message = None]
+    s_sending --> s_delivery: send / receive result
+    s_delivery --> s_sent: [sent]
+    s_delivery --> s_failed: [not sent; attempts >= MAX_ATTEMPTS]
+    s_delivery --> s_pending: [else] / retry
+    s_pending --> s_skipped: send_pending [preparation error]
+    s_sent --> [*]
+    s_failed --> [*]
+    s_skipped --> [*]
 ```
 
-## 7. Notifications & Integrations
+## State-Machine-Diagrams.drawio / Administration & Monitoring
 
 ```mermaid
 stateDiagram-v2
-    direction TB
-    state "Pending" as pending
-    state allowed <<choice>>
-    state "Skipped" as skipped
-    state "Sending" as sending
-    state success <<choice>>
-    state "Sent" as sent
-    state "Failed" as failed
-    [*] --> pending
-    pending --> allowed : Dispatch requested
-    allowed --> skipped : [No] external notice disallowed
-    allowed --> sending : [Yes] external notice allowed
-    sending --> success : Delivery result received
-    success --> failed : [No] delivery failed
-    success --> sent : [Yes] provider accepted delivery
-    failed --> pending : Retry scheduled (proposed)
-    skipped --> [*]
-    sent --> [*]
-```
-
-## 8. Administration & Monitoring
-
-```mermaid
-stateDiagram-v2
-    direction TB
-    state "Active alert" as s_active
-    state "Resolved alert" as s_resolved
-    [*] --> s_active
-    s_active --> s_active : acknowledged
-    s_active --> s_resolved : Resolution reported
+    state "active" as s_active
+    state "resolved" as s_resolved
+    [*] --> s_active: / create alert
+    s_active --> s_active: acknowledge_monitoring_alert / record acknowledged_at
+    s_active --> s_resolved: evaluate [error_rate <= recovery] / set resolved_at; clear active_key
     s_resolved --> [*]
+```
+
+## State-Machine-Workspace.drawio / Workspace Object
+
+```mermaid
+stateDiagram-v2
+    state s_c <<choice>>
+    state "draft" as s_draft
+    state "proposed" as s_proposed
+    state "rejected" as s_rejected
+    state "Official" as s_off {
+        state "approved" as s_approved
+        state "committed" as s_committed
+    }
+    state "superseded" as s_superseded
+    [*] --> s_c: / create_object
+    s_c --> s_draft: [status = draft]
+    s_c --> s_proposed: [status = proposed]
+    s_c --> s_committed: [else]
+    s_draft --> s_proposed: transition [to = proposed]
+    s_proposed --> s_approved: transition [to = approved]
+    s_proposed --> s_rejected: transition [to = rejected]
+    s_off --> s_superseded: _became_official [newer version]
+    s_rejected --> [*]
+    s_superseded --> [*]
+```
+
+## State-Machine-Workspace.drawio / Link
+
+```mermaid
+stateDiagram-v2
+    state "submitted" as s_submitted
+    state "changes_requested" as s_changes_requested
+    state "rejected" as s_rejected
+    state "approved" as s_approved
+    state "withdrawn" as s_withdrawn
+    state "accepted" as s_accepted
+    state "declined" as s_declined
+    [*] --> s_submitted: / request_link
+    s_submitted --> s_changes_requested: decide [decision = request_changes] / record reason
+    s_submitted --> s_rejected: decide [decision = reject] / record reason
+    s_submitted --> s_approved: decide [decision = approve] / record approved version
+    s_changes_requested --> s_submitted: revise / new submission
+    s_approved --> s_accepted: respond [accept] / pin approved inputs
+    s_approved --> s_declined: respond [not accept] / start nothing
+    s_changes_requested --> s_withdrawn: withdraw [requester or manager]
+    s_submitted --> s_withdrawn: withdraw [requester or manager]
+    s_approved --> s_withdrawn: withdraw [requester or manager]
+    s_withdrawn --> [*]
+    s_rejected --> [*]
+    s_accepted --> [*]
+    s_declined --> [*]
+```
+
+## State-Machine-Workspace.drawio / Agent Session
+
+```mermaid
+stateDiagram-v2
+    state "idle" as s_idle
+    state "running" as s_running
+    state s_c <<choice>>
+    state "waiting_approval" as s_waiting
+    [*] --> s_idle: / open_session
+    s_idle --> s_running: send_turn
+    s_running --> s_c: turn_finished / settle session
+    s_c --> s_waiting: [run_state != None]
+    s_c --> s_idle: [else]
+    s_waiting --> s_running: decide_approvals
 ```

@@ -1,83 +1,107 @@
-# Context Diagram v2 — Whole Product
+# Context Diagram — OpenAI-Scientist Workspaces
 
-Bản v2 là bản redraw có kiểm soát từ page `main-2` của v1, không phải một layout
-mới. Bản v1 ở thư mục cha giữ nguyên; v2 giữ nguyên ellipse, rectangle, vị trí,
-kích thước, typography, canvas và routing của v1, sau đó chỉ sửa phần tên/phạm
-vi cần thiết cho toàn hệ thống FE–Platform API–Scientific Core/LOGOS.
+Context view **target-state** cho toàn product FE–Platform API–Scientific
+Core/LOGOS. Nội dung theo brief Workspace và UC map ngày 2026-12-12; giữ style,
+geometry và routing của page `main-2` hiện có. Không đổi tên file hoặc page.
 
 ## Artifact
 
-- Source-backed repos:
-  - `/Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/ai-research-platform-fe`
-  - `/Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos`
-- Business semantics: `/Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/docs/LOGOS_Platform`
-- Builder: [`build_context_diagram.py`](build_context_diagram.py)
-- Editable source: [`System-Context-Diagram.drawio`](System-Context-Diagram.drawio)
-- PNG duy nhất: [`System-Context-Diagram.png`](System-Context-Diagram.png)
+- Builder: [`build_context_diagram.py`](build_context_diagram.py).
+- Dữ liệu label/flow: [`functional_scope.json`](functional_scope.json).
+- Editable source: [`System-Context-Diagram.drawio`](System-Context-Diagram.drawio),
+  một page `main-2`, **10 node, 68 luồng**.
+- Quy tắc: [`rule.md`](rule.md).
+- PNG hiện có chưa được export lại trong đợt này; controller export bằng Draw.io.
 
-## Phạm vi hệ thống trung tâm
+## Phạm vi và trao đổi
 
-Ellipse trung tâm là **AI Research Experimentation Platform**, gồm ba lớp dưới
-đây. Theo chuẩn context diagram (DFD mức 0), hệ thống là một process duy nhất nên
-ellipse chỉ ghi tên, không liệt kê thành phần bên trong:
+Ellipse **OpenAI-Scientist** là một process context duy nhất, bao gồm frontend,
+Platform API/backend và Scientific Core/LOGOS. Bốn Workspace trong phạm vi là
+Data, Question & Hypothesis, Experiment Design và Execution. Project chứa
+Workspace; mỗi Workspace giữ dữ liệu và Study Record qua nhiều Run. Run là một
+phiên làm việc có đầu vào ghim phiên bản, đầu ra và metric, không phải pipeline
+tự động xuyên các Workspace.
 
-- AI Research Platform FE
-- Platform API/backend
-- Scientific Core / LOGOS
+| Participant / external system | Trao đổi chính |
+|---|---|
+| Platform Operator | User, model and connection administration; health, audit and Workspace Run metrics |
+| Tenant Admin | Tenant settings, default resource limits, usage and cost reports |
+| Project Manager | Project, member and budget settings; Link decisions; Protocol locks; Release approvals |
+| Researcher | Workspace creation; Run start/finish/stop; agent answers and change approvals; Skill pinning; Link requests, withdrawal and responses; release sharing |
+| Reviewer | Design step review requests, findings, revisions and comparison artifacts |
+| 9Router | Workspace agent and Design Assistant inference; independent Critic and reviewer requests and responses |
+| Literature Sources: OpenAlex, Crossref, arXiv, Semantic Scholar | Literature search, paper lookup, citation links, abstracts and bibliographic metadata |
+| External Data Sources | Authorized source browsing, dataset previews and imports |
+| Sandbox | Code execution and design dry runs; versioned inputs and sealed-data restrictions; kernel lifecycle; outputs, logs and status |
 
-Context diagram không bung các package nội bộ FE/BE/LOGOS thành node riêng; phần
-đó đã thuộc Package/Architecture Diagram. Bộ 64 luồng source-backed của page v1
-được giữ lại để không làm mất nội dung; chỉ sửa tên hệ thống, tên external/role
-và mapping quản trị cần thiết.
+Link mang sản phẩm đã công bố theo phiên bản và hash: người gửi đề nghị, Project
+Manager approve/request changes/reject, người gửi có thể revise/withdraw, rồi
+accept/decline sau phê duyệt. Accept ghim phiên bản đã duyệt vào Workspace đích
+và bắt đầu Run tiếp theo; decline không chạy gì. Thiết kế đi qua review, dry run và Project
+Manager khóa Protocol. Các output của Data, Question và Design thay nhãn stage,
+AI PI, journal/manuscript và benchmark của mô hình cũ.
 
-## Delta so với v1
+## Nguồn và giới hạn xác minh
 
-| Thành phần | v1 | v2 |
-|---|---|---|
-| System label | OpenAI-Scientist | AI Research Experimentation Platform |
-| System description | Tabular-data scientific research platform | Bỏ; ellipse chỉ ghi tên hệ thống |
-| Platform Admin | Một actor hiện trạng | Tách thành Platform Operator và Tenant Admin theo vocabulary đích |
-| External names | Large Language Model Provider; Literature & Evidence Sources | AI Model Providers; Literature & Evidence Services |
-| Layout/style | `main-2`, ellipse 800×650, các box và route v1 | Giữ nguyên; chỉ thêm node Tenant Admin cần cho mapping role |
-| Routing correction | Chưa có Tenant Admin | Tenant Admin có hai lane thẳng phía trên Project Manager, vào đỉnh ellipse giữa bó Project Manager và bó Reviewer; không đường nào cắt nhau, nhãn không đè lên box |
-| Exchanges | 64 | 64, không rút gọn thành 19 |
+Code được đối chiếu read-only tại
+`/Users/ngothanhdat/Documents/CODE/3. capstone/capstone-projects/projects/logos`:
 
-## Participants và external systems
+- `services/management/src/management/workspace/runs.py`, `runs_routes.py`,
+  `links.py`, `links_routes.py`, `router.py`: Runs, Links, approvals và Skills.
+- `services/management/src/management/workspace/question/agent.py`:
+  `SearchSettings`, `question_search_literature` và paper/citation tools.
+  `packages/question/src/logos_question/literature/search.py` dựng bốn provider
+  OpenAlex, Crossref, arXiv và Semantic Scholar. Semantic Scholar được bỏ qua và
+  ghi lý do nếu không có key; diagram không khẳng định mọi nguồn luôn khả dụng.
+- `packages/agent/src/logos_agent/config.py`: OpenAI Agents SDK qua 9Router.
+- `services/management/src/management/workspace/data/sandbox.py`: Docker sandbox,
+  chặn mạng, kiểm quyền đọc outcome, lưu output và log; `workspace/design/routes.py`
+  xác nhận dry run trong sandbox.
+- `docs/frontend-handoff.md`, `workspace-architecture-review.md`,
+  `workspace-handoff-contract.md`, `hypothesis-workspace-method.md`: đối chiếu
+  mô hình Workspace, artifact và handoff.
 
-| Nhóm | Node | Trao đổi chính |
-|---|---|---|
-| Role | Platform Operator | Governance/service requests; operational status and audit |
-| Role | Tenant Admin | Tenant and policy administration; usage and audit views |
-| Role | Project Manager | Project and budget decisions; activity and resource reports |
-| Role | Researcher (student) | Research cases, datasets, run decisions, stage outputs, evidence and decision inbox |
-| Role | Reviewer | Review findings, approval decisions, assignments and dossiers |
-| External | Literature & Evidence Services | Literature/evidence queries and bibliographic evidence |
-| External | External Data Sources | Data discovery/import requests and source metadata/version data |
-| External | Local Node | Local analysis/release, approved aggregates and node status |
-| External | AI Model Providers | Inference/generation requests and model responses/review findings |
+Execution là hành vi đích từ `logos-final.txt`, mục D9–D11 và “4 · Thực thi”:
+Protocol đã khóa, Run manifest, prediction, metric, log, Result với độ bất định
+và claim label, tính lại metric độc lập, kiểm tái lập, mở holdout một lần sau
+lock. Không coi các nhãn Execution là bằng chứng runtime đã hoàn thiện.
 
-Các role trên dùng vocabulary đích của `LOGOS_Platform`. Code hiện tại còn có
-`System Admin`/`Platform Admin`; mapping sang `Platform Operator` và `Tenant
-Admin` được ghi là transition/mismatch trong handoff, không được hiểu là đã
-migrate chỉ từ tên actor trên hình.
+`links_routes.py:respond_link` và `links.respond` xác nhận accept/decline thuộc
+**requester**; quy tắc này thay thế quy tắc Link trong brief. Năm role giữ
+vocabulary theo brief; tên Tenant
+Admin không khẳng định migration phân quyền đã hoàn tất.
 
-## Style giữ nguyên từ v1
+## Delta và bảo toàn layout
 
-- Một ellipse hệ thống ở giữa, participant/external system là rectangle đậm.
-- Nền trắng, viền đen, font Arial, đường nối đen vuông góc.
-- Giữ geometry v1: ellipse tại `(1370, 675)` kích thước `800×650`; các actor
-  hiện hữu giữ nguyên vị trí và kích thước của page `main-2`.
-- Connector label là tiếng Anh, dùng cụm danh từ mô tả request, decision, data
-  hoặc result.
-- Một page và một PNG duy nhất.
-- Không có title/label chung ở góc trái canvas.
-- Không đưa mã FE, M01–M12, route, class hoặc package implementation lên hình.
+- Từ 64 lên **68 luồng**: giữ 64 lane hiện có và thêm bốn trao đổi Sandbox vào
+  vị trí Local Node trống đã có trong builder. Không khôi phục benchmark.
+- Box AI Model Providers đổi thành **9Router**; box Literature Sources ghi đủ
+  bốn provider đã kiểm trong Question Workspace. System giữ tên sản phẩm
+  **OpenAI-Scientist**.
+- Ellipse giữ `(1290, 640, 960, 720)`; các box có sẵn giữ nguyên tọa độ, kích
+  thước, style, port và route. Sandbox dùng box `(500, 1680, 340, 170)` của
+  builder, cùng grammar rectangle. Font Arial, nền trắng, line đen vuông góc.
+- ID nguồn cũ chỉ giữ để bảo toàn lane. `modules` trong JSON là inventory lịch
+  sử; label hiện hành lấy từ `compact_flows`/`extra_flows`. Slot benchmark đã
+  bỏ được giữ rỗng trong phép tính geometry, không sinh node/edge/label.
+- Không có note hoặc title chung trên canvas; không bung node nội bộ.
 
-## Sinh lại
+## Sinh lại và validation
 
 ```bash
-python3 build_context_diagram.py
-/Applications/draw.io.app/Contents/MacOS/draw.io --disable-update --export \
-  --format png --page-index 1 --size diagram --border 20 \
-  --output System-Context-Diagram.png System-Context-Diagram.drawio
+python3 -m py_compile diagrams/12-context/build_context_diagram.py
+python3 diagrams/12-context/build_context_diagram.py
+xmllint --noout diagrams/12-context/System-Context-Diagram.drawio
+git diff --check -- diagrams/12-context
 ```
+
+Sau khi sinh, kiểm extractor: một page `main-2`, 10 node, 68 edge, không dangling
+edge. So sánh geometry/style/endpoint với source trước sửa cho các cell có sẵn;
+kiểm route vuông góc, giao cắt và xuyên node. XML/geometry không thay thế kiểm
+render trực quan. Không export PNG trong task này; controller thực hiện export
+và kiểm render sau cùng.
+
+Kết quả kiểm ngày 2026-12-12: compile, builder và xmllint pass; extractor xác
+nhận 10 node/68 edge, 0 dangling; toàn bộ 64 flow cũ giữ geometry/style/endpoint;
+0 giao cắt/chồng cạnh và 0 route xuyên node ngoài endpoint. Chưa kiểm render
+trực quan; PNG giữ nguyên theo brief.

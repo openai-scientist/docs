@@ -1,9 +1,9 @@
-"""Build the 8 IV.3 class diagrams (draw.io) and their Mermaid copy from class_model.py.
+"""Update three Workspace diagrams while preserving five hand-placed legacy tabs.
 
 Layout: one row per layer (controller, services, helpers, entities). Edges between rows
 leave the bottom of the upper box and enter the top of the lower box through a private
 lane in the gap; edges that skip a row go down a free corridor between boxes.
-Requires Pillow and the Windows Arial fonts to size boxes.
+Requires Pillow and the existing macOS Trebuchet MS fonts to size boxes.
 """
 from html import escape
 from math import ceil
@@ -31,7 +31,7 @@ EDGE_KIND = {
 }
 BODY = ImageFont.truetype('/System/Library/Fonts/Supplemental/Trebuchet MS.ttf', 16)
 HEAD = ImageFont.truetype('/System/Library/Fonts/Supplemental/Trebuchet MS Bold.ttf', 16)
-H_GAP, LANE, MARGIN, LEFT, TOP, LINE = 160, 22, 70, 60, 60, 24
+H_GAP, LANE, MARGIN, LEFT, TOP, LINE = 160, 40, 70, 60, 60, 24
 HEAD_H = 84  # 72px name band plus the 12px top margin of the member stack
 
 
@@ -54,7 +54,7 @@ def measure(c):
     c['w'] = max(150, ceil(max(texts) / 10) * 10)
     c['h1'] = len(c['first']) * LINE
     c['h2'] = len(c['second']) * LINE
-    c['h'] = HEAD_H + c['h1'] + LINE + c['h2'] + 12
+    c['h'] = ceil((HEAD_H + c['h1'] + LINE + c['h2'] + 12) / 10) * 10
 
 
 def layout(page):
@@ -74,7 +74,7 @@ def layout(page):
 
     def place():
         for r in order:
-            x = LEFT + (full - widths[r]) / 2
+            x = LEFT + ceil((full - widths[r]) / 20) * 10
             for c in rows[r]:
                 c['x'], c['ri'] = x, order.index(r)
                 x += c['w'] + H_GAP
@@ -237,6 +237,8 @@ def build_page(mx, page):
                 points, ports = path[::-1], (pl, 0, pu, 1)
         style = ('strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;' + FONT +
                  'rounded=0;')
+        if page.get('orthogonal'):
+            style += 'edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;jumpStyle=arc;'
         style += EDGE_KIND[rel['kind']]
         style += 'exitX={};exitY={};entryX={};entryY={};exitPerimeter=0;entryPerimeter=0;'.format(
             *(round(v, 4) for v in ports))
@@ -244,11 +246,11 @@ def build_page(mx, page):
         cell = E.SubElement(root, 'mxCell', id=eid, value=escape(rel['label']), style=style, edge='1', parent='1',
                             source=s['name'], target=t['name'])
         geo = E.SubElement(cell, 'mxGeometry', relative='1', attrib={'as': 'geometry'})
-        if points and False:  # straight connectors, like the hand-laid pages
+        if points and page.get('orthogonal'):
             arr = E.SubElement(geo, 'Array', attrib={'as': 'points'})
             for x, y in points:
                 E.SubElement(arr, 'mxPoint', x=str(round(x, 1)), y=str(round(y, 1)))
-        E.SubElement(geo, 'mxPoint', x='0', y='-12', attrib={'as': 'offset'})
+        E.SubElement(geo, 'mxPoint', x='0', y='-20', attrib={'as': 'offset'})
         if rel['mult']:
             for suffix, value, pos in (('source', rel['mult'][0], -0.5), ('target', rel['mult'][1], 0.5)):
                 label = E.SubElement(root, 'mxCell', id=f'{eid}-{suffix}', value=value, vertex='1', connectable='0',
@@ -301,12 +303,43 @@ def check(pages):
             assert r['source'] in names and r['target'] in names, (page['id'], r)
 
 
+def update_workspace_pages():
+    """Replace only the three Workspace slots; keep the other five pages byte for byte.
+
+    Their hand-placed geometry and embedded Mermaid data are user-owned. Never parse and
+    serialize the entire mxfile just to update a few pages.
+    """
+    from workspace_class_model import WORKSPACE_PAGES
+
+    drawing = DRAWIO.read_text(encoding='utf-8')
+    markdown = MERMAID.read_text(encoding='utf-8')
+    for page in WORKSPACE_PAGES:
+        mx = E.Element('mxfile')
+        build_page(mx, page)
+        E.indent(mx, space='  ')
+        mx[0].tail = None  # The existing file already owns the whitespace after this page.
+        xml = E.tostring(mx[0], encoding='unicode')
+        pattern = r'<diagram\b[^>]*\bid="' + re.escape(page['id']) + r'"[^>]*>.*?</diagram>'
+        drawing, count = re.subn(pattern, lambda _: xml, drawing, flags=re.S)
+        assert count == 1, (page['id'], count)
+        number = next(i for i, p in enumerate(PAGES, 1) if p['id'] == page['id'])
+        block = mermaid([page]).split('## 1. ', 1)[1]
+        block = f'## {number}. ' + block.rstrip() + '\n\n'
+        pattern = rf'^## {number}\. .*?(?=^## |\Z)'
+        markdown, count = re.subn(pattern, lambda _: block, markdown, flags=re.S | re.M)
+        assert count == 1, (page['id'], count)
+    DRAWIO.write_text(drawing, encoding='utf-8')
+    MERMAID.write_text(markdown, encoding='utf-8')
+    print(DRAWIO, '3 Workspace pages updated; 5 hand-placed pages preserved')
+
+
 def main(argv=()):
-    """Write the Mermaid copy. Since 2026-11-03 the draw.io file is edited by hand (imported from
-    Mermaid and re-laid out by the user); it is only regenerated with --drawio, which discards that layout."""
+    """Update the three Workspace pages by default; full legacy rebuilding is opt-in."""
     check(PAGES)
+    if '--drawio' not in argv:
+        update_workspace_pages()
+        return
     MERMAID.write_text(mermaid(PAGES), encoding='utf-8')
-    print(MERMAID, sum(len(p['classes']) for p in PAGES), 'classes')
     if '--drawio' in argv:
         mx = E.Element('mxfile', host='app.diagrams.net')
         for page in PAGES:

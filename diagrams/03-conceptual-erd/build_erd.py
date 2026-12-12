@@ -3,8 +3,8 @@
 Usage:
     python3 build_erd.py [MODEL.py] [OUTPUT.drawio]
 
-Source of truth: LOGOS_Platform/visual/model.py (ENT, REL), all entities and
-relations. Entities are grouped by module (graphviz dot inside each block); the grid router draws
+Source of truth: workspace_model.py (ENT, REL), product code and the Execution target.
+Entities are grouped by domain (graphviz dot inside each block); the grid router draws
 orthogonal lines; this script converts them to draw.io cells with
 white 160x40 boxes, black lines, Arial and Crow's Foot ends.
 """
@@ -21,7 +21,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve()
-DEFAULT_MODEL = ROOT.parents[3] / "capstone-projects" / "docs" / "LOGOS_Platform" / "visual" / "model.py"
+DEFAULT_MODEL = ROOT.parent / "workspace_model.py"
 DEFAULT_OUTPUT = ROOT.parent / "Entity-Relationship-Diagram-Conceptual.drawio"
 W, H, MARGIN = 160, 40, 40
 WIDE, WIDE_DEGREE = 240, 8   # entities with more relations get a wider box (more ports)
@@ -318,6 +318,8 @@ def main() -> None:
 
     model = load_model(args.model.resolve())
     entities, relations = list(model.ENT), list(model.REL)
+    EN_LABELS.update(getattr(model, "RELATION_LABELS", {}))
+    display = getattr(model, "DISPLAY", {})
     missing = sorted({r[3] for r in relations} - set(EN_LABELS))
     if missing:
         raise SystemExit(f"missing English labels: {missing}")
@@ -330,7 +332,7 @@ def main() -> None:
     maxx = max(x + w for x, _, w, _ in boxes.values()) + MARGIN
     maxy = max(y + h for _, y, _, h in boxes.values()) + MARGIN
 
-    cells = [f'<mxCell id="{t}" value="{t}" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;'
+    cells = [f'<mxCell id="{t}" value="{escape(display.get(t, t))}" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;'
              f'strokeColor=#000000;fontSize=13;fontFamily=Arial;" vertex="1" parent="1">'
              f'<mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry"/></mxCell>'
              for t, (x, y, w, h) in boxes.items()]

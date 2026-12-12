@@ -1,9 +1,17 @@
-"""Class model for IV.3 (8 feature groups). Single source for draw.io and Mermaid.
+"""Class model for IV.3 (8 feature groups).
+
+Three Workspace groups are current-code snapshots in workspace_class_model.py.
+Five retained groups are legacy design proposals, not implementation claims.
 
 Rows are read top to bottom: controller, services (and classes owned by another group,
 shown by name only as `ref`), externals or helpers, then entities and enumerations.
 Operations follow the sequence messages in diagrams/08-sequence (2026-11-03 alignment).
 """
+
+
+from workspace_class_model import WORKSPACE_PAGES
+
+WORKSPACE_BY_ID = {page["id"]: page for page in WORKSPACE_PAGES}
 
 
 def C(name, stereo, row, attrs=(), ops=(), literals=()):
@@ -334,231 +342,11 @@ PAGES = [
         R('DataSource', 'DataUseGrant', 'use grants', 'association', ('1', '0..*')),
     ]),
 
-    dict(id='research-run-orchestration', name='Research Run', classes=[
-        C('PlatformAPI', 'service', 0, ops=[
-            '+ start_research_run(case_id : UUID, dataset_version_id : UUID) : ResearchRun',
-            '+ get_run(run_id : UUID) : ResearchRun',
-            '+ answer_stage_gate(stage_run_id : UUID, answer : Answer) : void',
-            '+ rerun_stage(stage_run_id : UUID) : StageRun',
-            '+ raise_run_budget(run_id : UUID, amount : Integer) : void',
-            '+ stop_research_run(run_id : UUID) : void',
-            '- admit(run_id : UUID) : void',
-            '- start_stage(run_id : UUID, stage_key : String) : StageRun',
-            '- apply_engine_event(event : RunEvent) : void',
-            '- consult_aIPI(stage_run_id : UUID, kind : String) : AIPIConsultation',
-            '+ create_release_manifest(run_id : UUID) : ReleaseManifest']),
-        C('StageService', 'external', 1, ops=[
-            '+ start_run(command : EngineCommand) : String',
-            '+ cancel_run(engine_run_id : String) : void',
-            '+ events(engine_run_id : String, after_seq : Integer) : RunEvent [0..*]']),
-        C('DatasetVersion', 'entity', 2, attrs=[
-            '- id : UUID',
-            '- dataset_id : UUID',
-            '- version_number : Integer',
-            '- sha256 : String',
-            '- row_count : Integer']),
-        C('ResearchRun', 'entity', 3, attrs=[
-            '- id : UUID',
-            '- project_id : UUID',
-            '- research_case_id : UUID',
-            '- dataset_version_id : UUID [0..1]',
-            '- pipeline_key : String',
-            '- current_stage_key : String [0..1]',
-            '- status : String',
-            '- token_budget : Integer',
-            '- tokens_used : Integer',
-            '- started_at : DateTime [0..1]',
-            '- finished_at : DateTime [0..1]']),
-        C('StageRun', 'entity', 3, attrs=[
-            '- id : UUID',
-            '- research_run_id : UUID',
-            '- stage_key : String',
-            '- engine_key : String',
-            '- engine_run_id : String [0..1]',
-            '- iteration : Integer',
-            '- status : String',
-            '- tokens_used : Integer',
-            '- finished_at : DateTime [0..1]']),
-        C('EngineCommand', 'entity', 2, attrs=[
-            '- id : String',
-            '- kind : String',
-            '- engine_key : String',
-            '- stage_run_id : UUID [0..1]',
-            '- state : String',
-            '- attempts : Integer',
-            '- settled_at : DateTime [0..1]']),
-        C('RunEvent', 'entity', 4, attrs=[
-            '- run_id : UUID',
-            '- seq : Integer',
-            '- stage_run_id : UUID [0..1]',
-            '- type : String',
-            '- summary : String [0..1]',
-            '- created_at : DateTime']),
-        C('AIPIConsultation', 'entity', 4, attrs=[
-            '- id : UUID',
-            '- research_run_id : UUID',
-            '- stage_run_id : UUID [0..1]',
-            '- kind : String',
-            '- status : String',
-            '- tokens_used : Integer']),
-        C('ResearchCase', 'entity', 2, attrs=[
-            '- id : UUID',
-            '- project_id : UUID',
-            '- version_number : Integer',
-            '- body : String',
-            '- created_at : DateTime']),
-        C('ReleaseManifest', 'entity', 4, attrs=[
-            '- id : UUID',
-            '- run_id : UUID',
-            '- package_hash : String',
-            '- purpose : String',
-            '- approval_request_id : UUID']),
-        C('NotificationEmail', 'entity', 2, attrs=[
-            '- id : UUID',
-            '- recipient_user_id : UUID',
-            '- status : String',
-            '- attempts : Integer']),
-    ], relations=[
-        R('PlatformAPI', 'StageService', 'sends commands'),
-        R('PlatformAPI', 'EngineCommand', 'records'),
-        R('PlatformAPI', 'NotificationEmail', 'queues'),
-        R('ResearchRun', 'ResearchCase', 'investigates', 'association', ('0..*', '1')),
-        R('ResearchRun', 'DatasetVersion', 'uses', 'association', ('0..*', '0..1')),
-        R('ResearchRun', 'StageRun', 'stages', 'composition', ('1', '0..*')),
-        R('ResearchRun', 'RunEvent', 'timeline', 'composition', ('1', '0..*')),
-        R('ResearchRun', 'AIPIConsultation', 'advice', 'association', ('1', '0..*')),
-        R('ResearchRun', 'ReleaseManifest', 'releases', 'association', ('1', '0..*')),
-        R('StageRun', 'EngineCommand', 'commands', 'association', ('0..1', '0..*')),
-    ]),
+    WORKSPACE_BY_ID['research-run-orchestration'],
 
-    dict(id='research-engines', name='Research Engines', classes=[
-        ref('PlatformAPI', 0),
-        C('StageService', 'service', 1, ops=[
-            '+ start_run(command : EngineCommand) : String',
-            '+ cancel_run(engine_run_id : String) : void',
-            '- run_step(step : Step) : void',
-            '- evaluate_contract(items : ContractItem [1..*]) : ContractOutcome',
-            '- publish(artifact : HandoffArtifact) : void']),
-        C('EngineSpec', 'entity', 1, attrs=[
-            '- engine_key : String',
-            '- version : String',
-            '- steps : Step [1..*]',
-            '- primary_artifact : String',
-            '- gates : GateSpec [0..*]',
-            '- input_schemas : String [0..*]']),
-        C('ContractItem', 'entity', 1, attrs=[
-            '- key : String',
-            '- covers : String',
-            '- requires : String [0..*]',
-            '- label : String'], ops=[
-            '+ check(workspace : Workspace) : CheckResult']),
-        C('DatasetStage', 'service', 2, ops=['+ run(input : DatasetVersion) : DatasetSnapshot']),
-        C('HypothesisStage', 'service', 2, ops=['+ run(input : DatasetSnapshot) : HypothesisSet']),
-        C('ExperimentDesignStage', 'service', 2, ops=['+ run(input : HypothesisSet) : AnalysisPlan']),
-        C('ExecutionStage', 'service', 2, ops=['+ run(input : AnalysisPlan) : EvidenceBundle']),
-        C('WritingStage', 'service', 2, ops=['+ run(input : EvidenceBundle) : ManuscriptPackage']),
-        C('HandoffArtifact', 'entity', 3, attrs=[
-            '- schema_id : String',
-            '- version : Integer',
-            '- sha256 : String',
-            '- filename : String']),
-        C('DatasetSnapshot', 'entity', 4),
-        C('HypothesisSet', 'entity', 4),
-        C('AnalysisPlan', 'entity', 4),
-        C('EvidenceBundle', 'entity', 4),
-        C('ManuscriptPackage', 'entity', 4),
-    ], relations=[
-        R('PlatformAPI', 'StageService', 'sends commands'),
-        R('StageService', 'EngineSpec', 'runs'),
-        R('EngineSpec', 'ContractItem', 'contract', 'composition', ('1', '1..*')),
-        R('DatasetStage', 'StageService', '', 'generalization'),
-        R('HypothesisStage', 'StageService', '', 'generalization'),
-        R('ExperimentDesignStage', 'StageService', '', 'generalization'),
-        R('ExecutionStage', 'StageService', '', 'generalization'),
-        R('WritingStage', 'StageService', '', 'generalization'),
-        R('StageService', 'HandoffArtifact', 'publishes'),
-        R('DatasetSnapshot', 'HandoffArtifact', '', 'generalization'),
-        R('HypothesisSet', 'HandoffArtifact', '', 'generalization'),
-        R('AnalysisPlan', 'HandoffArtifact', '', 'generalization'),
-        R('EvidenceBundle', 'HandoffArtifact', '', 'generalization'),
-        R('ManuscriptPackage', 'HandoffArtifact', '', 'generalization'),
-    ]),
+    WORKSPACE_BY_ID['research-engines'],
 
-    dict(id='ai-principal-investigator', name='AI Principal Investigator', classes=[
-        C('DecisionController', 'controller', 0, ops=[
-            '+ answer(item_id : UUID, option : String) : void',
-            '+ submit_charter(run_id : UUID, input : CharterInput) : RunTimelineEntry',
-            '+ endorse_advice(consultation_id : UUID) : void',
-            '+ retry_consultation(consultation_id : UUID) : void',
-            '+ get_lab_notebook(run_id : UUID) : RunTimelineEntry [0..*]',
-            '+ get_pi_overview(run_id : UUID) : PiOverview',
-            '+ triage(item_id : UUID, decision : String) : void', PUSH]),
-        C('DecisionService', 'service', 1, ops=[
-            '+ create_request(input : DecisionInput) : DecisionTask',
-            '+ answer(item_id : UUID, option : String) : void',
-            '+ list_actionable(user_id : UUID) : DecisionTask [0..*]',
-            '+ submit_charter(run_id : UUID, input : CharterInput) : RunTimelineEntry',
-            '+ request_consultation(run_id : UUID, trigger : String) : RunTimelineEntry',
-            '+ endorse_advice(consultation_id : UUID) : void',
-            '+ retry_consultation(consultation_id : UUID) : RunTimelineEntry',
-            '+ get_lab_notebook(run_id : UUID) : RunTimelineEntry [0..*]',
-            '+ get_pi_overview(run_id : UUID) : PiOverview',
-            '+ expire_pinned_item(item_id : UUID) : void',
-            '- close_unanswered_and_end_with_gaps(item_id : UUID) : void']),
-        C('AIPrincipalInvestigator', 'service', 1, ops=[
-            '+ consult(context : RunContext) : Advice',
-            '+ propose_next_step(run_id : UUID) : String',
-            '- reject_pinned_decision(item : DecisionTask) : void']),
-        ref('AuthorizationService'), ref('RunOrchestrator'), ref('ExecutionEngine'),
-        C('RunRequest', 'entity', 2, attrs=[
-            '- id : UUID',
-            '- inquiry_ref_id : UUID',
-            '- state : RunState']),
-        C('RunTimelineEntry', 'entity', 2, attrs=[
-            '- id : UUID',
-            '- run_request_id : UUID',
-            '- run_plan_step_id : UUID']),
-        C('EffectiveConfigSnapshot', 'entity', 2, attrs=[
-            '- id : UUID',
-            '- config_version_id : UUID']),
-        C('ScientificObjectRef', 'entity', 2, attrs=[
-            '- id : UUID',
-            '- inquiry_ref_id : UUID',
-            '- core_plan_id : UUID',
-            '- core_id : UUID',
-            '- core_version : Integer',
-            '- digest : String']),
-        C('DecisionTask', 'entity', 2, attrs=[
-            '- id : UUID',
-            '- scientific_object_ref_id : UUID',
-            '- status : String']),
-        C('DecisionResponse', 'entity', 2, attrs=[
-            '- id : UUID',
-            '- decision_task_id : UUID',
-            '- status : String']),
-        C('AuditEvent', 'entity', 2, attrs=[
-            '- id : UUID',
-            '- user_id : UUID',
-            '- audit_checkpoint_id : UUID',
-            '- action : String',
-            '- time : DateTime']),
-    ], relations=[
-        R('DecisionController', 'DecisionService', 'answers / consults'),
-        R('DecisionController', 'AuthorizationService', 'checks access'),
-        R('DecisionController', 'ExecutionEngine', 'triages candidates'),
-        R('DecisionService', 'AIPrincipalInvestigator', 'consults'),
-        R('DecisionService', 'RunOrchestrator', 'resumes / marks stale'),
-        R('DecisionService', 'DecisionTask', 'creates / resolves'),
-        R('DecisionService', 'DecisionResponse', 'records'),
-        R('DecisionService', 'AuditEvent', 'logs decision'),
-        R('DecisionService', 'RunTimelineEntry', 'records charter'),
-        R('AIPrincipalInvestigator', 'RunTimelineEntry', 'writes advice'),
-        R('AIPrincipalInvestigator', 'EffectiveConfigSnapshot', 'reads at run start'),
-        R('AIPrincipalInvestigator', 'ScientificObjectRef', 'reads outcome'),
-        R('RunRequest', 'RunTimelineEntry', 'timeline', 'composition', ('1', '0..*')),
-        R('RunRequest', 'EffectiveConfigSnapshot', 'config', 'association', ('1', '1')),
-        R('DecisionTask', 'DecisionResponse', 'responses', 'association', ('1', '0..*')),
-    ]),
+    WORKSPACE_BY_ID['ai-principal-investigator'],
 
     dict(id='notifications-integrations', name='Notifications & Integrations', classes=[
         C('CollaborationController', 'controller', 0, ops=[
