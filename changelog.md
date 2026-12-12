@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 — Report 7 LOGOS: sửa mục lục
+
+- Mục đích: mục lục bấm được và trỏ đúng mục. Ba mục trỏ sai (Acknowledgement, 4.1 Business Flows, 3.3 WF-03) đã nối lại vào đúng tiêu đề; sửa "5.3 Limitations & Exclusions" thành 5.2 theo tiêu đề thật; thêm mục "Appendix A. Detailed Sequence Diagrams"; cập nhật toàn bộ số trang theo bản render.
+- File: [deliverables/FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx). Không đổi nội dung nghiệp vụ nên không sửa BRD/PRD/Use Case Spec.
+- Validation: render PDF bằng LibreOffice, đối chiếu 91 mục với trang của tiêu đề; chạy lại lần hai không còn thay đổi; `git diff --check` sạch.
+
 ## 2026-12-12 — Report 7 LOGOS: làm rõ từng Workspace, nhất là Experiment Design
 
 - [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx): thêm đoạn và bảng tổng quan 4 Workspace đầu III 4; đổi tên 4.3.6–4.3.9 theo tên Workspace; 4.3.8 liệt kê 9 bước Design và thêm Activity Diagram Experiment Design; State Machine Project thay bằng Protocol (4.4.2); viết lại WF-01 (Workspace độc lập, nối bằng Link); sửa luồng chính UC-33; tách 4.2.5 thành 4.2.5–4.2.7 theo Workspace và chuyển UC Ask the Design Assistant về Design (UC-38, các UC 38–41 cũ thành 39–42); tách Phụ lục A.5 thành A.5–A.8; VI 3.1 chia hướng dẫn theo từng Workspace; bỏ mã bước dạng S1–S9 khỏi report. Execution viết theo thiết kế đích trong [docs/logos](docs/logos/).
