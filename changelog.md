@@ -10,6 +10,7 @@
 ## 2026-12-12 — Report 7 LOGOS: sửa mục lục
 
 - Mục đích: mục lục bấm được và trỏ đúng mục. Ba mục trỏ sai (Acknowledgement, 4.1 Business Flows, 3.3 WF-03) đã nối lại vào đúng tiêu đề; sửa "5.3 Limitations & Exclusions" thành 5.2 theo tiêu đề thật; thêm mục "Appendix A. Detailed Sequence Diagrams"; cập nhật toàn bộ số trang theo bản render.
+- Bỏ đoạn trống còn sót ngay sau mục lục (hiện thành vệt nhỏ dưới dòng Appendix A); số trang và link mục lục không đổi.
 - File: [deliverables/FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx). Không đổi nội dung nghiệp vụ nên không sửa BRD/PRD/Use Case Spec.
 - Validation: render PDF bằng LibreOffice, đối chiếu 91 mục với trang của tiêu đề; chạy lại lần hai không còn thay đổi; `git diff --check` sạch.
 
