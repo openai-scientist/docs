@@ -9,88 +9,109 @@ Xuất từ [class_model.py](class_model.py) bằng [build_class_diagrams.py](bu
 classDiagram
     class AuthenticationController {
         <<controller>>
-        +requestEmailCode(email : String) void
-        +signInWithCode(input : EmailCode) AuthSession
-        +signInWithGoogle(code : String) AuthSession
-        +currentSession(token : String) User
-        +completeOnboarding(input : ProfileInput) User
-        +updateProfile(input : ProfileInput) User
-        +signOut(sessionId : UUID) void
+        +request#95;email#95;code(email : String) void
+        +sign#95;in#95;with#95;code(input : EmailCode) Session
+        +sign#95;in#95;with#95;google(code : String) Session
+        +current#95;session(token : String) User
+        +complete#95;onboarding(input : ProfileInput) User
+        +update#95;profile(input : ProfileInput) User
+        +sign#95;out(session#95;id : UUID) void
     }
     class AuthenticationService {
         <<service>>
-        +requestCode(email : String) void
-        +verifyCode(input : EmailCode) AuthSession
-        +signInGoogle(code : String) AuthSession
-        +validateSession(token : String) User
-        +revokeSession(sessionId : UUID) void
-        -resolveUser(email : String) User
+        +request#95;code(email : String) void
+        +verify#95;code(input : EmailCode) Session
+        +sign#95;in#95;google(code : String) Session
+        +validate#95;session(token : String) User
+        +revoke#95;session(session#95;id : UUID) void
+        -resolve#95;user(email : String) User
     }
     class AccountService {
         <<service>>
-        +completeOnboarding(input : ProfileInput) User
-        +updateProfile(input : ProfileInput) User
+        +complete#95;onboarding(input : ProfileInput) User
+        +update#95;profile(input : ProfileInput) User
     }
     class AuthorizationService {
         <<service>>
-        +requireRole(user : User, projectId : UUID, action : Action) void
-        +canReadMetadata(user : User) Boolean
+        +require#95;role(user : User, project#95;id : UUID, action : Action) void
+        +can#95;read#95;metadata(user : User) Boolean
     }
     class GoogleIdentityProvider {
         <<external>>
-        +authorize(clientId : String, scope : String) AuthorizationCode
-        +verifyIdentity(code : String) Identity
+        +authorize(client#95;id : String, scope : String) AuthorizationCode
+        +verify#95;identity(code : String) Identity
     }
     class EmailDelivery {
         <<external>>
-        +sendCode(email : String, code : String) void
+        +send#95;code(email : String, code : String) void
     }
     class User {
         <<entity>>
         - id : UUID
+        - status : String
         - email : String
-        - displayName : String [0..1]
-        - avatarUrl : String [0..1]
-        - isPlatformAdmin : Boolean
+        - display#95;name : String [0..1]
     }
-    class EmailChallenge {
+    class Session {
         <<entity>>
         - id : UUID
-        - email : String
-        - codeDigest : String
-        - expiresAt : DateTime
-        - consumedAt : DateTime [0..1]
+        - user#95;id : UUID
+        - status : String
+        - expires#95;at : DateTime
     }
-    class AuthSession {
+    class IdentityLink {
         <<entity>>
         - id : UUID
-        - expiresAt : DateTime
-        - revokedAt : DateTime [0..1]
+        - user#95;id : UUID
+        - status : String
+        - provider : String
     }
     class Membership {
         <<entity>>
-        - projectId : UUID
+        - id : UUID
+        - tenant#95;id : UUID
+        - user#95;id : UUID
+        - project#95;id : UUID
+        - status : String
+        - valid#95;from : DateTime
+        - valid#95;until : DateTime [0..1]
+        - reason : String
+        - granted#95;by : UUID
+    }
+    class RoleGrant {
+        <<entity>>
+        - id : UUID
+        - user#95;id : UUID
+        - membership#95;id : UUID
+        - status : String
+        - valid#95;from : DateTime
+        - valid#95;until : DateTime [0..1]
+        - reason : String
+        - granted#95;by : UUID
         - role : ProjectRole
     }
     class ProjectRole {
         <<enumeration>>
-        PROJECT#95;MANAGER
-        RESEARCHER
-        REVIEWER
+        project#95;manager
+        researcher
+        reviewer
     }
     AuthenticationController ..> AuthenticationService : signs in / out
     AuthenticationController ..> AccountService : updates profile
     AuthenticationController ..> AuthorizationService : checks access
     AuthenticationService ..> GoogleIdentityProvider : verifies identity
     AuthenticationService ..> EmailDelivery : sends code
-    AuthenticationService ..> EmailChallenge : issues / consumes
-    AuthenticationService ..> AuthSession : manages sessions
+    AuthenticationService ..> Session : manages sessions
     AuthenticationService ..> User : resolves verified email
+    AuthenticationService ..> IdentityLink : links Google identity
     AccountService ..> User : updates
-    AuthorizationService ..> Membership : checks project role
+    AuthorizationService ..> Membership : reads memberships
+    AuthorizationService ..> RoleGrant : checks project role
+    User "1" *-- "0..*" Session : sessions
+    User "1" *-- "0..*" IdentityLink : identity links
     User "1" -- "0..*" Membership : memberships
-    User "1" *-- "0..*" AuthSession : sessions
-    Membership ..> ProjectRole : uses type
+    Membership "1" -- "0..*" RoleGrant : role grants
+    RoleGrant ..> ProjectRole : uses type
 ```
 
 ## 2. Project Workspace
@@ -101,66 +122,61 @@ classDiagram
     class ProjectController {
         <<controller>>
         +create(input : ProjectInput) Project
-        +listProjects() Project [0..∗]
-        +getOverview(projectId : UUID) ProjectOverview
-        +update(projectId : UUID, input : ProjectInput) void
-        +archive(projectId : UUID) void
-        +complete(projectId : UUID) void
-        +deleteProject(projectId : UUID, confirmation : String) void
-        +transferOwnership(projectId : UUID, userId : UUID) void
-        +inviteMember(projectId : UUID, email : String, role : ProjectRole) Invitation
-        +changeRole(memberId : UUID, role : ProjectRole) void
-        +removeMember(memberId : UUID) void
-        +acceptInvitation(invitationId : UUID) Membership
-        +declineInvitation(invitationId : UUID) void
-        +resendInvitation(invitationId : UUID) void
-        +cancelInvitation(invitationId : UUID) void
-        +uploadDocument(projectId : UUID, input : DocumentInput) Document
-        +listDocuments(projectId : UUID) Document [0..∗]
-        +downloadDocument(documentId : UUID) File
-        +deleteDocument(documentId : UUID) void
-        +configure(projectId : UUID, settings : ProjectSettings) void
-        +configureIntegration(projectId : UUID, input : IntegrationInput) void
-        +testIntegration(integrationId : UUID) CheckResult
-        +removeIntegration(integrationId : UUID) void
-        +setNotificationPreferences(projectId : UUID, input : PreferencesInput) void
-        +listActivity(projectId : UUID, filter : ActivityFilter) AuditLogEntry [0..∗]
+        +list#95;projects() Project [0..∗]
+        +get#95;overview(project#95;id : UUID) ProjectOverview
+        +update(project#95;id : UUID, input : ProjectInput) void
+        +archive(project#95;id : UUID) void
+        +complete(project#95;id : UUID) void
+        +delete#95;project(project#95;id : UUID, confirmation : String) void
+        +transfer#95;ownership(project#95;id : UUID, user#95;id : UUID) void
+        +invite#95;member(project#95;id : UUID, email : String, role : ProjectRole) Invitation
+        +change#95;role(member#95;id : UUID, role : ProjectRole) void
+        +remove#95;member(member#95;id : UUID) void
+        +accept#95;invitation(invitation#95;id : UUID) Membership
+        +decline#95;invitation(invitation#95;id : UUID) void
+        +resend#95;invitation(invitation#95;id : UUID) void
+        +cancel#95;invitation(invitation#95;id : UUID) void
+        +upload#95;document(project#95;id : UUID, input : DocumentInput) Document
+        +list#95;documents(project#95;id : UUID) Document [0..∗]
+        +download#95;document(document#95;id : UUID) File
+        +delete#95;document(document#95;id : UUID) void
+        +set#95;notification#95;preferences(project#95;id : UUID, input : PreferencesInput) void
+        +list#95;activity(project#95;id : UUID, filter : ActivityFilter) AuditEvent [0..∗]
     }
     class ProjectService {
         <<service>>
         +create(input : ProjectInput) Project
-        +listForUser(userId : UUID) Project [0..∗]
-        +getOverview(projectId : UUID) ProjectOverview
-        +update(projectId : UUID, input : ProjectInput) void
-        +archive(projectId : UUID) void
-        +complete(projectId : UUID) void
-        +delete(projectId : UUID) void
-        +configure(settings : ProjectSettings) void
-        +listActivity(projectId : UUID, filter : ActivityFilter) AuditLogEntry [0..∗]
-        -recordChange(action : String) void
+        +list#95;for#95;user(user#95;id : UUID) Project [0..∗]
+        +get#95;overview(project#95;id : UUID) ProjectOverview
+        +update(project#95;id : UUID, input : ProjectInput) void
+        +archive(project#95;id : UUID) void
+        +complete(project#95;id : UUID) void
+        +delete(project#95;id : UUID) void
+        +list#95;activity(project#95;id : UUID, filter : ActivityFilter) AuditEvent [0..∗]
+        -record#95;change(action : String) void
     }
     class MembershipService {
         <<service>>
-        +changeRole(memberId : UUID, role : ProjectRole) void
-        +remove(memberId : UUID) void
-        +transferOwnership(projectId : UUID, userId : UUID) void
-        -requireActiveManager(projectId : UUID) void
+        +change#95;role(member#95;id : UUID, role : ProjectRole) void
+        +remove(member#95;id : UUID) void
+        +transfer#95;ownership(project#95;id : UUID, user#95;id : UUID) void
+        -require#95;active#95;manager(project#95;id : UUID) void
     }
     class InvitationService {
         <<service>>
-        +invite(projectId : UUID, email : String, role : ProjectRole) Invitation
-        +accept(invitationId : UUID) Membership
-        +decline(invitationId : UUID) void
-        +resend(invitationId : UUID) void
-        +cancel(invitationId : UUID) void
-        -rejectExpired(invitation : Invitation) void
+        +invite(project#95;id : UUID, email : String, role : ProjectRole) Invitation
+        +accept(invitation#95;id : UUID) Membership
+        +decline(invitation#95;id : UUID) void
+        +resend(invitation#95;id : UUID) void
+        +cancel(invitation#95;id : UUID) void
+        -reject#95;expired(invitation : Invitation) void
     }
     class DocumentService {
         <<service>>
-        +add(projectId : UUID, input : DocumentInput) Document
-        +list(projectId : UUID) Document [0..∗]
-        +download(documentId : UUID) File
-        +delete(documentId : UUID) void
+        +add(project#95;id : UUID, input : DocumentInput) Document
+        +list(project#95;id : UUID) Document [0..∗]
+        +download(document#95;id : UUID) File
+        +delete(document#95;id : UUID) void
     }
     class AuthorizationService {
         <<service>>
@@ -168,21 +184,16 @@ classDiagram
     class AuthenticationService {
         <<service>>
     }
-    class IntegrationService {
-        <<service>>
-    }
     class NotificationPreferenceService {
-        <<service>>
-    }
-    class ActionPolicyService {
         <<service>>
     }
     class Project {
         <<entity>>
         - id : UUID
+        - tenant#95;id : UUID
+        - project#95;template#95;id : UUID
         - name : String
         - status : ProjectStatus
-        - ownerId : UUID
     }
     class ProjectStatus {
         <<enumeration>>
@@ -190,47 +201,57 @@ classDiagram
         completed
         archived
     }
-    class ProjectSettings {
-        <<entity>>
-        - monthlyBudget : Decimal
-        - warningThresholds : Decimal [0..∗]
-        - defaultPresetPerStage : Map
-        - reviewSettings : ReviewSettings
-        - notificationChoices : Map
-        - pinnedWaitDeadline : Duration
-    }
-    class Membership {
-        <<entity>>
-        - projectId : UUID
-        - role : ProjectRole
-        - dateAdded : DateTime
-    }
     class User {
         <<entity>>
         - id : UUID
+        - status : String
         - email : String
+    }
+    class Membership {
+        <<entity>>
+        - id : UUID
+        - tenant#95;id : UUID
+        - user#95;id : UUID
+        - project#95;id : UUID
+        - status : String
+        - valid#95;from : DateTime
+        - valid#95;until : DateTime [0..1]
+        - reason : String
+        - granted#95;by : UUID
     }
     class Invitation {
         <<entity>>
         - id : UUID
-        - projectId : UUID
-        - email : String
-        - role : ProjectRole
-        - expiresAt : DateTime
+        - project#95;id : UUID
         - status : String
+        - email : String
+        - expires#95;at : DateTime
     }
-    class Document {
+    class BudgetAccount {
         <<entity>>
         - id : UUID
-        - projectId : UUID
-        - name : String
-        - version : Integer
+        - project#95;id : UUID
+        - status : String
+        - monthly#95;limit : Decimal
     }
-    class AuditLogEntry {
+    class NotificationPreference {
         <<entity>>
+        - id : UUID
+        - user#95;id : UUID
+        - status : String
+    }
+    class ActivityProjection {
+        <<entity>>
+        - id : UUID
+        - project#95;id : UUID
+        - last#95;event#95;position : Integer
+    }
+    class AuditEvent {
+        <<entity>>
+        - id : UUID
+        - user#95;id : UUID
+        - audit#95;checkpoint#95;id : UUID
         - action : String
-        - actorId : UUID
-        - projectId : UUID [0..1]
         - time : DateTime
     }
     ProjectController ..> ProjectService : manages projects
@@ -239,18 +260,18 @@ classDiagram
     ProjectController ..> DocumentService : manages documents
     ProjectController ..> AuthorizationService : checks access
     ProjectController ..> AuthenticationService : validates session
-    ProjectController ..> IntegrationService : configures delivery
     ProjectController ..> NotificationPreferenceService : sets preferences
-    ProjectService ..> ActionPolicyService : sets stage presets
     ProjectService ..> Project : manages
-    ProjectService ..> AuditLogEntry : records changes
+    ProjectService ..> AuditEvent : records changes
+    ProjectService ..> ActivityProjection : lists activity
     MembershipService ..> Membership : maintains
     InvitationService ..> Invitation : issues / resolves
-    DocumentService ..> Document : stores
+    NotificationPreferenceService ..> NotificationPreference : updates
     Project ..> ProjectStatus : uses type
-    Project "1" *-- "1" ProjectSettings : settings
     Project "1" -- "0..*" Membership : memberships
     Membership "0..*" -- "1" User : member
+    Project "1" *-- "0..*" Invitation : invitations
+    Project "1" -- "1" BudgetAccount : budget
 ```
 
 ## 3. Data Management
@@ -260,60 +281,49 @@ classDiagram
 classDiagram
     class DataController {
         <<controller>>
-        +upload(input : UploadInput) DatasetVersion
-        +getDataset(datasetId : UUID) DatasetDetail
-        +renameDataset(datasetId : UUID, name : String) void
-        +deleteDataset(datasetId : UUID) void
-        +uploadVersion(datasetId : UUID, input : UploadInput) DatasetVersion
-        +preview(versionId : UUID) TablePreview
-        +download(versionId : UUID) File
-        +importData(connectionId : UUID) DatasetVersion
-        +browseConnection(connectionId : UUID, schema : String) TableRef [0..∗]
-        +previewSource(connectionId : UUID, source : AnySource) TablePreview
-        +renameConnection(connectionId : UUID, name : String) void
-        +testConnection(connectionId : UUID) CheckResult
-        +deleteConnection(connectionId : UUID) void
-        +connectGoogle(projectId : UUID) DataConnection
-        +requestPairingCode(projectId : UUID) PairingCode
-        +pairNode(code : String) LocalNode
-        +proposeDatasets(nodeId : UUID, manifests : Manifest [1..∗]) void
-        +revokeNode(nodeId : UUID) void
-        +pushUpdate(event : DomainEvent) void
+        +upload(input : UploadInput) DataFileVersion
+        +get#95;dataset(dataset#95;id : UUID) DatasetDetail
+        +rename#95;dataset(dataset#95;id : UUID, name : String) void
+        +delete#95;dataset(dataset#95;id : UUID) void
+        +upload#95;version(dataset#95;id : UUID, input : UploadInput) DataFileVersion
+        +preview(version#95;id : UUID) TablePreview
+        +download(version#95;id : UUID) File
+        +import#95;data(connection#95;id : UUID) DataFileVersion
+        +browse#95;connection(connection#95;id : UUID, schema : String) TableRef [0..∗]
+        +preview#95;source(connection#95;id : UUID, source : AnySource) TablePreview
+        +rename#95;connection(connection#95;id : UUID, name : String) void
+        +test#95;connection(connection#95;id : UUID) CheckResult
+        +delete#95;connection(connection#95;id : UUID) void
+        +connect#95;google(project#95;id : UUID) Connector
+        +request#95;pairing#95;code(project#95;id : UUID) PairingCode
+        +pair#95;node(code : String) Connector
+        +propose#95;datasets(node#95;id : UUID, manifests : Manifest [1..∗]) void
+        +revoke#95;node(node#95;id : UUID) void
+        +push#95;update(event : DomainEvent) void
     }
     class DataService {
         <<service>>
-        +createDataset(input : DatasetInput) Dataset
-        +getDetail(datasetId : UUID) DatasetDetail
-        +rename(datasetId : UUID, name : String) void
-        +delete(datasetId : UUID) void
-        +addVersion(datasetId : UUID, input : UploadInput) DatasetVersion
-        +preview(versionId : UUID) TablePreview
-        +download(versionId : UUID) File
-        +importData(connection : DataConnection) DatasetVersion
-        +browse(connectionId : UUID, schema : String) TableRef [0..∗]
-        +previewSource(connectionId : UUID, source : AnySource) TablePreview
-        +renameConnection(connectionId : UUID, name : String) void
-        +testConnection(connectionId : UUID) CheckResult
-        +deleteConnection(connectionId : UUID) void
-        +authorizeGoogle(projectId : UUID) DataConnection
-        -blockInternalHosts(uri : String) void
-        -rejectLocalPreview(dataset : Dataset) void
+        +create#95;dataset(input : DatasetInput) DataSource
+        +get#95;detail(dataset#95;id : UUID) DatasetDetail
+        +rename(dataset#95;id : UUID, name : String) void
+        +delete(dataset#95;id : UUID) void
+        +add#95;version(dataset#95;id : UUID, input : UploadInput) DataFileVersion
+        +preview(version#95;id : UUID) TablePreview
+        +download(version#95;id : UUID) File
+        +import#95;data(connection : Connector) DataFileVersion
+        +browse(connection#95;id : UUID, schema : String) TableRef [0..∗]
+        +preview#95;source(connection#95;id : UUID, source : AnySource) TablePreview
+        +rename#95;connection(connection#95;id : UUID, name : String) void
+        +test#95;connection(connection#95;id : UUID) CheckResult
+        +delete#95;connection(connection#95;id : UUID) void
+        +authorize#95;google(project#95;id : UUID) Connector
+        -block#95;internal#95;hosts(uri : String) void
     }
     class DatasetVersionService {
         <<service>>
-        +create(datasetId : UUID, source : String) DatasetVersion
-        +verifyHash(version : DatasetVersion) Boolean
-        -preventOverwrite(versionId : UUID) void
-    }
-    class LocalNodeService {
-        <<service>>
-        +issuePairingCode(projectId : UUID) PairingCode
-        +pair(projectId : UUID, code : String) LocalNode
-        +registerDatasets(nodeId : UUID, manifests : Manifest [1..∗]) Dataset [1..∗]
-        +route(job : LocalJob) JobResult
-        +heartbeat(nodeId : UUID) void
-        +revoke(nodeId : UUID) void
-        -rejectUnavailableNode(nodeId : UUID) void
+        +create(dataset#95;id : UUID, source : String) DataFileVersion
+        +verify#95;hash(version : DataFileVersion) Boolean
+        -prevent#95;overwrite(version#95;id : UUID) void
     }
     class AuthorizationService {
         <<service>>
@@ -321,331 +331,212 @@ classDiagram
     class SecretService {
         <<service>>
     }
-    class NotificationService {
-        <<service>>
-    }
-    class RunOrchestrator {
-        <<service>>
-    }
-    class ExecutionEngine {
-        <<service>>
-    }
     class GoogleIdentityProvider {
         <<external>>
     }
     class ConnectorFactory {
         <<interface>>
-        +#95;#95;call#95;#95;(kind : String, config : Map, secret : Map) Connector
+        +#95;#95;call#95;#95;(kind : String, config : Map, secret : Map) SourceConnector
     }
-    class Connector {
+    class SourceConnector {
         <<interface>>
         +test() void
-        +listTables(schema : String, search : String [0..1], limit : Integer) TableRef [0..∗]
-        +listColumns(schema : String, table : String) Column [0..∗]
-        +openRows(source : AnySource, maxRows : Integer [0..1]) AsyncContext~RowStream~
+        +list#95;tables(schema : String, search : String [0..1], limit : Integer) TableRef [0..∗]
+        +list#95;columns(schema : String, table : String) Column [0..∗]
+        +open#95;rows(source : AnySource, max#95;rows : Integer [0..1]) AsyncContext~RowStream~
     }
     class GoogleSheetsConnector {
         <<service>>
         +test() void
-        +listTables(schema : String, search : String [0..1], limit : Integer) TableRef [0..∗]
-        +listColumns(schema : String, table : String) Column [0..∗]
-        +openRows(source : AnySource, maxRows : Integer [0..1]) AsyncContext~RowStream~
+        +list#95;tables(schema : String, search : String [0..1], limit : Integer) TableRef [0..∗]
+        +list#95;columns(schema : String, table : String) Column [0..∗]
+        +open#95;rows(source : AnySource, max#95;rows : Integer [0..1]) AsyncContext~RowStream~
     }
-    class LocalNodeAgent {
-        <<external>>
-        +runJob(job : LocalJob) JobResult
-    }
-    class ReleaseGate {
-        <<service>>
-        +check(job : LocalJob, result : Aggregate) Release
-        +recordRelease(release : Release) void
-        -applyFirewall(result : Aggregate) void
-        -round(result : Aggregate) Aggregate
-        -checkDisclosure(result : Aggregate) void
-        -checkDifferencing(result : Aggregate) void
-        -checkProbeBudget(versionId : UUID) void
-    }
-    class Dataset {
+    class DataSource {
         <<entity>>
         - id : UUID
-        - projectId : UUID
+        - connector#95;id : UUID
+        - status : String
         - name : String
-        - location : DataLocation
     }
-    class DatasetVersion {
+    class DataVersionRef {
         <<entity>>
         - id : UUID
-        - contentHash : String
-        - source : String
-        - createdAt : DateTime
+        - data#95;source#95;id : UUID
+        - core#95;id : UUID
+        - core#95;version : Integer
+        - digest : String
     }
-    class DataLocation {
-        <<enumeration>>
-        platform
-        local
-    }
-    class DataConnection {
+    class DataFileVersion {
         <<entity>>
         - id : UUID
-        - provider : String
-        - authorizationScope : String
-        - credentialRef : SecretRef
+        - data#95;version#95;ref#95;id : UUID
+        - status : String
     }
-    class LocalNode {
+    class Connector {
         <<entity>>
         - id : UUID
-        - projectId : UUID
-        - status : LocalNodeStatus
-        - lastSeenAt : DateTime [0..1]
-        - revokedAt : DateTime [0..1]
+        - service#95;principal#95;id : UUID
+        - status : String
     }
-    class LocalNodeStatus {
-        <<enumeration>>
-        pairing
-        online
-        offline
-        revoked
-    }
-    class ReleaseLog {
-        <<entity>>
-        - datasetVersionId : UUID
-        - appendOnly : Boolean
-    }
-    class Release {
+    class DataUseGrant {
         <<entity>>
         - id : UUID
-        - jobId : UUID
-        - kind : String
+        - project#95;id : UUID
+        - data#95;source#95;id : UUID
+        - status : String
+        - valid#95;from : DateTime
+        - valid#95;until : DateTime [0..1]
         - reason : String
+        - granted#95;by : UUID
+    }
+    class AuditEvent {
+        <<entity>>
+        - id : UUID
+        - user#95;id : UUID
+        - audit#95;checkpoint#95;id : UUID
+        - action : String
         - time : DateTime
     }
     DataController ..> DataService : manages datasets
-    DataController ..> LocalNodeService : manages Local Nodes
     DataController ..> AuthorizationService : checks access
     DataService ..> DatasetVersionService : creates versions
     DataService ..> SecretService : seals credentials
     DataService ..> ConnectorFactory : uses factory
     DataService ..> GoogleIdentityProvider : authorizes Google source
-    DataService ..> Dataset : manages
-    ConnectorFactory ..> Connector : creates connector
-    GoogleSheetsConnector ..|> Connector : implements
-    DatasetVersionService ..> DatasetVersion : creates / verifies
-    ExecutionEngine ..> LocalNodeService : routes local job
-    LocalNodeService ..> LocalNodeAgent : dispatches jobs
-    LocalNodeService ..> NotificationService : sends offline notice
-    LocalNodeService ..> RunOrchestrator : resumes waiting run
-    LocalNodeService ..> LocalNode : pairs / revokes
-    LocalNodeAgent ..> ReleaseGate : checks aggregates
-    ReleaseGate ..> ReleaseLog : appends
-    Dataset "1" *-- "0..*" DatasetVersion : versions
-    Dataset ..> DataLocation : uses type
-    Dataset "0..*" -- "0..1" DataConnection : imports from
-    LocalNode ..> LocalNodeStatus : uses type
-    ReleaseLog "1" *-- "0..*" Release : releases
+    ConnectorFactory ..> SourceConnector : creates connector
+    GoogleSheetsConnector ..|> SourceConnector : implements
+    DataService ..> DataSource : manages
+    DataService ..> Connector : imports through
+    DataService ..> DataUseGrant : checks data use
+    DatasetVersionService ..> DataFileVersion : creates / verifies
+    DatasetVersionService ..> DataVersionRef : references version
+    DataSource "1" *-- "0..*" DataVersionRef : versions
+    DataVersionRef "1" -- "0..1" DataFileVersion : stored file
+    Connector "1" -- "0..*" DataSource : sources
+    DataSource "1" -- "0..*" DataUseGrant : use grants
 ```
 
-## 4. Research Run Orchestration
+## 4. Research Run
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#ffffff', 'mainBkg': '#ffffff', 'primaryColor': '#ffffff', 'primaryBorderColor': '#000000', 'primaryTextColor': '#000000', 'lineColor': '#000000', 'textColor': '#000000', 'fontFamily': 'Arial'}}}%%
 classDiagram
-    class RunController {
-        <<controller>>
-        +start(caseId : UUID) Run
-        +amendCase(input : Amendment) ResearchCase
-        +getRun(runId : UUID) RunSnapshot
-        +listRuns(projectId : UUID, filter : RunFilter) Run [0..∗]
-        +acceptObject(objectId : UUID) void
-        +requestRevision(objectId : UUID, reason : String) void
-        +rerunStage(stageRunId : UUID) void
-        +cancel(runId : UUID) void
-        +syncRun(runId : UUID) RunSnapshot
-        +raiseTokenBudget(runId : UUID, amount : Integer) void
-        +getReviewHistory(stageRunId : UUID) ReviewRound [0..∗]
-        +getRecoveryState(runId : UUID) RecoveryState
-        +getIterationSummary(stageRunId : UUID) IterationSummary
-        +downloadArtifact(versionId : UUID) File
-        +compareArtifacts(versionA : UUID, versionB : UUID) VersionDiff
-        +addComment(input : CommentInput) Comment
-        +editComment(commentId : UUID, text : String) void
-        +deleteComment(commentId : UUID) void
-        +lockPlan(planId : UUID) Lock
-        +requestDeviation(planId : UUID, change : String, reason : String) DecisionInboxItem
-        +reviewSpending(itemId : UUID, approve : Boolean) void
-        +approveDossier(dossierId : UUID) Approval
-        +export(dossierId : UUID, format : String) Export
-        +pushUpdate(event : DomainEvent) void
-    }
-    class RunOrchestrator {
+    class PlatformAPI {
         <<service>>
-        +start(caseId : UUID) Run
-        +getSnapshot(runId : UUID) RunSnapshot
-        +listRuns(projectId : UUID, filter : RunFilter) Run [0..∗]
-        +advance(runId : UUID) StageRun
-        +acceptVersion(objectId : UUID) void
-        +requestRevision(objectId : UUID, reason : String) void
-        +rerunStage(stageRunId : UUID) void
-        +cancel(runId : UUID) void
-        +syncRun(runId : UUID) RunSnapshot
-        +resume(runId : UUID) void
-        +endWithGaps(runId : UUID, reason : String) void
-        +markDownstreamStale(objectId : UUID) void
-        +onRunEvent(event : RunEvent) void
-        +getReviewHistory(stageRunId : UUID) ReviewRound [0..∗]
-        +getRecoveryState(runId : UUID) RecoveryState
-        +getIterationSummary(stageRunId : UUID) IterationSummary
-        +downloadArtifact(versionId : UUID) File
-        +compareArtifacts(versionA : UUID, versionB : UUID) VersionDiff
-        -requireNoActiveRun(projectId : UUID) void
+        +start#95;research#95;run(case#95;id : UUID, dataset#95;version#95;id : UUID) ResearchRun
+        +get#95;run(run#95;id : UUID) ResearchRun
+        +answer#95;stage#95;gate(stage#95;run#95;id : UUID, answer : Answer) void
+        +rerun#95;stage(stage#95;run#95;id : UUID) StageRun
+        +raise#95;run#95;budget(run#95;id : UUID, amount : Integer) void
+        +stop#95;research#95;run(run#95;id : UUID) void
+        -admit(run#95;id : UUID) void
+        -start#95;stage(run#95;id : UUID, stage#95;key : String) StageRun
+        -apply#95;engine#95;event(event : RunEvent) void
+        -consult#95;aIPI(stage#95;run#95;id : UUID, kind : String) AIPIConsultation
+        +create#95;release#95;manifest(run#95;id : UUID) ReleaseManifest
     }
-    class ResearchCaseService {
-        <<service>>
-        +create(input : CaseInput) ResearchCase
-        +amend(caseId : UUID, change : CaseChange, reason : String) ResearchCase
+    class StageService {
+        <<external>>
+        +start#95;run(command : EngineCommand) String
+        +cancel#95;run(engine#95;run#95;id : String) void
+        +events(engine#95;run#95;id : String, after#95;seq : Integer) RunEvent [0..∗]
     }
-    class BudgetService {
-        <<service>>
-        +recordUsage(runId : UUID, amount : Decimal) void
-        +checkLimits(runId : UUID) void
-        +raiseRunBudget(runId : UUID, amount : Integer) void
-        +approveSpending(itemId : UUID) void
-        +rejectSpending(itemId : UUID) void
-        +expireSpending(itemId : UUID) void
-    }
-    class DossierService {
-        <<service>>
-        +createFromAccepted(packId : UUID) Dossier
-        +approve(dossierId : UUID) Approval
-        +exportApproved(dossierId : UUID, format : String) Export
-        -verifyReferenceHashes(dossierId : UUID) void
-        -requirePinnedExportApproval(dossierId : UUID) void
-    }
-    class AuthorizationService {
-        <<service>>
-    }
-    class LockService {
-        <<service>>
-    }
-    class CommentService {
-        <<service>>
-    }
-    class DecisionService {
-        <<service>>
-    }
-    class NotificationService {
-        <<service>>
-    }
-    class DatasetEngine {
-        <<service>>
-    }
-    class ResearchCase {
+    class DatasetVersion {
         <<entity>>
         - id : UUID
-        - projectId : UUID
-        - version : Integer
-        - objective : String
-        - constraints : String
-        - datasetVersionId : UUID [0..1]
-        - amendmentReason : String [0..1]
+        - dataset#95;id : UUID
+        - version#95;number : Integer
+        - sha256 : String
+        - row#95;count : Integer
     }
-    class Run {
+    class ResearchRun {
         <<entity>>
         - id : UUID
-        - state : RunState
-        - waitingReason : WaitingReason [0..1]
-        - endingOutcome : EndingOutcome [0..1]
-        - tokenBudget : Integer
-        - researchCaseRef : VersionRef
-        - pipeline : String = dataset#95;first
-    }
-    class RunState {
-        <<enumeration>>
-        running
-        waiting
-        ended
-    }
-    class WaitingReason {
-        <<enumeration>>
-        decision
-        node#95;offline
-        budget#95;review
-    }
-    class EndingOutcome {
-        <<enumeration>>
-        complete
-        complete#95;with#95;gaps
-        technical#95;failure
-        cancelled
+        - project#95;id : UUID
+        - research#95;case#95;id : UUID
+        - dataset#95;version#95;id : UUID [0..1]
+        - pipeline#95;key : String
+        - current#95;stage#95;key : String [0..1]
+        - status : String
+        - token#95;budget : Integer
+        - tokens#95;used : Integer
+        - started#95;at : DateTime [0..1]
+        - finished#95;at : DateTime [0..1]
     }
     class StageRun {
         <<entity>>
         - id : UUID
-        - stage : String
-        - preset : String
-        - presenceAtStart : String
-        - contractStatus : String
+        - research#95;run#95;id : UUID
+        - stage#95;key : String
+        - engine#95;key : String
+        - engine#95;run#95;id : String [0..1]
+        - iteration : Integer
+        - status : String
+        - tokens#95;used : Integer
+        - finished#95;at : DateTime [0..1]
     }
-    class HandOffObject {
+    class EngineCommand {
         <<entity>>
-        - id : UUID
-        - version : Integer
-        - contentHash : String
+        - id : String
+        - kind : String
+        - engine#95;key : String
+        - stage#95;run#95;id : UUID [0..1]
         - state : String
-        - upstreamRefs : VersionRef [0..∗]
+        - attempts : Integer
+        - settled#95;at : DateTime [0..1]
     }
-    class BudgetLedger {
+    class RunEvent {
         <<entity>>
-        - projectId : UUID
-        - month : String
-        - spending : Decimal
-        - notifiedThresholds : Decimal [0..∗]
+        - run#95;id : UUID
+        - seq : Integer
+        - stage#95;run#95;id : UUID [0..1]
+        - type : String
+        - summary : String [0..1]
+        - created#95;at : DateTime
     }
-    class Dossier {
+    class AIPIConsultation {
         <<entity>>
         - id : UUID
-        - version : Integer
-        - evidenceBundleRef : VersionRef
-        - paperPackRef : VersionRef
-        - approvalState : String
+        - research#95;run#95;id : UUID
+        - stage#95;run#95;id : UUID [0..1]
+        - kind : String
+        - status : String
+        - tokens#95;used : Integer
     }
-    class Approval {
+    class ResearchCase {
         <<entity>>
-        - membershipId : UUID
-        - dossierVersion : Integer
-        - decision : String
-        - time : DateTime
+        - id : UUID
+        - project#95;id : UUID
+        - version#95;number : Integer
+        - body : String
+        - created#95;at : DateTime
     }
-    class Export {
+    class ReleaseManifest {
         <<entity>>
-        - dossierVersion : Integer
-        - format : String
-        - approvedActionRef : UUID
-        - auditEntryRef : UUID
+        - id : UUID
+        - run#95;id : UUID
+        - package#95;hash : String
+        - purpose : String
+        - approval#95;request#95;id : UUID
     }
-    RunController ..> RunOrchestrator : controls runs
-    RunController ..> ResearchCaseService : amends cases
-    RunController ..> BudgetService : raises budget / reviews spending
-    RunController ..> DossierService : approves / exports
-    RunController ..> AuthorizationService : checks access
-    RunController ..> LockService : locks plan
-    RunController ..> CommentService : comments
-    RunOrchestrator ..> DatasetEngine : schedules stages
-    RunOrchestrator ..> Run : orchestrates
-    ResearchCaseService ..> ResearchCase : versions
-    BudgetService ..> RunOrchestrator : resumes / ends run
-    BudgetService ..> NotificationService : alerts Project Managers
-    BudgetService ..> DecisionService : creates spending item
-    BudgetService ..> BudgetLedger : records usage
-    DossierService ..> Dossier : versions / checks
-    Run "0..*" -- "1" ResearchCase : pinned case
-    Run ..> RunState : uses type
-    Run ..> WaitingReason : uses type
-    Run ..> EndingOutcome : uses type
-    Run "1" *-- "0..*" StageRun : stages
-    StageRun "1" -- "0..*" HandOffObject : outputs
-    Dossier ..> HandOffObject : references accepted versions
-    Dossier "1" *-- "0..*" Approval : approvals
-    Dossier "1" -- "0..*" Export : exports
+    class NotificationEmail {
+        <<entity>>
+        - id : UUID
+        - recipient#95;user#95;id : UUID
+        - status : String
+        - attempts : Integer
+    }
+    PlatformAPI ..> StageService : sends commands
+    PlatformAPI ..> EngineCommand : records
+    PlatformAPI ..> NotificationEmail : queues
+    ResearchRun "0..*" -- "1" ResearchCase : investigates
+    ResearchRun "0..*" -- "0..1" DatasetVersion : uses
+    ResearchRun "1" *-- "0..*" StageRun : stages
+    ResearchRun "1" *-- "0..*" RunEvent : timeline
+    ResearchRun "1" -- "0..*" AIPIConsultation : advice
+    ResearchRun "1" -- "0..*" ReleaseManifest : releases
+    StageRun "0..1" -- "0..*" EngineCommand : commands
 ```
 
 ## 5. Research Engines
@@ -653,193 +544,90 @@ classDiagram
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#ffffff', 'mainBkg': '#ffffff', 'primaryColor': '#ffffff', 'primaryBorderColor': '#000000', 'primaryTextColor': '#000000', 'lineColor': '#000000', 'textColor': '#000000', 'fontFamily': 'Arial'}}}%%
 classDiagram
-    class LiteratureController {
-        <<controller>>
-        +search(projectId : UUID, query : String) StudyRef [0..∗]
-        +screen(decisions : ScreeningDecision [1..∗]) LiteratureBase
-    }
-    class RunOrchestrator {
+    class PlatformAPI {
         <<service>>
     }
-    class DecisionService {
+    class StageService {
         <<service>>
+        +start#95;run(command : EngineCommand) String
+        +cancel#95;run(engine#95;run#95;id : String) void
+        -run#95;step(step : Step) void
+        -evaluate#95;contract(items : ContractItem [1..∗]) ContractOutcome
+        -publish(artifact : HandoffArtifact) void
     }
-    class RunController {
+    class EngineSpec {
+        <<entity>>
+        - engine#95;key : String
+        - version : String
+        - steps : Step [1..∗]
+        - primary#95;artifact : String
+        - gates : GateSpec [0..∗]
+        - input#95;schemas : String [0..∗]
+    }
+    class ContractItem {
+        <<entity>>
+        - key : String
+        - covers : String
+        - requires : String [0..∗]
+        - label : String
+        +check(workspace : Workspace) CheckResult
+    }
+    class DatasetStage {
         <<service>>
+        +run(input : DatasetVersion) DatasetSnapshot
     }
-    class AuthorizationService {
+    class HypothesisStage {
         <<service>>
+        +run(input : DatasetSnapshot) HypothesisSet
     }
-    class DatasetEngine {
+    class ExperimentDesignStage {
         <<service>>
-        +profile(versionId : UUID) DatasetSnapshot
+        +run(input : HypothesisSet) AnalysisPlan
     }
-    class HypothesisEngine {
+    class ExecutionStage {
         <<service>>
-        +propose(snapshot : DatasetSnapshot) HypothesisSet
+        +run(input : AnalysisPlan) EvidenceBundle
     }
-    class ExperimentDesignEngine {
+    class WritingStage {
         <<service>>
-        +build(set : HypothesisSet) AnalysisPlan
+        +run(input : EvidenceBundle) ManuscriptPackage
     }
-    class ExecutionEngine {
-        <<service>>
-        +execute(lock : Lock) EvidenceBundle
-        +runExplorationLane(planId : UUID) void
-        +triage(itemId : UUID, decision : String) Candidate
-    }
-    class PaperEngine {
-        <<service>>
-        +draft(input : PaperInput) PaperPack
-    }
-    class LiteratureService {
-        <<service>>
-        +search(query : String) StudyRef [0..∗]
-        +screen(decisions : ScreeningDecision [1..∗]) LiteratureBase
-    }
-    class LockService {
-        <<service>>
-        +lock(planId : UUID) Lock
-        +requestDeviation(planId : UUID, change : String, reason : String) DecisionInboxItem
-    }
-    class IndependentReviewService {
-        <<service>>
-        +review(object : HandOffObject) Finding [0..∗]
-        -enforceTwoRounds(round : Integer) void
-    }
-    class ReviewerPersona {
-        <<service>>
-        +review(object : HandOffObject, fields : String [1..∗]) Finding [0..∗]
-    }
-    class MakerPersona {
-        <<service>>
-        +revise(objectId : UUID, findings : Finding [1..∗]) HandOffObject
-    }
-    class Harness {
-        <<service>>
-        +checkContract(object : HandOffObject) CheckResult
-        +enforcePipelineOrder(plan : AnalysisPlan) void
-        +renderNumbers(records : Record [0..∗]) String
-        +computeProfile(versionId : UUID) Profile
-        +createSplit(snapshotId : UUID, policy : SplitPolicy) SplitSpec
-        +validatePortfolio(set : HypothesisSet) CheckResult
-        +rehearseOnTwin(plan : AnalysisPlan) CheckResult
-        +checkDisclosureEligibility(lockId : UUID) CheckResult
-        +computeVerdicts(input : EvidenceInput) Verdict [1..∗]
-        +validateClaimsAndCitations(pack : PaperPack) CheckResult
-        +verifyFindings(findings : Finding [1..∗]) Finding [0..∗]
-        +recheckChangedFields(objectId : UUID) CheckResult
-        +scoreCase(caseId : UUID, findings : Finding [0..∗]) CaseResult
-        +computeBenchmarkMetrics(benchmarkRunId : UUID) BenchmarkMetrics
-    }
-    class ScholarlySource {
-        <<external>>
-        +search(query : String) SourceRecord [0..∗]
-    }
-    class IsolatedExecutor {
-        <<external>>
-        +runTwin(lock : Lock) Diagnostics
-        +dryRun(lock : Lock) Diagnostics
-        +runConfirmatory(lock : Lock) JobStatus
+    class HandoffArtifact {
+        <<entity>>
+        - schema#95;id : String
+        - version : Integer
+        - sha256 : String
+        - filename : String
     }
     class DatasetSnapshot {
         <<entity>>
-        - versionRef : VersionRef
-        - qualityProfile : QualityProfile
-        - dictionary : Dictionary
-        - split : SplitSpec
-        - fitness : Fitness
     }
     class HypothesisSet {
         <<entity>>
-        - snapshotRef : VersionRef
-        - literatureVersionRef : VersionRef
-        - hypotheses : Hypothesis [2..∗]
-        - primaryClaimKey : String
-    }
-    class LiteratureBase {
-        <<entity>>
-        - projectId : UUID
-        - version : Integer
-        - searchProtocol : String
-        - searchLog : SearchEntry [0..∗]
-        - screeningDecisions : ScreeningDecision [0..∗]
-        - evidenceCards : EvidenceCard [0..∗]
     }
     class AnalysisPlan {
         <<entity>>
-        - hypothesisSetRef : VersionRef
-        - patternRefs : VersionRef [0..∗]
-        - taskFamily : String
-        - pipelineOrder : String [1..∗]
-        - interpretationTable : Table
-    }
-    class Lock {
-        <<entity>>
-        - analysisPlanRef : VersionRef
-        - specHash : String
-        - programHash : String
-        - splitDigest : String
-        - lockedBy : UUID
-        - lockedAt : DateTime
-    }
-    class ConfirmatoryResults {
-        <<entity>>
-        - lockId : UUID
-        - state : String
-        - results : Result [0..∗]
-        - disclosedAt : DateTime [0..1]
     }
     class EvidenceBundle {
         <<entity>>
-        - analysisPlanRef : VersionRef
-        - verdicts : Verdict [1..∗]
-        - grade : String
-        - claimCeiling : String
-        - triedLedger : TriedEntry [0..∗]
-        - candidates : Candidate [0..∗]
-        - replicationHash : String
     }
-    class PaperPack {
+    class ManuscriptPackage {
         <<entity>>
-        - evidenceBundleRef : VersionRef
-        - manuscript : String
-        - reportingChecklist : Checklist
-        - limitations : String [0..∗]
-        - authorDeclarations : Declaration [0..∗]
     }
-    class Finding {
-        <<entity>>
-        - anchor : ObjectFieldRef
-        - evidence : EvidenceRef
-        - severity : String
-        - verificationResult : String
-        - proposedFix : String
-    }
-    LiteratureController ..> LiteratureService : searches / screens
-    LiteratureController ..> AuthorizationService : checks access
-    RunOrchestrator ..> DatasetEngine : starts stage
-    DatasetEngine ..> DecisionService : asks to confirm structure
-    HypothesisEngine ..> ScholarlySource : searches literature
-    LiteratureService ..> ScholarlySource : searches literature
-    ExecutionEngine ..> IsolatedExecutor : runs jobs
-    ExecutionEngine ..> RunController : pushes update
-    LockService ..> DecisionService : requests deviation
-    LockService ..> RunOrchestrator : schedules execution
-    IndependentReviewService ..> ReviewerPersona : reviews with
-    IndependentReviewService ..> MakerPersona : revises with
-    IndependentReviewService ..> Harness : verifies findings
-    PaperEngine ..> Harness : runs checks
-    DatasetEngine ..> DatasetSnapshot : publishes
-    HypothesisEngine ..> HypothesisSet : publishes
-    LiteratureService ..> LiteratureBase : versions
-    ExperimentDesignEngine ..> AnalysisPlan : publishes
-    LockService ..> Lock : writes
-    ExecutionEngine ..> EvidenceBundle : publishes
-    PaperEngine ..> PaperPack : publishes
-    IndependentReviewService ..> Finding : records
-    HypothesisSet "0..*" -- "1" LiteratureBase : pins version
-    Lock "1" *-- "1" ConfirmatoryResults : confirmatory results
+    PlatformAPI ..> StageService : sends commands
+    StageService ..> EngineSpec : runs
+    EngineSpec "1" *-- "1..*" ContractItem : contract
+    DatasetStage --|> StageService
+    HypothesisStage --|> StageService
+    ExperimentDesignStage --|> StageService
+    ExecutionStage --|> StageService
+    WritingStage --|> StageService
+    StageService ..> HandoffArtifact : publishes
+    DatasetSnapshot --|> HandoffArtifact
+    HypothesisSet --|> HandoffArtifact
+    AnalysisPlan --|> HandoffArtifact
+    EvidenceBundle --|> HandoffArtifact
+    ManuscriptPackage --|> HandoffArtifact
 ```
 
 ## 6. AI Principal Investigator
@@ -849,55 +637,34 @@ classDiagram
 classDiagram
     class DecisionController {
         <<controller>>
-        +answer(itemId : UUID, option : String) void
-        +confirmTentative(itemId : UUID) void
-        +overturn(itemId : UUID, reason : String) void
-        +changePolicy(input : PolicyInput) void
-        +setPresence(value : Presence) void
-        +submitCharter(runId : UUID, input : CharterInput) Charter
-        +endorseAdvice(consultationId : UUID) void
-        +retryConsultation(consultationId : UUID) void
-        +getLabNotebook(runId : UUID) LabNotebookEntry [0..∗]
-        +getPiOverview(runId : UUID) PiOverview
-        +triage(itemId : UUID, decision : String) void
-        +pushUpdate(event : DomainEvent) void
+        +answer(item#95;id : UUID, option : String) void
+        +submit#95;charter(run#95;id : UUID, input : CharterInput) RunTimelineEntry
+        +endorse#95;advice(consultation#95;id : UUID) void
+        +retry#95;consultation(consultation#95;id : UUID) void
+        +get#95;lab#95;notebook(run#95;id : UUID) RunTimelineEntry [0..∗]
+        +get#95;pi#95;overview(run#95;id : UUID) PiOverview
+        +triage(item#95;id : UUID, decision : String) void
+        +push#95;update(event : DomainEvent) void
     }
     class DecisionService {
         <<service>>
-        +createRequest(input : DecisionInput) DecisionInboxItem
-        +answer(itemId : UUID, option : String) void
-        +confirmTentative(itemId : UUID) void
-        +overturn(itemId : UUID, reason : String) void
-        +listActionable(userId : UUID) DecisionInboxItem [0..∗]
-        +submitCharter(runId : UUID, input : CharterInput) Charter
-        +requestConsultation(runId : UUID, trigger : String) Consultation
-        +endorseAdvice(consultationId : UUID) void
-        +retryConsultation(consultationId : UUID) Consultation
-        +getLabNotebook(runId : UUID) LabNotebookEntry [0..∗]
-        +getPiOverview(runId : UUID) PiOverview
-        +expirePinnedItem(itemId : UUID) void
-        -closeUnansweredAndEndWithGaps(itemId : UUID) void
-    }
-    class ActionPolicyService {
-        <<service>>
-        +effectiveLevel(actionType : String) ActionLevel
-        +validate(input : PolicyInput) CheckResult
-        +updatePreset(stage : String, preset : String) void
-        +setOverride(actionType : String, level : ActionLevel) void
-        +reevaluateWaitingItems() void
-        -enforceFloorAndCeiling(actionType : String) void
+        +create#95;request(input : DecisionInput) DecisionTask
+        +answer(item#95;id : UUID, option : String) void
+        +list#95;actionable(user#95;id : UUID) DecisionTask [0..∗]
+        +submit#95;charter(run#95;id : UUID, input : CharterInput) RunTimelineEntry
+        +request#95;consultation(run#95;id : UUID, trigger : String) RunTimelineEntry
+        +endorse#95;advice(consultation#95;id : UUID) void
+        +retry#95;consultation(consultation#95;id : UUID) RunTimelineEntry
+        +get#95;lab#95;notebook(run#95;id : UUID) RunTimelineEntry [0..∗]
+        +get#95;pi#95;overview(run#95;id : UUID) PiOverview
+        +expire#95;pinned#95;item(item#95;id : UUID) void
+        -close#95;unanswered#95;and#95;end#95;with#95;gaps(item#95;id : UUID) void
     }
     class AIPrincipalInvestigator {
         <<service>>
         +consult(context : RunContext) Advice
-        +decideTentatively(item : DecisionInboxItem) void
-        +proposeNextStep(runId : UUID) String
-        -rejectPinnedDecision(item : DecisionInboxItem) void
-    }
-    class OverturnMetricService {
-        <<service>>
-        +compute(actionType : String) Decimal
-        +proposeHigherLevel(actionType : String) ActionLevel
+        +propose#95;next#95;step(run#95;id : UUID) String
+        -reject#95;pinned#95;decision(item : DecisionTask) void
     }
     class AuthorizationService {
         <<service>>
@@ -908,93 +675,67 @@ classDiagram
     class ExecutionEngine {
         <<service>>
     }
-    class DecisionInboxItem {
+    class RunRequest {
         <<entity>>
         - id : UUID
-        - kind : String
-        - options : String [1..∗]
-        - proposedOption : String
-        - status : String
-        - pinned : Boolean
-        - waitDeadline : DateTime [0..1]
-    }
-    class DecisionLogEntry {
-        <<entity>>
-        - actionType : String
-        - level : ActionLevel
-        - policyVersion : Integer
-        - decidedBy : String
-        - presence : Presence
-        - overturned : Boolean
-    }
-    class ActionPolicy {
-        <<entity>>
-        - version : Integer
-        - presetPerStage : Map
-        - overrides : Map
-        - floors : Map
-        - spendingCeiling : Decimal
-    }
-    class ActionLevel {
-        <<enumeration>>
-        auto
-        do#95;then#95;review
-        must#95;ask
-    }
-    class Charter {
-        <<entity>>
-        - runId : UUID
-        - version : Integer
-        - goals : String
-        - limits : String
-        - mustAskMatters : String [0..∗]
-    }
-    class Consultation {
-        <<entity>>
-        - runId : UUID
-        - trigger : String
-        - status : String
-        - advice : String [0..1]
-        - endorsed : Boolean
-    }
-    class LabNotebookEntry {
-        <<entity>>
-        - runId : UUID
-        - summary : String
-        - proposal : String [0..1]
-        - tentativeDecisionRef : UUID [0..1]
-        - reason : String
-        - presence : Presence
-    }
-    class Presence {
-        <<enumeration>>
-        present
-        away
-    }
-    class Run {
-        <<entity>>
-        - id : UUID
+        - inquiry#95;ref#95;id : UUID
         - state : RunState
-        - endingOutcome : EndingOutcome [0..1]
+    }
+    class RunTimelineEntry {
+        <<entity>>
+        - id : UUID
+        - run#95;request#95;id : UUID
+        - run#95;plan#95;step#95;id : UUID
+    }
+    class EffectiveConfigSnapshot {
+        <<entity>>
+        - id : UUID
+        - config#95;version#95;id : UUID
+    }
+    class ScientificObjectRef {
+        <<entity>>
+        - id : UUID
+        - inquiry#95;ref#95;id : UUID
+        - core#95;plan#95;id : UUID
+        - core#95;id : UUID
+        - core#95;version : Integer
+        - digest : String
+    }
+    class DecisionTask {
+        <<entity>>
+        - id : UUID
+        - scientific#95;object#95;ref#95;id : UUID
+        - status : String
+    }
+    class DecisionResponse {
+        <<entity>>
+        - id : UUID
+        - decision#95;task#95;id : UUID
+        - status : String
+    }
+    class AuditEvent {
+        <<entity>>
+        - id : UUID
+        - user#95;id : UUID
+        - audit#95;checkpoint#95;id : UUID
+        - action : String
+        - time : DateTime
     }
     DecisionController ..> DecisionService : answers / consults
-    DecisionController ..> ActionPolicyService : changes policy
     DecisionController ..> AuthorizationService : checks access
     DecisionController ..> ExecutionEngine : triages candidates
     DecisionService ..> AIPrincipalInvestigator : consults
-    DecisionService ..> OverturnMetricService : measures overturns
     DecisionService ..> RunOrchestrator : resumes / marks stale
-    DecisionService ..> DecisionInboxItem : creates / resolves
-    DecisionService ..> Charter : records
-    DecisionService ..> Consultation : records
-    ActionPolicyService ..> ActionPolicy : versions
-    AIPrincipalInvestigator ..> LabNotebookEntry : writes
-    OverturnMetricService ..> Run : measures by run
-    DecisionInboxItem "1" -- "0..1" DecisionLogEntry : decided record
-    ActionPolicy ..> ActionLevel : uses type
-    LabNotebookEntry ..> Presence : uses type
-    Run "1" -- "0..1" Charter : charter
-    Run "1" -- "0..*" Consultation : consultations
+    DecisionService ..> DecisionTask : creates / resolves
+    DecisionService ..> DecisionResponse : records
+    DecisionService ..> AuditEvent : logs decision
+    DecisionService ..> RunTimelineEntry : records charter
+    AIPrincipalInvestigator ..> RunTimelineEntry : writes advice
+    AIPrincipalInvestigator ..> EffectiveConfigSnapshot : reads at run start
+    AIPrincipalInvestigator ..> ScientificObjectRef : reads outcome
+    RunRequest "1" *-- "0..*" RunTimelineEntry : timeline
+    RunRequest "1" -- "1" EffectiveConfigSnapshot : config
+    DecisionTask "1" -- "0..*" DecisionResponse : responses
 ```
 
 ## 7. Notifications & Integrations
@@ -1004,48 +745,40 @@ classDiagram
 classDiagram
     class CollaborationController {
         <<controller>>
-        +listNotifications() Notification [0..∗]
-        +markRead(notificationId : UUID) void
-        +markAllRead() void
-        +setPreferences(input : PreferencesInput) void
-        +listInbox() DecisionInboxItem [0..∗]
-        +listReviewQueue() ReviewItem [0..∗]
-        +pushUpdate(event : DomainEvent) void
+        +list#95;notifications() Notification [0..∗]
+        +mark#95;read(notification#95;id : UUID) void
+        +mark#95;all#95;read() void
+        +set#95;preferences(input : PreferencesInput) void
+        +list#95;inbox() DecisionTask [0..∗]
+        +list#95;review#95;queue() ReviewItem [0..∗]
+        +push#95;update(event : DomainEvent) void
     }
     class NotificationService {
         <<service>>
         +create(event : ProjectEvent) Notification
-        +listForUser(userId : UUID) Notification [0..∗]
-        +markRead(notificationId : UUID) void
-        +markAllRead(userId : UUID) void
-        +retryEmail(emailId : UUID) void
-        -allowExternalNotice(item : DecisionInboxItem) Boolean
-        -selectAuthorizedRecipients(item : DecisionInboxItem) UUID [0..∗]
+        +list#95;for#95;user(user#95;id : UUID) Notification [0..∗]
+        +mark#95;read(notification#95;id : UUID) void
+        +mark#95;all#95;read(user#95;id : UUID) void
+        +retry#95;email(email#95;id : UUID) void
+        -allow#95;external#95;notice(item : DecisionTask) Boolean
+        -select#95;authorized#95;recipients(item : DecisionTask) UUID [0..∗]
     }
     class NotificationPreferenceService {
         <<service>>
         +update(input : PreferencesInput) NotificationPreference
-        +resolveForProject(projectId : UUID) NotificationPreference
-    }
-    class IntegrationService {
-        <<service>>
-        +configure(input : IntegrationInput) ProjectIntegration
-        +test(integrationId : UUID) CheckResult
-        +remove(integrationId : UUID) void
-        +deliver(notificationId : UUID, channel : String) void
-        -resolveSealedCredential(ref : SecretRef) void
+        +resolve#95;for#95;project(project#95;id : UUID) NotificationPreference
     }
     class CommentService {
         <<service>>
-        +add(input : CommentInput) Comment
-        +list(objectRef : ObjectRef) Comment [0..∗]
-        +edit(commentId : UUID, text : String) void
-        +delete(commentId : UUID) void
-        -requireProjectRole(actorId : UUID) void
+        +add(input : CommentInput) Discussion
+        +list(object#95;ref : ObjectRef) Discussion [0..∗]
+        +edit(comment#95;id : UUID, text : String) void
+        +delete(comment#95;id : UUID) void
+        -require#95;project#95;role(actor#95;id : UUID) void
     }
     class ReviewService {
         <<service>>
-        +listQueue(userId : UUID) ReviewItem [0..∗]
+        +list#95;queue(user#95;id : UUID) ReviewItem [0..∗]
     }
     class AuthorizationService {
         <<service>>
@@ -1056,68 +789,50 @@ classDiagram
     class DecisionService {
         <<service>>
     }
-    class NotificationChannel {
-        <<external>>
-        +deliver(recipient : String, message : String) void
-    }
     class Notification {
         <<entity>>
         - id : UUID
-        - recipientId : UUID
+        - user#95;id : UUID
+        - last#95;event#95;position : Integer
         - kind : String
-        - status : String
-        - readAt : DateTime [0..1]
-        - decisionItemId : UUID [0..1]
+        - read#95;at : DateTime [0..1]
     }
-    class NotificationEmail {
+    class DeliveryAttempt {
         <<entity>>
         - id : UUID
-        - notificationId : UUID
-        - status : EmailStatus
-        - attempts : Integer
-        - lastError : String [0..1]
-    }
-    class EmailStatus {
-        <<enumeration>>
-        pending
-        sending
-        sent
-        failed
-        skipped
-    }
-    class DecisionInboxItem {
-        <<entity>>
-        - id : UUID
-        - kind : String
-        - pinned : Boolean
-        - blocking : Boolean
-        - waitDeadline : DateTime [0..1]
+        - notification#95;id : UUID
+        - channel : String
     }
     class NotificationPreference {
         <<entity>>
-        - projectId : UUID
-        - userId : UUID
-        - eventChoices : Map
-        - channels : String [0..∗]
+        - id : UUID
+        - user#95;id : UUID
+        - status : String
     }
-    class ProjectIntegration {
-        <<entity>>
-        - projectId : UUID
-        - provider : String
-        - credentialRef : SecretRef
-        - enabled : Boolean
-    }
-    class Comment {
+    class Discussion {
         <<entity>>
         - id : UUID
-        - membershipId : UUID
+        - scientific#95;object#95;ref#95;id : UUID
+        - status : String
         - text : String
-        - anchor : ObjectFieldRef
+    }
+    class ReviewComment {
+        <<entity>>
+        - id : UUID
+        - review#95;assignment#95;id : UUID
+        - status : String
     }
     class Membership {
         <<entity>>
-        - projectId : UUID
-        - role : ProjectRole
+        - id : UUID
+        - tenant#95;id : UUID
+        - user#95;id : UUID
+        - project#95;id : UUID
+        - status : String
+        - valid#95;from : DateTime
+        - valid#95;until : DateTime [0..1]
+        - reason : String
+        - granted#95;by : UUID
     }
     CollaborationController ..> NotificationService : reads / marks read
     CollaborationController ..> NotificationPreferenceService : sets preferences
@@ -1126,18 +841,14 @@ classDiagram
     CollaborationController ..> AuthorizationService : checks access
     CollaborationController ..> AuthenticationService : validates session
     NotificationService ..> NotificationPreferenceService : resolves settings
-    NotificationService ..> IntegrationService : delivers external notice
-    IntegrationService ..> NotificationChannel : delivers through
     NotificationService ..> Notification : creates / marks read
-    NotificationService ..> NotificationEmail : queues / retries
+    NotificationService ..> DeliveryAttempt : queues / retries
     NotificationPreferenceService ..> NotificationPreference : updates
-    IntegrationService ..> ProjectIntegration : configures
-    CommentService ..> Comment : anchors
+    CommentService ..> Discussion : anchors
+    ReviewService ..> ReviewComment : lists queue
     ReviewService ..> Membership : reads memberships
-    Notification "1" -- "0..1" NotificationEmail : email
-    NotificationEmail ..> EmailStatus : uses type
-    Notification "0..*" -- "0..1" DecisionInboxItem : decision context
-    Comment "0..*" -- "1" Membership : author
+    Notification "1" *-- "0..*" DeliveryAttempt : deliveries
+    Discussion "0..*" -- "1" Membership : author
 ```
 
 ## 8. Administration & Monitoring
@@ -1147,157 +858,173 @@ classDiagram
 classDiagram
     class AdministrationController {
         <<controller>>
-        +manageUsers(input : UserAdminInput) void
-        +getUserDetail(userId : UUID) UserDetail
-        +grantPlatformAdmin(userId : UUID) void
-        +revokePlatformAdmin(userId : UUID) void
-        +listAllProjects() ProjectMetadata [0..∗]
-        +configureModel(input : ModelInput) void
-        +configureEngine(input : EngineInput) void
-        +viewOverview() PlatformOverview
-        +viewUsage(filter : UsageFilter) UsageReport
-        +viewAudit(filter : AuditFilter) AuditLogEntry [0..∗]
-        +viewLogs(filter : LogFilter) LogEntry [0..∗]
-        +viewHealth() HealthSnapshot
-        +acknowledgeAlert(alertId : UUID) void
-        +viewMetrics(runId : UUID) OperatingMetrics
-        +runBenchmark(catalogueVersion : String, modelProfileId : UUID) BenchmarkRun
-        +pushUpdate(event : DomainEvent) void
+        +manage#95;users(input : UserAdminInput) void
+        +get#95;user#95;detail(user#95;id : UUID) UserDetail
+        +grant#95;tenant#95;admin(user#95;id : UUID) void
+        +revoke#95;tenant#95;admin(user#95;id : UUID) void
+        +list#95;all#95;projects() ProjectMetadata [0..∗]
+        +configure#95;model(input : ModelInput) void
+        +configure#95;engine(input : EngineInput) void
+        +view#95;overview() PlatformOverview
+        +view#95;usage(filter : UsageFilter) UsageReport
+        +view#95;audit(filter : AuditFilter) AuditEvent [0..∗]
+        +view#95;logs(filter : LogFilter) LogEntry [0..∗]
+        +view#95;health() HealthSnapshot
+        +acknowledge#95;alert(alert#95;id : UUID) void
+        +view#95;metrics(run#95;id : UUID) OperatingMetrics
+        +push#95;update(event : DomainEvent) void
     }
     class AdministrationService {
         <<service>>
-        +updateUser(input : UserAdminInput) User
-        +getUserDetail(userId : UUID) UserDetail
-        +grantPlatformAdmin(userId : UUID) void
-        +revokePlatformAdmin(userId : UUID) void
-        +listProjectMetadata() ProjectMetadata [0..∗]
-        +configureModel(input : ModelInput) ModelProfile
-        +configureEngine(input : EngineInput) EngineSettings
-        +setDefaultBudget(amount : Decimal) void
-        +requirePlatformAdmin(userId : UUID) void
+        +update#95;user(input : UserAdminInput) User
+        +get#95;user#95;detail(user#95;id : UUID) UserDetail
+        +grant#95;tenant#95;admin(user#95;id : UUID) void
+        +revoke#95;tenant#95;admin(user#95;id : UUID) void
+        +list#95;project#95;metadata() ProjectMetadata [0..∗]
+        +configure#95;model(input : ModelInput) ModelOffering
+        +configure#95;engine(input : EngineInput) void
+        +set#95;default#95;budget(amount : Decimal) void
+        +require#95;tenant#95;admin(user#95;id : UUID) void
     }
     class SecretService {
         <<service>>
-        +seal(value : String) SecretRef
-        +rotate(ref : SecretRef, value : String) void
-        +resolveForExecution(ref : SecretRef) Secret
-        -preventSecretDisclosure() void
+        +seal(value : String) CredentialRef
+        +rotate(ref : CredentialRef, value : String) void
+        +resolve#95;for#95;execution(ref : CredentialRef) Secret
+        -prevent#95;secret#95;disclosure() void
     }
     class MonitoringService {
         <<service>>
         +overview() PlatformOverview
         +usage(filter : UsageFilter) UsageReport
-        +readAudit(filter : AuditFilter) AuditLogEntry [0..∗]
+        +read#95;audit(filter : AuditFilter) AuditEvent [0..∗]
         +logs(filter : LogFilter) LogEntry [0..∗]
         +health() HealthSnapshot
-        +acknowledgeAlert(alertId : UUID) void
-        +metrics(runId : UUID) OperatingMetrics
-        +onMonitoringEvent(event : MonitoringEvent) void
-        +requireModelsAndCredentials(runId : UUID) void
-    }
-    class BenchmarkService {
-        <<service>>
-        +runBenchmark(catalogueVersion : String, modelProfileId : UUID) BenchmarkRun
+        +acknowledge#95;alert(alert#95;id : UUID) void
+        +metrics(run#95;id : UUID) OperatingMetrics
+        +on#95;monitoring#95;event(event : MonitoringEvent) void
+        +require#95;models#95;and#95;credentials(run#95;id : UUID) void
     }
     class ModelProvider {
         <<external>>
-        +testModel(profileRef : SecretRef) CheckResult
+        +test#95;model(profile#95;ref : CredentialRef) CheckResult
     }
-    class IndependentReviewService {
+    class IdentityService {
         <<service>>
+        +request#95;role#95;change(user#95;id : UUID, change : RoleChange) ApprovalRequest
+        +apply#95;receipt(receipt : AuthorityReceipt) void
     }
-    class Harness {
+    class ApprovalService {
         <<service>>
+        +create#95;approval#95;request(kind : String, digest : String) ApprovalRequest
+        +vote(request#95;id : UUID) AuthorityReceipt
+    }
+    class Tenant {
+        <<entity>>
+        - id : UUID
+        - status : String
     }
     class User {
         <<entity>>
         - id : UUID
-        - email : String
         - status : String
-        - isPlatformAdmin : Boolean
+        - email : String
+        - is#95;tenant#95;admin : Boolean
     }
-    class ModelProfile {
+    class Provider {
         <<entity>>
         - id : UUID
-        - modelRole : String
-        - model : String
-        - keyRef : SecretRef
-        - unitPrice : Decimal
+        - status : String
     }
-    class EngineSettings {
-        <<entity>>
-        - engineId : String
-        - enabled : Boolean
-        - configuration : Map
-    }
-    class SealedSecret {
+    class ModelOffering {
         <<entity>>
         - id : UUID
-        - encryptedValue : Bytes
-        - keyVersion : String
-        - updatedAt : DateTime
+        - provider#95;id : UUID
+        - status : String
     }
-    class AuditLogEntry {
+    class CredentialRef {
         <<entity>>
+        - id : UUID
+        - status : String
+    }
+    class CredentialBinding {
+        <<entity>>
+        - id : UUID
+        - credential#95;ref#95;id : UUID
+        - project#95;id : UUID
+        - status : String
+        - valid#95;from : DateTime
+        - valid#95;until : DateTime [0..1]
+        - reason : String
+        - granted#95;by : UUID
+    }
+    class CredentialLease {
+        <<entity>>
+        - id : UUID
+        - credential#95;binding#95;id : UUID
+    }
+    class RunAttempt {
+        <<entity>>
+        - id : UUID
+        - run#95;request#95;id : UUID
+        - status : String
+    }
+    class RunTimelineEntry {
+        <<entity>>
+        - id : UUID
+        - run#95;request#95;id : UUID
+        - run#95;plan#95;step#95;id : UUID
+    }
+    class UsageEvent {
+        <<entity>>
+        - id : UUID
+        - run#95;attempt#95;id : UUID
+    }
+    class LedgerEntry {
+        <<entity>>
+        - id : UUID
+        - usage#95;event#95;id : UUID
+        - budget#95;reservation#95;id : UUID
+    }
+    class AuditEvent {
+        <<entity>>
+        - id : UUID
+        - user#95;id : UUID
+        - audit#95;checkpoint#95;id : UUID
         - action : String
-        - actorId : UUID
-        - projectId : UUID [0..1]
         - time : DateTime
     }
-    class HealthSnapshot {
-        <<entity>>
-        - collectedAt : DateTime
-        - componentStates : Map
-    }
-    class MonitoringAlert {
+    class AuditCheckpoint {
         <<entity>>
         - id : UUID
-        - component : String
-        - severity : String
-        - state : AlertState
-        - acknowledgedBy : UUID [0..1]
-        - acknowledgedAt : DateTime [0..1]
-        - resolvedAt : DateTime [0..1]
     }
-    class AlertState {
-        <<enumeration>>
-        active
-        resolved
-    }
-    class OperatingMetrics {
-        <<entity>>
-        - runId : UUID
-        - questionCount : Integer
-        - blockedTime : Duration
-        - overturnRates : Map
-        - personaPrecision : Map
-    }
-    class BenchmarkRun {
+    class Incident {
         <<entity>>
         - id : UUID
-        - catalogueVersion : String
-        - modelProfileId : UUID
-        - personaPrecision : Map
-        - leakageDetectionRate : Decimal
-        - orderBlockRate : Decimal
-        - finishedAt : DateTime [0..1]
+        - status : String
     }
     AdministrationController ..> AdministrationService : configures platform
     AdministrationController ..> MonitoringService : reads operation
-    AdministrationController ..> BenchmarkService : runs benchmark
+    AdministrationController ..> IdentityService : changes Tenant Admin
+    IdentityService ..> ApprovalService : requests approval
     AdministrationService ..> SecretService : seals keys
     AdministrationService ..> ModelProvider : tests model
     AdministrationService ..> User : manages accounts
-    AdministrationService ..> ModelProfile : configures model roles
-    AdministrationService ..> EngineSettings : configures engines
-    SecretService ..> SealedSecret : seals / rotates
-    MonitoringService ..> AuditLogEntry : reads append-only log
-    MonitoringService ..> HealthSnapshot : reads health
-    MonitoringService ..> MonitoringAlert : raises / acknowledges
-    MonitoringService ..> OperatingMetrics : computes
-    BenchmarkService ..> IndependentReviewService : runs personas
-    BenchmarkService ..> Harness : scores cases
-    BenchmarkService ..> BenchmarkRun : records
-    MonitoringAlert ..> AlertState : uses type
-    BenchmarkRun "0..*" -- "1" ModelProfile : model under test
+    AdministrationService ..> ModelOffering : configures models
+    SecretService ..> CredentialBinding : binds credential
+    SecretService ..> CredentialRef : seals / rotates
+    SecretService ..> CredentialLease : leases to run
+    MonitoringService ..> RunAttempt : checks before start
+    MonitoringService ..> RunTimelineEntry : records failure
+    MonitoringService ..> UsageEvent : reads usage
+    MonitoringService ..> LedgerEntry : reads charges
+    MonitoringService ..> AuditEvent : reads audit
+    MonitoringService ..> AuditCheckpoint : verifies chain
+    MonitoringService ..> Incident : raises / acknowledges
+    Tenant "1" -- "0..*" User : users
+    Provider "1" *-- "0..*" ModelOffering : offerings
+    CredentialRef "1" -- "0..*" CredentialBinding : bindings
+    CredentialRef "1" -- "0..*" CredentialLease : leases
+    UsageEvent "1" -- "0..*" LedgerEntry : charges
+    AuditCheckpoint "1" -- "0..*" AuditEvent : covers
 ```

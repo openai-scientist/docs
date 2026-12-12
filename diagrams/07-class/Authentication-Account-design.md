@@ -31,7 +31,7 @@ Nguồn chính: `C:/Users/ADMIN/Downloads/xFA26SE115_Report7.md`, phần III 3.2
 | AuthenticationService | Phát/xác minh challenge, xác minh Google identity, ánh xạ email đã xác minh về cùng User, mở/kiểm tra/thu hồi session; FR-01, FR-146; IV 3.1 bước 1–3; III 3.2.4–3.2.5. |
 | AccountService | Hoàn tất onboarding và cập nhật display name/avatar; III 3.2.3. |
 | AuthorizationService | Kiểm tra role theo project ở mọi action, ẩn sự tồn tại project với non-member, tách quyền metadata của Platform Admin; FR-02, FR-03, FR-151, FR-152; IV 3.1 bước 4–5. |
-| User | Một danh tính tài khoản theo email; display name/avatar theo onboarding. `isPlatformAdmin` là biểu diễn rút gọn của quyền nền tảng trong view, không thay thế project role. |
+| User | Một danh tính tài khoản theo email; display name/avatar theo onboarding. `isTenantAdmin` là biểu diễn rút gọn của quyền nền tảng trong view, không thay thế project role. |
 | AuthSession | Session có hạn và có thể thu hồi; III 3.2.4–3.2.5. Các field UUID, expiresAt, revokedAt là lựa chọn thiết kế. |
 | EmailChallenge | Challenge email có hạn và được tiêu thụ khi xác minh. `codeDigest`/`consumedAt` là đề xuất lưu trữ an toàn, không phải field được report quy định. Không có association tới User vì view không chốt việc tài khoản được tạo trước hay sau xác minh. |
 | Membership | Liên kết user với project và project role; Report IV §2.1.1. Một user có thể có 0..* membership; mỗi membership thuộc 1 user. Project nằm ngoài view này, được tham chiếu qua projectId. |

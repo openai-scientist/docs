@@ -113,8 +113,6 @@ node("web", "Web App", "Container: Next.js 16, React 19", "The website users wor
      INK, 605, 80, 170, 70)
 node("api", "Platform API", "Container: FastAPI, Python 3.12", "Accounts, projects and runs",
      "si-fastapi", "#009688", 830, 80, 210, 70)
-node("worker", "Integration Worker", "Container: Python 3.12", "Sends results to Drive",
-     "tb-cloud-upload", INK, 1070, 80, 195, 70)
 
 group("g_data", "Data tier", 590, 220, 690, 112, color=AWS["private"])
 node("r2", "Cloudflare R2", "Object storage, S3 API", "Datasets and files",
@@ -147,8 +145,6 @@ for a_, b_ in zip(STAGES, STAGES[1:]):
 group("g_ext", "External services", 1360, 20, 240, 650, dashed=True)
 node("gid", "Google Identity", "Software System", "Google sign-in", "si-google", "#4285F4", 1375, 52, 210, 56)
 node("resend", "Resend", "Software System", "Sign-in codes by email", "si-resend", INK, 1375, 116, 210, 56)
-node("drive", "Google Drive", "Software System", "Files in, results out", "si-googledrive", "#1FA463",
-     1375, 180, 210, 56)
 node("extdb", "External data sources", "Software System", "Project databases", "tb-database-import", INK,
      1375, 328, 210, 56)
 node("llm", "LLM providers", "Software System", "OpenAI, Gemini", "si-openai", INK, 1375, 420, 210, 56)
@@ -171,7 +167,6 @@ edge("traefik", "api", "", pts=[(470, 166), (850, 166)], sx=0.5, sy=1, tx=0.095,
 edge("web", "api", "Calls")
 edge("api", "r2", "Stores files", pts=[(870, 284)], sx=0.19, sy=1, tx=1, ty=0.5)
 edge("api", "db", "Reads, writes", pts=[(1020, 284)], sx=0.905, sy=1, tx=0, ty=0.5, lx=0.6)
-edge("worker", "db", "Reads", sx=0.5, sy=1, tx=0.5, ty=0, lx=0.6)
 edge("api", "aipi", "Asks for advice", sx=0.38, sy=1, tx=(910 - 400) / 860, ty=0, lx=0.5)
 edge("api", "g_ai", "Starts each stage", sx=0.62, sy=1, tx=(960 - 380) / 900, ty=0, lx=-0.45)
 # Each external link gets its own lane in the gap between the VPS and the external column,
@@ -180,7 +175,6 @@ edge("api", "gid", "Signs in", pts=[(1000, 30), (1345, 30), (1345, 80)], sx=(100
      tx=0, ty=0.5, lx=-0.3)
 edge("api", "resend", "Sends email", pts=[(1020, 42), (1330, 42), (1330, 144)], sx=(1020 - 830) / 210, sy=0,
      tx=0, ty=0.5, lx=-0.1)
-edge("worker", "drive", "Uploads", pts=[(1315, 115), (1315, 208)], sx=1, sy=0.5, tx=0, ty=0.5, lx=0.6)
 edge("api", "extdb", "Imports tables", pts=[(990, 356)], sx=(990 - 830) / 210, sy=1,
      tx=0, ty=0.5, lx=0.3)
 edge("aipi", "llm", "Asks models", sx=1, sy=0.5, tx=0, ty=0.5)

@@ -6,13 +6,13 @@ Sources: SEP490 report template (T) and the SWP490 Review 2 guide (R2).
 
 ## Versioned redraws
 
-Các bản vẽ LOGOS mới được đặt trong thư mục version riêng để không ghi đè artifact legacy. Bản Conceptual ERD mới nằm tại [`03-conceptual-erd/v2`](03-conceptual-erd/v2/); các file ở thư mục cha được giữ nguyên để đối chiếu lịch sử.
+Mỗi loại diagram chỉ còn một bản chính trong thư mục của nó (các thư mục `v2`/`v3` đã gộp vào ngày 2026-12-12). Conceptual ERD nằm tại [`03-conceptual-erd`](03-conceptual-erd/).
 
-Bản Package Diagram mới nằm tại [`05-package/v2`](05-package/v2/), giữ style UML package trắng/đen của bản legacy và vẽ theo cấu trúc code thật: FE, `services` (management, oversight, runner), `stages` và `packages`. Nguồn và quy ước đặt tên ghi trong [README](05-package/v2/README.md).
+Bản Package Diagram mới nằm tại [`05-package`](05-package/), giữ style UML package trắng/đen của bản legacy và vẽ theo cấu trúc code thật: FE, `services` (management, oversight, runner), `stages` và `packages`. Nguồn và quy ước đặt tên ghi trong [README](05-package/README.md).
 
-Bản Context Diagram mới nằm tại [`12-context/v2`](12-context/v2/), là bản copy có kiểm soát từ page `main-2` của v1: giữ geometry, typography, 69 luồng và grammar ellipse/rectangle, chỉ sửa scope/name/role cần thiết cho toàn product gồm FE, Platform API, Scientific Core/LOGOS, người dùng, Local Node và các hệ thống ngoài. Bản legacy ở thư mục cha không bị ghi đè.
+Bản Context Diagram mới nằm tại [`12-context`](12-context/), là bản copy có kiểm soát từ page `main-2` của v1: giữ geometry, typography, 69 luồng và grammar ellipse/rectangle, chỉ sửa scope/name/role cần thiết cho toàn product gồm FE, Platform API, Scientific Core/LOGOS, người dùng, Local Node và các hệ thống ngoài.
 
-Đối với v2, [`rule.md`](03-conceptual-erd/v2/rule.md) là quy tắc nội bộ của bản redraw: giữ nguyên style Crow's Foot của bản legacy nhưng dùng `LOGOS_Platform/visual/model.py` làm nguồn nội dung.
+[`rule.md`](03-conceptual-erd/rule.md) là quy tắc của Conceptual ERD: giữ nguyên style Crow's Foot của bản legacy nhưng dùng `LOGOS_Platform/visual/model.py` làm nguồn nội dung.
 
 Quy ước cho các diagram redraw mới: không đặt title/label chung ở góc trái canvas; label của connector dùng tiếng Anh khi diagram hướng tới Report 7; tên hiển thị dùng tên miền chuẩn, không tự thêm mã module/package như `M01`, `M07`, `M10` nếu đặc tả không yêu cầu. Mọi diagram mới phải ghi rõ `current-state`, `target-state` hoặc `transition` trong README/rule; phạm vi sản phẩm mặc định là FE–BE Platform–Scientific Core/LOGOS, không chỉ riêng LOGOS stages.
 

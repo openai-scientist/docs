@@ -1,6 +1,7 @@
 """Build source-backed, editable sequence groups and an explicit inventory."""
 from html import escape
 from pathlib import Path
+import sys
 import hashlib
 import re
 import textwrap
@@ -14,7 +15,7 @@ BASE = ('html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;'
 # Vertical spacing (px). NORMAL is the original layout; a tab that would exceed one
 # A4 portrait page (A4_RATIO) falls back to COMPACT.
 NORMAL = dict(ROW=54, LINE=15, GUARD=70, FRAME_TOP=26, FRAME_BOTTOM=48, DIVIDER=12, OPERAND_END=10)
-COMPACT = dict(ROW=32, LINE=15, GUARD=38, FRAME_TOP=16, FRAME_BOTTOM=26, DIVIDER=4, OPERAND_END=2)
+COMPACT = dict(ROW=32, LINE=15, GUARD=52, FRAME_TOP=16, FRAME_BOTTOM=26, DIVIDER=4, OPERAND_END=2)
 GAP = 290         # distance between lifelines
 
 
@@ -33,7 +34,7 @@ WRITE_VERBS = {'accept', 'add', 'append', 'apply', 'archive', 'ask', 'block', 'b
                'disclose', 'draft', 'end', 'grant', 'import', 'invite', 'issue', 'keep', 'lift',
                'mark', 'overturn', 'persist', 'pin', 'publish', 'queue', 'record', 'register',
                'remove', 'rename', 'resend', 'revoke', 'save', 'set', 'store', 'transfer',
-               'update', 'write', 'flush', 'handle', 'open', 'request'}
+               'update', 'write', 'flush', 'handle', 'open', 'request', 'start', 'clear', 'drop', 'answer', 'seal'}
 
 
 def database_label(service_label):
@@ -95,14 +96,14 @@ def interaction(flow):
              'repo': ': ' + flow.get('repository', repository + 'Repository'), 'd': ': Database'}
     names.update(flow.get('participants', {}))
     # Only show participants which actually send/receive a message.
-    access_label = 'validateSession(session)' if flow.get('session_only') else 'require_project_access(principal, project_id)'
+    access_label = 'get_principal(request, db)' if flow.get('session_only') else 'require_project_access(principal, project_id)'
     if 'Platform Operator' in flow['actor']:
-        access_label = 'requireRole(user, platform, action)'
+        access_label = 'require_platform_admin(request, principal, db)'
     elif flow['actor'] == 'Tenant Admin' and flow['service'] != 'IdentityService' and flow['controller'] == 'AdministrationController':
         names['a'] = ': AdministrationService'
-        access_label = 'requireTenantAdmin(userId)'
+        access_label = 'require_tenant_admin(request, principal, db)'
     elif flow['actor'] == 'Tenant Admin':
-        access_label = 'requireRole(user, tenant, action)'
+        access_label = 'require_tenant_admin(request, principal, db)'
     if flow.get('public'):
         names.pop('a')
         prelude = []
@@ -145,12 +146,12 @@ def interaction(flow):
     if flow.get('google_consent'):
         tree = [
             {'from': 'u', 'to': 'w', 'label': 'Choose Sign in with Google'},
-            {'from': 'w', 'to': 'g', 'label': 'authorize(clientId, scope)'},
+            {'from': 'w', 'to': 'g', 'label': 'authorize(client_id, scope, state)'},
             {'from': 'g', 'to': 'w', 'label': 'Authorization callback: code or denial', 'reply': True},
             {'branches': [
                 ('[consent denied]', [{'from': 'w', 'to': 'u', 'label': 'Show sign-in cancelled', 'reply': True}]),
                 ('[authorization code returned]', [
-                    {'from': 'w', 'to': 'c', 'label': 'signInWithGoogle(code)'}, *main])]},
+                    {'from': 'w', 'to': 'c', 'label': 'google_callback(code, state)'}, *main])]},
         ]
     if flow.get('system_trigger'):
         # The actor stays leftmost; the system trigger lifeline comes right after it.
@@ -362,7 +363,7 @@ def tabs(group):
 
 def build():
     rows = []
-    for group in [g for g in GROUPS if g['folder']=='03-data-management']:
+    for group in [g for g in GROUPS if g['folder'] in sys.argv[1:] or not sys.argv[1:]]:
         folder = OUT / group['folder']
         folder.mkdir(exist_ok=True)
         file = folder / f"Sequence-Diagrams-{group['slug']}.drawio"

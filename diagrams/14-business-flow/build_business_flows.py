@@ -21,7 +21,8 @@ FLOWS = {
             ("b", 1, 2, "Has access? BR-02", "dec", -45),
             ("c", 1, 3, "Active run? BR-09", "dec", -45),
             ("d", 1, 4, "Budget left? BR-56", "dec", -45),
-            ("r", 1, 3, "Reject the Research Run", "act", 65),
+            ("r", 1, 3, "Reject the Research Run", "act", 50),
+            ("z2", 1, 3, "", "end", 115),
             ("e", 1, 5, "Run the five research stages, BR-08", "act", -45),
             ("f", 0, 6, "Answer pinned decisions and accept artifacts", "act"),
             ("g", 2, 7, "Review and approve the Release manifest", "act"),
@@ -29,8 +30,10 @@ FLOWS = {
             ("i", 1, 9, "End the Research Run with its outcome, BR-14", "act"),
             ("z", 1, 10, "", "end"),
         ],
-        "edges": [("s", "a", ""), ("a", "b", ""), ("b", "c", "yes"), ("b", "r", "no", "exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;"), ("c", "d", "no"),
-                  ("c", "r", "yes", "exitX=0.5;exitY=1;exitDx=0;exitDy=0;"), ("d", "e", "yes"), ("d", "r", "no", "exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;"), ("e", "f", ""), ("f", "g", ""),
+        "lane_h": 260,
+        "edges": [("s", "a", ""), ("a", "b", ""), ("b", "c", "[has access]", LABEL_ABOVE), ("b", "r", "[else]", "exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;"), ("c", "d", "[else]", LABEL_ABOVE),
+                  ("c", "r", "[active run]", "exitX=0.5;exitY=1;exitDx=0;exitDy=0;"), ("d", "e", "[budget left]", LABEL_ABOVE), ("d", "r", "[else]", "exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;"),
+                  ("r", "z2", "", "exitX=0.5;exitY=1;exitDx=0;exitDy=0;"), ("e", "f", ""), ("f", "g", ""),
                   ("g", "h", ""), ("h", "i", ""), ("i", "z", "")],
     },
     "Business-Flow-WF-01": {
@@ -64,7 +67,7 @@ FLOWS = {
             ("c", 2, 3, "Autopilot, user away and within authority?", "dec"),
             ("e", 2, 4, "Make a provisional decision", "act"),
             ("d", 0, 4, "Decide, review or approve the item", "act"),
-            ("f", 1, 5, "Record the decision, approval or override", "act"),
+            ("f", 1, 5, "Record the decision or approval", "act"),
             ("g", 1, 6, "Method change after the protocol lock?", "dec", -45),
             ("x", 1, 7, "Record a deviation with its reason", "act", 60),
             ("h", 1, 8, "Continue dependent activities", "act", -45),
@@ -102,18 +105,19 @@ BASE = "html=1;whiteSpace=wrap;fontFamily=Calibri;fontSize=12;strokeColor=#33333
 
 
 def build(spec):
+    lane_h = spec.get("lane_h", LANE_H)  # a flow may need taller lanes for a branch end node
     cells = ['<mxCell id="0"/>', '<mxCell id="1" parent="0"/>']
     ncols = max(n[2] for n in spec["nodes"]) + 1
     width = HDR + ncols * COL + 20
     for i, lane in enumerate(spec["lanes"]):
-        y = i * LANE_H
+        y = i * lane_h
         cells.append(f'<mxCell id="lane{i}" value="" style="{BASE}fillColor=#FFFFFF;" vertex="1" parent="1">'
-                     f'<mxGeometry x="0" y="{y}" width="{width}" height="{LANE_H}" as="geometry"/></mxCell>')
+                     f'<mxGeometry x="0" y="{y}" width="{width}" height="{lane_h}" as="geometry"/></mxCell>')
         cells.append(f'<mxCell id="hdr{i}" value="{escape(lane)}" style="{BASE}fillColor=#FFE8E1;fontStyle=1;" '
-                     f'vertex="1" parent="1"><mxGeometry x="0" y="{y}" width="{HDR - 20}" height="{LANE_H}" '
+                     f'vertex="1" parent="1"><mxGeometry x="0" y="{y}" width="{HDR - 20}" height="{lane_h}" '
                      f'as="geometry"/></mxCell>')
     for nid, lane, col, label, kind, *dy in spec["nodes"]:
-        cx, cy = HDR + col * COL + COL / 2, lane * LANE_H + LANE_H / 2 + (dy[0] if dy else 0)
+        cx, cy = HDR + col * COL + COL / 2, lane * lane_h + lane_h / 2 + (dy[0] if dy else 0)
         if kind in ("start", "end"):
             w = h = 28
             style = "ellipse;fillColor=#333333;" if kind == "start" else \
