@@ -10,7 +10,8 @@ target behaviour; they are not claims of completed integration.
   `python3 diagrams/14-business-flow/build_business_flows.py diagrams/14-business-flow`
   from the repository root.
 - Keep four files, each with one tab named `Business Flow`. Keep the existing
-  horizontal actor swimlanes, Calibri typography, peach lane headers, white
+  actor swimlanes (columns, so they stay readable
+  on a portrait page), Calibri typography, peach lane headers, white
   actions and decisions, dark initial/final nodes, and orthogonal connectors.
 - Actions belong to the actor performing them. Workspace Agent and Critic are
   automated roles, rather than human project roles. Decisions use bracketed

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-13 — Report 7 LOGOS: vẽ dọc Figure 2, 3, 4 để đọc được khi in
+
+- Mục đích: ba hình Business Flow (WF-01, WF-02, WF-03) là hình ngang rất dài nên khi co vào khổ A4 chữ quá nhỏ. Đã xếp lại theo chiều dọc, mỗi vai trò một cột, chữ lớn hơn, mỗi hình gần trọn một trang. Các bước, nhãn và thứ tự giữ nguyên; các hình khác không đổi.
+- File: [deliverables/FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx), [Business-Flow-WF-01.drawio](diagrams/14-business-flow/Business-Flow-WF-01.drawio), [Business-Flow-WF-02.drawio](diagrams/14-business-flow/Business-Flow-WF-02.drawio), [Business-Flow-WF-03.drawio](diagrams/14-business-flow/Business-Flow-WF-03.drawio), [build_business_flows.py](diagrams/14-business-flow/build_business_flows.py), [rule.md](diagrams/14-business-flow/rule.md). Nội dung nghiệp vụ không đổi nên không sửa BRD/PRD/Use Case Spec.
+- Mục lục: số trang từ 4.2 trở đi đã cập nhật theo bản mới.
+- Validation: chạy lại builder (hình Experiment Design không đổi), render PDF bằng LibreOffice và xem trang 53–60; `git diff --check` sạch. Đã tải ba ảnh dọc lên thư mục "7. Report 7 LOGOS Figures" trên Drive và đổi link chú thích Figure 2, 3, 4 sang ảnh mới; ảnh ngang cũ vẫn giữ trên Drive.
+
+## 2026-12-13 — Report 7 LOGOS: bảng tổng quan Workspace theo đúng kiểu bảng chung
+
+- Mục đích: bảng tổng quan bốn Workspace ở đầu phần 4. Functional Requirements thiếu viền và nền tiêu đề, cỡ chữ nhỏ hơn các bảng khác. Đã đổi sang cùng kiểu với bảng use case (viền đen, nền tiêu đề hồng nhạt, cỡ chữ 12, lặp tiêu đề khi sang trang) và tách tiêu đề 4.1 khỏi đáy bảng. Mục lục: số trang từ 4.1 trở đi tăng một trang, đã cập nhật.
+- File: [deliverables/FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx). Chữ trong bảng giữ nguyên, nội dung nghiệp vụ không đổi nên không sửa BRD/PRD/Use Case Spec.
+- Validation: so chữ trong bảng trước và sau khi sửa, render PDF bằng LibreOffice và xem trang 51–53, đối chiếu lại số trang mục lục; `git diff --check` sạch.
+
 ## 2026-12-12 — Report 7 LOGOS: link Drive cho từng hình
 
 - Mục đích: mỗi chú thích hình trong bản LOGOS trỏ đúng tới ảnh của chính hình đó trên Drive. Trước đó các chú thích còn link chép từ bản cũ, nhiều hình dùng chung một link (ví dụ toàn bộ sequence trỏ cùng một file).
