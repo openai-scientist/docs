@@ -1,72 +1,67 @@
-"""Build System-Architecture-Diagram.drawio as a layer stack.
-
-Transition view: current Workspace runtime and the four-Workspace target from the Report 7
-brief. Deployment availability is documented separately in README.md. Keep the layer kit.
-"""
+"""Build System-Architecture-Diagram.drawio: layers drawn as UML 2 packages, each part a
+«component» with its tech icon, each connector labelled with its protocol."""
 from pathlib import Path
 
-from layer_diagram import WIDTH, X0, Diagram
+from uml_layers import CW, GAP, X0, W, FRAME, bend, cells, col, comp, edge, package, write
 
-d = Diagram("sys-arch", "System Architecture")
-y = d.band("b1", 1, "Users", 40, "grey", [[
-    ("Users", "Researcher, Project Manager, Reviewer, Tenant Admin, Platform Admin", "tb-user"),
-    ("Web browser", "Opens the app", "tb-world-www")]])
-y = d.band("b2", 2, "Edge", y + 50, "teal", [[
-    ("Cloudflare", "DNS, HTTPS, proxy", "si-cloudflare")]])
-vps_top = y + 25
-y = d.band("b3", 3, "Gateway", y + 70, "teal", [[
-    ("Host ingress", "Tunnel to loopback ports", "tb-server")]])
-b4 = y + 50
-y = d.band("b4", 4, "Application", b4, "blue", [[
-    ("Web App", "Next.js website", "si-nextdotjs"),
-    ("Platform API", "FastAPI: projects, Workspaces, Runs and Links", "si-fastapi")]])
-b5 = y + 50
-y = d.band("b5", 5, "Workspaces", b5, "violet", [
-    [("Data", "Phases 0–8; data handoff", "tb-robot"),
-     ("Question & Hypothesis", "Seven phases; Research Canvas", "tb-robot"),
-     ("Experiment Design", "Nine steps; locked Protocol", "tb-robot"),
-     ("Execution", "Runs, Result and reproducibility", "tb-robot")],
-    [("Workspace agent", "OpenAI Agents SDK", "tb-brain"),
-     ("Skill Registry", "Versions pinned per Workspace", "tb-books"),
-     ("Sandbox kernel", "Runs approved code in isolation", "si-python"),
-     ("Study Record", "Objects, versions and hashes", "tb-database-import")]])
-b6 = y + 50
-y = d.band("b6", 6, "Data", b6, "green", [[
-    ("Platform Database", "PostgreSQL 16", "si-postgresql"),
-    ("File storage", "Cloudflare R2 or local volume", "si-cloudflare")]])
-runtime_height = y + 25 - vps_top
-d.frame("g_vps", "OpenAI-Scientist runtime and storage", 40, vps_top, 1500, runtime_height,
-        "#232F3E")
-b7 = y + 70
-y = d.band("b7", 7, "Integrations", b7, "amber", [
-    [("Google Identity", "Google sign-in", "si-google"),
-     ("Resend", "Sign-in codes by email", "si-resend"),
-     ("External data sources", "Project databases", "tb-database-import")],
-    [("Google Drive", "Provides data files", "si-googledrive"),
-     ("Model Provider", "Agent model calls", "si-openai"),
-     ("Literature APIs", "OpenAlex, arXiv", "tb-books")]])
-b8 = y + 50
-end = d.band("b8", 8, "Delivery", b8, "grey", [[
-    ("GitHub Actions", "Tests and builds", "si-githubactions"),
-    ("Docker Hub", "Stores images", "si-docker"),
-    ("Dokploy", "Deploys to the VPS", "di-dokploy")]])
+G = 40
+y = 40; t1 = y
+y = package("p1", "Client", y, 1)
+comp("browser", "Web browser", "Researcher, PM, Reviewer, Admins", "tb-world-www", 0, t1)
+y += G; t2 = y
+y = package("p2", "Edge", y, 1)
+comp("cf", "Cloudflare", "DNS, TLS, proxy", "si-cloudflare", 0, t2)
+y += G; sys_top = y - 18; t3 = y
+y = package("p3", "Gateway", y, 1)
+comp("ingress", "Host ingress", "tunnel to loopback", "tb-server", 0, t3)
+y += G; t4 = y
+y = package("p4", "Application", y, 1)
+comp("web", "Web App", "Next.js", "si-nextdotjs", 0, t4)
+comp("api", "Platform API", "FastAPI", "si-fastapi", 2, t4)
+y += G; t5 = y
+y = package("p5", "Workspaces", y, 2)
+for i, n in enumerate(["Data", "Question &amp; Hypothesis", "Experiment Design", "Execution"]):
+    comp(f"w{i}", n.replace("&amp;", "&"), "Workspace", "tb-robot", i, t5)
+for i, (n, tch, ic) in enumerate([("Workspace Agent", "OpenAI Agents SDK", "tb-brain"),
+                                  ("Skill Registry", "pinned versions", "tb-books"),
+                                  ("Sandbox Kernel", "Python", "si-python"),
+                                  ("Study Record", "versioned objects", "tb-database-import")]):
+    comp(f"k{i}", n, tch, ic, i, t5, 1)
+y += G; t6 = y
+y = package("p6", "Data", y, 1)
+comp("db", "Platform Database", "PostgreSQL 16", "si-postgresql", 0, t6)
+comp("fs", "File Store", "Cloudflare R2 / volume", "si-cloudflare", 1, t6)
+sys_bot = y + 18
+y += G + 20; t7 = y
+y = package("p7", "External services", y, 2)
+for i, (n, tch, ic) in enumerate([("Google Identity", "OAuth 2.0", "si-google"),
+                                  ("Resend", "email", "si-resend"),
+                                  ("External Data Sources", "databases", "tb-database-import"),
+                                  ("Google Drive", "data files", "si-googledrive")]):
+    comp(f"x{i}", n, tch, ic, i, t7)
+for i, (n, tch, ic) in enumerate([("Model Provider", "LLM", "si-openai"),
+                                  ("Literature APIs", "OpenAlex, arXiv", "tb-books")]):
+    comp(f"y{i}", n, tch, ic, i, t7, 1)
+y += G; t8 = y
+y = package("p8", "Delivery", y, 1)
+for i, (n, tch, ic) in enumerate([("GitHub Actions", "CI", "si-githubactions"),
+                                  ("Docker Hub", "image registry", "si-docker"),
+                                  ("Dokploy", "deployer", "di-dokploy")]):
+    comp(f"d{i}", n, tch, ic, i, t8)
+cells.append(("sys", "&lt;b&gt;«system» OpenAI-Scientist&lt;/b&gt;", FRAME, (X0 - 20, sys_top, W + 40, sys_bot - sys_top)))
 
-d.edge("e1", "b1", "b2", "Opens via HTTPS")
-d.edge("e2", "b2", "b3", "Forwards via HTTPS", label_at=-0.45)
-d.edge("e3", "b3", "b4", "Routes requests")
-d.edge("e4", "b4", "b5", "Operates Workspaces")
-d.edge("e5", "b5", "b7", "Routes prompts, searches",
-       "exitX=0;exitY=0.5;entryX=0;entryY=0.5;", [(18, b5 + 120), (18, b7 + 120)], label_at=0.75)
-# The Platform API reaches the data layer and the external services past the AI layer, on the
-# right of the bands, so no line crosses a card.
-right = X0 + WIDTH
-d.edge("e6", "b4_0_1", "b6", "Stores objects and files",
-       "exitX=1;exitY=0.3333333333333333;entryX=1;entryY=0.5;", [(right + 70, b4 + 50), (right + 70, b6 + 65)])
-d.edge("e7", "b4_0_1", "b7", "Signs in, mails, imports",
-       "exitX=1;exitY=0.7;entryX=1;entryY=0.5;", [(right + 150, b4 + 83), (right + 150, b7 + 120)])
-d.edge("e8", "b8", "g_vps", "Rolls out",
-       "exitX=1;exitY=0.5;entryX=1;entryY=0.1;dashed=1;", [(right + 230, b8 + 65),
-                                                          (right + 230, vps_top + 0.1 * runtime_height)],
-       label_at=-0.6)
+FX = round((col(2) + CW / 2 - X0) / W, 4)
+edge("e1", "browser", "cf", "HTTPS")
+edge("e2", "cf", "ingress", "HTTPS tunnel")
+edge("e3", "ingress", "web", "HTTP")
+edge("e4", "web", "api", "REST sync, SSE async")
+edge("e5", "api", "p5", "in-process", f"entryX={FX};entryY=0;")
+edge("e6", "p5", "p6", "SQL :5432, S3 API", f"exitX={FX};exitY=1;entryX={FX};entryY=0;")
+R = X0 + W
+edge("e7", "p5", "p7", "HTTPS APIs",
+     "exitX=1;exitY=0.5;entryX=1;entryY=0.3;", [(R + 60, 0), (R + 60, 0)])
+edge("e8", "p8", "sys", "deploy", "exitX=0;exitY=0.5;entryX=0;entryY=0.5;dashed=1;", [(X0 - 50, 0), (X0 - 50, 0)])
 
-d.write(Path(__file__).with_name("System-Architecture-Diagram.drawio"), 1820, end + 40)
+bend("e7", R + 60, "p5", .5, "p7", .3)
+bend("e8", X0 - 50, "p8", .5, "sys", .5)
+write(Path(__file__).with_name("System-Architecture-Diagram.drawio"), "sys-arch", "System Architecture", y + 40)

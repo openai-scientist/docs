@@ -1,6 +1,6 @@
 # System Overview — OpenAI-Scientist
 
-Cập nhật nội dung ngày 2026-12-12 cho mô hình bốn Workspaces. System Architecture giữ layer stack của `layer_diagram.py`; AI Research giữ card, icon, vùng và frame SVG 1280 × 720 hiện có; Deployment giữ UML phẳng trắng/đen. Không đổi tên file hoặc thêm page/tab.
+Cập nhật nội dung ngày 2026-12-12 cho mô hình bốn Workspaces. Từ 2026-12-15, Report 7 dùng ba hình: System Architecture (Figure 15) và Workspace Architecture (Figure 16) vẽ theo tầng UML 2 với icon màu qua [uml_layers.py](uml_layers.py); Deployment (Figure 17) giữ UML phẳng trắng/đen. AI Research và Harness Core đã gộp thành Workspace Architecture; file cũ giữ lại, không còn trong report. Không đổi tên file hoặc thêm page/tab.
 
 ## File được dùng cho report
 
@@ -9,6 +9,7 @@ README trước đợt sửa này xác định hai hình ở Report 7 IV 1.1:
 | Hình | Source editable | Builder | PNG cùng tên | Mapping được ghi trước đây |
 |---|---|---|---|---|
 | System Architecture | [System-Architecture-Diagram.drawio](System-Architecture-Diagram.drawio), một page `System Architecture` | [build_system_architecture.py](build_system_architecture.py) | `System-Architecture-Diagram.png` | IV-1 |
+| Workspace Architecture (Figure 16) | [Workspace-Architecture.drawio](Workspace-Architecture.drawio), một page `Workspace Architecture` | [build_workspace_architecture.py](build_workspace_architecture.py) | `Workspace-Architecture.png` | Gộp AI Research và Harness Core |
 | Deployment | [Deployment-Diagram-Production.drawio](Deployment-Diagram-Production.drawio), một page `Deployment-Diagram-Production` | [build_deployment_diagram.py](build_deployment_diagram.py) | `Deployment-Diagram-Production.png` | IV-2 |
 | AI Research Architecture, được yêu cầu cập nhật trong brief | [AI-Research-Architecture.html](AI-Research-Architecture.html), một SVG | [build_ai_research_architecture.py](build_ai_research_architecture.py) | `AI-Research-Architecture.png` | Builder cũ ghi Figure IV-2; README cũ chưa liệt kê hình này |
 

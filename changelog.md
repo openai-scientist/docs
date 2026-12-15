@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-15 — Report 7 LOGOS: vẽ lại System Overview theo tầng UML 2, gộp hình Workspace
+
+- Mục đích: hình System Overview trông như AI vẽ và lệch các diagram UML 2 khác; Guideline Report 4 mục 1.1–1.2 chỉ cần component diagram, một hình chi tiết khối lõi và deployment diagram.
+- Figure 15 [System Architecture](diagrams/04-system-overview/System-Architecture-Diagram.drawio): vẽ lại theo tầng, mỗi tầng là package «layer», khối «component» có icon màu thương hiệu, connector ghi giao thức và sync/async.
+- Figure 16 [Workspace Architecture](diagrams/04-system-overview/Workspace-Architecture.drawio) (mới, [build_workspace_architecture.py](diagrams/04-system-overview/build_workspace_architecture.py)): gộp AI Research Architecture và Harness Core Architecture; số phase/bước lấy theo code (Data 9 phase, Execution 5 phase) và phần chữ đã chốt.
+- Hai builder dùng chung [uml_layers.py](diagrams/04-system-overview/uml_layers.py); [rule.md](diagrams/04-system-overview/rule.md) và [README.md](diagrams/04-system-overview/README.md) cập nhật.
+- Docx [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx): thay ảnh Figure 15, 16; caption Figure 16 thành "Workspace Architecture" và viết lại câu mô tả; bỏ ảnh, caption và đoạn mô tả Harness Core; câu "Outside the system" của Figure 15 theo bố cục mới; đánh số lại từ Figure 18 trở đi (giảm 1, tổng 102 hình) kể cả tham chiếu trong chữ.
+- Drive: bỏ thư mục riêng "7. Report 7 LOGOS Figures" (đã xoá vĩnh viễn). 92 hình có link trong docx được đưa về đúng thư mục loại của nó (gốc Diagram, 2. Class Diagram, 3. Screen Flow, 4. Sequence Diagram/01–08, 5. State Diagram, 6. Business Flow): 77 hình trùng tên được tải lên dạng phiên bản mới (giữ ID và tên file cũ), 15 hình chưa có file được thêm mới vào thư mục tương ứng. 110 link chú thích trong docx trỏ sang các file này; 92 link mở được khi chưa đăng nhập (HTTP 200), hash SHA-256 của Figure 7, 15, 16, 91 trên Drive khớp ảnh trong docx. File của Figure 16 đổi tên từ "AI-Research-Architecture.png" thành "Workspace-Architecture.png" (giữ ID, link không đổi).
+- Validation: `xmllint --noout` hai drawio; draw.io CLI xuất PNG và xem từng hình; caption đánh số liền 1–102; `git diff --check` sạch.
+
 ## 2026-12-15 — Report 7 LOGOS: bỏ tên 9Router, gọi chung là model provider
 
 - Mục đích: 9Router chỉ là cổng gọi model, không phải một thành phần của hệ thống, nên tài liệu không nêu tên riêng nữa.
