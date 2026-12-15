@@ -17,7 +17,7 @@ v3.ICONS.update({
     "Sandbox kernel": ("si-python", v3.INK),
     "Data": ("tb-robot", "#8C4FFF"),
     "Question &\nHypothesis": ("tb-robot", "#8C4FFF"),
-    "9Router": ("si-openai", v3.INK),
+    "Model Provider": ("si-openai", v3.INK),
 })
 OUT = Path(__file__).resolve().parent / "AI-Research-Architecture.html"
 
@@ -48,10 +48,10 @@ def ai_research():
            "Objects · versions · hashes · approvals · exposure", "focal")
 
     workspaces = [
-        ("Data", "Dataset · Finding", "Phases 0–8"),
-        ("Question &\nHypothesis", "Question · Canvas", "Six phases"),
-        ("Experiment\nDesign", "Locked Protocol", "S1–S9 · PM lock"),
-        ("Execution", "Run · Result", "Recompute · replay"),
+        ("Data", "Dataset · Finding", "Nine phases"),
+        ("Question &\nHypothesis", "Question · Canvas", "Seven phases"),
+        ("Experiment\nDesign", "Locked Protocol", "Nine steps · lock"),
+        ("Execution", "Run · Package", "Five steps"),
     ]
     for i, (name, product, method) in enumerate(workspaces):
         f.node(312 + i * 168, 252, 152, 112, name, product)
@@ -60,7 +60,7 @@ def ai_research():
             f'font-family="{v3.MONO}" text-anchor="middle">{method}</text>'
         )
     f.node(312, 376, 656, 40, "Assistant · Methodologist · Skeptic · independent Critic")
-    f.node(1040, 220, 192, 88, "9Router", "Agent model calls", "ext")
+    f.node(1040, 220, 192, 88, "Model Provider", "Agent model calls", "ext")
     f.node(1040, 336, 192, 88, "Literature APIs", "OpenAlex · arXiv", "ext")
 
     f.node(296, 512, 688, 80, "Integrity rules",
@@ -81,7 +81,7 @@ def ai_research():
 
     desc = (
         "OpenAI-Scientist provides Data, Question and Hypothesis, Experiment Design and Execution "
-        "Workspaces, each with an OpenAI Agents SDK agent through 9Router. Their Study Record "
+        "Workspaces, each with an OpenAI Agents SDK agent calling the model provider. Their Study Record "
         "keeps versioned and hashed objects, approvals and exposure history. Skills are pinned "
         "per Workspace, approved code runs in the sandbox kernel, and seven integrity rules "
         "are enforced in code. Assistant, Methodologist, Skeptic and independent Critic roles "

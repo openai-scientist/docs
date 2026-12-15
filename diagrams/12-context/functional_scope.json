@@ -725,42 +725,42 @@
       "text": "Link requests, responses and sharing requests"
     },
     {
-      "actor": "9Router",
+      "actor": "Model Provider",
       "direction": "out",
       "label": "Workspace agent inference requests",
       "id": "support-3-1",
       "text": "Workspace agent inference requests"
     },
     {
-      "actor": "9Router",
+      "actor": "Model Provider",
       "direction": "out",
       "label": "Design Assistant generation requests",
       "id": "support-3-2",
       "text": "Design Assistant generation requests"
     },
     {
-      "actor": "9Router",
+      "actor": "Model Provider",
       "direction": "out",
       "label": "Independent Critic and reviewer requests",
       "id": "support-3-3",
       "text": "Independent Critic and reviewer requests"
     },
     {
-      "actor": "9Router",
+      "actor": "Model Provider",
       "direction": "in",
       "label": "Workspace agent responses",
       "id": "support-4-1",
       "text": "Workspace agent responses"
     },
     {
-      "actor": "9Router",
+      "actor": "Model Provider",
       "direction": "in",
       "label": "Design Assistant proposals",
       "id": "support-4-2",
       "text": "Design Assistant proposals"
     },
     {
-      "actor": "9Router",
+      "actor": "Model Provider",
       "direction": "in",
       "label": "Independent Critic and review findings",
       "id": "support-4-3",
@@ -1291,8 +1291,8 @@
       ],
       "actor": "Platform Admin",
       "direction": "in",
-      "label": "9Router model configuration requests",
-      "text": "9Router model configuration requests",
+      "label": "Model provider configuration requests",
+      "text": "Model provider configuration requests",
       "wbs": "12.1–12.2"
     },
     {
@@ -1466,7 +1466,7 @@
   ],
   "actor_display_names": {
     "Researcher": "Researcher",
-    "9Router": "9Router",
+    "Model Provider": "Model Provider",
     "Sandbox": "Sandbox",
     "Literature Sources": "Literature Sources\nOpenAlex · Crossref\narXiv · Semantic Scholar"
   },

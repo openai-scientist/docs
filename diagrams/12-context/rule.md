@@ -27,9 +27,9 @@ làm việc, handoff giữa Workspace qua Link đã duyệt và ghim phiên bả
 - Giữ năm role: Platform Operator, Tenant Admin, Project Manager, Researcher
   và Reviewer. Project Manager quyết Link và khóa Protocol; Researcher trả lời
   agent, duyệt thay đổi, quản lý Run và Link; Reviewer phản biện thiết kế.
-- External gồm **9Router**, **Literature Sources** (OpenAlex, Crossref, arXiv,
+- External gồm **Model Provider**, **Literature Sources** (OpenAlex, Crossref, arXiv,
   Semantic Scholar), **External Data Sources**, **Sandbox**. Không vẽ trực tiếp
-  model provider sau 9Router. Semantic Scholar phụ thuộc key, không bảo đảm
+  model provider sau Model Provider. Semantic Scholar phụ thuộc key, không bảo đảm
   nguồn luôn khả dụng.
 - Có **68 luồng, 10 node**: 64 lane cũ với vocabulary Workspace/Run/Link mới,
   cộng bốn lane Sandbox ở vị trí Local Node cũ của builder. Không phục hồi

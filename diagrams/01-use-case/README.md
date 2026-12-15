@@ -4,7 +4,7 @@
 
 The existing tall system boundary, white background, ellipse clusters, fonts and actor shapes are retained. Children extend their own “Manage …” hub with a dashed open arrow. Generalization is used only between actors. Group hubs carry `data-group-id` and the exact report group name; each numbered ellipse carries `data-uc-id`, `data-group-id` and `data-primary-actor`. Group associations indicate functional scope rather than an authorization matrix. Owner, Project Manager and requester conditions remain in metadata. No notes are placed on the canvas.
 
-The five existing human actors remain User, Researcher, Project Manager, Reviewer and Platform Admin. The three existing supporting actors remain AI Provider, Literature & Evidence Sources and External Data Sources. AI Provider is qualified as 9Router after checking the agent configuration. No supporting actor was added. Internal agent roles are not external actors.
+The five existing human actors remain User, Researcher, Project Manager, Reviewer and Platform Admin. The three existing supporting actors remain AI Provider, Literature & Evidence Sources and External Data Sources. AI Provider is qualified as Model Provider after checking the agent configuration. No supporting actor was added. Internal agent roles are not external actors.
 
 The layout follows the supplied `uc-old.drawio`: straight, unarrowed actor associations terminate only at the nine “Manage …” hubs. Children form rings around their hub, with straight dashed open `«extend»` arrows and native edge labels. Neither relationship type has an edge router or waypoints. User, Project Manager and Researcher sit down the left side; Platform Admin and Reviewer sit on the upper and lower right, with supporting actors near their groups. Each actor occurs once. Actor generalizations follow the original outside-boundary grammar. The page remains 3700 × 4650 and the system boundary remains 2540 × 4250.
 
@@ -24,7 +24,7 @@ Code was checked read-only in the sibling `capstone-projects/projects/logos` rep
 | Link decisions | `workspace/links_routes.py`: `request_link`, `decide_link`, `respond_link` | UC-43 assigns acceptance or decline to the requester, as enforced by the code; this overrides the Link rule in the brief. UC-48 is the Project Manager decision. |
 | Execution, UC-38 through UC-41 | Supplied `logos-final.txt`, decisions D7/D9 and stage 4 | **Target behaviour:** recorded experiments, Result and claim label, independent recomputation/reproducibility, and one holdout opening after Protocol lock. A finished Execution Workspace implementation was not verified. |
 | Release approval and sharing | `services/management/src/management/research/router/releases.py` | Existing APIs still operate on run packages. UC-52/53 are retained by the UC map; this diagram does not assert a completed Workspace release integration. |
-| AI Provider | `packages/agent/src/logos_agent/config.py` and `__init__.py` | OpenAI Agents SDK through 9Router, represented by the existing supporting actor. |
+| AI Provider | `packages/agent/src/logos_agent/config.py` and `__init__.py` | OpenAI Agents SDK through Model Provider, represented by the existing supporting actor. |
 
 UC names are business labels from the map, not API identifiers. The remaining account, notification, Project, dataset, spending and administration labels retain their mapped meaning.
 

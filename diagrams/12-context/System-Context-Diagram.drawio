@@ -14,7 +14,7 @@
         <mxCell id="actor-1" value="Researcher" parent="1" vertex="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#111827;strokeColor=#111827;fillColor=#FFFFFF;fontSize=23;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=1.5;">
           <mxGeometry as="geometry" x="50" y="990" width="320" height="260" />
         </mxCell>
-        <mxCell id="actor-2" value="9Router" parent="1" vertex="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#111827;strokeColor=#111827;fillColor=#FFFFFF;fontSize=23;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=1.5;">
+        <mxCell id="actor-2" value="Model Provider" parent="1" vertex="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#111827;strokeColor=#111827;fillColor=#FFFFFF;fontSize=23;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=1.5;">
           <mxGeometry as="geometry" x="2700" y="1660" width="340" height="230" />
         </mxCell>
         <mxCell id="actor-3" value="Sandbox" parent="1" vertex="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#111827;strokeColor=#111827;fillColor=#FFFFFF;fontSize=23;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=1.5;">
@@ -29,7 +29,7 @@
         <mxCell id="actor-6" value="External Data Sources" parent="1" vertex="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#111827;strokeColor=#111827;fillColor=#FFFFFF;fontSize=23;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=1.5;">
           <mxGeometry as="geometry" x="2970" y="960" width="330" height="220" />
         </mxCell>
-        <mxCell id="actor-7" value="Platform Operator" parent="1" vertex="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#111827;strokeColor=#111827;fillColor=#FFFFFF;fontSize=23;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=1.5;">
+        <mxCell id="actor-7" value="Platform Admin" parent="1" vertex="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#111827;strokeColor=#111827;fillColor=#FFFFFF;fontSize=23;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=1.5;">
           <mxGeometry as="geometry" x="2580" y="1290" width="340" height="240" />
         </mxCell>
         <mxCell id="actor-8" value="Tenant Admin" parent="1" vertex="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#111827;strokeColor=#111827;fillColor=#FFFFFF;fontSize=23;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=1.5;">
@@ -430,7 +430,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="flow-FE-17.1-2" parent="1" edge="1" source="actor-7" target="platform" value="9Router model configuration requests" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;endFill=1;endSize=9;fontFamily=Arial;fontSize=18;align=center;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacing=2;exitX=0;exitY=0.24363636363636373;exitPerimeter=0;entryX=0.8979166666666667;entryY=0.8027578675920561;entryPerimeter=0;" data-fe="FE-17.1" data-source-text="9Router model configuration requests" data-wbs="12.1–12.2">
+        <mxCell id="flow-FE-17.1-2" parent="1" edge="1" source="actor-7" target="platform" value="Model provider configuration requests" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#111827;strokeWidth=1.4;endArrow=classic;endFill=1;endSize=9;fontFamily=Arial;fontSize=18;align=center;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacing=2;exitX=0;exitY=0.24363636363636373;exitPerimeter=0;entryX=0.8979166666666667;entryY=0.8027578675920561;entryPerimeter=0;" data-fe="FE-17.1" data-source-text="Model provider configuration requests" data-wbs="12.1–12.2">
           <mxGeometry as="geometry" relative="1" x="-0.2336438412690648" y="0">
             <Array as="points">
               <mxPoint x="2152" y="1348.4727272727273" />

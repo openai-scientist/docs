@@ -29,7 +29,7 @@ tự động xuyên các Workspace.
 | Project Manager | Project, member and budget settings; Link decisions; Protocol locks; Release approvals |
 | Researcher | Workspace creation; Run start/finish/stop; agent answers and change approvals; Skill pinning; Link requests, withdrawal and responses; release sharing |
 | Reviewer | Design step review requests, findings, revisions and comparison artifacts |
-| 9Router | Workspace agent and Design Assistant inference; independent Critic and reviewer requests and responses |
+| Model Provider | Workspace agent and Design Assistant inference; independent Critic and reviewer requests and responses |
 | Literature Sources: OpenAlex, Crossref, arXiv, Semantic Scholar | Literature search, paper lookup, citation links, abstracts and bibliographic metadata |
 | External Data Sources | Authorized source browsing, dataset previews and imports |
 | Sandbox | Code execution and design dry runs; versioned inputs and sealed-data restrictions; kernel lifecycle; outputs, logs and status |
@@ -53,7 +53,7 @@ Code được đối chiếu read-only tại
   `packages/question/src/logos_question/literature/search.py` dựng bốn provider
   OpenAlex, Crossref, arXiv và Semantic Scholar. Semantic Scholar được bỏ qua và
   ghi lý do nếu không có key; diagram không khẳng định mọi nguồn luôn khả dụng.
-- `packages/agent/src/logos_agent/config.py`: OpenAI Agents SDK qua 9Router.
+- `packages/agent/src/logos_agent/config.py`: OpenAI Agents SDK qua Model Provider.
 - `services/management/src/management/workspace/data/sandbox.py`: Docker sandbox,
   chặn mạng, kiểm quyền đọc outcome, lưu output và log; `workspace/design/routes.py`
   xác nhận dry run trong sandbox.
@@ -75,7 +75,7 @@ Admin không khẳng định migration phân quyền đã hoàn tất.
 
 - Từ 64 lên **68 luồng**: giữ 64 lane hiện có và thêm bốn trao đổi Sandbox vào
   vị trí Local Node trống đã có trong builder. Không khôi phục benchmark.
-- Box AI Model Providers đổi thành **9Router**; box Literature Sources ghi đủ
+- Box AI Model Providers đổi thành **Model Provider**; box Literature Sources ghi đủ
   bốn provider đã kiểm trong Question Workspace. System giữ tên sản phẩm
   **OpenAI-Scientist**.
 - Ellipse giữ `(1290, 640, 960, 720)`; các box có sẵn giữ nguyên tọa độ, kích

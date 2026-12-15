@@ -75,15 +75,15 @@ def project():
 def run():
     p = Page('workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run')
     p.start(530, 40)
-    p.node('running', 'running', 445, 120)
+    p.node('running', 'Running', 445, 120)
     for id_, x in [('abandoned', 40), ('stopped', 310), ('failed', 580), ('completed', 850)]:
-        p.node(id_, id_, x, 400)
+        p.node(id_, id_.capitalize(), x, 400)
         p.end(id_ + '-end', x + 85, 520)
         p.edge(id_, id_ + '-end')
-    p.edge('start', 'running', '/ start_run', offset=(65, 0))
+    p.edge('start', 'running', '/ start a Run', offset=(65, 0))
     # Each end requires ensure_finishable: no running/waiting_approval session remains.
     for id_, port, x, y in [('abandoned', .1, 125, 230), ('stopped', .35, 395, 300), ('failed', .65, 665, 300), ('completed', .9, 935, 230)]:
-        p.edge('running', id_, f'finish_run [status = {id_}]\n/ freeze outputs and metrics', (port, 1), (.5, 0), [(445 + 170 * port, y), (x, y)], offset=(0, -18), pos=0)
+        p.edge('running', id_, (f'finish\n[{id_}, with reason]\n/ freeze outputs' if id_ != 'completed' else 'finish [completed]\n/ freeze outputs'), (port, 1), (.5, 0), [(445 + 170 * port, y), (x, y)], offset=(0, -18), pos=0)
     for c in p.root.findall('mxCell'):
         if c.get('source') == 'running':
             c.set('transition-spec', c.get('value') + '; guard: no busy AgentSession; non-completed endings require reason')
@@ -110,14 +110,14 @@ def link():
     p = Page('workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond')
     p.start(530, 40)
     for id_, x, y in [('submitted', 445, 130), ('changes_requested', 40, 320), ('rejected', 850, 320), ('approved', 445, 500), ('withdrawn', 40, 700), ('accepted', 445, 850), ('declined', 850, 700)]:
-        p.node(id_, id_, x, y)
-    p.edge('start', 'submitted', '/ request_link', offset=(70, 0))
-    p.edge('submitted', 'changes_requested', 'decide [decision = request_changes]\n/ record reason', (.2, 1), (.5, 0), [(479, 250), (125, 250)], offset=(0, -18))
-    p.edge('submitted', 'rejected', 'decide [decision = reject] / record reason', (.8, 1), (.5, 0), [(581, 250), (935, 250)], offset=(0, -18))
-    p.edge('submitted', 'approved', 'decide [decision = approve]\n/ record approved version', (.5, 1), (.5, 0), offset=(100, 0))
+        p.node(id_, id_.replace('_', ' ').capitalize(), x, y)
+    p.edge('start', 'submitted', '/ request a Link', offset=(70, 0))
+    p.edge('submitted', 'changes_requested', 'decide [request changes]\n/ record reason', (.2, 1), (.5, 0), [(479, 250), (125, 250)], offset=(-138, -18))
+    p.edge('submitted', 'rejected', 'decide [reject] / record reason', (.8, 1), (.5, 0), [(581, 250), (935, 250)], offset=(0, -18))
+    p.edge('submitted', 'approved', 'decide [approve]\n/ record approved version', (.5, 1), (.5, 0), offset=(100, 0))
     p.edge('changes_requested', 'submitted', 'revise / new submission', (0, .5), (0, .5), [(0, 345), (0, 155)], offset=(0, -15), pos=.5)
     p.edge('approved', 'accepted', 'respond [accept]\n/ pin approved inputs', (.5, 1), (.5, 0), offset=(90, 0))
-    p.edge('approved', 'declined', 'respond [not accept] / start nothing', (1, .5), (.5, 0), [(935, 525)], offset=(0, -18), pos=-.5)
+    p.edge('approved', 'declined', 'respond [decline] / start nothing', (1, .5), (.5, 0), [(935, 525)], offset=(0, -18), pos=-.5)
     p.edge('changes_requested', 'withdrawn', 'withdraw [requester or manager]', (.5, 1), (.5, 0), offset=(-105, 0))
     p.edge('submitted', 'withdrawn', 'withdraw [requester or manager]', (0, .8), (1, .2), [(300, 170), (300, 710)], offset=(-15, 0), pos=.25)
     p.edge('approved', 'withdrawn', 'withdraw [requester or manager]', (0, .8), (1, .8), [(350, 540), (350, 740)], offset=(15, 0))

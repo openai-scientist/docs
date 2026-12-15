@@ -487,97 +487,88 @@
     </mxGraphModel>
   </diagram>
   <diagram id="05-research-engines-4" name="Run Experiments from the Locked Protocol">
-    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="520" pageHeight="606" background="#FFFFFF">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="520" pageHeight="722" background="#FFFFFF">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="fragment_0" value="alt" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;shape=umlFrame;fillColor=none;pointerEvents=0;container=0;width=55;height=25;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="20" y="197" width="480" height="348" />
+          <mxGeometry as="geometry" x="20" y="219" width="480" height="420" />
         </mxCell>
-        <mxCell id="fragment_0_guard0" value="[Protocol locked; input constraints and exposure permit execution]" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="104" y="213" width="381" height="30" />
+        <mxCell id="fragment_0_guard0" value="[Protocols and data unchanged]" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="104" y="245" width="381" height="30" />
         </mxCell>
         <mxCell id="fragment_0_guard1" value="[else]" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="104" y="444" width="381" height="30" />
+          <mxGeometry as="geometry" x="104" y="490" width="381" height="30" />
         </mxCell>
         <mxCell id="fragment_0_divider0" value="" edge="1" parent="1" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;dashed=1;endArrow=none;">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="20" y="440" />
-            <mxPoint as="targetPoint" x="500" y="440" />
+            <mxPoint as="sourcePoint" x="20" y="478" />
+            <mxPoint as="targetPoint" x="500" y="478" />
           </mxGeometry>
         </mxCell>
         <mxCell id="u" value="Researcher" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;shape=umlLifeline;participant=umlActor;size=60;perimeter=lifelinePerimeter;container=1;verticalAlign=bottom;spacingBottom=-20;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="65" y="45" width="30" height="536" />
+          <mxGeometry as="geometry" x="65" y="45" width="30" height="652" />
         </mxCell>
         <mxCell id="w" value=": OpenAI-Scientist" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;shape=umlLifeline;size=44;perimeter=lifelinePerimeter;container=1;whiteSpace=wrap;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="260" y="55" width="220" height="526" />
+          <mxGeometry as="geometry" x="260" y="55" width="220" height="642" />
         </mxCell>
         <mxCell id="activation_w_0" value="" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;" parent="w" vertex="1">
-          <mxGeometry as="geometry" x="106" y="110" width="8" height="115" />
+          <mxGeometry as="geometry" x="106" y="110" width="8" height="410" />
         </mxCell>
-        <mxCell id="activation_w_1" value="" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;" parent="w" vertex="1">
-          <mxGeometry as="geometry" x="106" y="257" width="8" height="199" />
-        </mxCell>
-        <mxCell id="m1" value="1: Request execution of the selected&lt;br&gt;locked Protocol" edge="1" parent="1" source="u" target="activation_w_0" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0.5;exitY=0.22388059701492538;entryX=0;entryY=0.0;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="m1" value="1: Start the development runs for the&lt;br&gt;locked Protocols" edge="1" parent="1" source="u" target="activation_w_0" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0.5;exitY=0.18404907975460122;entryX=0;entryY=0.0;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="m2" value="2: Show estimated cost and recorded&lt;br&gt;experiment configurations" edge="1" parent="1" source="activation_w_0" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=1.0;entryX=0.5;entryY=0.43843283582089554;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="m2" value="2: Each design run on its development&lt;br&gt;rows in the sandbox, checked against its&lt;br&gt;Protocol and frozen" edge="1" parent="1" source="activation_w_0" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=0.43902439024390244;entryX=0.5;entryY=0.4601226993865031;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="m3" value="3: Approve execution" edge="1" parent="1" source="u" target="activation_w_1" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0.5;exitY=0.498134328358209;entryX=0;entryY=0.0;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="m3" value="3: Agent report on the frozen&lt;br&gt;development results" edge="1" parent="1" source="activation_w_0" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=0.6073170731707317;entryX=0.5;entryY=0.5659509202453987;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="m4" value="4: Show Runs identified by manifest&lt;br&gt;hash; seeds, folds, data and environment" edge="1" parent="1" source="activation_w_1" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=0.23618090452261306;entryX=0.5;entryY=0.585820895522388;exitPerimeter=0;entryPerimeter=0;">
-          <mxGeometry as="geometry" relative="1" />
-        </mxCell>
-        <mxCell id="m5" value="5: Return predictions, metrics, logs and&lt;br&gt;hashes for every attempted Run" edge="1" parent="1" source="activation_w_1" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=0.4723618090452261;entryX=0.5;entryY=0.6735074626865671;exitPerimeter=0;entryPerimeter=0;">
-          <mxGeometry as="geometry" relative="1" />
-        </mxCell>
-        <mxCell id="m6" value="6: Explain the blocking constraint;&lt;br&gt;require a revised Protocol" edge="1" parent="1" source="activation_w_1" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=1.0;entryX=0.5;entryY=0.8694029850746269;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="m4" value="4: Stop the work: a Protocol or the data&lt;br&gt;version changed" edge="1" parent="1" source="activation_w_0" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=1.0;entryX=0.5;entryY=0.8128834355828221;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
   <diagram id="05-research-engines-5" name="Read the Result and Its Claim Label">
-    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="520" pageHeight="707" background="#FFFFFF">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="520" pageHeight="677" background="#FFFFFF">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="fragment_0" value="alt" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;shape=umlFrame;fillColor=none;pointerEvents=0;container=0;width=55;height=25;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="20" y="288" width="480" height="336" />
+          <mxGeometry as="geometry" x="20" y="204" width="480" height="390" />
         </mxCell>
-        <mxCell id="fragment_0_guard0" value="[locked commitment and exposure history support confirmation]" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="104" y="314" width="381" height="30" />
+        <mxCell id="fragment_0_guard0" value="[access allowed]" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="104" y="230" width="381" height="30" />
         </mxCell>
         <mxCell id="fragment_0_guard1" value="[else]" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="104" y="475" width="381" height="30" />
+          <mxGeometry as="geometry" x="104" y="460" width="381" height="30" />
         </mxCell>
         <mxCell id="fragment_0_divider0" value="" edge="1" parent="1" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;dashed=1;endArrow=none;">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="20" y="463" />
-            <mxPoint as="targetPoint" x="500" y="463" />
+            <mxPoint as="sourcePoint" x="20" y="448" />
+            <mxPoint as="targetPoint" x="500" y="448" />
           </mxGeometry>
         </mxCell>
         <mxCell id="u" value="Researcher" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;shape=umlLifeline;participant=umlActor;size=60;perimeter=lifelinePerimeter;container=1;verticalAlign=bottom;spacingBottom=-20;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="65" y="45" width="30" height="637" />
+          <mxGeometry as="geometry" x="65" y="45" width="30" height="607" />
         </mxCell>
         <mxCell id="w" value=": OpenAI-Scientist" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;shape=umlLifeline;size=44;perimeter=lifelinePerimeter;container=1;whiteSpace=wrap;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="260" y="55" width="220" height="627" />
+          <mxGeometry as="geometry" x="260" y="55" width="220" height="597" />
         </mxCell>
         <mxCell id="activation_w_0" value="" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;" parent="w" vertex="1">
-          <mxGeometry as="geometry" x="106" y="110" width="8" height="395" />
+          <mxGeometry as="geometry" x="106" y="95" width="8" height="380" />
         </mxCell>
-        <mxCell id="m1" value="1: Open results for the selected&lt;br&gt;experiment Runs" edge="1" parent="1" source="u" target="activation_w_0" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0.5;exitY=0.18838304552590268;entryX=0;entryY=0.0;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="m1" value="1: Open the results" edge="1" parent="1" source="u" target="activation_w_0" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0.5;exitY=0.17298187808896212;entryX=0;entryY=0.0;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="m2" value="2: Show comparisons and uncertainty,&lt;br&gt;supporting Runs and deviations" edge="1" parent="1" source="activation_w_0" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=0.17468354430379746;entryX=0.5;entryY=0.2967032967032967;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="m2" value="2: Each hypothesis with its reading&lt;br&gt;against the locked rule and its interval" edge="1" parent="1" source="activation_w_0" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=0.4342105263157895;entryX=0.5;entryY=0.44481054365733114;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="m3" value="3: Show confirmatory Result within the&lt;br&gt;supported claim level" edge="1" parent="1" source="activation_w_0" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=0.5924050632911393;entryX=0.5;entryY=0.5557299843014128;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="m3" value="3: Level of each result and the&lt;br&gt;deviations that affect it" edge="1" parent="1" source="activation_w_0" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=0.6157894736842106;entryX=0.5;entryY=0.5584843492586491;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="m4" value="4: Show exploratory Result and its&lt;br&gt;limitations" edge="1" parent="1" source="activation_w_0" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=1.0;entryX=0.5;entryY=0.8084772370486656;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="m4" value="4: Access rejected" edge="1" parent="1" source="activation_w_0" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=1.0;entryX=0.5;entryY=0.7990115321252059;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
       </root>
@@ -1471,51 +1462,54 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="05-research-engines-9" name="Recompute Results and Open the Sealed Holdout Once">
-    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="520" pageHeight="589" background="#FFFFFF">
+  <diagram id="05-research-engines-9" name="Open the Sealed Holdout Once and Write Conclusions">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="520" pageHeight="651" background="#FFFFFF">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="fragment_0" value="alt" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;shape=umlFrame;fillColor=none;pointerEvents=0;container=0;width=55;height=25;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="20" y="306" width="480" height="222" />
+          <mxGeometry as="geometry" x="20" y="182" width="480" height="237" />
         </mxCell>
-        <mxCell id="fragment_0_guard0" value="[Protocol locked; holdout unopened; exposure permits confirmation]" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="104" y="322" width="381" height="30" />
+        <mxCell id="fragment_0_guard0" value="[holdout never opened]" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="104" y="198" width="381" height="30" />
         </mxCell>
         <mxCell id="fragment_0_guard1" value="[else]" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="104" y="427" width="381" height="30" />
+          <mxGeometry as="geometry" x="104" y="318" width="381" height="30" />
         </mxCell>
         <mxCell id="fragment_0_divider0" value="" edge="1" parent="1" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;dashed=1;endArrow=none;">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="20" y="423" />
-            <mxPoint as="targetPoint" x="500" y="423" />
+            <mxPoint as="sourcePoint" x="20" y="314" />
+            <mxPoint as="targetPoint" x="500" y="314" />
           </mxGeometry>
         </mxCell>
         <mxCell id="u" value="Researcher" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;shape=umlLifeline;participant=umlActor;size=60;perimeter=lifelinePerimeter;container=1;verticalAlign=bottom;spacingBottom=-20;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="65" y="45" width="30" height="519" />
+          <mxGeometry as="geometry" x="65" y="45" width="30" height="581" />
         </mxCell>
         <mxCell id="w" value=": OpenAI-Scientist" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;shape=umlLifeline;size=44;perimeter=lifelinePerimeter;container=1;whiteSpace=wrap;" parent="1" vertex="1">
-          <mxGeometry as="geometry" x="260" y="55" width="220" height="509" />
+          <mxGeometry as="geometry" x="260" y="55" width="220" height="571" />
         </mxCell>
         <mxCell id="activation_w_0" value="" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;" parent="w" vertex="1">
-          <mxGeometry as="geometry" x="106" y="110" width="8" height="62" />
+          <mxGeometry as="geometry" x="106" y="95" width="8" height="310" />
         </mxCell>
         <mxCell id="activation_w_1" value="" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;" parent="w" vertex="1">
-          <mxGeometry as="geometry" x="106" y="219" width="8" height="220" />
+          <mxGeometry as="geometry" x="106" y="467" width="8" height="62" />
         </mxCell>
-        <mxCell id="m1" value="1: Request independent recomputation and&lt;br&gt;reproducibility checks" edge="1" parent="1" source="u" target="activation_w_0" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0.5;exitY=0.23121387283236994;entryX=0;entryY=0.0;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="m1" value="1: Open sealed rows with a reason" edge="1" parent="1" source="u" target="activation_w_0" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0.5;exitY=0.18072289156626506;entryX=0;entryY=0.0;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="m2" value="2: Return metrics recomputed from stored&lt;br&gt;predictions and rerun comparison from&lt;br&gt;the manifest" edge="1" parent="1" source="activation_w_0" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=1.0;entryX=0.5;entryY=0.35067437379576105;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="m2" value="2: Holdout opened once for the whole&lt;br&gt;family; confirmation results and opening&lt;br&gt;recorded" edge="1" parent="1" source="activation_w_0" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=0.41935483870967744;entryX=0.5;entryY=0.4044750430292599;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="m3" value="3: Request the sealed holdout for the&lt;br&gt;locked Protocol" edge="1" parent="1" source="u" target="activation_w_1" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0.5;exitY=0.441233140655106;entryX=0;entryY=0.0;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="m3" value="3: Refuse the opening; results stay&lt;br&gt;exploratory" edge="1" parent="1" source="activation_w_0" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=0.7580645161290323;entryX=0.5;entryY=0.5851979345955249;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="m4" value="4: Open once and permanently record&lt;br&gt;exposure; return held-out Result" edge="1" parent="1" source="activation_w_1" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=0.5227272727272727;entryX=0.5;entryY=0.6628131021194605;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="m4" value="4: Draft conclusion for each hypothesis&lt;br&gt;after independent review" edge="1" parent="1" source="activation_w_0" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=1.0;entryX=0.5;entryY=0.7142857142857143;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="m5" value="5: Refuse another opening or unsupported&lt;br&gt;confirmatory claim" edge="1" parent="1" source="activation_w_1" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=1.0;entryX=0.5;entryY=0.8651252408477842;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="m5" value="5: Write one conclusion for each&lt;br&gt;hypothesis and assemble the research&lt;br&gt;package" edge="1" parent="1" source="u" target="activation_w_1" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0.5;exitY=0.8209982788296041;entryX=0;entryY=0.0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="m6" value="6: Research package with report,&lt;br&gt;Protocols, results, deviations, reviews&lt;br&gt;and limitations" edge="1" parent="1" source="activation_w_1" target="u" style="html=1;fontFamily=Arial;fontSize=12;fontColor=#000000;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;edgeStyle=none;rounded=0;endSize=9;dashed=1;endArrow=open;endFill=0;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;spacingBottom=5;exitX=0;exitY=1.0;entryX=0.5;entryY=0.927710843373494;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
       </root>

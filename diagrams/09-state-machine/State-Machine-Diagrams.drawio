@@ -247,10 +247,10 @@
         <mxCell id="start" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;ellipse;fillColor=#000000;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="520" y="40" width="20" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="running" value="running" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="running" value="Running" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="445" y="120" width="170" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="abandoned" value="abandoned" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="abandoned" value="Abandoned" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="40" y="400" width="170" height="50" as="geometry" />
         </mxCell>
         <mxCell id="abandoned-end" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;ellipse;shape=endState;fillColor=#000000;fontSize=12;" vertex="1" parent="1">
@@ -259,7 +259,7 @@
         <mxCell id="e1" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="abandoned" target="abandoned-end" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="">
           <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="stopped" value="stopped" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="stopped" value="Stopped" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="310" y="400" width="170" height="50" as="geometry" />
         </mxCell>
         <mxCell id="stopped-end" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;ellipse;shape=endState;fillColor=#000000;fontSize=12;" vertex="1" parent="1">
@@ -268,7 +268,7 @@
         <mxCell id="e2" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="stopped" target="stopped-end" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="">
           <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="failed" value="failed" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="failed" value="Failed" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="580" y="400" width="170" height="50" as="geometry" />
         </mxCell>
         <mxCell id="failed-end" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;ellipse;shape=endState;fillColor=#000000;fontSize=12;" vertex="1" parent="1">
@@ -277,7 +277,7 @@
         <mxCell id="e3" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="failed" target="failed-end" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="">
           <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="completed" value="completed" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="completed" value="Completed" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="850" y="400" width="170" height="50" as="geometry" />
         </mxCell>
         <mxCell id="completed-end" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;ellipse;shape=endState;fillColor=#000000;fontSize=12;" vertex="1" parent="1">
@@ -286,12 +286,12 @@
         <mxCell id="e4" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="completed" target="completed-end" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="">
           <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e5" value="/ start_run" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="running" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="/ start_run">
+        <mxCell id="e5" value="/ start a Run" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="running" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="/ start_run">
           <mxGeometry x="0" relative="1" as="geometry">
             <mxPoint x="65" y="0" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e6" value="finish_run [status = abandoned]&#10;/ freeze outputs and metrics" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.1;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="running" target="abandoned" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="finish_run [status = abandoned]&#10;/ freeze outputs and metrics; guard: no busy AgentSession; non-completed endings require reason">
+        <mxCell id="e6" value="finish&#10;[abandoned, with reason]&#10;/ freeze outputs" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.1;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="running" target="abandoned" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="finish_run [status = abandoned]&#10;/ freeze outputs and metrics; guard: no busy AgentSession; non-completed endings require reason">
           <mxGeometry x="0" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="462.0" y="230" />
@@ -300,7 +300,7 @@
             <mxPoint x="0" y="-18" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e7" value="finish_run [status = stopped]&#10;/ freeze outputs and metrics" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="running" target="stopped" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="finish_run [status = stopped]&#10;/ freeze outputs and metrics; guard: no busy AgentSession; non-completed endings require reason">
+        <mxCell id="e7" value="finish&#10;[stopped, with reason]&#10;/ freeze outputs" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="running" target="stopped" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="finish_run [status = stopped]&#10;/ freeze outputs and metrics; guard: no busy AgentSession; non-completed endings require reason">
           <mxGeometry x="0" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="504.5" y="300" />
@@ -309,7 +309,7 @@
             <mxPoint x="0" y="-18" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e8" value="finish_run [status = failed]&#10;/ freeze outputs and metrics" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.65;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="running" target="failed" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="finish_run [status = failed]&#10;/ freeze outputs and metrics; guard: no busy AgentSession; non-completed endings require reason">
+        <mxCell id="e8" value="finish&#10;[failed, with reason]&#10;/ freeze outputs" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.65;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="running" target="failed" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="finish_run [status = failed]&#10;/ freeze outputs and metrics; guard: no busy AgentSession; non-completed endings require reason">
           <mxGeometry x="0" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="555.5" y="300" />
@@ -318,7 +318,7 @@
             <mxPoint x="0" y="-18" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e9" value="finish_run [status = completed]&#10;/ freeze outputs and metrics" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="running" target="completed" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="finish_run [status = completed]&#10;/ freeze outputs and metrics; guard: no busy AgentSession; non-completed endings require reason">
+        <mxCell id="e9" value="finish [completed]&#10;/ freeze outputs" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="running" target="completed" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="finish_run [status = completed]&#10;/ freeze outputs and metrics; guard: no busy AgentSession; non-completed endings require reason">
           <mxGeometry x="0" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="598.0" y="230" />

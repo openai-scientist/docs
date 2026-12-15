@@ -74,7 +74,9 @@ def validate():
     for d in main + extra:
         name = d.get('name')
         if name in checks:
-            assert states(d) == checks[name], (name, states(d), checks[name])
+            # Diagrams show readable state names ("Changes requested") for code values ("changes_requested").
+            norm = lambda xs: {x.lower().replace('_', ' ') for x in xs}
+            assert norm(states(d)) == norm(checks[name]), (name, states(d), checks[name])
         cells = {c.get('id'): c for c in d.findall('.//mxCell')}
         edges = [c for c in cells.values() if c.get('edge') == '1']
         assert len(cells) == len(d.findall('.//mxCell')), (name, 'duplicate ids')

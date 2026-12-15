@@ -1,5 +1,41 @@
 # Changelog
 
+## 2026-12-15 — Report 7 LOGOS: bỏ tên 9Router, gọi chung là model provider
+
+- Mục đích: 9Router chỉ là cổng gọi model, không phải một thành phần của hệ thống, nên tài liệu không nêu tên riêng nữa.
+- Phần chữ ([FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx)): 4 chỗ (mô tả tầng AI, đoạn giải thích kết nối, mô tả agent của Workspace, mục yêu cầu môi trường) đổi sang "model provider" hoặc bỏ phần "through 9Router".
+- Hình: Figure 1 (actor "Model Provider", luồng "Model provider configuration requests"), Figure 5 (actor "AI Provider"), Figure 15, 16, 17 (khối "Model Provider"). Builder, drawio, HTML, functional_scope.json, README và rule.md trong [12-context](diagrams/12-context/), [01-use-case](diagrams/01-use-case/), [04-system-overview](diagrams/04-system-overview/) đã đồng bộ; chạy lại builder ra đúng file nguồn.
+- Figure 15: ô Question & Hypothesis đổi "Six phases" thành "Seven phases" cho khớp Figure 16 và phần chữ; ô Experiment Design đổi "S1–S9" thành "Nine steps" (builder và drawio đồng bộ). Ảnh tải lên Drive là "Figure 015 - System Architecture Overview (v4).png", link caption Figure 15 trỏ sang ảnh này.
+- Kiểm tra: không còn "9Router" trong docx và nguồn diagram (trừ report/ và 11-optional); `git diff --check` sạch.
+- Drive: tải Figure 1, 5, 15, 16 (v3) và Figure 17 (v2) lên thư mục "7. Report 7 LOGOS Figures"; link caption 5 hình trỏ sang ảnh mới, cả 5 link mở được khi chưa đăng nhập.
+
+## 2026-12-15 — Report 7 LOGOS: vẽ lại các hình còn theo luồng cũ, đổi tên UC-41
+
+- Mục đích: cho các hình trong [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx) khớp phần chữ đã viết lại và code BE đang chạy; bỏ nhãn dạng mã máy trong hình.
+- Phần chữ: UC-41 đổi tên thành "Write conclusions and assemble the research package" (tiêu đề và bảng tóm tắt); đoạn mở đầu 4.2.7, mục 4 và 2 của phần mô tả Figure 16 viết theo năm bước Execution và bảy phase Question; caption Figure 86 đổi thành "Open the Sealed Holdout Once and Write Conclusions".
+- Hình vẽ lại, giữ kiểu vẽ cũ:
+  - Figure 1 [Context](diagrams/12-context/System-Context-Diagram.drawio), Figure 15 [System Architecture](diagrams/04-system-overview/System-Architecture-Diagram.drawio): Platform Operator thành Platform Admin.
+  - Figure 2 [WF-01](diagrams/14-business-flow/Business-Flow-WF-01.drawio): ba bước cuối theo luồng Execution mới.
+  - Figure 5 [Use Case](diagrams/01-use-case/AI-Research-Experimentation-Platform-Use-Case.drawio): tên UC-41 mới.
+  - Figure 7 và 9 [State Machine](diagrams/09-state-machine/State-Machine-Diagrams.drawio), [Link](diagrams/09-state-machine/State-Machine-Workspace.drawio): tên trạng thái và nhãn transition viết chữ thường đọc được thay cho tên hàm; Run giữ đúng code (Running và bốn trạng thái kết thúc).
+  - Figure 10–14 [Screen Flow](diagrams/02-screen-flow/Screen-Flow-Diagram.drawio): Workspace, Workspace Run, Result theo Screen Matrix; hai tab admin đổi tên theo caption, bỏ hai tab cũ Tenant Admin, Platform Operator.
+  - Figure 16 [AI Research Architecture](diagrams/04-system-overview/AI-Research-Architecture.html): Nine phases, Seven phases, Nine steps, Execution Five steps.
+  - Figure 30 [Flowchart](diagrams/15-flowchart/Flowchart-Research-Pipeline.drawio): bỏ mã S1–S9.
+  - Figure 84–86 [Sequence Execution](diagrams/08-sequence/05-research-engines/Sequence-Diagrams-Workspace-Design-Execution.drawio): theo UC-39, UC-40, UC-41, UC-42 hiện hành.
+- Builder đồng bộ: build_state_v2.py, build_business_flows.py, build_role_tabs.py, build_ai_research_architecture.py, build_flowchart.py, sequence_flows.py, build_system_architecture.py, build_context_diagram.py; validate_states.py so tên trạng thái không phân biệt hoa thường và gạch dưới.
+- Còn mở: Phần chữ (P631, bảng vòng đời) vẫn có trạng thái Waiting for approval cho Run, trong khi code chỉ đặt trạng thái này cho Agent Session; Task Inbox vẫn có trong Screen Matrix và bảng UI; bản Google Doc chưa cập nhật.
+- Drive: 16 ảnh vẽ lại (Figure 1, 2, 5, 7, 9–16, 30, 84–86) đã tải lên thư mục "7. Report 7 LOGOS Figures" với hậu tố "(v2)"; link caption của 16 hình trong docx trỏ sang ảnh mới. Ảnh cũ trên Drive giữ nguyên, không xoá.
+- Validation: draw.io CLI xuất PNG và xem từng hình; so ảnh mới với ảnh cũ (Context, System Architecture, Use Case chỉ đổi đúng vùng chữ); `validate_states.py` PASS, `validate_sequence_groups.py` PASS; builder WF-01, Flowchart, Screen Flow, AI Research dựng lại trùng file trước khi sửa; render PDF bằng LibreOffice (323 trang), xem trang Figure 11–14 và 86; so dump Phần I–II không đổi; cập nhật mục lục (91 mục); `git diff --check` sạch.
+
+## 2026-12-15 — Report 7 LOGOS: viết lại phần chữ Part III–VII theo code dev mới
+
+- Mục đích: sau khi pull code dev (backend logos đến cd10a61d), report được viết lại thành tài liệu mô tả hệ thống, không ánh xạ code, không mã máy. Execution Workspace đã chạy thật (nhận, chạy, xác nhận, đọc kết quả, đóng gói) nên bỏ các câu "chưa hoàn thành".
+- Nội dung chính: bảng tóm tắt UC và 27 bảng đặc tả UC (UC-17, 24–34, 36–46, 48, 57) theo đúng tên UC mới; Project Manager khóa Protocol; người gửi yêu cầu chấp nhận Link (BR-07, UC-43); bỏ Research Case, Run Studio, AI PI, preset, Decision Inbox, Evidence Bundle, Dataset Snapshot, Hypothesis Set; FR về chế độ làm việc (guided, together, auto) và các quyết định dành cho người; vòng đời Run (Running, Waiting for approval, Waiting for budget, Completed, Failed, Stopped, Abandoned), bỏ hai dòng trạng thái trùng; quyền AI đọc dữ liệu theo phân loại dataset (BR-13, FR-75, FR-93, C-02, bảng AI); Part IV module, thực thể, AI component; Part VI cấu hình, xử lý lỗi; Part VII giới hạn và AI usage; câu mở đầu Phụ lục A. Phần I, II và hình không đổi. Mã UC/FR/BR và số dòng giữ nguyên, trừ hai dòng trạng thái trùng.
+- Rà lần hai: bỏ phần còn sót của mô hình cũ (contract item, Auto/Do Then Review/Must Ask, exploration lane, tried ledger, disclosure, AI autonomy) ở FR-27, 32, 33, 50, 58, 59, 129–141, 149, 150, 153, 171, 172, 175, 176, MSG-28, 33, 37, 38 và các bảng liên quan; vòng review tối đa ba lượt mỗi Run; bỏ trạng thái Waiting for budget cho khớp LI-03 ở Phần I; đổi Platform Operator thành Platform Admin trong Part III–VII. Giữ các FR benchmark vì bộ đánh giá vẫn có trong code. Sửa dòng Execution trong bảng tổng quan Workspace và đoạn mở đầu 4.3.9 theo năm bước đang chạy; 4.3.7 ghi đúng bảy phase của Question Workspace. Rà luồng đọc cho hội đồng: bước Execution trong WF-01 (mục 4.1) và bước 18–21 của WF-01 ở Phần VI viết theo luồng chạy thử, mở holdout một lần, đọc kết quả theo họ giả thuyết, viết kết luận và đóng gói nghiên cứu; phần giới thiệu SRS nêu thêm gói nghiên cứu trong các đầu ra chính.
+- File: [deliverables/FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx). Không có BRD/PRD/Use Case Spec riêng cần sửa.
+- Còn mở: Figure 2 (WF-01) có thể còn bước Execution cũ; hình state machine và sequence diagram có thể còn trạng thái hoặc tên cũ; bảng mô hình dữ liệu (Research Case, Stage Run, Analysis Plan Lock) giữ nguyên vì thực thể còn trong code; Phần I mục 5.2 vẫn nói dữ liệu không bao giờ tới AI; Project Explore chưa đưa vào report; bản Google Doc chưa cập nhật.
+- Validation: so dump Phần I–II trước và sau, không đổi; quét lại từ ngữ hệ thống cũ, mã máy và gạch dài trong Part III–VII; render PDF bằng LibreOffice (324 trang) và xem trang UC-39; cập nhật số trang mục lục (91 mục); `git diff --check` sạch.
+
 ## 2026-12-13 — Report 7 LOGOS: vẽ dọc Figure 2, 3, 4 để đọc được khi in
 
 - Mục đích: ba hình Business Flow (WF-01, WF-02, WF-03) là hình ngang rất dài nên khi co vào khổ A4 chữ quá nhỏ. Đã xếp lại theo chiều dọc, mỗi vai trò một cột, chữ lớn hơn, mỗi hình gần trọn một trang. Các bước, nhãn và thứ tự giữ nguyên; các hình khác không đổi.

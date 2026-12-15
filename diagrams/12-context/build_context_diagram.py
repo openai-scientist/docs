@@ -85,7 +85,7 @@ def normalize_flow(flow: dict) -> dict:
             normalized["actor"] = "Tenant Admin"
             normalized["label"] = "Tenant usage and cost reports"
         else:
-            normalized["actor"] = "Platform Operator"
+            normalized["actor"] = "Platform Admin"
     return normalized
 
 
@@ -94,12 +94,12 @@ def load_groups() -> dict[str, list[dict]]:
     actor_order = [
         "Project Manager",
         "Researcher",
-        "9Router",
+        "Model Provider",
         "Sandbox",
         "Reviewer",
         "Literature Sources",
         "External Data Sources",
-        "Platform Operator",
+        "Platform Admin",
         "Tenant Admin",
     ]
     groups = {actor: [] for actor in actor_order}
@@ -201,12 +201,12 @@ def build(output: Path) -> None:
     placements = {
         "Project Manager": (400, 300, 320, 300),
         "Researcher": (50, 990, 320, 260),
-        "9Router": (2700, 1660, 340, 230),
+        "Model Provider": (2700, 1660, 340, 230),
         "Sandbox": (500, 1680, 340, 170),
         "Reviewer": (2800, 360, 340, 240),
         "Literature Sources": (2850, 740, 370, 180),
         "External Data Sources": (2970, 960, 330, 220),
-        "Platform Operator": (2580, 1290, 340, 240),
+        "Platform Admin": (2580, 1290, 340, 240),
         "Tenant Admin": (50, 50, 320, 190),
     }
     display_names = json.loads(SCOPE_PATH.read_text(encoding="utf-8"))["actor_display_names"]
@@ -283,7 +283,7 @@ def build(output: Path) -> None:
                 route = [(ax, yy), (sx, yy)]
                 actor_port = (0, (yy - ay) / ah)
                 system_port = ((sx - X) / W, (sy - Y) / H)
-            elif actor == "9Router":
+            elif actor == "Model Provider":
                 yy = ay + ah * (0.08 + 0.84 * t)
                 sx = 2012 - flow_index * 28
                 sy = ellipse_y(sx)

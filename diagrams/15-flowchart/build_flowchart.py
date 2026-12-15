@@ -12,11 +12,11 @@ def edge(a, b, label=""):
 X = 300
 C = X + 100  # centre column for decision and control nodes
 node("s", "", C + 6, 20, "init", 28, 28)
-node("w", "Develop design S1–S7 with Methodologist and Skeptic review", X, 90)
+node("w", "Develop the design steps with Methodologist and Skeptic review", X, 90)
 node("st", "Validate Protocol decisions and current inputs", X, 200)
 node("d1", "", C, 310, "dec", 40, 40)
 node("d2", "", C, 410, "dec", 40, 40)
-node("rv", "S9: Critic reviews current Protocol; researcher responds to findings", X, 610)
+node("rv", "Critic reviews the current Protocol; Researcher responds to findings", X, 610)
 node("d3", "", C, 720, "dec", 40, 40)
 node("pi", "Submit current Protocol for Project Manager review", X, 830)
 node("d4", "", C, 940, "dec", 40, 40)
@@ -26,7 +26,7 @@ node("rj", "Refuse submission and list blocking findings", 20, 300, "stop", 200,
 node("z1", "", 106, 400, "final", 28, 28)
 node("sp", "Refuse submission until blocking findings are resolved", 20, 710, "stop", 200, 60)
 node("z2", "", 106, 810, "final", 28, 28)
-node("rp", "S8: Dry run in sandbox without sealed holdout", 720, 400, "step", 220, 80)
+node("rp", "Dry run in the sandbox with the holdout still sealed", 720, 400, "step", 220, 80)
 node("d5", "", 810, 530, "dec", 40, 40)
 node("gp", "Record dry-run problems; submission remains blocked", 730, 660, "stop", 200, 60)
 node("z3", "", 816, 760, "final", 28, 28)

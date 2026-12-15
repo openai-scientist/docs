@@ -66,20 +66,20 @@ stateDiagram-v2
 
 ```mermaid
 stateDiagram-v2
-    state "running" as s_running
-    state "abandoned" as s_abandoned
-    state "stopped" as s_stopped
-    state "failed" as s_failed
-    state "completed" as s_completed
+    state "Running" as s_running
+    state "Abandoned" as s_abandoned
+    state "Stopped" as s_stopped
+    state "Failed" as s_failed
+    state "Completed" as s_completed
     s_abandoned --> [*]
     s_stopped --> [*]
     s_failed --> [*]
     s_completed --> [*]
-    [*] --> s_running: / start_run
-    s_running --> s_abandoned: finish_run [status = abandoned] / freeze outputs and metrics
-    s_running --> s_stopped: finish_run [status = stopped] / freeze outputs and metrics
-    s_running --> s_failed: finish_run [status = failed] / freeze outputs and metrics
-    s_running --> s_completed: finish_run [status = completed] / freeze outputs and metrics
+    [*] --> s_running: / start a Run
+    s_running --> s_abandoned: finish [abandoned, with reason] / freeze outputs
+    s_running --> s_stopped: finish [stopped, with reason] / freeze outputs
+    s_running --> s_failed: finish [failed, with reason] / freeze outputs
+    s_running --> s_completed: finish [completed] / freeze outputs
 ```
 
 ## State-Machine-Diagrams.drawio / Design Protocol
@@ -189,20 +189,20 @@ stateDiagram-v2
 
 ```mermaid
 stateDiagram-v2
-    state "submitted" as s_submitted
-    state "changes_requested" as s_changes_requested
-    state "rejected" as s_rejected
-    state "approved" as s_approved
-    state "withdrawn" as s_withdrawn
-    state "accepted" as s_accepted
-    state "declined" as s_declined
-    [*] --> s_submitted: / request_link
-    s_submitted --> s_changes_requested: decide [decision = request_changes] / record reason
-    s_submitted --> s_rejected: decide [decision = reject] / record reason
-    s_submitted --> s_approved: decide [decision = approve] / record approved version
+    state "Submitted" as s_submitted
+    state "Changes requested" as s_changes_requested
+    state "Rejected" as s_rejected
+    state "Approved" as s_approved
+    state "Withdrawn" as s_withdrawn
+    state "Accepted" as s_accepted
+    state "Declined" as s_declined
+    [*] --> s_submitted: / request a Link
+    s_submitted --> s_changes_requested: decide [request changes] / record reason
+    s_submitted --> s_rejected: decide [reject] / record reason
+    s_submitted --> s_approved: decide [approve] / record approved version
     s_changes_requested --> s_submitted: revise / new submission
     s_approved --> s_accepted: respond [accept] / pin approved inputs
-    s_approved --> s_declined: respond [not accept] / start nothing
+    s_approved --> s_declined: respond [decline] / start nothing
     s_changes_requested --> s_withdrawn: withdraw [requester or manager]
     s_submitted --> s_withdrawn: withdraw [requester or manager]
     s_approved --> s_withdrawn: withdraw [requester or manager]
@@ -226,4 +226,20 @@ stateDiagram-v2
     s_c --> s_waiting: [run_state != None]
     s_c --> s_idle: [else]
     s_waiting --> s_running: decide_approvals
+```
+
+## State-Machine-Workspace.drawio / Protocol
+
+```mermaid
+stateDiagram-v2
+    state "Draft" as s_draft
+    state "Submitted for lock" as s_submitted
+    state "Returned for revision" as s_returned
+    state "Locked" as s_locked
+    [*] --> s_draft: / create from accepted inputs
+    s_draft --> s_submitted: submit [checks complete, findings resolved] / create a new submitted version
+    s_submitted --> s_returned: return [reason given]
+    s_returned --> s_draft: revise
+    s_submitted --> s_locked: approve [inputs current, holdout still sealed] / lock at version and hash
+    s_locked --> s_draft: change after lock / record a deviation
 ```

@@ -1486,29 +1486,28 @@ def target(title, slot, uc, items):
 
 
 EXECUTE = target('Run Experiments from the Locked Protocol', 'IV 3.5.5', 'UC-39', [
-    message('u', 'w', 'Request execution of the selected locked Protocol'),
-    alt(('[Protocol locked; input constraints and exposure permit execution]', [
-        message('w', 'u', 'Show estimated cost and recorded experiment configurations', reply=True),
-        message('u', 'w', 'Approve execution'),
-        message('w', 'u', 'Show Runs identified by manifest hash; seeds, folds, data and environment', reply=True),
-        message('w', 'u', 'Return predictions, metrics, logs and hashes for every attempted Run', reply=True)]),
-        ('[else]', [message('w', 'u', 'Explain the blocking constraint; require a revised Protocol', reply=True)]))])
+    message('u', 'w', 'Start the development runs for the locked Protocols'),
+    alt(('[Protocols and data unchanged]', [
+        message('w', 'u', 'Each design run on its development rows in the sandbox, checked against its Protocol and frozen', reply=True),
+        message('w', 'u', 'Agent report on the frozen development results', reply=True)]),
+        ('[else]', [message('w', 'u', 'Stop the work: a Protocol or the data version changed', reply=True)]))])
 
 RESULT = target('Read the Result and Its Claim Label', 'IV 3.5.6', 'UC-40', [
-    message('u', 'w', 'Open results for the selected experiment Runs'),
-    message('w', 'u', 'Show comparisons and uncertainty, supporting Runs and deviations', reply=True),
-    alt(('[locked commitment and exposure history support confirmation]', [
-        message('w', 'u', 'Show confirmatory Result within the supported claim level', reply=True)]),
-        ('[else]', [message('w', 'u', 'Show exploratory Result and its limitations', reply=True)]))])
+    message('u', 'w', 'Open the results'),
+    alt(('[access allowed]', [
+        message('w', 'u', 'Each hypothesis with its reading against the locked rule and its interval', reply=True),
+        message('w', 'u', 'Level of each result and the deviations that affect it', reply=True)]),
+        ('[else]', [message('w', 'u', 'Access rejected', reply=True)]))])
 
-RECOMPUTE = target('Recompute Results and Open the Sealed Holdout Once', 'IV 3.5.10',
+RECOMPUTE = target('Open the Sealed Holdout Once and Write Conclusions', 'IV 3.5.10',
     'UC-41; UC-42', [
-        message('u', 'w', 'Request independent recomputation and reproducibility checks'),
-        message('w', 'u', 'Return metrics recomputed from stored predictions and rerun comparison from the manifest', reply=True),
-        message('u', 'w', 'Request the sealed holdout for the locked Protocol'),
-        alt(('[Protocol locked; holdout unopened; exposure permits confirmation]', [
-            message('w', 'u', 'Open once and permanently record exposure; return held-out Result', reply=True)]),
-            ('[else]', [message('w', 'u', 'Refuse another opening or unsupported confirmatory claim', reply=True)]))])
+        message('u', 'w', 'Open sealed rows with a reason'),
+        alt(('[holdout never opened]', [
+            message('w', 'u', 'Holdout opened once for the whole family; confirmation results and opening recorded', reply=True)]),
+            ('[else]', [message('w', 'u', 'Refuse the opening; results stay exploratory', reply=True)])),
+        message('w', 'u', 'Draft conclusion for each hypothesis after independent review', reply=True),
+        message('u', 'w', 'Write one conclusion for each hypothesis and assemble the research package'),
+        message('w', 'u', 'Research package with report, Protocols, results, deviations, reviews and limitations', reply=True)])
 
 run_group = dict(folder='04-research-run-orchestration', slug='Workspace-Runs', title='Workspace Runs', flows=[
     START,

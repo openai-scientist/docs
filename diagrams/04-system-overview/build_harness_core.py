@@ -21,7 +21,7 @@ y = d.band("b2", 2, "Agent setup", y + 70, "violet", [[
      "si-python")]])
 y = d.band("b3", 3, "Runtime", y + 50, "blue", [[
     ("OpenAI Agents SDK", "Agent turns and tool calls", "tb-robot"),
-    ("Models via 9Router", "Chat Completions or Responses", "tb-messages"),
+    ("Model Provider", "Chat Completions or Responses", "tb-messages"),
     ("Agent sessions", "Saved interruptions and resume", "tb-user-shield")]])
 y = d.band("b4", 4, "Control", y + 50, "amber", [[
     ("Tool guards", "Phase, evidence and disclosure", "tb-shield-lock"),

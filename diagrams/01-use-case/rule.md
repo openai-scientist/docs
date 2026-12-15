@@ -9,7 +9,7 @@ Thể hiện actor nào dùng chức năng (use case) nào của hệ thống, v
 | Element | Ký hiệu draw.io | Quy tắc |
 |---|---|---|
 | Actor người | `UML > Actor` (stick figure) | Giữ năm actor hiện có: User, Researcher, Project Manager, Reviewer, Platform Admin. |
-| Actor hệ thống ngoài | Hình chữ nhật, stereotype `«actor»`, chữ đậm | Giữ AI Provider (9Router), Literature & Evidence Sources, External Data Sources ở bên phải system boundary. Không thêm actor ngoài inventory gốc. |
+| Actor hệ thống ngoài | Hình chữ nhật, stereotype `«actor»`, chữ đậm | Giữ AI Provider, Literature & Evidence Sources, External Data Sources ở bên phải system boundary. Không thêm actor ngoài inventory gốc. |
 | System boundary | Hình chữ nhật, tên `OpenAI-Scientist` ở trên | Mọi use case nằm trong; mọi actor nằm ngoài. |
 | Use case | Ellipse | Tên **bắt đầu bằng động từ mạnh** + danh từ, dùng thuật ngữ nghiệp vụ: `Start a Workspace Run`. Không hiển thị mã UC trong ellipse; giữ mã trong metadata `data-uc-id` để truy vết danh mục. |
 | Association | Đường liền thẳng, không mũi tên | Chỉ nối actor tới hub “Manage …” của nhóm; không nối trực tiếp UC con. Không có `edgeStyle` hoặc waypoint. Quyền chi tiết của mỗi UC giữ trong metadata. |
@@ -53,6 +53,6 @@ Thể hiện actor nào dùng chức năng (use case) nào của hệ thống, v
 
 - Giữ một file, một tab `Use Case Diagram`, khung dọc OpenAI-Scientist, nền trắng, ellipse, actor và font của bản cũ. Sửa trực tiếp XML vì folder không có Python builder.
 - Cụm chức năng theo UC map, thay các cụm và UC của hệ thống cũ ngay trong file hiện hành. Không giữ các ellipse phụ thuộc danh mục cũ ngoài 57 UC và chín hub.
-- AI Provider đã có trong file; thêm tên 9Router sau khi kiểm tra `logos_agent/config.py`, không tạo actor mới. Các vai Assistant, Methodologist, Skeptic và Critic là nội bộ.
+- AI Provider đã có trong file; thêm tên Model Provider sau khi kiểm tra `logos_agent/config.py`, không tạo actor mới. Các vai Assistant, Methodologist, Skeptic và Critic là nội bộ.
 - Tên UC giữ đúng UC map; tên nhóm đầy đủ nằm trong `data-group-name`. Không hiển thị mã UC hoặc trạng thái implementation trên canvas.
 - Nguồn, giới hạn code và kết quả validation ghi trong [README](README.md). PNG do controller export bằng draw.io sau bước này; không dùng ảnh cũ để xác nhận bản mới.

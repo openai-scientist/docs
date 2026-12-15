@@ -9,7 +9,7 @@ from layer_diagram import WIDTH, X0, Diagram
 
 d = Diagram("sys-arch", "System Architecture")
 y = d.band("b1", 1, "Users", 40, "grey", [[
-    ("Users", "Researcher, Project Manager, Reviewer, Tenant Admin, Platform Operator", "tb-user"),
+    ("Users", "Researcher, Project Manager, Reviewer, Tenant Admin, Platform Admin", "tb-user"),
     ("Web browser", "Opens the app", "tb-world-www")]])
 y = d.band("b2", 2, "Edge", y + 50, "teal", [[
     ("Cloudflare", "DNS, HTTPS, proxy", "si-cloudflare")]])
@@ -23,10 +23,10 @@ y = d.band("b4", 4, "Application", b4, "blue", [[
 b5 = y + 50
 y = d.band("b5", 5, "Workspaces", b5, "violet", [
     [("Data", "Phases 0–8; data handoff", "tb-robot"),
-     ("Question & Hypothesis", "Six phases; Research Canvas", "tb-robot"),
-     ("Experiment Design", "S1–S9; locked Protocol", "tb-robot"),
+     ("Question & Hypothesis", "Seven phases; Research Canvas", "tb-robot"),
+     ("Experiment Design", "Nine steps; locked Protocol", "tb-robot"),
      ("Execution", "Runs, Result and reproducibility", "tb-robot")],
-    [("Workspace agent", "OpenAI Agents SDK via 9Router", "tb-brain"),
+    [("Workspace agent", "OpenAI Agents SDK", "tb-brain"),
      ("Skill Registry", "Versions pinned per Workspace", "tb-books"),
      ("Sandbox kernel", "Runs approved code in isolation", "si-python"),
      ("Study Record", "Objects, versions and hashes", "tb-database-import")]])
@@ -43,7 +43,7 @@ y = d.band("b7", 7, "Integrations", b7, "amber", [
      ("Resend", "Sign-in codes by email", "si-resend"),
      ("External data sources", "Project databases", "tb-database-import")],
     [("Google Drive", "Provides data files", "si-googledrive"),
-     ("9Router", "Routes agent model calls", "si-openai"),
+     ("Model Provider", "Agent model calls", "si-openai"),
      ("Literature APIs", "OpenAlex, arXiv", "tb-books")]])
 b8 = y + 50
 end = d.band("b8", 8, "Delivery", b8, "grey", [[
