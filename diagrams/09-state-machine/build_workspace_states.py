@@ -123,6 +123,9 @@ def main():
                     g.set('y', str(float(g.get('y')) - 200))
         elif d.get('name') == 'Agent Session':
             d.set('source-ref', 'workspace/router.py; workspace/turns.py: set_running, Turns._run')
+    from state_labels import relabel
+    for d in mx.findall('diagram'):
+        relabel(d)
     E.indent(mx, space='  ')
     E.ElementTree(mx).write(out, encoding='utf-8', xml_declaration=True)
     print(out)

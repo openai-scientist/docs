@@ -13,10 +13,10 @@ stateDiagram-v2
     state s_valid_code <<choice>>
     state "Signed in" as s_signed_in
     [*] --> s_signed_out
-    s_signed_out --> s_awaiting_code: code requested
-    s_awaiting_code --> s_valid_code: code submitted
+    s_signed_out --> s_awaiting_code: request code
+    s_awaiting_code --> s_valid_code: submit code
     s_valid_code --> s_awaiting_code: [else]
-    s_valid_code --> s_signed_in: [code valid and usable]
+    s_valid_code --> s_signed_in: [code valid]
     s_signed_in --> [*]
 ```
 
@@ -30,17 +30,17 @@ stateDiagram-v2
     state "needs_review" as s_needs_review
     state "completed" as s_completed
     [*] --> s_draft
-    s_draft --> s_data_ready: refresh_project_status [has_data; no active run]
-    s_data_ready --> s_draft: refresh_project_status [no data; no active run]
-    s_data_ready --> s_researching: refresh_project_status [active run; not awaiting_review]
-    s_researching --> s_data_ready: refresh_project_status [no active run; has_data]
-    s_researching --> s_needs_review: refresh_project_status [awaiting_review]
-    s_needs_review --> s_researching: refresh_project_status [active; not awaiting_review]
-    s_needs_review --> s_data_ready: refresh_project_status [no active run; has_data]
-    s_data_ready --> s_completed: complete_project [no active run]
-    s_completed --> s_data_ready: reopen_project [has_data; no active run]
-    s_draft --> s_completed: complete_project [no active run]
-    s_completed --> s_draft: reopen_project [no data; no active run]
+    s_draft --> s_data_ready: add data
+    s_data_ready --> s_draft: remove data
+    s_data_ready --> s_researching: start run
+    s_researching --> s_data_ready: runs end
+    s_researching --> s_needs_review: await review
+    s_needs_review --> s_researching: review done
+    s_needs_review --> s_data_ready: runs end
+    s_data_ready --> s_completed: complete
+    s_completed --> s_data_ready: reopen [has data]
+    s_draft --> s_completed: complete
+    s_completed --> s_draft: reopen [no data]
 ```
 
 ## State-Machine-Diagrams.drawio / Data Management
@@ -51,15 +51,15 @@ stateDiagram-v2
     state "pending" as s_pending
     state "approved" as s_approved
     state "rejected" as s_rejected
-    [*] --> s_choice: / settle_new_dataset
-    s_choice --> s_pending: [approval_required and not is_active_manager]
+    [*] --> s_choice
+    s_choice --> s_pending: [needs approval]
     s_choice --> s_approved: [else]
-    s_pending --> s_approved: decide_dataset_approval [decision = approve]
-    s_approved --> s_pending: settle_new_version [approval_required; not manager]
-    s_pending --> s_rejected: decide_dataset_approval [decision = reject]
-    s_rejected --> s_pending: settle_new_version [approval_required; not manager]
-    s_approved --> s_rejected: decide_dataset_approval [decision = reject]
-    s_rejected --> s_approved: decide_dataset_approval [decision = approve]
+    s_pending --> s_approved: approve
+    s_approved --> s_pending: add version
+    s_pending --> s_rejected: reject
+    s_rejected --> s_pending: add version
+    s_approved --> s_rejected: reject
+    s_rejected --> s_approved: approve
 ```
 
 ## State-Machine-Diagrams.drawio / Workspace Run
@@ -75,11 +75,11 @@ stateDiagram-v2
     s_stopped --> [*]
     s_failed --> [*]
     s_completed --> [*]
-    [*] --> s_running: / start a Run
-    s_running --> s_abandoned: finish [abandoned, with reason] / freeze outputs
-    s_running --> s_stopped: finish [stopped, with reason] / freeze outputs
-    s_running --> s_failed: finish [failed, with reason] / freeze outputs
-    s_running --> s_completed: finish [completed] / freeze outputs
+    [*] --> s_running: Researcher starts [readable data, BR-06]
+    s_running --> s_abandoned: Researcher abandons [reason given, BR-10]
+    s_running --> s_stopped: Researcher stops [reason given, BR-10]
+    s_running --> s_failed: Researcher marks failed [reason given, BR-10]
+    s_running --> s_completed: Researcher completes / freeze outputs
 ```
 
 ## State-Machine-Diagrams.drawio / Design Protocol
@@ -90,35 +90,35 @@ stateDiagram-v2
     state "proposed" as s_proposed
     state "rejected" as s_rejected
     state "committed" as s_committed
-    [*] --> s_draft: / create_design
-    s_draft --> s_proposed: submit_design [no blockers] / create proposed version
-    s_proposed --> s_rejected: return_design / record reason
-    s_rejected --> s_proposed: submit_design [no blockers] / create new version
-    s_proposed --> s_committed: approve_design [lock allowed] / approve; commit locked version
-    s_committed --> s_proposed: submit_design [deviation; no blockers] / create proposed version
+    [*] --> s_draft
+    s_draft --> s_proposed: submit
+    s_proposed --> s_rejected: return
+    s_rejected --> s_proposed: resubmit
+    s_proposed --> s_committed: approve
+    s_committed --> s_proposed: submit deviation
 ```
 
 ## State-Machine-Diagrams.drawio / Link
 
 ```mermaid
 stateDiagram-v2
-    state "submitted" as s_submitted
-    state "changes_requested" as s_changes_requested
-    state "rejected" as s_rejected
-    state "approved" as s_approved
-    state "withdrawn" as s_withdrawn
-    state "accepted" as s_accepted
-    state "declined" as s_declined
-    [*] --> s_submitted: / request_link
-    s_submitted --> s_changes_requested: decide [decision = request_changes] / record reason
-    s_submitted --> s_rejected: decide [decision = reject] / record reason
-    s_submitted --> s_approved: decide [decision = approve] / record approved version
-    s_changes_requested --> s_submitted: revise / new submission
-    s_approved --> s_accepted: respond [accept] / pin approved inputs
-    s_approved --> s_declined: respond [not accept] / start nothing
-    s_changes_requested --> s_withdrawn: withdraw [requester or manager]
-    s_submitted --> s_withdrawn: withdraw [requester or manager]
-    s_approved --> s_withdrawn: withdraw [requester or manager]
+    state "Submitted" as s_submitted
+    state "Changes requested" as s_changes_requested
+    state "Rejected" as s_rejected
+    state "Approved" as s_approved
+    state "Withdrawn" as s_withdrawn
+    state "Accepted" as s_accepted
+    state "Declined" as s_declined
+    [*] --> s_submitted: Researcher requests
+    s_submitted --> s_changes_requested: Manager requests changes [reason given, BR-07]
+    s_submitted --> s_rejected: Manager rejects [reason given, BR-07]
+    s_submitted --> s_approved: Manager approves [BR-07]
+    s_changes_requested --> s_submitted: Researcher revises
+    s_approved --> s_accepted: Researcher accepts / pin approved inputs
+    s_approved --> s_declined: Researcher declines
+    s_changes_requested --> s_withdrawn: Requester or Manager withdraws
+    s_submitted --> s_withdrawn: Requester or Manager withdraws
+    s_approved --> s_withdrawn: Requester or Manager withdraws
     s_withdrawn --> [*]
     s_rejected --> [*]
     s_accepted --> [*]
@@ -136,13 +136,13 @@ stateDiagram-v2
     state "skipped" as s_skipped
     state s_delivery <<choice>>
     [*] --> s_pending
-    s_pending --> s_sending: _send_one [message != None] / attempts += 1
-    s_pending --> s_skipped: _send_one [message = None]
-    s_sending --> s_delivery: send / receive result
+    s_pending --> s_sending: send [has message]
+    s_pending --> s_skipped: send [no message]
+    s_sending --> s_delivery: get result
     s_delivery --> s_sent: [sent]
-    s_delivery --> s_failed: [not sent; attempts >= MAX_ATTEMPTS]
-    s_delivery --> s_pending: [else] / retry
-    s_pending --> s_skipped: send_pending [preparation error]
+    s_delivery --> s_failed: [out of retries]
+    s_delivery --> s_pending: [else]
+    s_pending --> s_skipped: preparation error
     s_sent --> [*]
     s_failed --> [*]
     s_skipped --> [*]
@@ -154,9 +154,9 @@ stateDiagram-v2
 stateDiagram-v2
     state "active" as s_active
     state "resolved" as s_resolved
-    [*] --> s_active: / create alert
-    s_active --> s_active: acknowledge_monitoring_alert / record acknowledged_at
-    s_active --> s_resolved: evaluate [error_rate <= recovery] / set resolved_at; clear active_key
+    [*] --> s_active
+    s_active --> s_active: acknowledge
+    s_active --> s_resolved: errors recover
     s_resolved --> [*]
 ```
 
@@ -173,14 +173,14 @@ stateDiagram-v2
         state "committed" as s_committed
     }
     state "superseded" as s_superseded
-    [*] --> s_c: / create_object
-    s_c --> s_draft: [status = draft]
-    s_c --> s_proposed: [status = proposed]
+    [*] --> s_c
+    s_c --> s_draft: [draft]
+    s_c --> s_proposed: [proposed]
     s_c --> s_committed: [else]
-    s_draft --> s_proposed: transition [to = proposed]
-    s_proposed --> s_approved: transition [to = approved]
-    s_proposed --> s_rejected: transition [to = rejected]
-    s_off --> s_superseded: _became_official [newer version]
+    s_draft --> s_proposed: propose
+    s_proposed --> s_approved: approve
+    s_proposed --> s_rejected: reject
+    s_off --> s_superseded: newer version official
     s_rejected --> [*]
     s_superseded --> [*]
 ```
@@ -196,16 +196,16 @@ stateDiagram-v2
     state "Withdrawn" as s_withdrawn
     state "Accepted" as s_accepted
     state "Declined" as s_declined
-    [*] --> s_submitted: / request a Link
-    s_submitted --> s_changes_requested: decide [request changes] / record reason
-    s_submitted --> s_rejected: decide [reject] / record reason
-    s_submitted --> s_approved: decide [approve] / record approved version
-    s_changes_requested --> s_submitted: revise / new submission
-    s_approved --> s_accepted: respond [accept] / pin approved inputs
-    s_approved --> s_declined: respond [decline] / start nothing
-    s_changes_requested --> s_withdrawn: withdraw [requester or manager]
-    s_submitted --> s_withdrawn: withdraw [requester or manager]
-    s_approved --> s_withdrawn: withdraw [requester or manager]
+    [*] --> s_submitted: Researcher requests
+    s_submitted --> s_changes_requested: Manager requests changes [reason given, BR-07]
+    s_submitted --> s_rejected: Manager rejects [reason given, BR-07]
+    s_submitted --> s_approved: Manager approves [BR-07]
+    s_changes_requested --> s_submitted: Researcher revises
+    s_approved --> s_accepted: Researcher accepts / pin approved inputs
+    s_approved --> s_declined: Researcher declines
+    s_changes_requested --> s_withdrawn: Requester or Manager withdraws
+    s_submitted --> s_withdrawn: Requester or Manager withdraws
+    s_approved --> s_withdrawn: Requester or Manager withdraws
     s_withdrawn --> [*]
     s_rejected --> [*]
     s_accepted --> [*]
@@ -220,12 +220,12 @@ stateDiagram-v2
     state "running" as s_running
     state s_c <<choice>>
     state "waiting_approval" as s_waiting
-    [*] --> s_idle: / open_session
-    s_idle --> s_running: send_turn
-    s_running --> s_c: turn_finished / settle session
-    s_c --> s_waiting: [run_state != None]
+    [*] --> s_idle
+    s_idle --> s_running: send turn
+    s_running --> s_c: turn finishes
+    s_c --> s_waiting: [awaiting approval]
     s_c --> s_idle: [else]
-    s_waiting --> s_running: decide_approvals
+    s_waiting --> s_running: decide approvals
 ```
 
 ## State-Machine-Workspace.drawio / Protocol
@@ -236,10 +236,10 @@ stateDiagram-v2
     state "Submitted for lock" as s_submitted
     state "Returned for revision" as s_returned
     state "Locked" as s_locked
-    [*] --> s_draft: / create from accepted inputs
-    s_draft --> s_submitted: submit [checks complete, findings resolved] / create a new submitted version
-    s_submitted --> s_returned: return [reason given]
-    s_returned --> s_draft: revise
-    s_submitted --> s_locked: approve [inputs current, holdout still sealed] / lock at version and hash
-    s_locked --> s_draft: change after lock / record a deviation
+    [*] --> s_draft: Researcher creates
+    s_draft --> s_submitted: Researcher submits [checks complete, BR-16]
+    s_submitted --> s_returned: Manager returns [reason given]
+    s_returned --> s_draft: Researcher revises
+    s_submitted --> s_locked: Manager approves [BR-16] / lock version
+    s_locked --> s_draft: Researcher changes [BR-22] / record deviation
 ```

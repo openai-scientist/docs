@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-17 — Report 7 LOGOS: nhãn State Machine theo quy tắc của tài liệu yêu cầu
+
+- Mục đích: nhãn chuyển trạng thái cũ dài và dùng tên trong code (85 nhãn, 29 nhãn trên 40 ký tự). Nhãn mới theo [Hướng dẫn Review v1.3](docs/example/Capstone_Huong-dan-chuan-bi-Review-va-Hoi-dong_v1.3.pdf) mục 4.1 và [Guideline Report 3](docs/required/SEP490_Report3_Software_Requirement_Specification_Guideline.docx) mục 4.4: `Actor sự kiện [điều kiện, BR-xx] / hành động`, tối đa 2 dòng, mã BR lấy từ bảng Business Rules của report.
+- Quy tắc: [rule.md](diagrams/09-state-machine/rule.md). Bảng nhãn: [state_labels.py](diagrams/09-state-machine/state_labels.py), được [build_state_v2.py](diagrams/09-state-machine/build_state_v2.py) và [build_workspace_states.py](diagrams/09-state-machine/build_workspace_states.py) áp dụng. [validate_states.py](diagrams/09-state-machine/validate_states.py) cho phép nhãn khởi đầu ghi actor. Nội dung đầy đủ theo code vẫn giữ trong thuộc tính `transition-spec`.
+- Cập nhật [State-Machine-Diagrams.drawio](diagrams/09-state-machine/State-Machine-Diagrams.drawio), [State-Machine-Workspace.drawio](diagrams/09-state-machine/State-Machine-Workspace.drawio) và [bản Mermaid](diagrams/09-state-machine/State-Machine-Diagrams-Mermaid.md). Các tab phụ không có trong report giữ nhãn sự kiện ngắn.
+- Xuất lại 3 hình có trong report: [Workspace Run](diagrams/09-state-machine/04-Research-Run-Orchestration.png) (Figure 7), [Protocol](diagrams/09-state-machine/13-Protocol.png) (Figure 8), [Link](diagrams/09-state-machine/12-Link.png) (Figure 9); đã thay vào [docx](deliverables/FA26SE115_Report7_LOGOS.docx).
+- Không đổi BRD/PRD/Use Case Spec: trạng thái và luồng giữ nguyên, chỉ đổi chữ trên nhãn.
+- Validation: xmllint 2 file, `validate_states.py` PASS 12 tab, đã xem ảnh render 3 hình, `git diff --check` sạch.
+
+## 2026-12-17 — Report 7 LOGOS: phóng to chữ trong Use Case Diagram
+
+- Mục đích: chữ trong Figure 5 quá nhỏ khi đặt vừa trang; giữ nguyên bố cục.
+- [AI-Research-Experimentation-Platform-Use-Case.drawio](diagrams/01-use-case/AI-Research-Experimentation-Platform-Use-Case.drawio): cỡ chữ use case 14 lên 19, nhãn «extend» 12 lên 16, actor và hộp actor ngoài 19, tiêu đề 28 lên 38; elip phóng 1.32 lần quanh tâm, elip nào chồng nhau được đẩy ra vừa đủ, các elip chính đứng yên.
+- [Use case.png](diagrams/01-use-case/Use%20case.png) xuất lại; docx thay ảnh Figure 5; tải lên Drive làm phiên bản mới của Use case.png, giữ nguyên ID.
+- Không sửa BRD/PRD/Use Case Spec vì nội dung, actor và quan hệ không đổi.
+- Dời một số elip (Manage members, Complete Project, Run experiments from the locked Protocol, Request a Link, Decide extra spend, Open the sealed holdout once và vài elip lân cận) để không còn đường association hay «extend» nào cắt ngang elip không phải đầu mút của nó.
+- Validation: `xmllint` hợp lệ; script kiểm tra giao cắt giữa từng đường nối và các elip trả về 0; xem ảnh render không còn elip chồng nhau hay dây đè lên use case; `git diff --check` sạch.
+
 ## 2026-12-17 — Report 7 LOGOS: đưa sequence diagram từ phụ lục vào Chương IV
 
 - Mục đích: theo bố cục report mẫu, sequence diagram nằm ngay trong phần Detailed Design theo từng nhóm chức năng thay vì dồn ở Appendix A cuối report.

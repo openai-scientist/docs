@@ -263,6 +263,9 @@ def build():
             c.set('transition-spec', c.get('value'))
             for attr in ('branch-answer', 'guard-expression'):
                 c.attrib.pop(attr, None)
+    from state_labels import relabel
+    for d in pages:
+        relabel(d)
     write_tree(tree, path)
     write_mermaid()
 

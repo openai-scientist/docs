@@ -26,10 +26,10 @@
         <mxCell id="begin" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;fontSize=11;" edge="1" parent="1" source="initial" target="signed-out" source-ref="III 3.2.1.1; IV 3.1 step 1" test-ref="Design entry check">
           <mxGeometry as="geometry" x="0" relative="1" />
         </mxCell>
-        <mxCell id="request-code" value="code requested" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;fontSize=11;" edge="1" parent="1" source="signed-out" target="awaiting-code" source-ref="III 3.2.1.1; FR-01; IV 2.2.4 email_otps" test-ref="Design transition check" transition-spec="email code requested&#10;/ send one-time code">
+        <mxCell id="request-code" value="request code" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;fontSize=11;" edge="1" parent="1" source="signed-out" target="awaiting-code" source-ref="III 3.2.1.1; FR-01; IV 2.2.4 email_otps" test-ref="Design transition check" transition-spec="email code requested&#10;/ send one-time code">
           <mxGeometry as="geometry" x="0" relative="1" />
         </mxCell>
-        <mxCell id="submit-code" value="code submitted" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;fontSize=11;" edge="1" parent="1" source="awaiting-code" target="valid-code" source-ref="III 3.2.1.1" test-ref="Design transition check" transition-spec="code submitted">
+        <mxCell id="submit-code" value="submit code" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;fontSize=11;" edge="1" parent="1" source="awaiting-code" target="valid-code" source-ref="III 3.2.1.1" test-ref="Design transition check" transition-spec="code submitted">
           <mxGeometry as="geometry" x="0" relative="1" />
         </mxCell>
         <mxCell id="invalid-code" value="[else]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=0;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;fontSize=11;" edge="1" parent="1" source="valid-code" target="awaiting-code" source-ref="III 3.2.1.1; wrong or expired code keeps the user waiting for a new code" test-ref="Design transition check" transition-spec="[else]">
@@ -38,15 +38,13 @@
               <mxPoint x="72.0" y="345.6" />
               <mxPoint x="72.0" y="235.44" />
             </Array>
-            <mxPoint x="-28" y="-12" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="accept-code" value="[code valid and usable]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;fontSize=11;" edge="1" parent="1" source="valid-code" target="signed-in" source-ref="III 3.2.1.1; FR-01; account created at first sign-in; session opened" test-ref="Design transition check" transition-spec="[code valid and usable]">
+        <mxCell id="accept-code" value="[code valid]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;fontSize=11;" edge="1" parent="1" source="valid-code" target="signed-in" source-ref="III 3.2.1.1; FR-01; account created at first sign-in; session opened" test-ref="Design transition check" transition-spec="[code valid and usable]">
           <mxGeometry x="-1" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="460.8" y="345.6" />
             </Array>
-            <mxPoint x="100" y="-12" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="complete-attempt" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=1;entryY=0.5;exitPerimeter=1;entryPerimeter=1;fontSize=11;" edge="1" parent="1" source="signed-in" target="final" source-ref="Completion of one sign-in attempt; the session lives on" test-ref="Design completion check">
@@ -85,71 +83,52 @@
         <mxCell id="e1" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="draft" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="">
           <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e2" value="refresh_project_status&#10;[has_data; no active run]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="draft" target="data_ready" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="refresh_project_status&#10;[has_data; no active run]">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="-85" y="0" as="offset" />
-          </mxGeometry>
+        <mxCell id="e2" value="add data" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="draft" target="data_ready" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="refresh_project_status&#10;[has_data; no active run]">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e3" value="refresh_project_status&#10;[no data; no active run]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="data_ready" target="draft" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="refresh_project_status&#10;[no data; no active run]">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="90" y="0" as="offset" />
-          </mxGeometry>
+        <mxCell id="e3" value="remove data" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="data_ready" target="draft" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="refresh_project_status&#10;[no data; no active run]">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e4" value="refresh_project_status&#10;[active run; not awaiting_review]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="data_ready" target="researching" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="refresh_project_status&#10;[active run; not awaiting_review]">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="-110" y="0" as="offset" />
-          </mxGeometry>
+        <mxCell id="e4" value="start run" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="data_ready" target="researching" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="refresh_project_status&#10;[active run; not awaiting_review]">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e5" value="refresh_project_status&#10;[no active run; has_data]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="researching" target="data_ready" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="refresh_project_status&#10;[no active run; has_data]">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="110" y="0" as="offset" />
-          </mxGeometry>
+        <mxCell id="e5" value="runs end" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="researching" target="data_ready" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="refresh_project_status&#10;[no active run; has_data]">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e6" value="refresh_project_status [awaiting_review]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="researching" target="needs_review" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="refresh_project_status [awaiting_review]">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="0" y="-15" as="offset" />
-          </mxGeometry>
+        <mxCell id="e6" value="await review" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="researching" target="needs_review" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="refresh_project_status [awaiting_review]">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e7" value="refresh_project_status [active; not awaiting_review]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="needs_review" target="researching" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="refresh_project_status [active; not awaiting_review]">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="0" y="20" as="offset" />
-          </mxGeometry>
+        <mxCell id="e7" value="review done" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="needs_review" target="researching" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="refresh_project_status [active; not awaiting_review]">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e8" value="refresh_project_status&#10;[no active run; has_data]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="needs_review" target="data_ready" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="refresh_project_status&#10;[no active run; has_data]">
+        <mxCell id="e8" value="runs end" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="needs_review" target="data_ready" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="refresh_project_status&#10;[no active run; has_data]">
           <mxGeometry x="-0.45" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="785" y="650" />
               <mxPoint x="150" y="650" />
               <mxPoint x="150" y="305" />
             </Array>
-            <mxPoint x="0" y="15" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e9" value="complete_project [no active run]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="data_ready" target="completed" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="complete_project [no active run]">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="0" y="-15" as="offset" />
-          </mxGeometry>
+        <mxCell id="e9" value="complete" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="data_ready" target="completed" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="complete_project [no active run]">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e10" value="reopen_project [has_data; no active run]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="completed" target="data_ready" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="reopen_project [has_data; no active run]">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="0" y="18" as="offset" />
-          </mxGeometry>
+        <mxCell id="e10" value="reopen [has data]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="completed" target="data_ready" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="reopen_project [has_data; no active run]">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e11" value="complete_project [no active run]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="draft" target="completed" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="complete_project [no active run]">
+        <mxCell id="e11" value="complete" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="draft" target="completed" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="complete_project [no active run]">
           <mxGeometry x="-0.45" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="785" y="115" />
             </Array>
-            <mxPoint x="0" y="-15" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e12" value="reopen_project [no data; no active run]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="completed" target="draft" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="reopen_project [no data; no active run]">
+        <mxCell id="e12" value="reopen [no data]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="completed" target="draft" source-ref="projects/project_status.py; projects/router/projects.py" transition-spec="reopen_project [no data; no active run]">
           <mxGeometry x="0" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="819" y="60" />
               <mxPoint x="334" y="60" />
             </Array>
-            <mxPoint x="0" y="-15" as="offset" />
           </mxGeometry>
         </mxCell>
       </root>
@@ -175,12 +154,10 @@
         <mxCell id="rejected" value="rejected" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="330" y="480" width="170" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="f1" value="/ settle_new_dataset" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1" source="start" target="choice" source-ref="datasets/approval_state.py; datasets/approval.py" transition-spec="/ settle_new_dataset">
-          <mxGeometry relative="1" as="geometry" x="0">
-            <mxPoint x="50" y="0" as="offset" />
-          </mxGeometry>
+        <mxCell id="f1" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;" edge="1" parent="1" source="start" target="choice" source-ref="datasets/approval_state.py; datasets/approval.py" transition-spec="/ settle_new_dataset">
+          <mxGeometry relative="1" as="geometry" x="0" />
         </mxCell>
-        <mxCell id="f2" value="[approval_required and&#10;not is_active_manager]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="choice" target="pending" source-ref="datasets/approval_state.py; datasets/approval.py" transition-spec="[approval_required and&#10;not is_active_manager]">
+        <mxCell id="f2" value="[needs approval]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="choice" target="pending" source-ref="datasets/approval_state.py; datasets/approval.py" transition-spec="[approval_required and&#10;not is_active_manager]">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="125" y="140" />
@@ -194,46 +171,38 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="f4" value="decide_dataset_approval [decision = approve]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="pending" target="approved" source-ref="datasets/approval_state.py; datasets/approval.py" transition-spec="decide_dataset_approval [decision = approve]">
-          <mxGeometry relative="1" as="geometry" x="0">
-            <mxPoint x="0" y="-12" as="offset" />
-          </mxGeometry>
+        <mxCell id="f4" value="approve" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="pending" target="approved" source-ref="datasets/approval_state.py; datasets/approval.py" transition-spec="decide_dataset_approval [decision = approve]">
+          <mxGeometry relative="1" as="geometry" x="0" />
         </mxCell>
-        <mxCell id="f5" value="settle_new_version [approval_required; not manager]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="approved" target="pending" source-ref="datasets/approval_state.py; datasets/approval.py" transition-spec="settle_new_version [approval_required; not manager]">
-          <mxGeometry relative="1" as="geometry" x="0">
-            <mxPoint x="0" y="14" as="offset" />
-          </mxGeometry>
+        <mxCell id="f5" value="add version" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="approved" target="pending" source-ref="datasets/approval_state.py; datasets/approval.py" transition-spec="settle_new_version [approval_required; not manager]">
+          <mxGeometry relative="1" as="geometry" x="0" />
         </mxCell>
-        <mxCell id="f6" value="decide_dataset_approval [decision = reject]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.7;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="pending" target="rejected" source-ref="datasets/approval_state.py; datasets/approval.py" transition-spec="decide_dataset_approval [decision = reject]">
+        <mxCell id="f6" value="reject" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.7;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="pending" target="rejected" source-ref="datasets/approval_state.py; datasets/approval.py" transition-spec="decide_dataset_approval [decision = reject]">
           <mxGeometry relative="1" as="geometry" x="0">
             <Array as="points">
               <mxPoint x="159" y="495" />
             </Array>
-            <mxPoint x="50" y="-12" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="f7" value="settle_new_version&#10;[approval_required; not manager]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="rejected" target="pending" source-ref="datasets/approval_state.py; datasets/approval.py" transition-spec="settle_new_version&#10;[approval_required; not manager]">
+        <mxCell id="f7" value="add version" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="rejected" target="pending" source-ref="datasets/approval_state.py; datasets/approval.py" transition-spec="settle_new_version&#10;[approval_required; not manager]">
           <mxGeometry relative="1" as="geometry" x="0">
             <Array as="points">
               <mxPoint x="91" y="515" />
             </Array>
-            <mxPoint x="-40" y="-24" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="f8" value="decide_dataset_approval [decision = reject]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="approved" target="rejected" source-ref="datasets/approval_state.py; datasets/approval.py" transition-spec="decide_dataset_approval [decision = reject]">
+        <mxCell id="f8" value="reject" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="approved" target="rejected" source-ref="datasets/approval_state.py; datasets/approval.py" transition-spec="decide_dataset_approval [decision = reject]">
           <mxGeometry relative="1" as="geometry" x="0">
             <Array as="points">
               <mxPoint x="671" y="495" />
             </Array>
-            <mxPoint x="-50" y="-12" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="f9" value="decide_dataset_approval [decision = approve]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="rejected" target="approved" source-ref="datasets/approval_state.py; datasets/approval.py" transition-spec="decide_dataset_approval [decision = approve]">
+        <mxCell id="f9" value="approve" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="rejected" target="approved" source-ref="datasets/approval_state.py; datasets/approval.py" transition-spec="decide_dataset_approval [decision = approve]">
           <mxGeometry relative="1" as="geometry" x="0">
             <Array as="points">
               <mxPoint x="739" y="515" />
             </Array>
-            <mxPoint x="40" y="14" as="offset" />
           </mxGeometry>
         </mxCell>
       </root>
@@ -286,45 +255,39 @@
         <mxCell id="e4" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="completed" target="completed-end" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="">
           <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e5" value="/ start a Run" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="running" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="/ start_run">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="65" y="0" as="offset" />
-          </mxGeometry>
+        <mxCell id="e5" value="Researcher starts&#10;[readable data, BR-06]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="running" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="/ start a Run">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e6" value="finish&#10;[abandoned, with reason]&#10;/ freeze outputs" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.1;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="running" target="abandoned" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="finish_run [status = abandoned]&#10;/ freeze outputs and metrics; guard: no busy AgentSession; non-completed endings require reason">
+        <mxCell id="e6" value="Researcher abandons&#10;[reason given, BR-10]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.1;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="running" target="abandoned" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="finish&#10;[abandoned, with reason]&#10;/ freeze outputs; guard: no busy AgentSession; non-completed endings require reason">
           <mxGeometry x="0" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="462.0" y="230" />
               <mxPoint x="125" y="230" />
             </Array>
-            <mxPoint x="0" y="-18" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e7" value="finish&#10;[stopped, with reason]&#10;/ freeze outputs" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="running" target="stopped" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="finish_run [status = stopped]&#10;/ freeze outputs and metrics; guard: no busy AgentSession; non-completed endings require reason">
-          <mxGeometry x="0" relative="1" as="geometry">
+        <mxCell id="e7" value="Researcher stops&#10;[reason given, BR-10]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="running" target="stopped" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="finish&#10;[stopped, with reason]&#10;/ freeze outputs; guard: no busy AgentSession; non-completed endings require reason">
+          <mxGeometry x="0.55" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="504.5" y="300" />
               <mxPoint x="395" y="300" />
             </Array>
-            <mxPoint x="0" y="-18" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e8" value="finish&#10;[failed, with reason]&#10;/ freeze outputs" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.65;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="running" target="failed" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="finish_run [status = failed]&#10;/ freeze outputs and metrics; guard: no busy AgentSession; non-completed endings require reason">
-          <mxGeometry x="0" relative="1" as="geometry">
+        <mxCell id="e8" value="Researcher marks failed&#10;[reason given, BR-10]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.65;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="running" target="failed" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="finish&#10;[failed, with reason]&#10;/ freeze outputs; guard: no busy AgentSession; non-completed endings require reason">
+          <mxGeometry x="0.55" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="555.5" y="300" />
               <mxPoint x="665" y="300" />
             </Array>
-            <mxPoint x="0" y="-18" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e9" value="finish [completed]&#10;/ freeze outputs" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="running" target="completed" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="finish_run [status = completed]&#10;/ freeze outputs and metrics; guard: no busy AgentSession; non-completed endings require reason">
+        <mxCell id="e9" value="Researcher completes&#10;/ freeze outputs" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="running" target="completed" source-ref="workspace/runs.py: Run.status, ENDS, ensure_finishable, finish_run" transition-spec="finish [completed]&#10;/ freeze outputs; guard: no busy AgentSession; non-completed endings require reason">
           <mxGeometry x="0" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="598.0" y="230" />
               <mxPoint x="935" y="230" />
             </Array>
-            <mxPoint x="0" y="-18" as="offset" />
           </mxGeometry>
         </mxCell>
       </root>
@@ -350,46 +313,37 @@
         <mxCell id="committed" value="committed" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="770" y="330" width="170" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="e1" value="/ create_design" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="draft" source-ref="workspace/design/service.py: Design.status, EDITABLE; workspace/design/routes.py: create_design, submit_design, approve_design, return_design" transition-spec="/ create_design">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="70" y="0" as="offset" />
-          </mxGeometry>
+        <mxCell id="e1" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="draft" source-ref="workspace/design/service.py: Design.status, EDITABLE; workspace/design/routes.py: create_design, submit_design, approve_design, return_design" transition-spec="/ create_design">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e2" value="submit_design [no blockers]&#10;/ create proposed version" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="draft" target="proposed" source-ref="workspace/design/service.py: Design.status, EDITABLE; workspace/design/routes.py: create_design, submit_design, approve_design, return_design" transition-spec="submit_design [no blockers]&#10;/ create proposed version">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="110" y="0" as="offset" />
-          </mxGeometry>
+        <mxCell id="e2" value="submit" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="draft" target="proposed" source-ref="workspace/design/service.py: Design.status, EDITABLE; workspace/design/routes.py: create_design, submit_design, approve_design, return_design" transition-spec="submit_design [no blockers]&#10;/ create proposed version">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e3" value="return_design / record reason" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="proposed" target="rejected" source-ref="workspace/design/service.py: Design.status, EDITABLE; workspace/design/routes.py: create_design, submit_design, approve_design, return_design" transition-spec="return_design / record reason">
+        <mxCell id="e3" value="return" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="proposed" target="rejected" source-ref="workspace/design/service.py: Design.status, EDITABLE; workspace/design/routes.py: create_design, submit_design, approve_design, return_design" transition-spec="return_design / record reason">
           <mxGeometry x="0" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="349" y="470" />
               <mxPoint x="115" y="470" />
             </Array>
-            <mxPoint x="0" y="-15" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e4" value="submit_design [no blockers]&#10;/ create new version" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" edge="1" parent="1" source="rejected" target="proposed" source-ref="workspace/design/service.py: Design.status, EDITABLE; workspace/design/routes.py: create_design, submit_design, approve_design, return_design" transition-spec="submit_design [no blockers]&#10;/ create new version">
+        <mxCell id="e4" value="resubmit" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" edge="1" parent="1" source="rejected" target="proposed" source-ref="workspace/design/service.py: Design.status, EDITABLE; workspace/design/routes.py: create_design, submit_design, approve_design, return_design" transition-spec="submit_design [no blockers]&#10;/ create new version">
           <mxGeometry x="0" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="0" y="560" />
               <mxPoint x="0" y="350" />
             </Array>
-            <mxPoint x="-100" y="0" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e5" value="approve_design [lock allowed]&#10;/ approve; commit locked version" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.6;entryDx=0;entryDy=0;" edge="1" parent="1" source="proposed" target="committed" source-ref="workspace/design/service.py: Design.status, EDITABLE; workspace/design/routes.py: create_design, submit_design, approve_design, return_design" transition-spec="approve_design [lock allowed]&#10;/ approve; commit locked version">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="0" y="24" as="offset" />
-          </mxGeometry>
+        <mxCell id="e5" value="approve" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.6;entryDx=0;entryDy=0;" edge="1" parent="1" source="proposed" target="committed" source-ref="workspace/design/service.py: Design.status, EDITABLE; workspace/design/routes.py: create_design, submit_design, approve_design, return_design" transition-spec="approve_design [lock allowed]&#10;/ approve; commit locked version">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e6" value="submit_design [deviation; no blockers]&#10;/ create proposed version" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="committed" target="proposed" source-ref="workspace/design/service.py: Design.status, EDITABLE; workspace/design/routes.py: create_design, submit_design, approve_design, return_design" transition-spec="submit_design [deviation; no blockers]&#10;/ create proposed version">
+        <mxCell id="e6" value="submit deviation" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="committed" target="proposed" source-ref="workspace/design/service.py: Design.status, EDITABLE; workspace/design/routes.py: create_design, submit_design, approve_design, return_design" transition-spec="submit_design [deviation; no blockers]&#10;/ create proposed version">
           <mxGeometry x="0" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="855" y="240" />
               <mxPoint x="451" y="240" />
             </Array>
-            <mxPoint x="0" y="-20" as="offset" />
           </mxGeometry>
         </mxCell>
       </root>
@@ -403,98 +357,84 @@
         <mxCell id="start" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;ellipse;fillColor=#000000;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="520" y="40" width="20" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="submitted" value="submitted" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="submitted" value="Submitted" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="445" y="130" width="170" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="changes_requested" value="changes_requested" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="changes_requested" value="Changes requested" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="40" y="320" width="170" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="rejected" value="rejected" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="rejected" value="Rejected" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="850" y="320" width="170" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="approved" value="approved" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="approved" value="Approved" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="445" y="500" width="170" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="withdrawn" value="withdrawn" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="withdrawn" value="Withdrawn" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="40" y="700" width="170" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="accepted" value="accepted" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="accepted" value="Accepted" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="445" y="850" width="170" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="declined" value="declined" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="declined" value="Declined" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="850" y="700" width="170" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="e1" value="/ request_link" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="submitted" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="/ request_link">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="70" y="0" as="offset" />
-          </mxGeometry>
+        <mxCell id="e1" value="Researcher requests" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="submitted" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="/ request a Link">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e2" value="decide [decision = request_changes]&#10;/ record reason" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="submitted" target="changes_requested" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="decide [decision = request_changes]&#10;/ record reason">
-          <mxGeometry x="0" relative="1" as="geometry">
+        <mxCell id="e2" value="Manager requests changes&#10;[reason given, BR-07]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="submitted" target="changes_requested" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="decide [request changes]&#10;/ record reason">
+          <mxGeometry x="0.65" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="479" y="250" />
               <mxPoint x="125" y="250" />
             </Array>
-            <mxPoint x="0" y="-18" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e3" value="decide [decision = reject] / record reason" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="submitted" target="rejected" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="decide [decision = reject] / record reason">
+        <mxCell id="e3" value="Manager rejects&#10;[reason given, BR-07]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="submitted" target="rejected" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="decide [reject] / record reason">
           <mxGeometry x="0" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="581" y="250" />
               <mxPoint x="935" y="250" />
             </Array>
-            <mxPoint x="0" y="-18" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e4" value="decide [decision = approve]&#10;/ record approved version" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="submitted" target="approved" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="decide [decision = approve]&#10;/ record approved version">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="100" y="0" as="offset" />
-          </mxGeometry>
+        <mxCell id="e4" value="Manager approves [BR-07]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="submitted" target="approved" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="decide [approve]&#10;/ record approved version">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e5" value="revise / new submission" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="changes_requested" target="submitted" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="revise / new submission">
+        <mxCell id="e5" value="Researcher revises" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="changes_requested" target="submitted" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="revise / new submission">
           <mxGeometry x="0.5" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="0" y="345" />
               <mxPoint x="0" y="155" />
             </Array>
-            <mxPoint x="0" y="-15" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e6" value="respond [accept]&#10;/ pin approved inputs" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="approved" target="accepted" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="respond [accept]&#10;/ pin approved inputs">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="90" y="0" as="offset" />
-          </mxGeometry>
+        <mxCell id="e6" value="Researcher accepts&#10;/ pin approved inputs" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="approved" target="accepted" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="respond [accept]&#10;/ pin approved inputs">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e7" value="respond [not accept] / start nothing" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="approved" target="declined" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="respond [not accept] / start nothing">
+        <mxCell id="e7" value="Researcher declines" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="approved" target="declined" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="respond [decline] / start nothing">
           <mxGeometry x="-0.5" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="935" y="525" />
             </Array>
-            <mxPoint x="0" y="-18" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e8" value="withdraw [requester or manager]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="changes_requested" target="withdrawn" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="withdraw [requester or manager]">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="-105" y="0" as="offset" />
-          </mxGeometry>
+        <mxCell id="e8" value="Requester or Manager&#10;withdraws" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="changes_requested" target="withdrawn" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="withdraw [requester or manager]">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e9" value="withdraw [requester or manager]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="submitted" target="withdrawn" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="withdraw [requester or manager]">
+        <mxCell id="e9" value="Requester or Manager&#10;withdraws" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="submitted" target="withdrawn" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="withdraw [requester or manager]">
           <mxGeometry x="0.25" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="300" y="170" />
               <mxPoint x="300" y="710" />
             </Array>
-            <mxPoint x="-15" y="0" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e10" value="withdraw [requester or manager]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="approved" target="withdrawn" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="withdraw [requester or manager]">
+        <mxCell id="e10" value="Requester or Manager&#10;withdraws" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="approved" target="withdrawn" source-ref="workspace/links.py: DECISIONS, OPEN, request_link, decide, revise, withdraw, respond" transition-spec="withdraw [requester or manager]">
           <mxGeometry x="0" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="350" y="540" />
               <mxPoint x="350" y="740" />
             </Array>
-            <mxPoint x="15" y="0" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="withdrawn-end" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;ellipse;shape=endState;fillColor=#000000;fontSize=12;" vertex="1" parent="1">
@@ -553,23 +493,18 @@
         <mxCell id="e1" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="pending" source-ref="notifications/email_dispatch.py: send_pending, _send_one, _message; MAX_ATTEMPTS = 3" transition-spec="">
           <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e2" value="_send_one [message != None]&#10;/ attempts += 1" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="pending" target="sending" source-ref="notifications/email_dispatch.py: send_pending, _send_one, _message; MAX_ATTEMPTS = 3" transition-spec="_send_one [message != None]&#10;/ attempts += 1">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="100" y="0" as="offset" />
-          </mxGeometry>
+        <mxCell id="e2" value="send [has message]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="pending" target="sending" source-ref="notifications/email_dispatch.py: send_pending, _send_one, _message; MAX_ATTEMPTS = 3" transition-spec="_send_one [message != None]&#10;/ attempts += 1">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e3" value="_send_one [message = None]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="pending" target="skipped" source-ref="notifications/email_dispatch.py: send_pending, _send_one, _message; MAX_ATTEMPTS = 3" transition-spec="_send_one [message = None]">
+        <mxCell id="e3" value="send [no message]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="pending" target="skipped" source-ref="notifications/email_dispatch.py: send_pending, _send_one, _message; MAX_ATTEMPTS = 3" transition-spec="_send_one [message = None]">
           <mxGeometry x="-0.35" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="105" y="145" />
             </Array>
-            <mxPoint x="0" y="-18" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e4" value="send / receive result" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sending" target="delivery" source-ref="notifications/email_dispatch.py: send_pending, _send_one, _message; MAX_ATTEMPTS = 3" transition-spec="send / receive result">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="95" y="0" as="offset" />
-          </mxGeometry>
+        <mxCell id="e4" value="get result" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sending" target="delivery" source-ref="notifications/email_dispatch.py: send_pending, _send_one, _message; MAX_ATTEMPTS = 3" transition-spec="send / receive result">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e5" value="[sent]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="delivery" target="sent" source-ref="notifications/email_dispatch.py: send_pending, _send_one, _message; MAX_ATTEMPTS = 3" transition-spec="[sent]">
           <mxGeometry x="0" relative="1" as="geometry">
@@ -577,30 +512,25 @@
               <mxPoint x="570" y="540" />
               <mxPoint x="570" y="565" />
             </Array>
-            <mxPoint x="0" y="-18" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e6" value="[not sent; attempts &gt;= MAX_ATTEMPTS]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="delivery" target="failed" source-ref="notifications/email_dispatch.py: send_pending, _send_one, _message; MAX_ATTEMPTS = 3" transition-spec="[not sent; attempts &gt;= MAX_ATTEMPTS]">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="145" y="0" as="offset" />
-          </mxGeometry>
+        <mxCell id="e6" value="[out of retries]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="delivery" target="failed" source-ref="notifications/email_dispatch.py: send_pending, _send_one, _message; MAX_ATTEMPTS = 3" transition-spec="[not sent; attempts &gt;= MAX_ATTEMPTS]">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e7" value="[else] / retry" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="delivery" target="pending" source-ref="notifications/email_dispatch.py: send_pending, _send_one, _message; MAX_ATTEMPTS = 3" transition-spec="[else] / retry">
+        <mxCell id="e7" value="[else]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="delivery" target="pending" source-ref="notifications/email_dispatch.py: send_pending, _send_one, _message; MAX_ATTEMPTS = 3" transition-spec="[else] / retry">
           <mxGeometry x="0" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="250" y="540" />
               <mxPoint x="250" y="160" />
             </Array>
-            <mxPoint x="-65" y="0" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e8" value="send_pending [preparation error]" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pending" target="skipped" source-ref="notifications/email_dispatch.py: send_pending, _send_one, _message; MAX_ATTEMPTS = 3" transition-spec="send_pending [preparation error]">
+        <mxCell id="e8" value="preparation error" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pending" target="skipped" source-ref="notifications/email_dispatch.py: send_pending, _send_one, _message; MAX_ATTEMPTS = 3" transition-spec="send_pending [preparation error]">
           <mxGeometry x="-0.4" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="0" y="160" />
               <mxPoint x="0" y="355" />
             </Array>
-            <mxPoint x="0" y="-20" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="sent-end" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;ellipse;shape=endState;fillColor=#000000;fontSize=12;" vertex="1" parent="1">
@@ -641,24 +571,19 @@
         <mxCell id="resolved-end" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;ellipse;shape=endState;fillColor=#000000;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="390" y="480" width="20" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="e1" value="/ create alert" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="active" source-ref="monitoring/alerts.py: MonitoringAlertEvaluator.evaluate; monitoring/models.py: MonitoringAlert" transition-spec="/ create alert">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="70" y="0" as="offset" />
-          </mxGeometry>
+        <mxCell id="e1" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="active" source-ref="monitoring/alerts.py: MonitoringAlertEvaluator.evaluate; monitoring/models.py: MonitoringAlert" transition-spec="/ create alert">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e2" value="acknowledge_monitoring_alert&#10;/ record acknowledged_at" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="active" target="active" source-ref="monitoring/router/admin_log_monitoring.py: acknowledge_monitoring_alert" transition-spec="acknowledge_monitoring_alert&#10;/ record acknowledged_at">
+        <mxCell id="e2" value="acknowledge" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="active" target="active" source-ref="monitoring/router/admin_log_monitoring.py: acknowledge_monitoring_alert" transition-spec="acknowledge_monitoring_alert&#10;/ record acknowledged_at">
           <mxGeometry x="0" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="650" y="165" />
               <mxPoint x="650" y="145" />
             </Array>
-            <mxPoint x="100" y="0" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e3" value="evaluate [error_rate &lt;= recovery]&#10;/ set resolved_at; clear active_key" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="active" target="resolved" source-ref="monitoring/alerts.py: MonitoringAlertEvaluator.evaluate; monitoring/models.py: MonitoringAlert" transition-spec="evaluate [error_rate &lt;= recovery]&#10;/ set resolved_at; clear active_key">
-          <mxGeometry x="0" relative="1" as="geometry">
-            <mxPoint x="130" y="0" as="offset" />
-          </mxGeometry>
+        <mxCell id="e3" value="errors recover" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="active" target="resolved" source-ref="monitoring/alerts.py: MonitoringAlertEvaluator.evaluate; monitoring/models.py: MonitoringAlert" transition-spec="evaluate [error_rate &lt;= recovery]&#10;/ set resolved_at; clear active_key">
+          <mxGeometry x="0" relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e4" value="" style="html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;fillColor=#ffffff;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=classic;endSize=7;endFill=1;dashed=0;labelBackgroundColor=#ffffff;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="resolved" target="resolved-end" source-ref="monitoring/alerts.py: MonitoringAlertEvaluator.evaluate; monitoring/models.py: MonitoringAlert" transition-spec="">
           <mxGeometry x="0" relative="1" as="geometry" />

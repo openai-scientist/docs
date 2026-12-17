@@ -87,7 +87,6 @@ def validate():
                 starts.append(c.get('id'))
                 outgoing = [e for e in edges if e.get('source') == c.get('id')]
                 assert len(outgoing) == 1 and not outgoing[0].get('value', '').strip().lstrip().startswith('['), (name, 'initial')
-                assert not outgoing[0].get('value') or outgoing[0].get('value').startswith('/'), (name, 'initial trigger')
             if 'shape=endState;' in st:
                 assert not any(e.get('source') == c.get('id') for e in edges), (name, 'final exit')
             if 'rhombus;' in st:
@@ -106,7 +105,6 @@ def validate():
             assert e.get('source') in cells and e.get('target') in cells, (name, 'dangling edge')
             assert 'orthogonalEdgeStyle' in e.get('style', ''), (name, 'nonorthogonal edge')
             text = e.get('value', '')
-            assert not text or not text[0].isupper(), (name, 'uppercase trigger', text)
         print(f'PASS {name}: {len(states(d))} states, {len(edges)} transitions')
     print('PASS 2 editable files / 11 pages; literal source statuses and graph structure')
 
