@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-17 — Report 7 LOGOS: đưa sequence diagram từ phụ lục vào Chương IV
+
+- Mục đích: theo bố cục report mẫu, sequence diagram nằm ngay trong phần Detailed Design theo từng nhóm chức năng thay vì dồn ở Appendix A cuối report.
+- [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx): mục IV.3.2 đổi tên thành "Interactions by Feature", gồm 11 mục con 3.2.1 đến 3.2.11 (Account and Access, Projects and Members, Research Data, Workspace Runs, Links and Releases, Data Workspace, Question and Hypothesis Workspace, Experiment Design Workspace, Execution Workspace, Workspace Agents and Skills, Notifications and Link Decisions, Platform Administration). Mỗi mục con có một đoạn mở đầu nêu các chức năng và UC tương ứng ở Chương III. Năm tương tác rủi ro cao nhất giữ nguyên đoạn giải thích và đứng đầu nhóm của chúng (bốn hình ở 3.2.4, một hình ở 3.2.7). Bỏ Appendix A.
+- Đánh số lại hình theo thứ tự mới (Figure 1 đến 102, sequence từ Figure 24 đến 91); tham chiếu "Figure 29" trong bài đổi thành "Figure 92". Mục lục: đổi dòng 3.2, bỏ dòng Appendix A, số trang từ 3.3 trở đi cộng 58. Link Drive của từng hình không đổi.
+- Figure 21 [Database Design](diagrams/06-database/Database-Diagram.drawio): vẽ lại bằng [build_db_diagram.py](diagrams/06-database/build_db_diagram.py) từ snapshot mới ([refresh_schema.py](diagrams/06-database/refresh_schema.py), head `20261215_0141`): 92 bảng, 975 cột, 128 khoá ngoại; thêm 9 bảng mới vào bố cục; tên hiển thị PascalCase (bảng số nhiều, khoá chính dạng `ResearchRunID`), snapshot giữ tên database. refresh_schema đọc được tên bảng khai báo qua hằng số trong migration. PNG render từ SVG bằng rsvg-convert vì draw.io xuất PNG bị cắt. [rule.md](diagrams/06-database/rule.md), [README.md](diagrams/06-database/README.md) cập nhật quy ước tên.
+- Docx: thay ảnh Figure 21, caption đổi từ "Physical ERD" thành "Database Design"; thêm dòng "Link ERD" dưới caption trỏ tới sơ đồ dbdiagram chỉ gồm 69 bảng có quan hệ (bỏ 23 bảng không có khoá ngoại nào; chỉ để tham khảo, ảnh trong report sinh từ code và đủ 92 bảng). File Drive đổi tên Database-Diagram.png thành Database-Design.png và tải ảnh mới làm phiên bản mới, giữ nguyên ID.
+- Không sửa BRD/PRD/Use Case Spec vì chỉ đổi vị trí hình và tên caption trong report, không đổi yêu cầu.
+- Validation: caption liền mạch 1 đến 102; render PDF bằng LibreOffice, xem trang 206 và 231, số trang heading khớp mục lục; `git diff --check` sạch.
+
 ## 2026-12-15 — Report 7 LOGOS: vẽ lại System Overview theo tầng UML 2, gộp hình Workspace
 
 - Mục đích: hình System Overview trông như AI vẽ và lệch các diagram UML 2 khác; Guideline Report 4 mục 1.1–1.2 chỉ cần component diagram, một hình chi tiết khối lõi và deployment diagram.

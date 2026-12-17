@@ -40,10 +40,11 @@ LAYOUT = [  # one business area per column
      'google_connection_grants', 'audit_events', 'audit_chain_heads', 'audit_checkpoints', 'incidents',
      'legal_holds', 'pending_purges'],
     ['projects', 'project_memberships', 'notification_preferences', 'spending_alerts', 'project_files',
-     'project_records', 'datasets', 'dataset_versions', 'dataset_classifications', 'data_use_grants',
+     'document_classifications', 'project_records', 'datasets', 'dataset_versions', 'dataset_version_resources', 'dataset_classifications', 'data_use_grants',
      'dataset_column_classifications', 'data_connections', 'runners', 'runner_jobs', 'cloud_worker_seen'],
     ['users', 'research_contexts', 'research_runs', 'comments', 'notifications', 'notification_emails',
-     'cost_entries', 'cost_ledger_start', 'budget_accounts', 'budget_allocations', 'budget_holds'],
+     'cost_entries', 'cost_ledger_start', 'budget_accounts', 'budget_allocations', 'budget_holds',
+     'project_explore_sessions', 'project_explore_steps'],
     ['stage_runs', 'stage_decisions', 'run_gates', 'run_events', 'run_artifacts', 'research_seals',
      'research_envelope_entries', 'research_envelope_unseals', 'pi_consultations', 'pi_notes'],
     ['config_versions', 'config_snapshots', 'approval_policies', 'approval_requests', 'approval_votes',
@@ -51,8 +52,8 @@ LAYOUT = [  # one business area per column
      'engine_commands', 'release_manifests', 'share_grants'],
     ['exploration_notes', 'conflict_declarations', 'review_assignments', 'text_translations', 'domain_events',
      'domain_event_cursors', 'monitoring_events', 'monitoring_alerts', 'monitoring_capture_gaps',
-     'monitoring_worker_states'],
-    ['workspaces', 'workspace_inputs', 'study_records', 'agent_sessions', 'agent_memory_sessions',
+     'monitoring_worker_states', 'paper_profiles', 'paper_index', 'paper_evidence'],
+    ['workspaces', 'workspace_inputs', 'workspace_exploration_threads', 'workspace_exploration_steps', 'study_records', 'agent_sessions', 'agent_memory_sessions',
      'agent_memory_items', 'skills', 'skill_versions', 'workspace_skill_pins', 'skill_version_phases',
      'writing_document_versions', 'writing_bank_journals', 'writing_bank_contexts'],
 ]
@@ -63,13 +64,37 @@ if unplaced:
     sys.exit(f'tables missing from the layout: {sorted(unplaced)}')
 LAYOUT = [[t for t in c if t in tables] for c in LAYOUT]
 
+# Report naming: tables are PascalCase plurals (ResearchRuns), columns PascalCase (CreatedAt), a surrogate key
+# "id" is shown as the singular table name plus ID (ResearchRunID). The snapshot keeps the database names.
+ACRONYM = {'id': 'ID', 'pi': 'PI', 'otp': 'OTP', 'otps': 'OTPs', 'sha256': 'SHA256', 'url': 'URL'}
+
+
+def pascal(name):
+    return ''.join(ACRONYM.get(p, p.capitalize()) for p in name.split('_'))
+
+
+def singular(table):
+    *head, last = table.split('_')
+    if last.endswith('ies'):
+        last = last[:-3] + 'y'
+    elif last.endswith(('sses', 'ches', 'shes', 'xes')):
+        last = last[:-2]
+    elif last.endswith('s') and not last.endswith('ss'):
+        last = last[:-1]
+    return pascal('_'.join(head + [last]))
+
+
+def column_label(t, c):
+    return singular(t) + 'ID' if c == 'id' else pascal(c)
+
+
 # HEAD + ROW / 2 is a multiple of G, so every row centre lies on the routing grid
 G, W, ROW, HEAD, GAPX, GAPY, M = 10, 300, 20, 30, 400, 160, 60
 TOP = 400  # free lanes above the tables
 # heavily referenced tables are wider, so every incoming line gets its own point on the top or bottom side
 WIDE = {'users': 1000, 'projects': 420, 'research_runs': 560, 'stage_runs': 420}
 # Preserve the table grammar while giving long names/types their actual text width.
-NAME_WIDTH = {t: max(150, max(len(c) for c, _ in rows) * 7 + 12) for t, rows in tables.items()}
+NAME_WIDTH = {t: max(150, max(len(column_label(t, c)) for c, _ in rows) * 7 + 12) for t, rows in tables.items()}
 TYPE_WIDTH = {t: max(120, max(len(ty) for _, ty in rows) * 6 + 30) for t, rows in tables.items()}
 WIDE = {t: max(WIDE.get(t, W), ((64 + NAME_WIDTH[t] + TYPE_WIDTH[t] + G - 1) // G) * G)
         for t in tables}
@@ -169,7 +194,7 @@ SHORT = {'character varying': 'varchar', 'timestamp with time zone': 'timestampt
          'timestamp without time zone': 'timestamp', 'double precision': 'float8'}
 cells = []
 for t, (x, y, w, h) in boxes.items():
-    cells.append(f'<mxCell id="t_{t}" value="{t}" style="shape=table;startSize={HEAD};container=1;collapsible=0;'
+    cells.append(f'<mxCell id="t_{t}" value="{pascal(t)}" style="shape=table;startSize={HEAD};container=1;collapsible=0;'
                  f'childLayout=tableLayout;fontStyle=1;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" '
                  f'vertex="1" parent="1"><mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry"/></mxCell>')
     for n, (c, ty) in enumerate(tables[t]):
@@ -180,7 +205,7 @@ for t, (x, y, w, h) in boxes.items():
         cells.append(f'<mxCell id="{rid}" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;'
                      f'collapsible=0;dropTarget=0;top=0;left=0;right=0;bottom=0;" vertex="1" parent="t_{t}">'
                      f'<mxGeometry y="{HEAD + n * ROW}" width="{w}" height="{ROW}" as="geometry"/></mxCell>')
-        for k, (val, cx, cw) in enumerate(((tag, 0, 64), (escape(c), 64, NAME_WIDTH[t]),
+        for k, (val, cx, cw) in enumerate(((tag, 0, 64), (escape(column_label(t, c)), 64, NAME_WIDTH[t]),
                                          (escape(ty), 64 + NAME_WIDTH[t], w - 64 - NAME_WIDTH[t]))):
             cells.append(f'<mxCell id="{rid}_{k}" value="{val}" style="shape=partialRectangle;connectable=0;fillColor=none;'
                          f'top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;{style}" vertex="1" '
@@ -203,7 +228,7 @@ for n, (t, c, r) in enumerate(sorted(edges, key=span)):
              or (path[i - 1][0] == p[0]) != (p[0] == path[i + 1][0])]
     one = 'ERzeroToOne' if nullable[(t, c)] else 'ERmandOne'
     ref_column, on_delete, *_ = references[(t, c, r)] or ['id', 'NO ACTION']
-    description = escape(f'{t}.{c} -> {r}.{ref_column}; ON DELETE {on_delete}')
+    description = escape(f'{pascal(t)}.{column_label(t, c)} -> {pascal(r)}.{column_label(r, ref_column)}; ON DELETE {on_delete}')
     cells.append(f'<mxCell id="e{n}" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;'
                  f'exitX={ex:.4f};exitY={ey:.4f};exitDx=0;exitDy=0;entryX={nx:.4f};entryY={ny:.4f};entryDx=0;entryDy=0;'
                  f'startArrow=ERmany;endArrow={one};startFill=0;endFill=0;strokeColor=#555555;" edge="1" parent="1" '

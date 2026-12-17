@@ -12,7 +12,7 @@ Thể hiện đúng các bảng trong database script: cột, kiểu, khoá, rà
 ## Ký hiệu bắt buộc
 | Element | Ký hiệu draw.io | Quy tắc |
 |---|---|---|
-| Bảng | `Entity Relation > Table` | Tên đúng tên bảng trong migration/script (snake_case, ví dụ `research_runs`). |
+| Bảng | `Entity Relation > Table` | Tên bảng hiển thị PascalCase số nhiều (ví dụ `ResearchRuns`), khoá chính `id` ghi là tên bảng số ít + `ID` (`ResearchRunID`), cột PascalCase (`CreatedAt`); snapshot giữ tên snake_case của database. Quyết định của nhóm ngày 2026-12-17, theo mẫu report đã bảo vệ. |
 | Cột | Mỗi dòng: `ký hiệu khoá` · `tên_cột` · `KIỂU` | Khoá ghi `PK`, `FK`, `UK`. Kiểu đúng DBMS (`UUID`, `TEXT`, `TIMESTAMPTZ`, `JSONB`…). Cột NOT NULL ghi `NN` hoặc in đậm, chọn một cách và giữ nguyên. |
 | Quan hệ FK | Đường liền Crow's Foot | Nối từ cột FK tới cột PK của bảng được tham chiếu. Bản số ở hai đầu. |
 
@@ -23,7 +23,6 @@ Thể hiện đúng các bảng trong database script: cột, kiểu, khoá, rà
 
 ## Không được
 - Bảng hoặc cột không có trong script, hoặc ngược lại.
-- Dùng tên entity PascalCase của bản conceptual.
 
 ## Checklist
 - [ ] Đối chiếu từng bảng với database script; không lệch tên, cột, FK.

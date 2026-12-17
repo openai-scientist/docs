@@ -1,6 +1,6 @@
 # Physical database — OpenAI-Scientist
 
-Scope: **current-state**, source snapshot checked on 2026-12-12. [Database-Diagram.drawio](Database-Diagram.drawio) contains **84 tables, 844 columns and 117 declared foreign keys**, from the product's SQLAlchemy registry, cross-checked against the Alembic table inventory through the single head `20261212_0134`.
+Scope: **current-state**, source snapshot checked on 2026-12-17. [Database-Diagram.drawio](Database-Diagram.drawio) contains **92 tables, 975 columns and 128 declared foreign keys**, from the product's SQLAlchemy registry, cross-checked against the Alembic table inventory through the single head `20261215_0141`. Labels use report naming: PascalCase plural tables, PascalCase columns, and a surrogate `id` shown as the singular table name plus `ID`; the snapshot files keep the database names.
 
 The existing blue table headers, row compartments, fonts, Crow's Foot edges and one-page layout grammar are retained. Long field/type columns are widened to fit their contents, and the table layout adds the Workspace/Skill group. Orthogonal routing uses the common 10 px grid so both top and bottom destination ports are reachable. No filenames or pages were renamed. Existing PNG/SVG exports are not refreshed by this task.
 
@@ -33,4 +33,4 @@ python3 diagrams/03-conceptual-erd/validate_erd.py
 - The regenerated diagram was checked against all 844 snapshot columns and all 117 FK references, including the referenced column in each tooltip. All declared primary-key and unique-key participation tags are checked.
 - Builders completed without shared-lane fallback. XML and geometric checks passed for node overlap, distinct ports, orthogonal paths, paths through unrelated tables, shared segments and conceptual label collisions. `git diff --check` passed for these two folders.
 - The drawing keeps the existing table-perimeter destination convention instead of changing the style to column-to-column endpoints. CHECK expressions, defaults, nonunique index definitions and index predicates remain in product models/migrations; this table/column/key diagram does not expand them into extra canvas notes.
-- No PNG was exported. Existing image previews remain stale until the controller exports and visually inspects the changed sources in draw.io.
+- PNG export: draw.io's PNG export truncates this canvas (tile memory limit), so [Database-Diagram.png](Database-Diagram.png) is rendered from the draw.io SVG export with `rsvg-convert -z 1 -b white`.

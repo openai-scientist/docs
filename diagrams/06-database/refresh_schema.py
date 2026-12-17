@@ -44,6 +44,18 @@ def migration_inventory(folder):
         visit(revision)
     tables = set()
     for tree in ordered:
+        # some migrations name the table through a module-level constant
+        constants = {
+            node.targets[0].id: node.value.value
+            for node in tree.body
+            if isinstance(node, ast.Assign)
+            and isinstance(node.targets[0], ast.Name)
+            and isinstance(node.value, ast.Constant)
+        }
+
+        def literal(arg):
+            return constants[arg.id] if isinstance(arg, ast.Name) else ast.literal_eval(arg)
+
         upgrade = next(
             node
             for node in tree.body
@@ -57,13 +69,13 @@ def migration_inventory(folder):
             action = node.func.attr
             if action not in {"create_table", "drop_table", "rename_table"}:
                 continue
-            name = ast.literal_eval(node.args[0])
+            name = literal(node.args[0])
             if action == "create_table":
                 tables.add(name)
             else:
                 tables.remove(name)
                 if action == "rename_table":
-                    tables.add(ast.literal_eval(node.args[1]))
+                    tables.add(literal(node.args[1]))
     ancestors = {parent for down, _ in revisions.values() for parent in parents(down)}
     return tables, sorted(set(revisions) - ancestors)
 

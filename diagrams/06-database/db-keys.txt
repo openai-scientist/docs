@@ -65,21 +65,27 @@ dataset_column_classifications|dataset_id|FOREIGN KEY|datasets|id|CASCADE|
 dataset_column_classifications|decided_by_user_id|FOREIGN KEY|users|id|SET NULL|
 dataset_column_classifications|dataset_id|UNIQUE||||uq_dataset_column_classifications
 dataset_column_classifications|column_name|UNIQUE||||uq_dataset_column_classifications
+dataset_version_resources|id|PRIMARY KEY||||
+dataset_version_resources|version_id|FOREIGN KEY|dataset_versions|id|CASCADE|
+dataset_version_resources|version_id|UNIQUE||||uq_dataset_version_resources_name
+dataset_version_resources|name|UNIQUE||||uq_dataset_version_resources_name
 dataset_versions|id|PRIMARY KEY||||
 dataset_versions|dataset_id|FOREIGN KEY|datasets|id|RESTRICT|
-dataset_versions|runner_id|FOREIGN KEY|runners|id|RESTRICT|
 dataset_versions|parent_version_id|FOREIGN KEY|dataset_versions|id|CASCADE|
 dataset_versions|created_by_user_id|FOREIGN KEY|users|id|RESTRICT|
 dataset_versions|storage_key|UNIQUE||||storage_key
 dataset_versions|dataset_id|UNIQUE||||uq_dataset_versions_kind_number
 dataset_versions|kind|UNIQUE||||uq_dataset_versions_kind_number
 dataset_versions|version_number|UNIQUE||||uq_dataset_versions_kind_number
+dataset_versions|sheet|UNIQUE||||uq_dataset_versions_kind_number
 datasets|id|PRIMARY KEY||||
 datasets|project_id|FOREIGN KEY|projects|id|RESTRICT|
 datasets|created_by_user_id|FOREIGN KEY|users|id|RESTRICT|
 datasets|approval_decided_by_user_id|FOREIGN KEY|users|id|SET NULL|
 datasets|project_id|UNIQUE||||uq_datasets_project_name
 datasets|name|UNIQUE||||uq_datasets_project_name
+document_classifications|project_file_id|PRIMARY KEY||||
+document_classifications|project_file_id|FOREIGN KEY|project_files|id|CASCADE|
 domain_event_cursors|consumer|PRIMARY KEY||||
 domain_events|seq|PRIMARY KEY||||
 domain_events|event_id|UNIQUE||||event_id
@@ -133,6 +139,18 @@ notifications|run_id|FOREIGN KEY|research_runs|id|CASCADE|
 notifications|actor_user_id|FOREIGN KEY|users|id|SET NULL|
 notifications|dataset_id|FOREIGN KEY|datasets|id|CASCADE|
 notifications|workspace_id|FOREIGN KEY|workspaces|id|CASCADE|
+paper_evidence|id|PRIMARY KEY||||
+paper_evidence|project_id|FOREIGN KEY|projects|id|CASCADE|
+paper_evidence|step_id|FOREIGN KEY|project_explore_steps|id|SET NULL|
+paper_evidence|project_file_id|FOREIGN KEY|project_files|id|RESTRICT|
+paper_evidence|step_id|UNIQUE||||uq_paper_evidence_step_number
+paper_evidence|number|UNIQUE||||uq_paper_evidence_step_number
+paper_index|id|PRIMARY KEY||||
+paper_index|project_id|FOREIGN KEY|projects|id|CASCADE|
+paper_index|project_file_id|FOREIGN KEY|project_files|id|CASCADE|
+paper_index|project_file_id|UNIQUE||||uq_paper_index_project_file
+paper_profiles|project_file_id|PRIMARY KEY||||
+paper_profiles|project_file_id|FOREIGN KEY|project_files|id|CASCADE|
 pending_purges|id|PRIMARY KEY||||
 pending_purges|engine_key|UNIQUE||||uq_pending_purges_target
 pending_purges|engine_run_id|UNIQUE||||uq_pending_purges_target
@@ -143,6 +161,11 @@ pi_consultations|applied_decision_id|FOREIGN KEY|stage_decisions|id|SET NULL|
 pi_notes|id|PRIMARY KEY||||
 pi_notes|research_run_id|FOREIGN KEY|research_runs|id|CASCADE|
 pi_notes|consultation_id|FOREIGN KEY|pi_consultations|id|SET NULL|
+project_explore_sessions|id|PRIMARY KEY||||
+project_explore_sessions|project_id|FOREIGN KEY|projects|id|CASCADE|
+project_explore_steps|id|PRIMARY KEY||||
+project_explore_steps|session_id|FOREIGN KEY|project_explore_sessions|id|CASCADE|
+project_explore_steps|parent_step_id|FOREIGN KEY|project_explore_steps|id|CASCADE|
 project_files|id|PRIMARY KEY||||
 project_files|project_id|FOREIGN KEY|projects|id|RESTRICT|
 project_files|created_by_user_id|FOREIGN KEY|users|id|RESTRICT|
@@ -211,10 +234,6 @@ run_gates|stage_run_id|UNIQUE||||uq_run_gates_open
 runner_jobs|id|PRIMARY KEY||||
 runner_jobs|stage_run_id|FOREIGN KEY|stage_runs|id|RESTRICT|
 runner_jobs|dataset_version_id|FOREIGN KEY|dataset_versions|id|RESTRICT|
-runners|id|PRIMARY KEY||||
-runners|project_id|FOREIGN KEY|projects|id|RESTRICT|
-runners|created_by_user_id|FOREIGN KEY|users|id|RESTRICT|
-runners|token_digest|UNIQUE||||token_digest
 share_grants|id|PRIMARY KEY||||
 share_grants|manifest_id|FOREIGN KEY|release_manifests|id|RESTRICT|
 skill_version_phases|version_id|PRIMARY KEY||||
@@ -269,6 +288,11 @@ users|tenant_id|FOREIGN KEY|tenants|id|RESTRICT|
 users|created_by_user_id|FOREIGN KEY|users|id|SET NULL|fk_users_created_by_user
 users|email_normalized|UNIQUE||||email_normalized
 users|google_subject|UNIQUE||||google_subject
+workspace_exploration_steps|id|PRIMARY KEY||||
+workspace_exploration_steps|thread_id|FOREIGN KEY|workspace_exploration_threads|id|CASCADE|
+workspace_exploration_steps|parent_step_id|FOREIGN KEY|workspace_exploration_steps|id|CASCADE|
+workspace_exploration_threads|id|PRIMARY KEY||||
+workspace_exploration_threads|workspace_id|FOREIGN KEY|workspaces|id|CASCADE|
 workspace_inputs|id|PRIMARY KEY||||
 workspace_inputs|workspace_id|FOREIGN KEY|workspaces|id|CASCADE|
 workspace_inputs|pinned_by|FOREIGN KEY|users|id|SET NULL|
