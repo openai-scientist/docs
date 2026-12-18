@@ -1,8 +1,9 @@
 # Changelog
 
-## 2026-12-18 — Report 7: bản LOGOS 36MB thành bản chính
+## 2026-12-18 — Report 7: bản LOGOS 36MB thành bản chính, đổi tên bỏ chữ LOGOS
 
-- [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx) được lấy lại từ commit 3f0346c và trở thành bản chính. Bản [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx) (commit 93567f0) nặng 72MB vì mỗi ảnh bị lưu hai lần, nên Google Docs không mở được. Bản LOGOS nặng 36MB và mở được bình thường.
+- Người dùng tự xoá bản 72MB. Bản LOGOS đổi tên thành [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx), nội dung giữ nguyên.
+- `FA26SE115_Report7_LOGOS.docx` được lấy lại từ commit 3f0346c và trở thành bản chính. Bản cũ ở commit 93567f0 nặng 72MB vì mỗi ảnh bị lưu hai lần, nên Google Docs không mở được. Bản LOGOS nặng 36MB và mở được bình thường.
 - Sửa trên bản LOGOS:
   - tên thầy thành "Mr. Nguyen The Hoang";
   - bỏ bảng rỗng phía trên Figure 19 và giữ câu giới thiệu frontend thành đoạn văn thường, không in đậm;
