@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 — Report 7: một file chính, bỏ chữ LOGOS khỏi tên file
+
+- Xoá bản cũ `deliverables/FA26SE115_Report7.docx` (vẫn còn trong lịch sử git) và đổi tên bản đang làm `FA26SE115_Report7_LOGOS.docx` thành [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx). Nội dung không đổi.
+- Các link trong changelog trỏ sang tên mới.
+
 ## 2026-12-18 — Database design theo module và file DBML
 
 - Mục đích: lưu nguồn của 5 hình Database Design trong Report 7 IV.2.2 và file DBML để dựng ERD online.
@@ -8,23 +13,23 @@
 
 ## 2026-12-18 — Report 7 LOGOS: QO-08 thêm số liệu hoạt động của server production
 
-- Tài liệu: [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx): thêm 1 câu vào bằng chứng QO-08; QO-08 chuyển "Achieved" theo quyết định người dùng (server đã vận hành từ trước bản deploy 06/12/2026); bỏ dòng giới hạn QO-08 và tên QO-08 trong câu dẫn VII.2.
+- Tài liệu: [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx): thêm 1 câu vào bằng chứng QO-08; QO-08 chuyển "Achieved" theo quyết định người dùng (server đã vận hành từ trước bản deploy 06/12/2026); bỏ dòng giới hạn QO-08 và tên QO-08 trong câu dẫn VII.2.
 - Validation: đọc qua SSH (chỉ lệnh đọc) ngày 18/12/2026: các container api, fe, db chạy từ 06/12/2026, 0 lần restart, healthy, failing streak 0; log backup cho thấy backup đêm hoàn tất (17/12, 18/12).
 
 ## 2026-12-18 — Report 7 LOGOS: QO-02 đạt sau khi đối chiếu Business Rule
 
-- Tài liệu: [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx): QO-02 chuyển "Achieved"; bỏ QO-02 khỏi câu dẫn và dòng giới hạn ở VII.2.
+- Tài liệu: [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx): QO-02 chuyển "Achieved"; bỏ QO-02 khỏi câu dẫn và dòng giới hạn ở VII.2.
 - Validation: đối chiếu trong báo cáo: cả 27 BR của III.3 đều được nêu trong các nhóm yêu cầu chức năng III.4.3 cùng use case; 57 use case đều có system case pass (V.4.2, V.5.2).
 
 ## 2026-12-18 — Report 7 LOGOS: bằng chứng security, tải đăng nhập và diễn tập khôi phục
 
-- Tài liệu: [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx): thêm 1 câu ở V.5.2 (87/252 case kiểm tra ranh giới bảo mật), 1 câu ở QO-04, viết lại bằng chứng QO-08 và dòng giới hạn QO-08 ở VII.2. Giữ mức tổng quan, không thêm bảng.
+- Tài liệu: [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx): thêm 1 câu ở V.5.2 (87/252 case kiểm tra ranh giới bảo mật), 1 câu ở QO-04, viết lại bằng chứng QO-08 và dòng giới hạn QO-08 ở VII.2. Giữ mức tổng quan, không thêm bảng.
 - Validation: đo 100 lượt đăng nhập đồng thời trên PostgreSQL 16 (3 lần, p95/p99 ≤ 0,70 s; file đo tạm đã xoá); chạy `deploy/backup/drill/drill.sh` của repo logos: DRILL PASSED, 78 s. Seed của drill được sửa để user thuộc default tenant.
 
 ## 2026-12-18 — Report 7 LOGOS: rà soát thuật ngữ, tham chiếu và phân công
 
 - Mục đích: sửa các lỗi tìm được khi rà soát và nối nội dung với tên đề tài "AI Data Agent".
-- Tài liệu: [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx):
+- Tài liệu: [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx):
   - bảng thuật ngữ: sửa định nghĩa Reproducibility (trước là nghĩa của IMRaD), xoá E2E, MVP, SDD, WCAG vì không dùng, thêm AI Data Agent;
   - thêm câu nối AI Data Agent ở III.1 và IV.1.1;
   - QO-03 ở VII.1: "research stage transitions" thành "Workspace phase transitions and Links" và cả bảng QO ở chương II cho khớp (người dùng cho phép sửa chương II);
@@ -38,13 +43,13 @@
 ## 2026-12-18 — Report 7 LOGOS: VII.1 coverage, commit được đánh giá, URL tài liệu tham khảo
 
 - Mục đích: QO-02 ghi kết quả đo coverage thật; VII.1 nêu commit backend acd4b07e (test ngày 18/12) và server main ec5ebfdd; tài liệu tham khảo [1]–[5] ghi rõ "Available: <url>".
-- Tài liệu: [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx) (VII.1 QO-02, dòng giới hạn VII.2, References). Không đổi BRD/PRD/Use Case Spec vì không đổi nghiệp vụ.
+- Tài liệu: [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx) (VII.1 QO-02, dòng giới hạn VII.2, References). Không đổi BRD/PRD/Use Case Spec vì không đổi nghiệp vụ.
 - Validation: `pytest tests -n 4 --cov=management --cov-branch` trên service management: TOTAL 73% (line + branch); 1458 passed, 1 skipped, 1 failed khi chạy song song (`test_a_newer_publication_of_the_data_marks_the_design_stale`, test này pass khi chạy tuần tự trong lần chạy đủ 1441 test). QO-02 giữ "Partially achieved" vì quy tắc kiểm tra quan trọng chưa được map từng cái vào test case.
 
 ## 2026-12-18 — Đổi tên sản phẩm thành BeyondAI-Scientist
 
 - Mục đích: theo yêu cầu, tên sản phẩm OpenAI-Scientist và LOGOS được đổi thành BeyondAI-Scientist. Tên đề tài "Design and Evaluation of an AI Data Agent for Automated Data Analysis Using User-Provided Datasets" giữ nguyên.
-- [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx):
+- [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx):
   - 18 đoạn đổi tên, có cả phần I và II.
   - Logo trên bìa vẽ lại từ logo mark của frontend (`public/brand/logo-mark.svg`), kèm chữ "BeyondAI Scientist".
   - Thay 8 hình có tên sản phẩm.
@@ -77,7 +82,7 @@
   - Hai file được dựng bằng [build_unit_test.py](deliverables/tests/build_unit_test.py) và [build_system_test.py](deliverables/tests/build_system_test.py).
   - Owner của mỗi test lấy từ git blame qua [test_owner.py](deliverables/tests/test_owner.py). Người chạy test và lập report là Ngô Thành Đạt, reviewer là Lê Vũ Phương Hòa.
   - Đã tải lên Drive làm phiên bản mới của file cũ, giữ nguyên ID.
-- Docx [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx):
+- Docx [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx):
   - Chương V viết lại, gồm bảng ánh xạ UC sang TC, bảng kết quả unit test theo khu vực, bảng kết quả theo nhóm chức năng và 4 ảnh sheet.
   - Câu cuối IV.4 nay trỏ tới bảng ánh xạ ở V.4.2.
   - VII.1 cập nhật QO-02, QO-04 và QO-07 theo kết quả thật.
@@ -90,7 +95,7 @@
 - Mục đích: nhãn chuyển trạng thái cũ dài và dùng tên trong code (85 nhãn, 29 nhãn trên 40 ký tự). Nhãn mới theo [Hướng dẫn Review v1.3](docs/example/Capstone_Huong-dan-chuan-bi-Review-va-Hoi-dong_v1.3.pdf) mục 4.1 và [Guideline Report 3](docs/required/SEP490_Report3_Software_Requirement_Specification_Guideline.docx) mục 4.4: `Actor sự kiện [điều kiện, BR-xx] / hành động`, tối đa 2 dòng, mã BR lấy từ bảng Business Rules của report.
 - Quy tắc: [rule.md](diagrams/09-state-machine/rule.md). Bảng nhãn: [state_labels.py](diagrams/09-state-machine/state_labels.py), được [build_state_v2.py](diagrams/09-state-machine/build_state_v2.py) và [build_workspace_states.py](diagrams/09-state-machine/build_workspace_states.py) áp dụng. [validate_states.py](diagrams/09-state-machine/validate_states.py) cho phép nhãn khởi đầu ghi actor. Nội dung đầy đủ theo code vẫn giữ trong thuộc tính `transition-spec`.
 - Cập nhật [State-Machine-Diagrams.drawio](diagrams/09-state-machine/State-Machine-Diagrams.drawio), [State-Machine-Workspace.drawio](diagrams/09-state-machine/State-Machine-Workspace.drawio) và [bản Mermaid](diagrams/09-state-machine/State-Machine-Diagrams-Mermaid.md). Các tab phụ không có trong report giữ nhãn sự kiện ngắn.
-- Xuất lại 3 hình có trong report: [Workspace Run](diagrams/09-state-machine/04-Research-Run-Orchestration.png) (Figure 7), [Protocol](diagrams/09-state-machine/13-Protocol.png) (Figure 8), [Link](diagrams/09-state-machine/12-Link.png) (Figure 9); đã thay vào [docx](deliverables/FA26SE115_Report7_LOGOS.docx).
+- Xuất lại 3 hình có trong report: [Workspace Run](diagrams/09-state-machine/04-Research-Run-Orchestration.png) (Figure 7), [Protocol](diagrams/09-state-machine/13-Protocol.png) (Figure 8), [Link](diagrams/09-state-machine/12-Link.png) (Figure 9); đã thay vào [docx](deliverables/FA26SE115_Report7.docx).
 - Không đổi BRD/PRD/Use Case Spec: trạng thái và luồng giữ nguyên, chỉ đổi chữ trên nhãn.
 - Validation: xmllint 2 file, `validate_states.py` PASS 12 tab, đã xem ảnh render 3 hình, `git diff --check` sạch.
 
@@ -106,7 +111,7 @@
 ## 2026-12-17 — Report 7 LOGOS: đưa sequence diagram từ phụ lục vào Chương IV
 
 - Mục đích: theo bố cục report mẫu, sequence diagram nằm ngay trong phần Detailed Design theo từng nhóm chức năng thay vì dồn ở Appendix A cuối report.
-- [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx): mục IV.3.2 đổi tên thành "Interactions by Feature", gồm 11 mục con 3.2.1 đến 3.2.11 (Account and Access, Projects and Members, Research Data, Workspace Runs, Links and Releases, Data Workspace, Question and Hypothesis Workspace, Experiment Design Workspace, Execution Workspace, Workspace Agents and Skills, Notifications and Link Decisions, Platform Administration). Mỗi mục con có một đoạn mở đầu nêu các chức năng và UC tương ứng ở Chương III. Năm tương tác rủi ro cao nhất giữ nguyên đoạn giải thích và đứng đầu nhóm của chúng (bốn hình ở 3.2.4, một hình ở 3.2.7). Bỏ Appendix A.
+- [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx): mục IV.3.2 đổi tên thành "Interactions by Feature", gồm 11 mục con 3.2.1 đến 3.2.11 (Account and Access, Projects and Members, Research Data, Workspace Runs, Links and Releases, Data Workspace, Question and Hypothesis Workspace, Experiment Design Workspace, Execution Workspace, Workspace Agents and Skills, Notifications and Link Decisions, Platform Administration). Mỗi mục con có một đoạn mở đầu nêu các chức năng và UC tương ứng ở Chương III. Năm tương tác rủi ro cao nhất giữ nguyên đoạn giải thích và đứng đầu nhóm của chúng (bốn hình ở 3.2.4, một hình ở 3.2.7). Bỏ Appendix A.
 - Đánh số lại hình theo thứ tự mới (Figure 1 đến 102, sequence từ Figure 24 đến 91); tham chiếu "Figure 29" trong bài đổi thành "Figure 92". Mục lục: đổi dòng 3.2, bỏ dòng Appendix A, số trang từ 3.3 trở đi cộng 58. Link Drive của từng hình không đổi.
 - Figure 21 [Database Design](diagrams/06-database/Database-Diagram.drawio): vẽ lại bằng [build_db_diagram.py](diagrams/06-database/build_db_diagram.py) từ snapshot mới ([refresh_schema.py](diagrams/06-database/refresh_schema.py), head `20261215_0141`): 92 bảng, 975 cột, 128 khoá ngoại; thêm 9 bảng mới vào bố cục; tên hiển thị PascalCase (bảng số nhiều, khoá chính dạng `ResearchRunID`), snapshot giữ tên database. refresh_schema đọc được tên bảng khai báo qua hằng số trong migration. PNG render từ SVG bằng rsvg-convert vì draw.io xuất PNG bị cắt. [rule.md](diagrams/06-database/rule.md), [README.md](diagrams/06-database/README.md) cập nhật quy ước tên.
 - Docx: thay ảnh Figure 21, caption đổi từ "Physical ERD" thành "Database Design"; thêm dòng "Link ERD" dưới caption trỏ tới sơ đồ dbdiagram chỉ gồm 69 bảng có quan hệ (bỏ 23 bảng không có khoá ngoại nào; chỉ để tham khảo, ảnh trong report sinh từ code và đủ 92 bảng). File Drive đổi tên Database-Diagram.png thành Database-Design.png và tải ảnh mới làm phiên bản mới, giữ nguyên ID.
@@ -119,14 +124,14 @@
 - Figure 15 [System Architecture](diagrams/04-system-overview/System-Architecture-Diagram.drawio): vẽ lại theo tầng, mỗi tầng là package «layer», khối «component» có icon màu thương hiệu, connector ghi giao thức và sync/async.
 - Figure 16 [Workspace Architecture](diagrams/04-system-overview/Workspace-Architecture.drawio) (mới, [build_workspace_architecture.py](diagrams/04-system-overview/build_workspace_architecture.py)): gộp AI Research Architecture và Harness Core Architecture; số phase/bước lấy theo code (Data 9 phase, Execution 5 phase) và phần chữ đã chốt.
 - Hai builder dùng chung [uml_layers.py](diagrams/04-system-overview/uml_layers.py); [rule.md](diagrams/04-system-overview/rule.md) và [README.md](diagrams/04-system-overview/README.md) cập nhật.
-- Docx [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx): thay ảnh Figure 15, 16; caption Figure 16 thành "Workspace Architecture" và viết lại câu mô tả; bỏ ảnh, caption và đoạn mô tả Harness Core; câu "Outside the system" của Figure 15 theo bố cục mới; đánh số lại từ Figure 18 trở đi (giảm 1, tổng 102 hình) kể cả tham chiếu trong chữ.
+- Docx [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx): thay ảnh Figure 15, 16; caption Figure 16 thành "Workspace Architecture" và viết lại câu mô tả; bỏ ảnh, caption và đoạn mô tả Harness Core; câu "Outside the system" của Figure 15 theo bố cục mới; đánh số lại từ Figure 18 trở đi (giảm 1, tổng 102 hình) kể cả tham chiếu trong chữ.
 - Drive: bỏ thư mục riêng "7. Report 7 LOGOS Figures" (đã xoá vĩnh viễn). 92 hình có link trong docx được đưa về đúng thư mục loại của nó (gốc Diagram, 2. Class Diagram, 3. Screen Flow, 4. Sequence Diagram/01–08, 5. State Diagram, 6. Business Flow): 77 hình trùng tên được tải lên dạng phiên bản mới (giữ ID và tên file cũ), 15 hình chưa có file được thêm mới vào thư mục tương ứng. 110 link chú thích trong docx trỏ sang các file này; 92 link mở được khi chưa đăng nhập (HTTP 200), hash SHA-256 của Figure 7, 15, 16, 91 trên Drive khớp ảnh trong docx. File của Figure 16 đổi tên từ "AI-Research-Architecture.png" thành "Workspace-Architecture.png" (giữ ID, link không đổi).
 - Validation: `xmllint --noout` hai drawio; draw.io CLI xuất PNG và xem từng hình; caption đánh số liền 1–102; `git diff --check` sạch.
 
 ## 2026-12-15 — Report 7 LOGOS: bỏ tên 9Router, gọi chung là model provider
 
 - Mục đích: 9Router chỉ là cổng gọi model, không phải một thành phần của hệ thống, nên tài liệu không nêu tên riêng nữa.
-- Phần chữ ([FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx)): 4 chỗ (mô tả tầng AI, đoạn giải thích kết nối, mô tả agent của Workspace, mục yêu cầu môi trường) đổi sang "model provider" hoặc bỏ phần "through 9Router".
+- Phần chữ ([FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx)): 4 chỗ (mô tả tầng AI, đoạn giải thích kết nối, mô tả agent của Workspace, mục yêu cầu môi trường) đổi sang "model provider" hoặc bỏ phần "through 9Router".
 - Hình: Figure 1 (actor "Model Provider", luồng "Model provider configuration requests"), Figure 5 (actor "AI Provider"), Figure 15, 16, 17 (khối "Model Provider"). Builder, drawio, HTML, functional_scope.json, README và rule.md trong [12-context](diagrams/12-context/), [01-use-case](diagrams/01-use-case/), [04-system-overview](diagrams/04-system-overview/) đã đồng bộ; chạy lại builder ra đúng file nguồn.
 - Figure 15: ô Question & Hypothesis đổi "Six phases" thành "Seven phases" cho khớp Figure 16 và phần chữ; ô Experiment Design đổi "S1–S9" thành "Nine steps" (builder và drawio đồng bộ). Ảnh tải lên Drive là "Figure 015 - System Architecture Overview (v4).png", link caption Figure 15 trỏ sang ảnh này.
 - Kiểm tra: không còn "9Router" trong docx và nguồn diagram (trừ report/ và 11-optional); `git diff --check` sạch.
@@ -134,7 +139,7 @@
 
 ## 2026-12-15 — Report 7 LOGOS: vẽ lại các hình còn theo luồng cũ, đổi tên UC-41
 
-- Mục đích: cho các hình trong [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx) khớp phần chữ đã viết lại và code BE đang chạy; bỏ nhãn dạng mã máy trong hình.
+- Mục đích: cho các hình trong [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx) khớp phần chữ đã viết lại và code BE đang chạy; bỏ nhãn dạng mã máy trong hình.
 - Phần chữ: UC-41 đổi tên thành "Write conclusions and assemble the research package" (tiêu đề và bảng tóm tắt); đoạn mở đầu 4.2.7, mục 4 và 2 của phần mô tả Figure 16 viết theo năm bước Execution và bảy phase Question; caption Figure 86 đổi thành "Open the Sealed Holdout Once and Write Conclusions".
 - Hình vẽ lại, giữ kiểu vẽ cũ:
   - Figure 1 [Context](diagrams/12-context/System-Context-Diagram.drawio), Figure 15 [System Architecture](diagrams/04-system-overview/System-Architecture-Diagram.drawio): Platform Operator thành Platform Admin.
@@ -155,46 +160,46 @@
 - Mục đích: sau khi pull code dev (backend logos đến cd10a61d), report được viết lại thành tài liệu mô tả hệ thống, không ánh xạ code, không mã máy. Execution Workspace đã chạy thật (nhận, chạy, xác nhận, đọc kết quả, đóng gói) nên bỏ các câu "chưa hoàn thành".
 - Nội dung chính: bảng tóm tắt UC và 27 bảng đặc tả UC (UC-17, 24–34, 36–46, 48, 57) theo đúng tên UC mới; Project Manager khóa Protocol; người gửi yêu cầu chấp nhận Link (BR-07, UC-43); bỏ Research Case, Run Studio, AI PI, preset, Decision Inbox, Evidence Bundle, Dataset Snapshot, Hypothesis Set; FR về chế độ làm việc (guided, together, auto) và các quyết định dành cho người; vòng đời Run (Running, Waiting for approval, Waiting for budget, Completed, Failed, Stopped, Abandoned), bỏ hai dòng trạng thái trùng; quyền AI đọc dữ liệu theo phân loại dataset (BR-13, FR-75, FR-93, C-02, bảng AI); Part IV module, thực thể, AI component; Part VI cấu hình, xử lý lỗi; Part VII giới hạn và AI usage; câu mở đầu Phụ lục A. Phần I, II và hình không đổi. Mã UC/FR/BR và số dòng giữ nguyên, trừ hai dòng trạng thái trùng.
 - Rà lần hai: bỏ phần còn sót của mô hình cũ (contract item, Auto/Do Then Review/Must Ask, exploration lane, tried ledger, disclosure, AI autonomy) ở FR-27, 32, 33, 50, 58, 59, 129–141, 149, 150, 153, 171, 172, 175, 176, MSG-28, 33, 37, 38 và các bảng liên quan; vòng review tối đa ba lượt mỗi Run; bỏ trạng thái Waiting for budget cho khớp LI-03 ở Phần I; đổi Platform Operator thành Platform Admin trong Part III–VII. Giữ các FR benchmark vì bộ đánh giá vẫn có trong code. Sửa dòng Execution trong bảng tổng quan Workspace và đoạn mở đầu 4.3.9 theo năm bước đang chạy; 4.3.7 ghi đúng bảy phase của Question Workspace. Rà luồng đọc cho hội đồng: bước Execution trong WF-01 (mục 4.1) và bước 18–21 của WF-01 ở Phần VI viết theo luồng chạy thử, mở holdout một lần, đọc kết quả theo họ giả thuyết, viết kết luận và đóng gói nghiên cứu; phần giới thiệu SRS nêu thêm gói nghiên cứu trong các đầu ra chính.
-- File: [deliverables/FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx). Không có BRD/PRD/Use Case Spec riêng cần sửa.
+- File: [deliverables/FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx). Không có BRD/PRD/Use Case Spec riêng cần sửa.
 - Còn mở: Figure 2 (WF-01) có thể còn bước Execution cũ; hình state machine và sequence diagram có thể còn trạng thái hoặc tên cũ; bảng mô hình dữ liệu (Research Case, Stage Run, Analysis Plan Lock) giữ nguyên vì thực thể còn trong code; Phần I mục 5.2 vẫn nói dữ liệu không bao giờ tới AI; Project Explore chưa đưa vào report; bản Google Doc chưa cập nhật.
 - Validation: so dump Phần I–II trước và sau, không đổi; quét lại từ ngữ hệ thống cũ, mã máy và gạch dài trong Part III–VII; render PDF bằng LibreOffice (324 trang) và xem trang UC-39; cập nhật số trang mục lục (91 mục); `git diff --check` sạch.
 
 ## 2026-12-13 — Report 7 LOGOS: vẽ dọc Figure 2, 3, 4 để đọc được khi in
 
 - Mục đích: ba hình Business Flow (WF-01, WF-02, WF-03) là hình ngang rất dài nên khi co vào khổ A4 chữ quá nhỏ. Đã xếp lại theo chiều dọc, mỗi vai trò một cột, chữ lớn hơn, mỗi hình gần trọn một trang. Các bước, nhãn và thứ tự giữ nguyên; các hình khác không đổi.
-- File: [deliverables/FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx), [Business-Flow-WF-01.drawio](diagrams/14-business-flow/Business-Flow-WF-01.drawio), [Business-Flow-WF-02.drawio](diagrams/14-business-flow/Business-Flow-WF-02.drawio), [Business-Flow-WF-03.drawio](diagrams/14-business-flow/Business-Flow-WF-03.drawio), [build_business_flows.py](diagrams/14-business-flow/build_business_flows.py), [rule.md](diagrams/14-business-flow/rule.md). Nội dung nghiệp vụ không đổi nên không sửa BRD/PRD/Use Case Spec.
+- File: [deliverables/FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx), [Business-Flow-WF-01.drawio](diagrams/14-business-flow/Business-Flow-WF-01.drawio), [Business-Flow-WF-02.drawio](diagrams/14-business-flow/Business-Flow-WF-02.drawio), [Business-Flow-WF-03.drawio](diagrams/14-business-flow/Business-Flow-WF-03.drawio), [build_business_flows.py](diagrams/14-business-flow/build_business_flows.py), [rule.md](diagrams/14-business-flow/rule.md). Nội dung nghiệp vụ không đổi nên không sửa BRD/PRD/Use Case Spec.
 - Mục lục: số trang từ 4.2 trở đi đã cập nhật theo bản mới.
 - Validation: chạy lại builder (hình Experiment Design không đổi), render PDF bằng LibreOffice và xem trang 53–60; `git diff --check` sạch. Đã tải ba ảnh dọc lên thư mục "7. Report 7 LOGOS Figures" trên Drive và đổi link chú thích Figure 2, 3, 4 sang ảnh mới; ảnh ngang cũ vẫn giữ trên Drive.
 
 ## 2026-12-13 — Report 7 LOGOS: bảng tổng quan Workspace theo đúng kiểu bảng chung
 
 - Mục đích: bảng tổng quan bốn Workspace ở đầu phần 4. Functional Requirements thiếu viền và nền tiêu đề, cỡ chữ nhỏ hơn các bảng khác. Đã đổi sang cùng kiểu với bảng use case (viền đen, nền tiêu đề hồng nhạt, cỡ chữ 12, lặp tiêu đề khi sang trang) và tách tiêu đề 4.1 khỏi đáy bảng. Mục lục: số trang từ 4.1 trở đi tăng một trang, đã cập nhật.
-- File: [deliverables/FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx). Chữ trong bảng giữ nguyên, nội dung nghiệp vụ không đổi nên không sửa BRD/PRD/Use Case Spec.
+- File: [deliverables/FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx). Chữ trong bảng giữ nguyên, nội dung nghiệp vụ không đổi nên không sửa BRD/PRD/Use Case Spec.
 - Validation: so chữ trong bảng trước và sau khi sửa, render PDF bằng LibreOffice và xem trang 51–53, đối chiếu lại số trang mục lục; `git diff --check` sạch.
 
 ## 2026-12-12 — Report 7 LOGOS: link Drive cho từng hình
 
 - Mục đích: mỗi chú thích hình trong bản LOGOS trỏ đúng tới ảnh của chính hình đó trên Drive. Trước đó các chú thích còn link chép từ bản cũ, nhiều hình dùng chung một link (ví dụ toàn bộ sequence trỏ cùng một file).
 - Drive: tạo thư mục "7. Report 7 LOGOS Figures" trong thư mục Diagram dùng chung, tải lên 93 ảnh đúng như ảnh trong report (đặt tên theo số hình); quyền xem kế thừa từ thư mục cha. Ảnh cũ trên Drive giữ nguyên.
-- File: [deliverables/FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx). Không đổi nội dung nghiệp vụ nên không sửa BRD/PRD/Use Case Spec.
+- File: [deliverables/FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx). Không đổi nội dung nghiệp vụ nên không sửa BRD/PRD/Use Case Spec.
 - Validation: đối chiếu 93/93 chú thích có link riêng; mở thử link khi chưa đăng nhập trả về 200; `git diff --check` sạch.
 
 ## 2026-12-12 — Report 7 LOGOS: sửa mục lục
 
 - Mục đích: mục lục bấm được và trỏ đúng mục. Ba mục trỏ sai (Acknowledgement, 4.1 Business Flows, 3.3 WF-03) đã nối lại vào đúng tiêu đề; sửa "5.3 Limitations & Exclusions" thành 5.2 theo tiêu đề thật; thêm mục "Appendix A. Detailed Sequence Diagrams"; cập nhật toàn bộ số trang theo bản render.
 - Bỏ đoạn trống còn sót ngay sau mục lục (hiện thành vệt nhỏ dưới dòng Appendix A); số trang và link mục lục không đổi.
-- File: [deliverables/FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx). Không đổi nội dung nghiệp vụ nên không sửa BRD/PRD/Use Case Spec.
+- File: [deliverables/FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx). Không đổi nội dung nghiệp vụ nên không sửa BRD/PRD/Use Case Spec.
 - Validation: render PDF bằng LibreOffice, đối chiếu 91 mục với trang của tiêu đề; chạy lại lần hai không còn thay đổi; `git diff --check` sạch.
 
 ## 2026-12-12 — Report 7 LOGOS: làm rõ từng Workspace, nhất là Experiment Design
 
-- [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx): thêm đoạn và bảng tổng quan 4 Workspace đầu III 4; đổi tên 4.3.6–4.3.9 theo tên Workspace; 4.3.8 liệt kê 9 bước Design và thêm Activity Diagram Experiment Design; State Machine Project thay bằng Protocol (4.4.2); viết lại WF-01 (Workspace độc lập, nối bằng Link); sửa luồng chính UC-33; tách 4.2.5 thành 4.2.5–4.2.7 theo Workspace và chuyển UC Ask the Design Assistant về Design (UC-38, các UC 38–41 cũ thành 39–42); tách Phụ lục A.5 thành A.5–A.8; VI 3.1 chia hướng dẫn theo từng Workspace; bỏ mã bước dạng S1–S9 khỏi report. Execution viết theo thiết kế đích trong [docs/logos](docs/logos/).
+- [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx): thêm đoạn và bảng tổng quan 4 Workspace đầu III 4; đổi tên 4.3.6–4.3.9 theo tên Workspace; 4.3.8 liệt kê 9 bước Design và thêm Activity Diagram Experiment Design; State Machine Project thay bằng Protocol (4.4.2); viết lại WF-01 (Workspace độc lập, nối bằng Link); sửa luồng chính UC-33; tách 4.2.5 thành 4.2.5–4.2.7 theo Workspace và chuyển UC Ask the Design Assistant về Design (UC-38, các UC 38–41 cũ thành 39–42); tách Phụ lục A.5 thành A.5–A.8; VI 3.1 chia hướng dẫn theo từng Workspace; bỏ mã bước dạng S1–S9 khỏi report. Execution viết theo thiết kế đích trong [docs/logos](docs/logos/).
 - Diagram mới: [Business-Flow-Experiment-Design](diagrams/14-business-flow/Business-Flow-Experiment-Design.drawio) (trong [builder](diagrams/14-business-flow/build_business_flows.py), dựng theo chiều dọc để vừa trang), trang Protocol trong [State-Machine-Workspace.drawio](diagrams/09-state-machine/State-Machine-Workspace.drawio) và PNG [13-Protocol.png](diagrams/09-state-machine/13-Protocol.png); xuất [12-Link.png](diagrams/09-state-machine/12-Link.png) với mũi tên withdraw từ approved vào cạnh dưới. Đồng bộ mã UC mới trong [Use Case drawio](diagrams/01-use-case/AI-Research-Experimentation-Platform-Use-Case.drawio), [sequence_flows.py](diagrams/08-sequence/sequence_flows.py) và [report7-logos-uc-map.md](deliverables/report7-logos-uc-map.md).
 - Validation: `validate_states.py` PASS (thêm trang Protocol), `validate_sequence_groups.py` PASS; render docx sang PDF và xem trang bảng tổng quan, Hình 6 (bản dọc, chiếm một trang), Hình 8; build lại WF-01..03 không đổi; quét không còn mã máy dạng S1–S9 hay snake_case; `git diff --check`.
 
 ## 2026-12-12 — Report 7 bản LOGOS Workspace và diagram theo code đang chạy
 
-- Mới: [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx), bản riêng để so sánh; [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx) giữ nguyên. Nội dung theo hệ thống LOGOS đang chạy (Project > Workspace > Workspace Run, Link do requester chấp nhận sau khi PM duyệt), bỏ hẳn phần viết bài báo (mục 4.3.10 cũ), đánh lại mã FR-01..216, NS, NFR, ADR theo thứ tự. Bản đối chiếu use case: [report7-logos-uc-map.md](deliverables/report7-logos-uc-map.md).
+- Mới: [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx), bản riêng để so sánh; [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx) giữ nguyên. Nội dung theo hệ thống LOGOS đang chạy (Project > Workspace > Workspace Run, Link do requester chấp nhận sau khi PM duyệt), bỏ hẳn phần viết bài báo (mục 4.3.10 cũ), đánh lại mã FR-01..216, NS, NFR, ADR theo thứ tự. Bản đối chiếu use case: [report7-logos-uc-map.md](deliverables/report7-logos-uc-map.md).
 - Hình trong bản LOGOS (102 hình): thêm State Machine Link, [Harness Core](diagrams/04-system-overview/Harness-Core-Architecture.drawio) (vẽ lại 6 tầng theo code, IV 1.1), [Package Frontend](diagrams/05-package/Package-Diagram-Frontend.drawio) (tách khỏi [Package Backend](diagrams/05-package/Package-Diagram.drawio), IV 1.5) và Phụ lục A gồm 63 sequence chi tiết chia 8 nhóm; bỏ State Machine Agent Session và Sequence Dry Run; đánh lại số hình và sửa tham chiếu trong thân bài.
 - Sequence ([sequence_flows.py](diagrams/08-sequence/sequence_flows.py), [build_sequence_groups.py](diagrams/08-sequence/build_sequence_groups.py)): vẽ lại 71 luồng theo Workspace/Link/Release Manifest, gộp hai lifeline Researcher ở luồng Link, [report7](diagrams/08-sequence/report7/Sequence-Diagrams-Report7.drawio) còn 5 trang; xuất lại toàn bộ PNG và xoá 32 PNG tên luồng cũ.
 - Cập nhật theo code các diagram Use Case, ERD, Database, Class, State Machine, Context, System Overview, Flowchart, Business Flow WF-01..03; thêm validator cho Sequence, State, Class, ERD. Xoá Business Flow Overall (drawio, PNG, mục trong [builder](diagrams/14-business-flow/build_business_flows.py) và [rule.md](diagrams/14-business-flow/rule.md)).
