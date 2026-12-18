@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 — Report 7: sửa tên thầy
+
+- Người dùng sửa trực tiếp trong [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx): "Nguyen Quoc Hoang" thành "Mr. Nguyen The Hoang". Không đổi nội dung khác.
+- Validation: tìm trong docx và workbook Report 5, không còn tên cũ.
+
 ## 2026-12-18 — Report 7: một file chính, bỏ chữ LOGOS khỏi tên file
 
 - Xoá bản cũ `deliverables/FA26SE115_Report7.docx` (vẫn còn trong lịch sử git) và đổi tên bản đang làm `FA26SE115_Report7_LOGOS.docx` thành [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx). Nội dung không đổi.
