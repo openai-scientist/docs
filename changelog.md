@@ -1,5 +1,90 @@
 # Changelog
 
+## 2026-12-18 — Database design theo module và file DBML
+
+- Mục đích: lưu nguồn của 5 hình Database Design trong Report 7 IV.2.2 và file DBML để dựng ERD online.
+- Tài liệu: [db_groups.py](diagrams/06-database/db_groups.py) (nhóm bảng theo mục IV 2.2.1–2.2.12 và 5 hình), [build_db_diagram.py](diagrams/06-database/build_db_diagram.py) (thêm tham số module), [build_dbml.py](diagrams/06-database/build_dbml.py), [Database-Design.dbml](diagrams/06-database/Database-Design.dbml) và [modules/](diagrams/06-database/modules/) (drawio, png, dbml cho từng hình). Không đổi BRD/PRD/Use Case Spec.
+- Validation: sinh lại từ `db-columns.txt` và `db-keys.txt`; hình trong docx là các PNG trong `modules/`.
+
+## 2026-12-18 — Report 7 LOGOS: QO-08 thêm số liệu hoạt động của server production
+
+- Tài liệu: [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx): thêm 1 câu vào bằng chứng QO-08; QO-08 chuyển "Achieved" theo quyết định người dùng (server đã vận hành từ trước bản deploy 06/12/2026); bỏ dòng giới hạn QO-08 và tên QO-08 trong câu dẫn VII.2.
+- Validation: đọc qua SSH (chỉ lệnh đọc) ngày 18/12/2026: các container api, fe, db chạy từ 06/12/2026, 0 lần restart, healthy, failing streak 0; log backup cho thấy backup đêm hoàn tất (17/12, 18/12).
+
+## 2026-12-18 — Report 7 LOGOS: QO-02 đạt sau khi đối chiếu Business Rule
+
+- Tài liệu: [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx): QO-02 chuyển "Achieved"; bỏ QO-02 khỏi câu dẫn và dòng giới hạn ở VII.2.
+- Validation: đối chiếu trong báo cáo: cả 27 BR của III.3 đều được nêu trong các nhóm yêu cầu chức năng III.4.3 cùng use case; 57 use case đều có system case pass (V.4.2, V.5.2).
+
+## 2026-12-18 — Report 7 LOGOS: bằng chứng security, tải đăng nhập và diễn tập khôi phục
+
+- Tài liệu: [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx): thêm 1 câu ở V.5.2 (87/252 case kiểm tra ranh giới bảo mật), 1 câu ở QO-04, viết lại bằng chứng QO-08 và dòng giới hạn QO-08 ở VII.2. Giữ mức tổng quan, không thêm bảng.
+- Validation: đo 100 lượt đăng nhập đồng thời trên PostgreSQL 16 (3 lần, p95/p99 ≤ 0,70 s; file đo tạm đã xoá); chạy `deploy/backup/drill/drill.sh` của repo logos: DRILL PASSED, 78 s. Seed của drill được sửa để user thuộc default tenant.
+
+## 2026-12-18 — Report 7 LOGOS: rà soát thuật ngữ, tham chiếu và phân công
+
+- Mục đích: sửa các lỗi tìm được khi rà soát và nối nội dung với tên đề tài "AI Data Agent".
+- Tài liệu: [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx):
+  - bảng thuật ngữ: sửa định nghĩa Reproducibility (trước là nghĩa của IMRaD), xoá E2E, MVP, SDD, WCAG vì không dùng, thêm AI Data Agent;
+  - thêm câu nối AI Data Agent ở III.1 và IV.1.1;
+  - QO-03 ở VII.1: "research stage transitions" thành "Workspace phase transitions and Links" và cả bảng QO ở chương II cho khớp (người dùng cho phép sửa chương II);
+  - bảng thực thể IV 2.2.3: bỏ Research Case, Comment, Activity Entry (không thuộc nhóm này), thay bằng các bảng của nhóm Research Workspace theo [db_groups.py](diagrams/06-database/db_groups.py) và [db-keys.txt](diagrams/06-database/db-keys.txt);
+  - V.3.2: macOS 26; test database gồm SQLite và PostgreSQL 16;
+- Không đổi BRD/PRD/Use Case Spec vì không đổi nghiệp vụ.
+- Bỏ mục VII.4 Individual Contribution (bảng số commit/PR) theo yêu cầu người dùng, kể cả dòng mục lục.
+- Mục lục: cập nhật số trang của 77 mục theo bản render LibreOffice (338 trang).
+- Validation: tất cả tham chiếu Figure/Table và "Chapter X section Y" đều trỏ tới hình, bảng hoặc mục có thật; LibreOffice render PDF thành công.
+
+## 2026-12-18 — Report 7 LOGOS: VII.1 coverage, commit được đánh giá, URL tài liệu tham khảo
+
+- Mục đích: QO-02 ghi kết quả đo coverage thật; VII.1 nêu commit backend acd4b07e (test ngày 18/12) và server main ec5ebfdd; tài liệu tham khảo [1]–[5] ghi rõ "Available: <url>".
+- Tài liệu: [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx) (VII.1 QO-02, dòng giới hạn VII.2, References). Không đổi BRD/PRD/Use Case Spec vì không đổi nghiệp vụ.
+- Validation: `pytest tests -n 4 --cov=management --cov-branch` trên service management: TOTAL 73% (line + branch); 1458 passed, 1 skipped, 1 failed khi chạy song song (`test_a_newer_publication_of_the_data_marks_the_design_stale`, test này pass khi chạy tuần tự trong lần chạy đủ 1441 test). QO-02 giữ "Partially achieved" vì quy tắc kiểm tra quan trọng chưa được map từng cái vào test case.
+
+## 2026-12-18 — Đổi tên sản phẩm thành BeyondAI-Scientist
+
+- Mục đích: theo yêu cầu, tên sản phẩm OpenAI-Scientist và LOGOS được đổi thành BeyondAI-Scientist. Tên đề tài "Design and Evaluation of an AI Data Agent for Automated Data Analysis Using User-Provided Datasets" giữ nguyên.
+- [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx):
+  - 18 đoạn đổi tên, có cả phần I và II.
+  - Logo trên bìa vẽ lại từ logo mark của frontend (`public/brand/logo-mark.svg`), kèm chữ "BeyondAI Scientist".
+  - Thay 8 hình có tên sản phẩm.
+  - Giữ dòng change log 20/11 nhắc tới LOGOS vì đây là lịch sử, và giữ URL GitHub thật `github.com/openai-scientist/...`.
+- Diagram: đổi tên trong 36 file nguồn (`.py`, `.drawio`, `.md`, `.html`) và xuất lại 8 PNG đang dùng trong report:
+  - [Use case.png](diagrams/01-use-case/Use%20case.png)
+  - [System-Context-Diagram.png](diagrams/12-context/System-Context-Diagram.png)
+  - [System-Architecture-Diagram.png](diagrams/04-system-overview/System-Architecture-Diagram.png)
+  - [Deployment-Diagram-Production.png](diagrams/04-system-overview/Deployment-Diagram-Production.png)
+  - [Package-Diagram.png](diagrams/05-package/Package-Diagram.png)
+  - 3 sequence diagram trong [05-research-engines](diagrams/08-sequence/05-research-engines/)
+- Drive: 8 ảnh được tải lên làm phiên bản mới, giữ nguyên ID của link trong report.
+- Không sửa BRD/PRD/Use Case Spec vì chỉ đổi tên, yêu cầu không đổi.
+- Validation:
+  - `validate_sequence_groups.py` PASS.
+  - Đã xem ảnh render Package Diagram và sequence Run Experiments.
+  - Đã quét file XML của docx: không còn "OpenAI-Scientist" hay "OpenAI Scientist".
+  - `git diff --check` sạch.
+
+## 2026-12-18 — Report 7 LOGOS: viết lại Chương V theo lần chạy test thật, mọi test đều pass
+
+- Mục đích: thực hiện góp ý của GVHD (xem bước 5). Chương V lấy số liệu từ lần chạy test thật của repo logos (nhánh `dev`, commit `acd4b07e`), không dùng số liệu ước tính.
+- Lần chạy: 1.441 test của management service, chạy với PostgreSQL 16 và sandbox image. Kết quả 0 failed, 0 error, 0 skipped.
+- Trước đó còn 4 test fail và một số test chỉ chạy được trên Postgres. Đã sửa trong repo logos (chưa commit):
+  - Lỗi thật trong code: `append_record` cấp trùng số seq khi hai lượt ghi chạy đồng thời. Sửa bằng cách đọc lại Workspace dưới khoá.
+  - Ba file test không còn khớp với code đang chạy: `test_import_verify.py`, `test_dataset_runs.py`, `test_workspace_concurrency.py`.
+- Workbook:
+  - [Report5_Unit Test.xlsx](deliverables/Report5_Unit%20Test.xlsx): 46 function, 326 UTCID, tất cả pass.
+  - [Report5_Test Report.xlsx](deliverables/Report5_Test%20Report.xlsx): 12 nhóm, 252 test case cho 57 UC, tất cả pass.
+  - Hai file được dựng bằng [build_unit_test.py](deliverables/tests/build_unit_test.py) và [build_system_test.py](deliverables/tests/build_system_test.py).
+  - Owner của mỗi test lấy từ git blame qua [test_owner.py](deliverables/tests/test_owner.py). Người chạy test và lập report là Ngô Thành Đạt, reviewer là Lê Vũ Phương Hòa.
+  - Đã tải lên Drive làm phiên bản mới của file cũ, giữ nguyên ID.
+- Docx [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx):
+  - Chương V viết lại, gồm bảng ánh xạ UC sang TC, bảng kết quả unit test theo khu vực, bảng kết quả theo nhóm chức năng và 4 ảnh sheet.
+  - Câu cuối IV.4 nay trỏ tới bảng ánh xạ ở V.4.2.
+  - VII.1 cập nhật QO-02, QO-04 và QO-07 theo kết quả thật.
+  - Bảng phân công và change log ngày 18/12 ghi Chương V cho Đạt, Chương VII cho Thịnh và Vũ.
+- Không sửa BRD/PRD/Use Case Spec vì yêu cầu và luồng không đổi.
+- Validation: chạy toàn bộ suite như trên; dựng lại workbook (326/326 và 252/252 pass); render docx sang PDF và xem trang 300–301; `git diff --check` sạch.
+
 ## 2026-12-17 — Report 7 LOGOS: nhãn State Machine theo quy tắc của tài liệu yêu cầu
 
 - Mục đích: nhãn chuyển trạng thái cũ dài và dùng tên trong code (85 nhãn, 29 nhãn trên 40 ký tự). Nhãn mới theo [Hướng dẫn Review v1.3](docs/example/Capstone_Huong-dan-chuan-bi-Review-va-Hoi-dong_v1.3.pdf) mục 4.1 và [Guideline Report 3](docs/required/SEP490_Report3_Software_Requirement_Specification_Guideline.docx) mục 4.4: `Actor sự kiện [điều kiện, BR-xx] / hành động`, tối đa 2 dòng, mã BR lấy từ bảng Business Rules của report.
