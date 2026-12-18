@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-18 — Report 7: bản LOGOS 36MB thành bản chính
+
+- [FA26SE115_Report7_LOGOS.docx](deliverables/FA26SE115_Report7_LOGOS.docx) được lấy lại từ commit 3f0346c và trở thành bản chính. Bản [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx) (commit 93567f0) nặng 72MB vì mỗi ảnh bị lưu hai lần, nên Google Docs không mở được. Bản LOGOS nặng 36MB và mở được bình thường.
+- Sửa trên bản LOGOS:
+  - tên thầy thành "Mr. Nguyen The Hoang";
+  - bỏ bảng rỗng phía trên Figure 19 và giữ câu giới thiệu frontend thành đoạn văn thường, không in đậm;
+  - bỏ phần cắt mép ở 8 diagram và thu 5 diagram tràn lề về rộng 16cm, giữ tỉ lệ.
+- Không cần sửa BRD/PRD/Use Case Spec vì nội dung nghiệp vụ không đổi.
+- Validation:
+  - Kiểm tra nén không lỗi; chỉ `word/document.xml` thay đổi, ảnh, header và footer giữ nguyên.
+  - Không còn ảnh bị cắt hay tràn lề.
+  - Google Docs mở được bản này; đã xem Figure 19 hiện đủ.
+
 ## 2026-12-18 — Report 7: sửa tên thầy
 
 - Người dùng sửa trực tiếp trong [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx): "Nguyen Quoc Hoang" thành "Mr. Nguyen The Hoang". Không đổi nội dung khác.
