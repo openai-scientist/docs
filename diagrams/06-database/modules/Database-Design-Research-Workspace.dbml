@@ -1,0 +1,363 @@
+// Figure 22. Database Design - Research Workspace
+
+Table AgentMemoryItems {
+  AgentMemoryItemID "integer" [pk]
+  SessionID "varchar" [not null]
+  MessageData "text" [not null]
+  CreatedAt "timestamp" [not null]
+}
+
+Table AgentMemorySessions {
+  SessionID "varchar" [pk]
+  CreatedAt "timestamp" [not null]
+  UpdatedAt "timestamp" [not null]
+}
+
+Table AgentSessions {
+  AgentSessionID "uuid" [pk]
+  WorkspaceID "uuid" [not null]
+  Role "varchar(20)" [not null]
+  Status "varchar(30)" [not null]
+  TurnID "varchar(64)"
+  RunState "text"
+  DesignID "varchar(64)"
+  DesignStep "varchar(10)"
+  DesignBaseSeq "bigint"
+  CreatedBy "uuid"
+  CreatedAt "timestamptz" [not null]
+}
+
+Table ExplorationNotes {
+  ExplorationNoteID "uuid" [pk]
+  ResearchRunID "uuid" [not null]
+  Question "text" [not null]
+  Code "text"
+  Rows "json"
+  RowCount "integer"
+  Columns "json"
+  Chart "json"
+  RefinedGoal "json"
+  SplitDigest "varchar(64)" [not null]
+  DfVersion "varchar(40)"
+  Status "varchar(8)" [not null]
+  Message "varchar(300)"
+  CreatedBy "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table PaperEvidence {
+  PaperEvidenceID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  StepID "uuid" [unique]
+  ProjectFileID "uuid" [not null]
+  Number "integer" [unique, not null]
+  SHA256 "varchar(64)" [not null]
+  Citation "json" [not null]
+  ConfirmedBy "uuid" [not null]
+  ConfirmedAt "timestamptz" [not null]
+}
+
+Table PaperIndex {
+  PaperIndexID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  ProjectFileID "uuid" [unique, not null]
+  SHA256 "varchar(64)" [not null]
+  PipelineVersion "varchar(128)"
+  Attempts "integer" [not null]
+  NextRunAt "timestamptz"
+  LeaseID "uuid"
+  Status "varchar(16)" [not null]
+  Progress "float" [not null]
+  Error "text"
+  ProfileError "text"
+  ChunkCount "integer" [not null]
+  Title "varchar(500)"
+  NameSuggestion "json"
+  Doi "varchar(255)"
+  IndexedAt "timestamptz"
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table PaperProfiles {
+  ProjectFileID "uuid" [pk]
+  SHA256 "varchar(64)" [not null]
+  Profile "jsonb" [not null]
+  Model "varchar(200)" [not null]
+  PromptVersion "varchar(32)" [not null]
+  EditedBy "uuid"
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table ProjectExploreSteps {
+  ProjectExploreStepID "uuid" [pk]
+  SessionID "uuid" [not null]
+  ParentStepID "uuid"
+  Question "text" [not null]
+  Status "varchar(16)" [not null]
+  Kind "varchar(20)" [not null]
+  Progress "json"
+  Report "json"
+  PaperAnswer "json"
+  Insight "json"
+  Message "varchar(300)"
+  Code "text"
+  Rows "json"
+  RowCount "integer"
+  Columns "json"
+  Chart "json"
+  RefinedGoal "json"
+  Part "varchar(20)" [not null]
+  RowsRead "integer" [not null]
+  WithOutcome "boolean" [not null]
+  Tables "json" [not null]
+  DfVersion "varchar(40)"
+  Explanation "varchar(600)"
+  ExplanationStatus "varchar(10)"
+  ExplanationDetail "json"
+  Dialog "json"
+  StartedAt "timestamptz"
+  DurationMs "integer"
+  CreatedBy "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table ProjectFiles {
+  ProjectFileID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  Kind "varchar(16)" [not null]
+  OriginalFilename "varchar(255)" [not null]
+  UploadedFilename "varchar(255)"
+  ContentType "varchar(100)" [not null]
+  StorageKey "varchar(400)" [unique, not null]
+  SizeBytes "bigint" [not null]
+  SHA256 "varchar(64)" [not null]
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table Projects {
+  ProjectID "uuid" [pk]
+  TenantID "uuid" [not null]
+  Name "varchar(160)" [not null]
+  Description "text"
+  Domain "varchar(160)"
+  Objective "text"
+  Tags "json" [not null]
+  Status "varchar(20)" [not null]
+  ArchivedAt "timestamptz"
+  OwnerUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table ResearchContexts {
+  ResearchContextID "uuid" [pk]
+  ProjectID "uuid" [unique, not null]
+  VersionNumber "integer" [unique, not null]
+  Body "text" [not null]
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table ResearchRuns {
+  ResearchRunID "uuid" [pk]
+  ProjectID "uuid" [unique, not null]
+  DatasetVersionID "uuid"
+  ValidationDatasetVersionID "uuid"
+  DocumentationFileIds "json" [not null]
+  ResearchContextID "uuid"
+  CreatedByUserID "uuid" [not null]
+  ResearchCase "json" [not null]
+  ReviewMode "varchar(20)"
+  LastSeq "integer" [not null]
+  LastSourceSeq "integer" [not null]
+  PipelineKey "varchar(100)"
+  CurrentStageKey "varchar(100)"
+  InteractionMode "varchar(20)"
+  Iteration "integer" [not null]
+  Round "integer" [not null]
+  CharterStatus "varchar(10)" [not null]
+  Obligations "json" [not null]
+  Status "varchar(20)" [not null]
+  AutoReview "boolean" [not null]
+  TokenBudget "bigint" [not null]
+  TokensUsed "bigint" [not null]
+  FailureMessage "text"
+  CreatedAt "timestamptz" [not null]
+  StartedAt "timestamptz"
+  FinishedAt "timestamptz"
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table SkillVersionPhases {
+  VersionID "uuid" [pk]
+  Phases "json" [not null]
+}
+
+Table SkillVersions {
+  SkillVersionID "uuid" [pk]
+  SkillID "uuid" [unique, not null]
+  Number "integer" [unique, not null]
+  Description "text" [not null]
+  Stages "json" [not null]
+  Body "text" [not null]
+  SHA256 "varchar(64)" [not null]
+  Status "varchar(16)" [not null]
+  CreatedBy "uuid"
+  CreatedAt "timestamptz" [not null]
+  PublishedBy "uuid"
+  PublishedAt "timestamptz"
+  DeprecatedBy "uuid"
+  DeprecatedAt "timestamptz"
+  Deprecation "json"
+}
+
+Table Skills {
+  SkillID "uuid" [pk]
+  Name "varchar(100)" [unique, not null]
+  Scope "varchar(16)" [not null]
+  ProjectID "uuid"
+  ScopeKey "varchar(64)" [unique, not null]
+  CreatedBy "uuid"
+  CreatedAt "timestamptz" [not null]
+}
+
+Table StudyRecords {
+  StudyRecordID "uuid" [pk]
+  StudyID "uuid" [not null]
+  WorkspaceID "uuid" [unique, not null]
+  Seq "bigint" [unique, not null]
+  Kind "varchar(60)" [not null]
+  ObjectID "varchar(64)"
+  ObjectKind "varchar(60)"
+  Version "integer"
+  Status "varchar(20)"
+  Refs "json" [not null]
+  BasedOn "json" [not null]
+  Labels "json" [not null]
+  Payload "json" [not null]
+  ActorKind "varchar(10)" [not null]
+  ActorUserID "uuid"
+  ActorLabel "varchar(120)"
+  CreatedAt "timestamptz" [not null]
+  RecordSHA256 "varchar(64)" [not null]
+  SchemaVersion "integer" [not null]
+  CorrelationID "varchar(64)"
+  CausationID "uuid"
+}
+
+Table Users {
+  UserID "uuid" [pk]
+  TenantID "uuid" [not null]
+  Email "varchar(320)" [not null]
+  EmailNormalized "varchar(320)" [unique, not null]
+  DisplayName "varchar(200)"
+  Status "varchar(32)" [not null]
+  OnboardedAt "timestamptz"
+  EmailVerifiedAt "timestamptz"
+  GoogleSubject "varchar(255)" [unique]
+  LastLoginAt "timestamptz"
+  CreatedByUserID "uuid"
+  AvatarStorageKey "varchar(400)"
+  AvatarContentType "varchar(32)"
+  InviteSentAt "timestamptz"
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table WorkspaceExplorationSteps {
+  WorkspaceExplorationStepID "uuid" [pk]
+  ThreadID "uuid" [not null]
+  ParentStepID "uuid"
+  Question "text" [not null]
+  Status "varchar(8)" [not null]
+  Message "varchar(300)"
+  Code "text"
+  Rows "json"
+  RowCount "integer"
+  Columns "json"
+  Chart "json"
+  RefinedGoal "json"
+  Part "varchar(20)" [not null]
+  RowsRead "integer" [not null]
+  WithOutcome "boolean" [not null]
+  DfVersion "varchar(40)"
+  Explanation "varchar(600)"
+  Dialog "json"
+  CreatedBy "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table WorkspaceExplorationThreads {
+  WorkspaceExplorationThreadID "uuid" [pk]
+  WorkspaceID "uuid" [not null]
+  Title "varchar(200)" [not null]
+  CreatedBy "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table WorkspaceInputs {
+  WorkspaceInputID "uuid" [pk]
+  WorkspaceID "uuid" [not null]
+  ObjectID "varchar(64)" [not null]
+  Version "integer" [not null]
+  SourceWorkspaceID "uuid"
+  External "boolean" [not null]
+  PinnedBy "uuid"
+  PinnedAt "timestamptz" [not null]
+  UnpinnedAt "timestamptz"
+}
+
+Table WorkspaceSkillPins {
+  WorkspaceSkillPinID "uuid" [pk]
+  WorkspaceID "uuid" [unique, not null]
+  SkillID "uuid" [unique, not null]
+  VersionID "uuid" [not null]
+  PinnedBy "uuid"
+  PinnedAt "timestamptz" [not null]
+}
+
+Table Workspaces {
+  WorkspaceID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  Kind "varchar(20)" [not null]
+  Name "varchar(200)" [not null]
+  LastSeq "bigint" [not null]
+  CreatedBy "uuid"
+  CreatedAt "timestamptz" [not null]
+}
+
+Ref: AgentMemoryItems.SessionID > AgentMemorySessions.SessionID
+Ref: AgentSessions.WorkspaceID > Workspaces.WorkspaceID
+Ref: AgentSessions.CreatedBy > Users.UserID
+Ref: ExplorationNotes.ResearchRunID > ResearchRuns.ResearchRunID
+Ref: PaperEvidence.ProjectID > Projects.ProjectID
+Ref: PaperEvidence.StepID > ProjectExploreSteps.ProjectExploreStepID
+Ref: PaperEvidence.ProjectFileID > ProjectFiles.ProjectFileID
+Ref: PaperIndex.ProjectID > Projects.ProjectID
+Ref: PaperIndex.ProjectFileID > ProjectFiles.ProjectFileID
+Ref: PaperProfiles.ProjectFileID > ProjectFiles.ProjectFileID
+Ref: ResearchContexts.ProjectID > Projects.ProjectID
+Ref: ResearchContexts.CreatedByUserID > Users.UserID
+Ref: SkillVersionPhases.VersionID > SkillVersions.SkillVersionID
+Ref: SkillVersions.SkillID > Skills.SkillID
+Ref: SkillVersions.CreatedBy > Users.UserID
+Ref: SkillVersions.PublishedBy > Users.UserID
+Ref: SkillVersions.DeprecatedBy > Users.UserID
+Ref: Skills.ProjectID > Projects.ProjectID
+Ref: Skills.CreatedBy > Users.UserID
+Ref: StudyRecords.StudyID > Projects.ProjectID
+Ref: StudyRecords.WorkspaceID > Workspaces.WorkspaceID
+Ref: WorkspaceExplorationSteps.ThreadID > WorkspaceExplorationThreads.WorkspaceExplorationThreadID
+Ref: WorkspaceExplorationSteps.ParentStepID > WorkspaceExplorationSteps.WorkspaceExplorationStepID
+Ref: WorkspaceExplorationThreads.WorkspaceID > Workspaces.WorkspaceID
+Ref: WorkspaceInputs.WorkspaceID > Workspaces.WorkspaceID
+Ref: WorkspaceInputs.PinnedBy > Users.UserID
+Ref: WorkspaceSkillPins.WorkspaceID > Workspaces.WorkspaceID
+Ref: WorkspaceSkillPins.SkillID > Skills.SkillID
+Ref: WorkspaceSkillPins.VersionID > SkillVersions.SkillVersionID
+Ref: WorkspaceSkillPins.PinnedBy > Users.UserID
+Ref: Workspaces.ProjectID > Projects.ProjectID
+Ref: Workspaces.CreatedBy > Users.UserID

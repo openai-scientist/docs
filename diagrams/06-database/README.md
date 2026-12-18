@@ -1,4 +1,4 @@
-# Physical database — OpenAI-Scientist
+# Physical database — BeyondAI-Scientist
 
 Scope: **current-state**, source snapshot checked on 2026-12-17. [Database-Diagram.drawio](Database-Diagram.drawio) contains **92 tables, 975 columns and 128 declared foreign keys**, from the product's SQLAlchemy registry, cross-checked against the Alembic table inventory through the single head `20261215_0141`. Labels use report naming: PascalCase plural tables, PascalCase columns, and a surrogate `id` shown as the singular table name plus `ID`; the snapshot files keep the database names.
 
@@ -12,7 +12,7 @@ The existing blue table headers, row compartments, fonts, Crow's Foot edges and 
 - Workspace Run, Link, Product, data/question handoffs and designs are objects/events within `study_records`, not additional SQL tables. Design assistant `design_id` is a string, not a foreign key to a nonexistent designs table. Input source Workspace/object references and record causation/actor identifiers are not drawn as FKs when the model declares none.
 - Current migrations retain the legacy Research Run, Stage Run and PI tables. They remain in this physical schema. Their omission from the [Workspace conceptual model](../03-conceptual-erd/README.md) means they are outside that domain view, not that a migration dropped them. Execution targets are not added as fictional tables.
 
-[Conceptual-ERD.drawio](Conceptual-ERD.drawio) is the existing domain companion, regenerated from [workspace_model.py](../03-conceptual-erd/workspace_model.py), with 37 entities and 44 relations. Its scope is transition; the physical table diagram is current-state.
+[Conceptual-ERD.drawio](Conceptual-ERD.drawio) is the existing domain companion, regenerated from [workspace_model.py](../03-conceptual-erd/workspace_model.py), with 38 entities and 46 relations. Its scope is transition; the physical table diagram is current-state.
 
 ## Rebuild
 

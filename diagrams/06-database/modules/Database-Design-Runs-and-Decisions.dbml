@@ -1,0 +1,393 @@
+// Figure 24. Database Design - Runs and Decisions
+
+Table ApprovalRequests {
+  ApprovalRequestID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  Kind "varchar(32)" [not null]
+  SubjectType "varchar(40)" [not null]
+  SubjectID "varchar(64)" [not null]
+  SubjectVersion "integer"
+  SubjectDigest "varchar(64)" [not null]
+  Summary "json" [not null]
+  RequestedByUserID "uuid" [not null]
+  IdempotencyKey "varchar(200)" [unique, not null]
+  ApproverRoles "json" [not null]
+  RequiredVotes "integer" [not null]
+  PolicyVersion "varchar(40)" [not null]
+  State "varchar(20)" [not null]
+  CloseReason "text"
+  Version "integer" [not null]
+  DueAt "timestamptz"
+  CreatedAt "timestamptz"
+  ClosedAt "timestamptz"
+}
+
+Table ApprovalVotes {
+  ApprovalVoteID "uuid" [pk]
+  RequestID "uuid" [unique, not null]
+  VoterUserID "uuid" [unique, not null]
+  SubjectDigest "varchar(64)" [not null]
+  Outcome "varchar(20)" [not null]
+  Reason "text"
+  CreatedAt "timestamptz"
+}
+
+Table DatasetVersions {
+  DatasetVersionID "uuid" [pk]
+  DatasetID "uuid" [unique, not null]
+  VersionNumber "integer" [unique, not null]
+  StorageKey "varchar(400)" [unique]
+  OriginalFilename "varchar(255)" [not null]
+  NameSuggestion "json"
+  SizeBytes "bigint" [not null]
+  SHA256 "varchar(64)" [not null]
+  Layout "varchar(16)" [not null]
+  Descriptor "json"
+  DescriptorKey "varchar(400)"
+  PackageSHA256 "varchar(64)"
+  CombineSummary "json"
+  RelationSuggestions "json"
+  ContentSHA256 "varchar(64)"
+  RowCount "integer" [not null]
+  ColumnNames "json" [not null]
+  SourceType "varchar(16)" [not null]
+  SourceDetails "json"
+  Exceptions "json"
+  Sheet "varchar(255)" [unique, not null]
+  PersonalValues "json"
+  Kind "varchar(16)" [unique, not null]
+  ParentVersionID "uuid"
+  RecipeSHA256 "varchar(64)"
+  OutputSHA256 "varchar(64)"
+  ChecksVersion "varchar(32)"
+  QualityLabel "json"
+  Status "varchar(16)" [not null]
+  StatusReason "text"
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table PIConsultations {
+  PIConsultationID "uuid" [pk]
+  ResearchRunID "uuid" [not null]
+  StageRunID "uuid"
+  Kind "varchar(32)" [not null]
+  GateID "varchar(200)"
+  Authority "varchar(20)" [not null]
+  Status "varchar(24)" [not null]
+  Request "json" [not null]
+  Result "json"
+  Failure "json"
+  AppliedDecisionID "uuid"
+  TokensUsed "bigint" [not null]
+  CreatedAt "timestamptz" [not null]
+  SentAt "timestamptz"
+  DecidedAt "timestamptz"
+  ResolvedAt "timestamptz"
+}
+
+Table PINotes {
+  PINoteID "uuid" [pk]
+  ResearchRunID "uuid" [not null]
+  ConsultationID "uuid"
+  Kind "varchar(16)" [not null]
+  Text "text" [not null]
+  StageKey "varchar(100)"
+  Actor "varchar(8)" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table Projects {
+  ProjectID "uuid" [pk]
+  TenantID "uuid" [not null]
+  Name "varchar(160)" [not null]
+  Description "text"
+  Domain "varchar(160)"
+  Objective "text"
+  Tags "json" [not null]
+  Status "varchar(20)" [not null]
+  ArchivedAt "timestamptz"
+  OwnerUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table ResearchContexts {
+  ResearchContextID "uuid" [pk]
+  ProjectID "uuid" [unique, not null]
+  VersionNumber "integer" [unique, not null]
+  Body "text" [not null]
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table ResearchEnvelopeEntries {
+  ResearchEnvelopeEntryID "uuid" [pk]
+  ResearchRunID "uuid" [unique, not null]
+  LockID "varchar(200)" [unique, not null]
+  EntryID "varchar(200)" [unique, not null]
+  SpecHash "varchar(64)" [not null]
+  Kind "varchar(16)" [not null]
+  JobID "varchar(200)" [not null]
+  FinishedAt "varchar(40)" [not null]
+  Result "json" [not null]
+  ResultSHA256 "varchar(64)" [not null]
+  ReceivedAt "timestamptz" [not null]
+}
+
+Table ResearchEnvelopeUnseals {
+  ResearchEnvelopeUnsealID "uuid" [pk]
+  ResearchRunID "uuid" [unique, not null]
+  LockID "varchar(200)" [unique, not null]
+  UnsealedAt "timestamptz" [not null]
+  LastConfirmatoryAt "timestamptz" [not null]
+  ApprovedBy "varchar(8)" [not null]
+}
+
+Table ResearchRuns {
+  ResearchRunID "uuid" [pk]
+  ProjectID "uuid" [unique, not null]
+  DatasetVersionID "uuid"
+  ValidationDatasetVersionID "uuid"
+  DocumentationFileIds "json" [not null]
+  ResearchContextID "uuid"
+  CreatedByUserID "uuid" [not null]
+  ResearchCase "json" [not null]
+  ReviewMode "varchar(20)"
+  LastSeq "integer" [not null]
+  LastSourceSeq "integer" [not null]
+  PipelineKey "varchar(100)"
+  CurrentStageKey "varchar(100)"
+  InteractionMode "varchar(20)"
+  Iteration "integer" [not null]
+  Round "integer" [not null]
+  CharterStatus "varchar(10)" [not null]
+  Obligations "json" [not null]
+  Status "varchar(20)" [not null]
+  AutoReview "boolean" [not null]
+  TokenBudget "bigint" [not null]
+  TokensUsed "bigint" [not null]
+  FailureMessage "text"
+  CreatedAt "timestamptz" [not null]
+  StartedAt "timestamptz"
+  FinishedAt "timestamptz"
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table ResearchSeals {
+  ResearchSealID "uuid" [pk]
+  ResearchRunID "uuid" [not null]
+  StageKey "varchar(100)" [not null]
+  PlanSHA256 "varchar(64)" [not null]
+  SpecSHA256 "varchar(64)" [not null]
+  CaseVersion "integer" [not null]
+  DatasetVersionID "uuid" [not null]
+  SnapshotSHA256 "varchar(64)" [not null]
+  CardSHA256 "varchar(64)" [not null]
+  SplitMaskSHA256 "varchar(64)"
+  Confirmatory "boolean" [not null]
+  CreatedAt "timestamptz" [not null]
+  ReceiptID "uuid"
+}
+
+Table ReviewAssignments {
+  ReviewAssignmentID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  RunID "uuid" [unique, not null]
+  ReviewerUserID "uuid" [unique, not null]
+  AssignedByUserID "uuid" [not null]
+  SubjectDigest "varchar(64)" [not null]
+  Snapshot "json" [not null]
+  ApprovalRequestID "uuid" [not null]
+  State "varchar(20)" [not null]
+  Reason "text"
+  CreatedAt "timestamptz" [not null]
+  ClosedAt "timestamptz"
+}
+
+Table RunArtifacts {
+  RunArtifactID "uuid" [pk]
+  RunID "uuid" [not null]
+  Kind "varchar(20)" [not null]
+  StageRunID "uuid" [unique]
+  Schema "varchar(160)" [unique]
+  Version "integer" [unique]
+  Primary "boolean" [not null]
+  ReviewRound "integer"
+  Metadata "json" [not null]
+  Filename "varchar(255)" [not null]
+  ContentType "varchar(100)" [not null]
+  StorageKey "varchar(400)" [unique, not null]
+  SizeBytes "bigint" [not null]
+  SHA256 "varchar(64)" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table RunEvents {
+  RunID "uuid" [pk]
+  Seq "integer" [pk]
+  SourceSeq "integer" [unique]
+  StageRunID "uuid" [unique]
+  Type "varchar(48)" [not null]
+  StageKey "varchar(32)"
+  StepKey "varchar(100)"
+  Iteration "integer" [not null]
+  Phase "varchar(32)"
+  Class "varchar(20)" [not null]
+  Summary "text"
+  Refs "json" [not null]
+  Actor "varchar(32)"
+  Payload "json" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table RunGates {
+  RunGateID "uuid" [pk]
+  RunID "uuid" [not null]
+  GateKey "varchar(200)" [not null]
+  StageRunID "uuid" [unique]
+  Kind "varchar(32)" [not null]
+  Spec "json" [not null]
+  OpenedSeq "integer" [not null]
+  Answer "json"
+  AnsweredByUserID "uuid"
+  AnsweredAt "timestamptz"
+  ResolvedSeq "integer"
+  CreatedAt "timestamptz" [not null]
+}
+
+Table RunnerJobs {
+  RunnerJobID "uuid" [pk]
+  StageRunID "uuid" [not null]
+  EngineKey "varchar(100)" [not null]
+  DatasetVersionID "uuid" [not null]
+  Kind "varchar(32)" [not null]
+  Request "json" [not null]
+  State "varchar(16)" [not null]
+  Attempts "integer" [not null]
+  ClaimedAt "timestamptz"
+  Result "json"
+  CreatedAt "timestamptz" [not null]
+}
+
+Table StageDecisions {
+  StageDecisionID "uuid" [pk]
+  StageRunID "uuid" [unique, not null]
+  GateID "varchar(200)" [unique]
+  Action "varchar(32)" [not null]
+  Payload "json" [not null]
+  Actor "varchar(20)" [not null]
+  Reason "text"
+  Status "varchar(20)" [not null]
+  DecidedByUserID "uuid"
+  DecidedAt "timestamptz" [not null]
+}
+
+Table StageRuns {
+  StageRunID "uuid" [pk]
+  ResearchRunID "uuid" [not null]
+  Iteration "integer" [not null]
+  StageKey "varchar(100)" [not null]
+  EngineKey "varchar(100)" [not null]
+  EngineRunID "varchar(200)"
+  PriorStageRunID "uuid"
+  OriginDecisionID "uuid"
+  Status "varchar(20)" [not null]
+  Phase "varchar(32)"
+  StepKey "varchar(100)"
+  WaitingInput "boolean" [not null]
+  OpenGate "json"
+  ConfigSnapshot "json" [not null]
+  TokensUsed "bigint" [not null]
+  LastSourceSeq "integer" [not null]
+  Failure "json"
+  CreateUnconfirmedSince "timestamptz"
+  InterventionSince "timestamptz"
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+  FinishedAt "timestamptz"
+  EnginePurgedAt "timestamptz"
+  FinishAskedAt "timestamptz"
+}
+
+Table Users {
+  UserID "uuid" [pk]
+  TenantID "uuid" [not null]
+  Email "varchar(320)" [not null]
+  EmailNormalized "varchar(320)" [unique, not null]
+  DisplayName "varchar(200)"
+  Status "varchar(32)" [not null]
+  OnboardedAt "timestamptz"
+  EmailVerifiedAt "timestamptz"
+  GoogleSubject "varchar(255)" [unique]
+  LastLoginAt "timestamptz"
+  CreatedByUserID "uuid"
+  AvatarStorageKey "varchar(400)"
+  AvatarContentType "varchar(32)"
+  InviteSentAt "timestamptz"
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table WritingBankContexts {
+  JournalID "varchar(64)" [pk]
+  ContextID "varchar(64)" [pk]
+  Enabled "boolean"
+  IsDefault "boolean" [unique, not null]
+  UpdatedByUserID "uuid"
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table WritingBankJournals {
+  JournalID "varchar(64)" [pk]
+  Enabled "boolean" [not null]
+  UpdatedByUserID "uuid"
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table WritingDocumentVersions {
+  WritingDocumentVersionID "uuid" [pk]
+  RunID "uuid" [unique, not null]
+  N "integer" [unique, not null]
+  BaseN "integer" [not null]
+  Paper "json" [not null]
+  Changes "json" [not null]
+  RestoredFrom "integer"
+  UserID "uuid"
+  CreatedAt "timestamptz" [not null]
+}
+
+Ref: ApprovalVotes.RequestID > ApprovalRequests.ApprovalRequestID
+Ref: PIConsultations.ResearchRunID > ResearchRuns.ResearchRunID
+Ref: PIConsultations.StageRunID > StageRuns.StageRunID
+Ref: PIConsultations.AppliedDecisionID > StageDecisions.StageDecisionID
+Ref: PINotes.ResearchRunID > ResearchRuns.ResearchRunID
+Ref: PINotes.ConsultationID > PIConsultations.PIConsultationID
+Ref: ResearchEnvelopeEntries.ResearchRunID > ResearchRuns.ResearchRunID
+Ref: ResearchEnvelopeUnseals.ResearchRunID > ResearchRuns.ResearchRunID
+Ref: ResearchRuns.ProjectID > Projects.ProjectID
+Ref: ResearchRuns.DatasetVersionID > DatasetVersions.DatasetVersionID
+Ref: ResearchRuns.ValidationDatasetVersionID > DatasetVersions.DatasetVersionID
+Ref: ResearchRuns.ResearchContextID > ResearchContexts.ResearchContextID
+Ref: ResearchRuns.CreatedByUserID > Users.UserID
+Ref: ResearchSeals.ResearchRunID > ResearchRuns.ResearchRunID
+Ref: ResearchSeals.DatasetVersionID > DatasetVersions.DatasetVersionID
+Ref: ReviewAssignments.RunID > ResearchRuns.ResearchRunID
+Ref: RunArtifacts.RunID > ResearchRuns.ResearchRunID
+Ref: RunArtifacts.StageRunID > StageRuns.StageRunID
+Ref: RunEvents.RunID > ResearchRuns.ResearchRunID
+Ref: RunEvents.StageRunID > StageRuns.StageRunID
+Ref: RunGates.RunID > ResearchRuns.ResearchRunID
+Ref: RunGates.StageRunID > StageRuns.StageRunID
+Ref: RunGates.AnsweredByUserID > Users.UserID
+Ref: RunnerJobs.StageRunID > StageRuns.StageRunID
+Ref: RunnerJobs.DatasetVersionID > DatasetVersions.DatasetVersionID
+Ref: StageDecisions.StageRunID > StageRuns.StageRunID
+Ref: StageDecisions.DecidedByUserID > Users.UserID
+Ref: StageRuns.ResearchRunID > ResearchRuns.ResearchRunID
+Ref: StageRuns.PriorStageRunID > StageRuns.StageRunID
+Ref: StageRuns.OriginDecisionID > StageDecisions.StageDecisionID
+Ref: WritingBankContexts.UpdatedByUserID > Users.UserID
+Ref: WritingBankJournals.UpdatedByUserID > Users.UserID
+Ref: WritingDocumentVersions.RunID > ResearchRuns.ResearchRunID
+Ref: WritingDocumentVersions.UserID > Users.UserID

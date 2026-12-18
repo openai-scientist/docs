@@ -1,0 +1,344 @@
+// Figure 21. Database Design - Identity, Projects and Teams
+
+Table AuthSessions {
+  AuthSessionID "uuid" [pk]
+  UserID "uuid" [not null]
+  TokenDigest "varchar(64)" [unique, not null]
+  CreatedAt "timestamptz" [not null]
+  LastSeenAt "timestamptz" [not null]
+  IdleExpiresAt "timestamptz" [not null]
+  AbsoluteExpiresAt "timestamptz" [not null]
+  RevokedAt "timestamptz"
+  ReauthenticatedAt "timestamptz"
+}
+
+Table Comments {
+  CommentID "uuid" [pk]
+  RunID "uuid" [not null]
+  ArtifactID "uuid"
+  AuthorUserID "uuid" [not null]
+  Body "text" [not null]
+  CreatedAt "timestamptz" [not null]
+  EditedAt "timestamptz"
+  DeletedAt "timestamptz"
+}
+
+Table ConflictDeclarations {
+  ConflictDeclarationID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  RunID "uuid" [not null]
+  UserID "uuid" [not null]
+  Reason "text" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table DocumentClassifications {
+  ProjectFileID "uuid" [pk]
+  SHA256 "varchar(64)" [not null]
+  Status "varchar(20)" [not null]
+  Suggestion "varchar(16)"
+  Rationale "text"
+  Model "varchar(200)"
+  PromptVersion "varchar(32)"
+  Error "text"
+  Attempts "integer" [not null]
+  NextRunAt "timestamptz"
+  LeaseID "uuid"
+  ConfirmedType "varchar(16)"
+  ConfirmedBy "uuid"
+  ConfirmedAt "timestamptz"
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table EmailOTPs {
+  EmailOTPID "uuid" [pk]
+  UserID "uuid" [unique, not null]
+  Purpose "varchar(32)" [unique, not null]
+  CodeDigest "varchar(64)"
+  LinkTokenDigest "varchar(64)" [unique]
+  ExpiresAt "timestamptz" [not null]
+  Attempts "integer" [not null]
+  FailedAttempts "integer" [not null]
+  LockedUntil "timestamptz"
+  SentAt "timestamptz" [not null]
+  SendCount "integer" [not null]
+  SendWindowStartedAt "timestamptz" [not null]
+}
+
+Table GoogleConnectionGrants {
+  GoogleConnectionGrantID "uuid" [pk]
+  UserID "uuid" [not null]
+  ProjectID "uuid" [not null]
+  StateHash "varchar(64)" [unique, not null]
+  SecretCiphertext "text"
+  GoogleSubject "varchar(255)"
+  AccountEmail "varchar(320)"
+  ExpiresAt "timestamptz" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table ProjectExploreSessions {
+  ProjectExploreSessionID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  Title "varchar(200)" [not null]
+  TitleSource "varchar(10)" [not null]
+  DatasetVersionIds "json" [not null]
+  DatasetResources "json" [not null]
+  PaperFileIds "json" [not null]
+  CreatedBy "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table ProjectExploreSteps {
+  ProjectExploreStepID "uuid" [pk]
+  SessionID "uuid" [not null]
+  ParentStepID "uuid"
+  Question "text" [not null]
+  Status "varchar(16)" [not null]
+  Kind "varchar(20)" [not null]
+  Progress "json"
+  Report "json"
+  PaperAnswer "json"
+  Insight "json"
+  Message "varchar(300)"
+  Code "text"
+  Rows "json"
+  RowCount "integer"
+  Columns "json"
+  Chart "json"
+  RefinedGoal "json"
+  Part "varchar(20)" [not null]
+  RowsRead "integer" [not null]
+  WithOutcome "boolean" [not null]
+  Tables "json" [not null]
+  DfVersion "varchar(40)"
+  Explanation "varchar(600)"
+  ExplanationStatus "varchar(10)"
+  ExplanationDetail "json"
+  Dialog "json"
+  StartedAt "timestamptz"
+  DurationMs "integer"
+  CreatedBy "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table ProjectFiles {
+  ProjectFileID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  Kind "varchar(16)" [not null]
+  OriginalFilename "varchar(255)" [not null]
+  UploadedFilename "varchar(255)"
+  ContentType "varchar(100)" [not null]
+  StorageKey "varchar(400)" [unique, not null]
+  SizeBytes "bigint" [not null]
+  SHA256 "varchar(64)" [not null]
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table ProjectMemberships {
+  ProjectMembershipID "uuid" [pk]
+  ProjectID "uuid" [unique, not null]
+  UserID "uuid" [unique, not null]
+  RoleCode "varchar(32)" [not null]
+  Status "varchar(20)" [not null]
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+  RevokedAt "timestamptz"
+  InviteSentAt "timestamptz"
+  InviteExpiresAt "timestamptz"
+}
+
+Table ProjectRecords {
+  ProjectRecordID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  RunID "uuid" [not null]
+  StageRunID "uuid"
+  Kind "varchar(16)" [not null]
+  ClaimKey "varchar(400)"
+  ClaimScope "varchar(64)"
+  HypothesisIds "json" [not null]
+  SnapshotSHA256 "varchar(64)"
+  Rows "varchar(64)"
+  ObservedAt "timestamptz" [not null]
+  RecordedAt "timestamptz" [not null]
+  Supersedes "uuid"
+  Source "varchar(10)" [not null]
+  Payload "json" [not null]
+  DedupeKey "varchar(200)" [unique]
+}
+
+Table Projects {
+  ProjectID "uuid" [pk]
+  TenantID "uuid" [not null]
+  Name "varchar(160)" [not null]
+  Description "text"
+  Domain "varchar(160)"
+  Objective "text"
+  Tags "json" [not null]
+  Status "varchar(20)" [not null]
+  ArchivedAt "timestamptz"
+  OwnerUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table ResearchRuns {
+  ResearchRunID "uuid" [pk]
+  ProjectID "uuid" [unique, not null]
+  DatasetVersionID "uuid"
+  ValidationDatasetVersionID "uuid"
+  DocumentationFileIds "json" [not null]
+  ResearchContextID "uuid"
+  CreatedByUserID "uuid" [not null]
+  ResearchCase "json" [not null]
+  ReviewMode "varchar(20)"
+  LastSeq "integer" [not null]
+  LastSourceSeq "integer" [not null]
+  PipelineKey "varchar(100)"
+  CurrentStageKey "varchar(100)"
+  InteractionMode "varchar(20)"
+  Iteration "integer" [not null]
+  Round "integer" [not null]
+  CharterStatus "varchar(10)" [not null]
+  Obligations "json" [not null]
+  Status "varchar(20)" [not null]
+  AutoReview "boolean" [not null]
+  TokenBudget "bigint" [not null]
+  TokensUsed "bigint" [not null]
+  FailureMessage "text"
+  CreatedAt "timestamptz" [not null]
+  StartedAt "timestamptz"
+  FinishedAt "timestamptz"
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table RunArtifacts {
+  RunArtifactID "uuid" [pk]
+  RunID "uuid" [not null]
+  Kind "varchar(20)" [not null]
+  StageRunID "uuid" [unique]
+  Schema "varchar(160)" [unique]
+  Version "integer" [unique]
+  Primary "boolean" [not null]
+  ReviewRound "integer"
+  Metadata "json" [not null]
+  Filename "varchar(255)" [not null]
+  ContentType "varchar(100)" [not null]
+  StorageKey "varchar(400)" [unique, not null]
+  SizeBytes "bigint" [not null]
+  SHA256 "varchar(64)" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table StageRuns {
+  StageRunID "uuid" [pk]
+  ResearchRunID "uuid" [not null]
+  Iteration "integer" [not null]
+  StageKey "varchar(100)" [not null]
+  EngineKey "varchar(100)" [not null]
+  EngineRunID "varchar(200)"
+  PriorStageRunID "uuid"
+  OriginDecisionID "uuid"
+  Status "varchar(20)" [not null]
+  Phase "varchar(32)"
+  StepKey "varchar(100)"
+  WaitingInput "boolean" [not null]
+  OpenGate "json"
+  ConfigSnapshot "json" [not null]
+  TokensUsed "bigint" [not null]
+  LastSourceSeq "integer" [not null]
+  Failure "json"
+  CreateUnconfirmedSince "timestamptz"
+  InterventionSince "timestamptz"
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+  FinishedAt "timestamptz"
+  EnginePurgedAt "timestamptz"
+  FinishAskedAt "timestamptz"
+}
+
+Table TenantMemberships {
+  TenantMembershipID "uuid" [pk]
+  TenantID "uuid" [unique, not null]
+  UserID "uuid" [unique, not null]
+  Role "varchar(20)" [not null]
+  Status "varchar(20)" [not null]
+  GrantedByUserID "uuid"
+  CreatedAt "timestamptz"
+  EndedAt "timestamptz"
+}
+
+Table Tenants {
+  TenantID "uuid" [pk]
+  Name "varchar(160)" [unique, not null]
+  DataRegion "varchar(40)" [not null]
+  State "varchar(20)" [not null]
+  CreatedByUserID "uuid"
+  CreatedAt "timestamptz" [not null]
+}
+
+Table TextTranslations {
+  TextTranslationID "uuid" [pk]
+  RunID "uuid" [unique, not null]
+  Language "varchar(8)" [unique, not null]
+  SourceSHA256 "varchar(64)" [unique, not null]
+  Text "text" [not null]
+  Translated "boolean" [not null]
+  TokensUsed "bigint" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table UserPlatformRoles {
+  UserID "uuid" [pk]
+  RoleCode "varchar(32)" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table Users {
+  UserID "uuid" [pk]
+  TenantID "uuid" [not null]
+  Email "varchar(320)" [not null]
+  EmailNormalized "varchar(320)" [unique, not null]
+  DisplayName "varchar(200)"
+  Status "varchar(32)" [not null]
+  OnboardedAt "timestamptz"
+  EmailVerifiedAt "timestamptz"
+  GoogleSubject "varchar(255)" [unique]
+  LastLoginAt "timestamptz"
+  CreatedByUserID "uuid"
+  AvatarStorageKey "varchar(400)"
+  AvatarContentType "varchar(32)"
+  InviteSentAt "timestamptz"
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+}
+
+Ref: AuthSessions.UserID > Users.UserID
+Ref: Comments.RunID > ResearchRuns.ResearchRunID
+Ref: Comments.ArtifactID > RunArtifacts.RunArtifactID
+Ref: Comments.AuthorUserID > Users.UserID
+Ref: ConflictDeclarations.RunID > ResearchRuns.ResearchRunID
+Ref: DocumentClassifications.ProjectFileID > ProjectFiles.ProjectFileID
+Ref: EmailOTPs.UserID > Users.UserID
+Ref: GoogleConnectionGrants.UserID > Users.UserID
+Ref: GoogleConnectionGrants.ProjectID > Projects.ProjectID
+Ref: ProjectExploreSessions.ProjectID > Projects.ProjectID
+Ref: ProjectExploreSteps.SessionID > ProjectExploreSessions.ProjectExploreSessionID
+Ref: ProjectExploreSteps.ParentStepID > ProjectExploreSteps.ProjectExploreStepID
+Ref: ProjectFiles.ProjectID > Projects.ProjectID
+Ref: ProjectFiles.CreatedByUserID > Users.UserID
+Ref: ProjectMemberships.ProjectID > Projects.ProjectID
+Ref: ProjectMemberships.UserID > Users.UserID
+Ref: ProjectMemberships.CreatedByUserID > Users.UserID
+Ref: ProjectRecords.ProjectID > Projects.ProjectID
+Ref: ProjectRecords.RunID > ResearchRuns.ResearchRunID
+Ref: ProjectRecords.StageRunID > StageRuns.StageRunID
+Ref: Projects.TenantID > Tenants.TenantID
+Ref: Projects.OwnerUserID > Users.UserID
+Ref: TenantMemberships.TenantID > Tenants.TenantID
+Ref: TenantMemberships.UserID > Users.UserID
+Ref: TextTranslations.RunID > ResearchRuns.ResearchRunID
+Ref: UserPlatformRoles.UserID > Users.UserID
+Ref: Users.TenantID > Tenants.TenantID
+Ref: Users.CreatedByUserID > Users.UserID

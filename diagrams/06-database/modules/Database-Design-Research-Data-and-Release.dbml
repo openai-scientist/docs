@@ -1,0 +1,168 @@
+// Figure 23. Database Design - Research Data and Release
+
+Table DataConnections {
+  DataConnectionID "uuid" [pk]
+  ProjectID "uuid" [unique, not null]
+  Name "varchar(120)" [unique, not null]
+  Kind "varchar(16)" [not null]
+  Config "json" [not null]
+  SecretCiphertext "text" [not null]
+  LastTestedAt "timestamptz"
+  LastErrorCode "varchar(40)"
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table DatasetColumnClassifications {
+  DatasetColumnClassificationID "uuid" [pk]
+  DatasetID "uuid" [unique, not null]
+  ColumnName "varchar(255)" [unique, not null]
+  Personal "boolean" [not null]
+  DecidedByUserID "uuid"
+  DecidedAt "timestamptz" [not null]
+}
+
+Table DatasetVersionResources {
+  DatasetVersionResourceID "uuid" [pk]
+  VersionID "uuid" [unique, not null]
+  Name "varchar(255)" [unique, not null]
+  Path "varchar(400)" [not null]
+  StorageKey "varchar(400)" [not null]
+  Format "varchar(32)" [not null]
+  Mediatype "varchar(255)"
+  Bytes "bigint" [not null]
+  SHA256 "varchar(64)" [not null]
+  Md5 "varchar(32)" [not null]
+  RowCount "integer"
+  ColumnNames "json"
+  Schema "json"
+  Role "varchar(16)" [not null]
+  Key "varchar(255)"
+  Position "integer" [not null]
+}
+
+Table DatasetVersions {
+  DatasetVersionID "uuid" [pk]
+  DatasetID "uuid" [unique, not null]
+  VersionNumber "integer" [unique, not null]
+  StorageKey "varchar(400)" [unique]
+  OriginalFilename "varchar(255)" [not null]
+  NameSuggestion "json"
+  SizeBytes "bigint" [not null]
+  SHA256 "varchar(64)" [not null]
+  Layout "varchar(16)" [not null]
+  Descriptor "json"
+  DescriptorKey "varchar(400)"
+  PackageSHA256 "varchar(64)"
+  CombineSummary "json"
+  RelationSuggestions "json"
+  ContentSHA256 "varchar(64)"
+  RowCount "integer" [not null]
+  ColumnNames "json" [not null]
+  SourceType "varchar(16)" [not null]
+  SourceDetails "json"
+  Exceptions "json"
+  Sheet "varchar(255)" [unique, not null]
+  PersonalValues "json"
+  Kind "varchar(16)" [unique, not null]
+  ParentVersionID "uuid"
+  RecipeSHA256 "varchar(64)"
+  OutputSHA256 "varchar(64)"
+  ChecksVersion "varchar(32)"
+  QualityLabel "json"
+  Status "varchar(16)" [not null]
+  StatusReason "text"
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table Datasets {
+  DatasetID "uuid" [pk]
+  ProjectID "uuid" [unique, not null]
+  Name "varchar(160)" [unique, not null]
+  NameEdited "boolean" [not null]
+  Description "text"
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+  ApprovalStatus "varchar(16)" [not null]
+  ApprovalDecidedByUserID "uuid"
+  ApprovalDecidedAt "timestamptz"
+  ApprovalNote "text"
+}
+
+Table Projects {
+  ProjectID "uuid" [pk]
+  TenantID "uuid" [not null]
+  Name "varchar(160)" [not null]
+  Description "text"
+  Domain "varchar(160)"
+  Objective "text"
+  Tags "json" [not null]
+  Status "varchar(20)" [not null]
+  ArchivedAt "timestamptz"
+  OwnerUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table ReleaseManifests {
+  ReleaseManifestID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  RunID "uuid" [not null]
+  PackageHash "varchar(64)" [not null]
+  Assets "json" [not null]
+  Excluded "json" [not null]
+  Purpose "text" [not null]
+  Digest "varchar(64)" [not null]
+  CreatedByUserID "uuid" [not null]
+  ApprovalRequestID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table ShareGrants {
+  ShareGrantID "uuid" [pk]
+  ManifestID "uuid" [not null]
+  ProjectID "uuid" [not null]
+  RecipientUserID "uuid" [not null]
+  ExpiresAt "timestamptz" [not null]
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+  RevokedAt "timestamptz"
+  RevokedByUserID "uuid"
+  Downloads "integer" [not null]
+  LastDownloadAt "timestamptz"
+}
+
+Table Users {
+  UserID "uuid" [pk]
+  TenantID "uuid" [not null]
+  Email "varchar(320)" [not null]
+  EmailNormalized "varchar(320)" [unique, not null]
+  DisplayName "varchar(200)"
+  Status "varchar(32)" [not null]
+  OnboardedAt "timestamptz"
+  EmailVerifiedAt "timestamptz"
+  GoogleSubject "varchar(255)" [unique]
+  LastLoginAt "timestamptz"
+  CreatedByUserID "uuid"
+  AvatarStorageKey "varchar(400)"
+  AvatarContentType "varchar(32)"
+  InviteSentAt "timestamptz"
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+}
+
+Ref: DataConnections.ProjectID > Projects.ProjectID
+Ref: DataConnections.CreatedByUserID > Users.UserID
+Ref: DatasetColumnClassifications.DatasetID > Datasets.DatasetID
+Ref: DatasetColumnClassifications.DecidedByUserID > Users.UserID
+Ref: DatasetVersionResources.VersionID > DatasetVersions.DatasetVersionID
+Ref: DatasetVersions.DatasetID > Datasets.DatasetID
+Ref: DatasetVersions.ParentVersionID > DatasetVersions.DatasetVersionID
+Ref: DatasetVersions.CreatedByUserID > Users.UserID
+Ref: Datasets.ProjectID > Projects.ProjectID
+Ref: Datasets.CreatedByUserID > Users.UserID
+Ref: Datasets.ApprovalDecidedByUserID > Users.UserID
+Ref: ShareGrants.ManifestID > ReleaseManifests.ReleaseManifestID

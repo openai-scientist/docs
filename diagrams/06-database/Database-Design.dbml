@@ -1,0 +1,1507 @@
+Table AgentMemoryItems {
+  AgentMemoryItemID "integer" [pk]
+  SessionID "varchar" [not null]
+  MessageData "text" [not null]
+  CreatedAt "timestamp" [not null]
+}
+
+Table AgentMemorySessions {
+  SessionID "varchar" [pk]
+  CreatedAt "timestamp" [not null]
+  UpdatedAt "timestamp" [not null]
+}
+
+Table AgentSessions {
+  AgentSessionID "uuid" [pk]
+  WorkspaceID "uuid" [not null]
+  Role "varchar(20)" [not null]
+  Status "varchar(30)" [not null]
+  TurnID "varchar(64)"
+  RunState "text"
+  DesignID "varchar(64)"
+  DesignStep "varchar(10)"
+  DesignBaseSeq "bigint"
+  CreatedBy "uuid"
+  CreatedAt "timestamptz" [not null]
+}
+
+Table ApprovalPolicies {
+  ApprovalPolicyID "uuid" [pk]
+  ConfigVersionID "uuid" [unique, not null]
+  ProjectID "uuid" [unique, not null]
+  Version "integer" [unique, not null]
+  PolicyVersion "varchar(40)" [not null]
+  Rules "json" [not null]
+  CreatedAt "timestamptz"
+}
+
+Table ApprovalRequests {
+  ApprovalRequestID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  Kind "varchar(32)" [not null]
+  SubjectType "varchar(40)" [not null]
+  SubjectID "varchar(64)" [not null]
+  SubjectVersion "integer"
+  SubjectDigest "varchar(64)" [not null]
+  Summary "json" [not null]
+  RequestedByUserID "uuid" [not null]
+  IdempotencyKey "varchar(200)" [unique, not null]
+  ApproverRoles "json" [not null]
+  RequiredVotes "integer" [not null]
+  PolicyVersion "varchar(40)" [not null]
+  State "varchar(20)" [not null]
+  CloseReason "text"
+  Version "integer" [not null]
+  DueAt "timestamptz"
+  CreatedAt "timestamptz"
+  ClosedAt "timestamptz"
+}
+
+Table ApprovalVotes {
+  ApprovalVoteID "uuid" [pk]
+  RequestID "uuid" [unique, not null]
+  VoterUserID "uuid" [unique, not null]
+  SubjectDigest "varchar(64)" [not null]
+  Outcome "varchar(20)" [not null]
+  Reason "text"
+  CreatedAt "timestamptz"
+}
+
+Table AuditChainHeads {
+  Chain "varchar(64)" [pk]
+  Seq "bigint" [not null]
+  RowHash "varchar(64)"
+}
+
+Table AuditCheckpoints {
+  AuditCheckpointID "uuid" [pk]
+  Chain "varchar(64)" [unique, not null]
+  SeqFrom "bigint" [not null]
+  SeqTo "bigint" [unique, not null]
+  BlockHash "varchar(64)" [not null]
+  PrevCheckpointHash "varchar(64)"
+  CheckpointHash "varchar(64)" [not null]
+  Signature "varchar(64)"
+  CreatedAt "timestamptz" [not null]
+}
+
+Table AuditEvents {
+  AuditEventID "uuid" [pk]
+  ActorUserID "uuid"
+  Action "varchar(100)" [not null]
+  ResourceType "varchar(80)" [not null]
+  ResourceID "varchar(64)" [not null]
+  ProjectID "uuid"
+  RequestID "varchar(64)"
+  Details "json" [not null]
+  CreatedAt "timestamptz" [not null]
+  ActorKind "varchar(20)" [not null]
+  OnBehalfOfUserID "uuid"
+  Outcome "varchar(20)" [not null]
+  ErrorCode "varchar(64)"
+  CommandID "varchar(64)"
+  SourceEventID "varchar(120)" [unique]
+  PolicyVersion "varchar(64)"
+  Chain "varchar(64)" [unique]
+  Seq "bigint" [unique]
+  PrevHash "varchar(64)"
+  RowHash "varchar(64)"
+  DetailsSHA256 "varchar(64)"
+}
+
+Table AuthSessions {
+  AuthSessionID "uuid" [pk]
+  UserID "uuid" [not null]
+  TokenDigest "varchar(64)" [unique, not null]
+  CreatedAt "timestamptz" [not null]
+  LastSeenAt "timestamptz" [not null]
+  IdleExpiresAt "timestamptz" [not null]
+  AbsoluteExpiresAt "timestamptz" [not null]
+  RevokedAt "timestamptz"
+  ReauthenticatedAt "timestamptz"
+}
+
+Table AuthorityReceipts {
+  AuthorityReceiptID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  Kind "varchar(32)" [not null]
+  SubjectType "varchar(40)" [not null]
+  SubjectID "varchar(64)" [not null]
+  SubjectVersion "integer"
+  SubjectDigest "varchar(64)" [not null]
+  Outcome "varchar(20)" [not null]
+  DecidedByUserID "uuid" [not null]
+  OnBehalfOfUserID "uuid"
+  ApprovalRequestID "uuid" [unique]
+  DecisionRef "varchar(200)" [unique]
+  VoteIds "json" [not null]
+  PolicyVersion "varchar(40)" [not null]
+  PreviousReceiptID "uuid"
+  ReceiptSHA256 "varchar(64)" [not null]
+  CreatedAt "timestamptz"
+}
+
+Table BudgetAccounts {
+  ProjectID "uuid" [pk]
+  State "varchar(20)" [not null]
+  FrozenAt "timestamptz"
+  PurgedCredits "bigint" [not null]
+  PurgedBefore "timestamptz"
+  KeptCredits "bigint" [not null]
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table BudgetAllocations {
+  BudgetAllocationID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  Amount "bigint" [not null]
+  Reason "text"
+  ApprovalRequestID "uuid"
+  ExpiresAt "timestamptz"
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table BudgetHolds {
+  StageRunID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  Amount "bigint" [not null]
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table CloudWorkerSeen {
+  Name "varchar(16)" [pk]
+  LastSeenAt "timestamptz" [not null]
+}
+
+Table Comments {
+  CommentID "uuid" [pk]
+  RunID "uuid" [not null]
+  ArtifactID "uuid"
+  AuthorUserID "uuid" [not null]
+  Body "text" [not null]
+  CreatedAt "timestamptz" [not null]
+  EditedAt "timestamptz"
+  DeletedAt "timestamptz"
+}
+
+Table ConfigSnapshots {
+  ConfigSnapshotID "uuid" [pk]
+  RunID "uuid" [unique, not null]
+  ProjectID "uuid" [not null]
+  Versions "json" [not null]
+  Values "json" [not null]
+  Capped "json" [not null]
+  Digest "varchar(64)" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table ConfigVersions {
+  ConfigVersionID "uuid" [pk]
+  ScopeType "varchar(20)" [unique, not null]
+  ScopeID "varchar(100)" [unique, not null]
+  Version "integer" [unique, not null]
+  Values "json" [not null]
+  Digest "varchar(64)" [not null]
+  PublishedByUserID "uuid"
+  CreatedAt "timestamptz" [not null]
+}
+
+Table ConflictDeclarations {
+  ConflictDeclarationID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  RunID "uuid" [not null]
+  UserID "uuid" [not null]
+  Reason "text" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table CostEntries {
+  CostEntryID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  RunID "uuid"
+  Source "varchar(16)" [not null]
+  SourceID "uuid" [not null]
+  SourceKey "varchar(200)" [unique, not null]
+  Role "varchar(20)"
+  Provider "varchar(32)"
+  Model "varchar(200)"
+  InputTokens "bigint" [not null]
+  OutputTokens "bigint" [not null]
+  Credits "bigint" [not null]
+  RateCardVersion "integer" [not null]
+  OccurredAt "timestamptz" [not null]
+}
+
+Table CostLedgerStart {
+  CostLedgerStartID "integer" [pk]
+  StartedAt "timestamptz" [not null]
+}
+
+Table CredentialVersions {
+  CredentialVersionID "uuid" [pk]
+  Role "varchar(20)" [unique, not null]
+  Version "integer" [unique, not null]
+  Ciphertext "text"
+  State "varchar(20)" [not null]
+  CreatedByUserID "uuid"
+  CreatedAt "timestamptz" [not null]
+  SupersededAt "timestamptz"
+  RevokedAt "timestamptz"
+  RevokedByUserID "uuid"
+}
+
+Table DataConnections {
+  DataConnectionID "uuid" [pk]
+  ProjectID "uuid" [unique, not null]
+  Name "varchar(120)" [unique, not null]
+  Kind "varchar(16)" [not null]
+  Config "json" [not null]
+  SecretCiphertext "text" [not null]
+  LastTestedAt "timestamptz"
+  LastErrorCode "varchar(40)"
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table DataUseGrants {
+  DataUseGrantID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  DatasetID "uuid" [not null]
+  Purpose "text" [not null]
+  ExpiresAt "timestamptz" [not null]
+  Digest "varchar(64)" [not null]
+  ApprovalRequestID "uuid" [not null]
+  RequestedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+  RevokedAt "timestamptz"
+  RevokedByUserID "uuid"
+}
+
+Table DatasetClassifications {
+  DatasetClassificationID "uuid" [pk]
+  DatasetID "uuid" [not null]
+  ProjectID "uuid" [not null]
+  Level "varchar(20)" [not null]
+  Reason "text"
+  ApprovalRequestID "uuid"
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table DatasetColumnClassifications {
+  DatasetColumnClassificationID "uuid" [pk]
+  DatasetID "uuid" [unique, not null]
+  ColumnName "varchar(255)" [unique, not null]
+  Personal "boolean" [not null]
+  DecidedByUserID "uuid"
+  DecidedAt "timestamptz" [not null]
+}
+
+Table DatasetVersionResources {
+  DatasetVersionResourceID "uuid" [pk]
+  VersionID "uuid" [unique, not null]
+  Name "varchar(255)" [unique, not null]
+  Path "varchar(400)" [not null]
+  StorageKey "varchar(400)" [not null]
+  Format "varchar(32)" [not null]
+  Mediatype "varchar(255)"
+  Bytes "bigint" [not null]
+  SHA256 "varchar(64)" [not null]
+  Md5 "varchar(32)" [not null]
+  RowCount "integer"
+  ColumnNames "json"
+  Schema "json"
+  Role "varchar(16)" [not null]
+  Key "varchar(255)"
+  Position "integer" [not null]
+}
+
+Table DatasetVersions {
+  DatasetVersionID "uuid" [pk]
+  DatasetID "uuid" [unique, not null]
+  VersionNumber "integer" [unique, not null]
+  StorageKey "varchar(400)" [unique]
+  OriginalFilename "varchar(255)" [not null]
+  NameSuggestion "json"
+  SizeBytes "bigint" [not null]
+  SHA256 "varchar(64)" [not null]
+  Layout "varchar(16)" [not null]
+  Descriptor "json"
+  DescriptorKey "varchar(400)"
+  PackageSHA256 "varchar(64)"
+  CombineSummary "json"
+  RelationSuggestions "json"
+  ContentSHA256 "varchar(64)"
+  RowCount "integer" [not null]
+  ColumnNames "json" [not null]
+  SourceType "varchar(16)" [not null]
+  SourceDetails "json"
+  Exceptions "json"
+  Sheet "varchar(255)" [unique, not null]
+  PersonalValues "json"
+  Kind "varchar(16)" [unique, not null]
+  ParentVersionID "uuid"
+  RecipeSHA256 "varchar(64)"
+  OutputSHA256 "varchar(64)"
+  ChecksVersion "varchar(32)"
+  QualityLabel "json"
+  Status "varchar(16)" [not null]
+  StatusReason "text"
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table Datasets {
+  DatasetID "uuid" [pk]
+  ProjectID "uuid" [unique, not null]
+  Name "varchar(160)" [unique, not null]
+  NameEdited "boolean" [not null]
+  Description "text"
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+  ApprovalStatus "varchar(16)" [not null]
+  ApprovalDecidedByUserID "uuid"
+  ApprovalDecidedAt "timestamptz"
+  ApprovalNote "text"
+}
+
+Table DocumentClassifications {
+  ProjectFileID "uuid" [pk]
+  SHA256 "varchar(64)" [not null]
+  Status "varchar(20)" [not null]
+  Suggestion "varchar(16)"
+  Rationale "text"
+  Model "varchar(200)"
+  PromptVersion "varchar(32)"
+  Error "text"
+  Attempts "integer" [not null]
+  NextRunAt "timestamptz"
+  LeaseID "uuid"
+  ConfirmedType "varchar(16)"
+  ConfirmedBy "uuid"
+  ConfirmedAt "timestamptz"
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table DomainEventCursors {
+  Consumer "varchar(60)" [pk]
+  LastSeq "bigint" [not null]
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table DomainEvents {
+  Seq "bigint" [pk]
+  EventID "uuid" [unique, not null]
+  Type "varchar(80)" [not null]
+  AggregateType "varchar(60)" [not null]
+  AggregateID "varchar(64)" [not null]
+  ProjectID "uuid"
+  Payload "json" [not null]
+  OccurredAt "timestamptz" [not null]
+}
+
+Table EmailOTPs {
+  EmailOTPID "uuid" [pk]
+  UserID "uuid" [unique, not null]
+  Purpose "varchar(32)" [unique, not null]
+  CodeDigest "varchar(64)"
+  LinkTokenDigest "varchar(64)" [unique]
+  ExpiresAt "timestamptz" [not null]
+  Attempts "integer" [not null]
+  FailedAttempts "integer" [not null]
+  LockedUntil "timestamptz"
+  SentAt "timestamptz" [not null]
+  SendCount "integer" [not null]
+  SendWindowStartedAt "timestamptz" [not null]
+}
+
+Table EngineCommands {
+  EngineCommandID "varchar(200)" [pk]
+  Kind "varchar(20)" [not null]
+  EngineKey "varchar(100)" [not null]
+  StageRunID "uuid"
+  EngineRunID "varchar(200)"
+  PayloadSHA256 "varchar(64)" [not null]
+  State "varchar(20)" [not null]
+  Attempts "integer" [not null]
+  OutcomeCode "varchar(100)"
+  FirstSentAt "timestamptz" [not null]
+  LastSentAt "timestamptz" [not null]
+  SettledAt "timestamptz"
+}
+
+Table ExplorationNotes {
+  ExplorationNoteID "uuid" [pk]
+  ResearchRunID "uuid" [not null]
+  Question "text" [not null]
+  Code "text"
+  Rows "json"
+  RowCount "integer"
+  Columns "json"
+  Chart "json"
+  RefinedGoal "json"
+  SplitDigest "varchar(64)" [not null]
+  DfVersion "varchar(40)"
+  Status "varchar(8)" [not null]
+  Message "varchar(300)"
+  CreatedBy "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table GoogleConnectionGrants {
+  GoogleConnectionGrantID "uuid" [pk]
+  UserID "uuid" [not null]
+  ProjectID "uuid" [not null]
+  StateHash "varchar(64)" [unique, not null]
+  SecretCiphertext "text"
+  GoogleSubject "varchar(255)"
+  AccountEmail "varchar(320)"
+  ExpiresAt "timestamptz" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table Incidents {
+  IncidentID "uuid" [pk]
+  Kind "varchar(60)" [unique, not null]
+  Subject "varchar(120)" [unique, not null]
+  Status "varchar(20)" [not null]
+  Summary "text" [not null]
+  Details "json" [not null]
+  OpenedAt "timestamptz" [not null]
+  ResolvedAt "timestamptz"
+}
+
+Table IntegrationSecrets {
+  Name "varchar(100)" [pk]
+  ValueEncrypted "text" [not null]
+  UpdatedByUserID "uuid"
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table LegalHolds {
+  LegalHoldID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  Reason "text" [not null]
+  PlacedByUserID "uuid" [not null]
+  PlacedAt "timestamptz" [not null]
+  ReleaseRequestID "uuid"
+}
+
+Table ModelLeases {
+  ModelLeaseID "uuid" [pk]
+  TokenSHA256 "varchar(64)" [unique, not null]
+  StageRunID "uuid"
+  ConsultationID "uuid"
+  WorkspaceID "uuid"
+  ResearchRunID "uuid"
+  ProjectID "uuid" [not null]
+  Role "varchar(20)" [not null]
+  CreatedAt "timestamptz" [not null]
+  ExpiresAt "timestamptz" [not null]
+  RevokedAt "timestamptz"
+  RevokedReason "varchar(60)"
+  Calls "bigint" [not null]
+  InputTokens "bigint" [not null]
+  OutputTokens "bigint" [not null]
+  LastUsedAt "timestamptz"
+}
+
+Table ModelProfiles {
+  ModelProfileID "uuid" [pk]
+  Role "varchar(20)" [unique, not null]
+  Provider "varchar(32)" [not null]
+  BaseURL "varchar(500)"
+  Model "varchar(200)" [not null]
+  Extra "json" [not null]
+  Scope "varchar(20)" [unique, not null]
+  UpdatedByUserID "uuid"
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table MonitoringAlerts {
+  MonitoringAlertID "uuid" [pk]
+  ServiceID "varchar(160)" [not null]
+  Service "varchar(64)" [not null]
+  Environment "varchar(20)" [not null]
+  Code "varchar(80)" [not null]
+  Severity "varchar(16)" [not null]
+  Message "varchar(240)" [not null]
+  Status "varchar(16)" [not null]
+  ActiveKey "varchar(220)" [unique]
+  StartedAt "timestamptz" [not null]
+  ResolvedAt "timestamptz"
+  AcknowledgedAt "timestamptz"
+  AcknowledgedByUserID "uuid"
+  Details "json" [not null]
+}
+
+Table MonitoringCaptureGaps {
+  MonitoringCaptureGapID "uuid" [pk]
+  Service "varchar(64)" [not null]
+  Environment "varchar(20)" [not null]
+  WorkerID "varchar(36)"
+  Reason "varchar(48)" [not null]
+  StartedAt "timestamptz" [not null]
+  EndedAt "timestamptz" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table MonitoringEvents {
+  MonitoringEventID "uuid" [pk]
+  EventType "varchar(48)" [not null]
+  Service "varchar(64)" [not null]
+  Environment "varchar(20)" [not null]
+  WorkerID "varchar(36)" [not null]
+  Level "varchar(16)" [not null]
+  Message "varchar(160)" [not null]
+  RequestID "varchar(64)"
+  TraceID "varchar(64)"
+  ProjectID "varchar(64)"
+  RunID "varchar(64)"
+  ActorID "varchar(64)"
+  ProviderID "varchar(100)"
+  Method "varchar(10)"
+  Route "varchar(200)"
+  StatusCode "integer"
+  DurationMs "float"
+  Attributes "json" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table MonitoringWorkerStates {
+  WorkerID "varchar(36)" [pk]
+  Service "varchar(64)" [not null]
+  Environment "varchar(20)" [not null]
+  Status "varchar(16)" [not null]
+  StartedAt "timestamptz" [not null]
+  HeartbeatAt "timestamptz" [not null]
+  StoppedAt "timestamptz"
+  PersistedWatermark "timestamptz"
+  DroppedCount "integer" [not null]
+}
+
+Table NotificationEmails {
+  NotificationEmailID "uuid" [pk]
+  RecipientUserID "uuid" [not null]
+  Kind "varchar(32)" [not null]
+  ProjectID "uuid" [not null]
+  RunID "uuid"
+  ActorUserID "uuid"
+  Status "varchar(16)" [not null]
+  Attempts "integer" [not null]
+  CreatedAt "timestamptz" [not null]
+  SentAt "timestamptz"
+}
+
+Table NotificationPreferences {
+  NotificationPreferenceID "uuid" [pk]
+  ProjectID "uuid" [unique, not null]
+  UserID "uuid" [unique, not null]
+  Events "json" [not null]
+  Digest "json" [not null]
+  QuietHours "json" [not null]
+  Version "integer" [not null]
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table Notifications {
+  NotificationID "uuid" [pk]
+  RecipientUserID "uuid" [not null]
+  Kind "varchar(32)" [not null]
+  ProjectID "uuid" [not null]
+  RunID "uuid"
+  ActorUserID "uuid"
+  CreatedAt "timestamptz" [not null]
+  ReadAt "timestamptz"
+  DatasetID "uuid"
+  Note "text"
+  WorkspaceID "uuid"
+  SubjectID "varchar(64)"
+}
+
+Table PaperEvidence {
+  PaperEvidenceID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  StepID "uuid" [unique]
+  ProjectFileID "uuid" [not null]
+  Number "integer" [unique, not null]
+  SHA256 "varchar(64)" [not null]
+  Citation "json" [not null]
+  ConfirmedBy "uuid" [not null]
+  ConfirmedAt "timestamptz" [not null]
+}
+
+Table PaperIndex {
+  PaperIndexID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  ProjectFileID "uuid" [unique, not null]
+  SHA256 "varchar(64)" [not null]
+  PipelineVersion "varchar(128)"
+  Attempts "integer" [not null]
+  NextRunAt "timestamptz"
+  LeaseID "uuid"
+  Status "varchar(16)" [not null]
+  Progress "float" [not null]
+  Error "text"
+  ProfileError "text"
+  ChunkCount "integer" [not null]
+  Title "varchar(500)"
+  NameSuggestion "json"
+  Doi "varchar(255)"
+  IndexedAt "timestamptz"
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table PaperProfiles {
+  ProjectFileID "uuid" [pk]
+  SHA256 "varchar(64)" [not null]
+  Profile "jsonb" [not null]
+  Model "varchar(200)" [not null]
+  PromptVersion "varchar(32)" [not null]
+  EditedBy "uuid"
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table PendingPurges {
+  PendingPurgeID "uuid" [pk]
+  EngineKey "varchar(100)" [unique, not null]
+  EngineRunID "varchar(200)" [unique, not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table PIConsultations {
+  PIConsultationID "uuid" [pk]
+  ResearchRunID "uuid" [not null]
+  StageRunID "uuid"
+  Kind "varchar(32)" [not null]
+  GateID "varchar(200)"
+  Authority "varchar(20)" [not null]
+  Status "varchar(24)" [not null]
+  Request "json" [not null]
+  Result "json"
+  Failure "json"
+  AppliedDecisionID "uuid"
+  TokensUsed "bigint" [not null]
+  CreatedAt "timestamptz" [not null]
+  SentAt "timestamptz"
+  DecidedAt "timestamptz"
+  ResolvedAt "timestamptz"
+}
+
+Table PINotes {
+  PINoteID "uuid" [pk]
+  ResearchRunID "uuid" [not null]
+  ConsultationID "uuid"
+  Kind "varchar(16)" [not null]
+  Text "text" [not null]
+  StageKey "varchar(100)"
+  Actor "varchar(8)" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table ProjectExploreSessions {
+  ProjectExploreSessionID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  Title "varchar(200)" [not null]
+  TitleSource "varchar(10)" [not null]
+  DatasetVersionIds "json" [not null]
+  DatasetResources "json" [not null]
+  PaperFileIds "json" [not null]
+  CreatedBy "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table ProjectExploreSteps {
+  ProjectExploreStepID "uuid" [pk]
+  SessionID "uuid" [not null]
+  ParentStepID "uuid"
+  Question "text" [not null]
+  Status "varchar(16)" [not null]
+  Kind "varchar(20)" [not null]
+  Progress "json"
+  Report "json"
+  PaperAnswer "json"
+  Insight "json"
+  Message "varchar(300)"
+  Code "text"
+  Rows "json"
+  RowCount "integer"
+  Columns "json"
+  Chart "json"
+  RefinedGoal "json"
+  Part "varchar(20)" [not null]
+  RowsRead "integer" [not null]
+  WithOutcome "boolean" [not null]
+  Tables "json" [not null]
+  DfVersion "varchar(40)"
+  Explanation "varchar(600)"
+  ExplanationStatus "varchar(10)"
+  ExplanationDetail "json"
+  Dialog "json"
+  StartedAt "timestamptz"
+  DurationMs "integer"
+  CreatedBy "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table ProjectFiles {
+  ProjectFileID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  Kind "varchar(16)" [not null]
+  OriginalFilename "varchar(255)" [not null]
+  UploadedFilename "varchar(255)"
+  ContentType "varchar(100)" [not null]
+  StorageKey "varchar(400)" [unique, not null]
+  SizeBytes "bigint" [not null]
+  SHA256 "varchar(64)" [not null]
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table ProjectMemberships {
+  ProjectMembershipID "uuid" [pk]
+  ProjectID "uuid" [unique, not null]
+  UserID "uuid" [unique, not null]
+  RoleCode "varchar(32)" [not null]
+  Status "varchar(20)" [not null]
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+  RevokedAt "timestamptz"
+  InviteSentAt "timestamptz"
+  InviteExpiresAt "timestamptz"
+}
+
+Table ProjectRecords {
+  ProjectRecordID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  RunID "uuid" [not null]
+  StageRunID "uuid"
+  Kind "varchar(16)" [not null]
+  ClaimKey "varchar(400)"
+  ClaimScope "varchar(64)"
+  HypothesisIds "json" [not null]
+  SnapshotSHA256 "varchar(64)"
+  Rows "varchar(64)"
+  ObservedAt "timestamptz" [not null]
+  RecordedAt "timestamptz" [not null]
+  Supersedes "uuid"
+  Source "varchar(10)" [not null]
+  Payload "json" [not null]
+  DedupeKey "varchar(200)" [unique]
+}
+
+Table Projects {
+  ProjectID "uuid" [pk]
+  TenantID "uuid" [not null]
+  Name "varchar(160)" [not null]
+  Description "text"
+  Domain "varchar(160)"
+  Objective "text"
+  Tags "json" [not null]
+  Status "varchar(20)" [not null]
+  ArchivedAt "timestamptz"
+  OwnerUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table ReleaseManifests {
+  ReleaseManifestID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  RunID "uuid" [not null]
+  PackageHash "varchar(64)" [not null]
+  Assets "json" [not null]
+  Excluded "json" [not null]
+  Purpose "text" [not null]
+  Digest "varchar(64)" [not null]
+  CreatedByUserID "uuid" [not null]
+  ApprovalRequestID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table ResearchContexts {
+  ResearchContextID "uuid" [pk]
+  ProjectID "uuid" [unique, not null]
+  VersionNumber "integer" [unique, not null]
+  Body "text" [not null]
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table ResearchEnvelopeEntries {
+  ResearchEnvelopeEntryID "uuid" [pk]
+  ResearchRunID "uuid" [unique, not null]
+  LockID "varchar(200)" [unique, not null]
+  EntryID "varchar(200)" [unique, not null]
+  SpecHash "varchar(64)" [not null]
+  Kind "varchar(16)" [not null]
+  JobID "varchar(200)" [not null]
+  FinishedAt "varchar(40)" [not null]
+  Result "json" [not null]
+  ResultSHA256 "varchar(64)" [not null]
+  ReceivedAt "timestamptz" [not null]
+}
+
+Table ResearchEnvelopeUnseals {
+  ResearchEnvelopeUnsealID "uuid" [pk]
+  ResearchRunID "uuid" [unique, not null]
+  LockID "varchar(200)" [unique, not null]
+  UnsealedAt "timestamptz" [not null]
+  LastConfirmatoryAt "timestamptz" [not null]
+  ApprovedBy "varchar(8)" [not null]
+}
+
+Table ResearchRuns {
+  ResearchRunID "uuid" [pk]
+  ProjectID "uuid" [unique, not null]
+  DatasetVersionID "uuid"
+  ValidationDatasetVersionID "uuid"
+  DocumentationFileIds "json" [not null]
+  ResearchContextID "uuid"
+  CreatedByUserID "uuid" [not null]
+  ResearchCase "json" [not null]
+  ReviewMode "varchar(20)"
+  LastSeq "integer" [not null]
+  LastSourceSeq "integer" [not null]
+  PipelineKey "varchar(100)"
+  CurrentStageKey "varchar(100)"
+  InteractionMode "varchar(20)"
+  Iteration "integer" [not null]
+  Round "integer" [not null]
+  CharterStatus "varchar(10)" [not null]
+  Obligations "json" [not null]
+  Status "varchar(20)" [not null]
+  AutoReview "boolean" [not null]
+  TokenBudget "bigint" [not null]
+  TokensUsed "bigint" [not null]
+  FailureMessage "text"
+  CreatedAt "timestamptz" [not null]
+  StartedAt "timestamptz"
+  FinishedAt "timestamptz"
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table ResearchSeals {
+  ResearchSealID "uuid" [pk]
+  ResearchRunID "uuid" [not null]
+  StageKey "varchar(100)" [not null]
+  PlanSHA256 "varchar(64)" [not null]
+  SpecSHA256 "varchar(64)" [not null]
+  CaseVersion "integer" [not null]
+  DatasetVersionID "uuid" [not null]
+  SnapshotSHA256 "varchar(64)" [not null]
+  CardSHA256 "varchar(64)" [not null]
+  SplitMaskSHA256 "varchar(64)"
+  Confirmatory "boolean" [not null]
+  CreatedAt "timestamptz" [not null]
+  ReceiptID "uuid"
+}
+
+Table ReviewAssignments {
+  ReviewAssignmentID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  RunID "uuid" [unique, not null]
+  ReviewerUserID "uuid" [unique, not null]
+  AssignedByUserID "uuid" [not null]
+  SubjectDigest "varchar(64)" [not null]
+  Snapshot "json" [not null]
+  ApprovalRequestID "uuid" [not null]
+  State "varchar(20)" [not null]
+  Reason "text"
+  CreatedAt "timestamptz" [not null]
+  ClosedAt "timestamptz"
+}
+
+Table RunArtifacts {
+  RunArtifactID "uuid" [pk]
+  RunID "uuid" [not null]
+  Kind "varchar(20)" [not null]
+  StageRunID "uuid" [unique]
+  Schema "varchar(160)" [unique]
+  Version "integer" [unique]
+  Primary "boolean" [not null]
+  ReviewRound "integer"
+  Metadata "json" [not null]
+  Filename "varchar(255)" [not null]
+  ContentType "varchar(100)" [not null]
+  StorageKey "varchar(400)" [unique, not null]
+  SizeBytes "bigint" [not null]
+  SHA256 "varchar(64)" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table RunEvents {
+  RunID "uuid" [pk]
+  Seq "integer" [pk]
+  SourceSeq "integer" [unique]
+  StageRunID "uuid" [unique]
+  Type "varchar(48)" [not null]
+  StageKey "varchar(32)"
+  StepKey "varchar(100)"
+  Iteration "integer" [not null]
+  Phase "varchar(32)"
+  Class "varchar(20)" [not null]
+  Summary "text"
+  Refs "json" [not null]
+  Actor "varchar(32)"
+  Payload "json" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table RunGates {
+  RunGateID "uuid" [pk]
+  RunID "uuid" [not null]
+  GateKey "varchar(200)" [not null]
+  StageRunID "uuid" [unique]
+  Kind "varchar(32)" [not null]
+  Spec "json" [not null]
+  OpenedSeq "integer" [not null]
+  Answer "json"
+  AnsweredByUserID "uuid"
+  AnsweredAt "timestamptz"
+  ResolvedSeq "integer"
+  CreatedAt "timestamptz" [not null]
+}
+
+Table RunnerJobs {
+  RunnerJobID "uuid" [pk]
+  StageRunID "uuid" [not null]
+  EngineKey "varchar(100)" [not null]
+  DatasetVersionID "uuid" [not null]
+  Kind "varchar(32)" [not null]
+  Request "json" [not null]
+  State "varchar(16)" [not null]
+  Attempts "integer" [not null]
+  ClaimedAt "timestamptz"
+  Result "json"
+  CreatedAt "timestamptz" [not null]
+}
+
+Table ShareGrants {
+  ShareGrantID "uuid" [pk]
+  ManifestID "uuid" [not null]
+  ProjectID "uuid" [not null]
+  RecipientUserID "uuid" [not null]
+  ExpiresAt "timestamptz" [not null]
+  CreatedByUserID "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+  RevokedAt "timestamptz"
+  RevokedByUserID "uuid"
+  Downloads "integer" [not null]
+  LastDownloadAt "timestamptz"
+}
+
+Table SkillVersionPhases {
+  VersionID "uuid" [pk]
+  Phases "json" [not null]
+}
+
+Table SkillVersions {
+  SkillVersionID "uuid" [pk]
+  SkillID "uuid" [unique, not null]
+  Number "integer" [unique, not null]
+  Description "text" [not null]
+  Stages "json" [not null]
+  Body "text" [not null]
+  SHA256 "varchar(64)" [not null]
+  Status "varchar(16)" [not null]
+  CreatedBy "uuid"
+  CreatedAt "timestamptz" [not null]
+  PublishedBy "uuid"
+  PublishedAt "timestamptz"
+  DeprecatedBy "uuid"
+  DeprecatedAt "timestamptz"
+  Deprecation "json"
+}
+
+Table Skills {
+  SkillID "uuid" [pk]
+  Name "varchar(100)" [unique, not null]
+  Scope "varchar(16)" [not null]
+  ProjectID "uuid"
+  ScopeKey "varchar(64)" [unique, not null]
+  CreatedBy "uuid"
+  CreatedAt "timestamptz" [not null]
+}
+
+Table SpendingAlerts {
+  SpendingAlertID "uuid" [pk]
+  ProjectID "uuid" [unique, not null]
+  Period "varchar(7)" [unique, not null]
+  Kind "varchar(32)" [unique, not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table StageDecisions {
+  StageDecisionID "uuid" [pk]
+  StageRunID "uuid" [unique, not null]
+  GateID "varchar(200)" [unique]
+  Action "varchar(32)" [not null]
+  Payload "json" [not null]
+  Actor "varchar(20)" [not null]
+  Reason "text"
+  Status "varchar(20)" [not null]
+  DecidedByUserID "uuid"
+  DecidedAt "timestamptz" [not null]
+}
+
+Table StageRuns {
+  StageRunID "uuid" [pk]
+  ResearchRunID "uuid" [not null]
+  Iteration "integer" [not null]
+  StageKey "varchar(100)" [not null]
+  EngineKey "varchar(100)" [not null]
+  EngineRunID "varchar(200)"
+  PriorStageRunID "uuid"
+  OriginDecisionID "uuid"
+  Status "varchar(20)" [not null]
+  Phase "varchar(32)"
+  StepKey "varchar(100)"
+  WaitingInput "boolean" [not null]
+  OpenGate "json"
+  ConfigSnapshot "json" [not null]
+  TokensUsed "bigint" [not null]
+  LastSourceSeq "integer" [not null]
+  Failure "json"
+  CreateUnconfirmedSince "timestamptz"
+  InterventionSince "timestamptz"
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+  FinishedAt "timestamptz"
+  EnginePurgedAt "timestamptz"
+  FinishAskedAt "timestamptz"
+}
+
+Table StudyRecords {
+  StudyRecordID "uuid" [pk]
+  StudyID "uuid" [not null]
+  WorkspaceID "uuid" [unique, not null]
+  Seq "bigint" [unique, not null]
+  Kind "varchar(60)" [not null]
+  ObjectID "varchar(64)"
+  ObjectKind "varchar(60)"
+  Version "integer"
+  Status "varchar(20)"
+  Refs "json" [not null]
+  BasedOn "json" [not null]
+  Labels "json" [not null]
+  Payload "json" [not null]
+  ActorKind "varchar(10)" [not null]
+  ActorUserID "uuid"
+  ActorLabel "varchar(120)"
+  CreatedAt "timestamptz" [not null]
+  RecordSHA256 "varchar(64)" [not null]
+  SchemaVersion "integer" [not null]
+  CorrelationID "varchar(64)"
+  CausationID "uuid"
+}
+
+Table TenantMemberships {
+  TenantMembershipID "uuid" [pk]
+  TenantID "uuid" [unique, not null]
+  UserID "uuid" [unique, not null]
+  Role "varchar(20)" [not null]
+  Status "varchar(20)" [not null]
+  GrantedByUserID "uuid"
+  CreatedAt "timestamptz"
+  EndedAt "timestamptz"
+}
+
+Table Tenants {
+  TenantID "uuid" [pk]
+  Name "varchar(160)" [unique, not null]
+  DataRegion "varchar(40)" [not null]
+  State "varchar(20)" [not null]
+  CreatedByUserID "uuid"
+  CreatedAt "timestamptz" [not null]
+}
+
+Table TextTranslations {
+  TextTranslationID "uuid" [pk]
+  RunID "uuid" [unique, not null]
+  Language "varchar(8)" [unique, not null]
+  SourceSHA256 "varchar(64)" [unique, not null]
+  Text "text" [not null]
+  Translated "boolean" [not null]
+  TokensUsed "bigint" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table UserPlatformRoles {
+  UserID "uuid" [pk]
+  RoleCode "varchar(32)" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table Users {
+  UserID "uuid" [pk]
+  TenantID "uuid" [not null]
+  Email "varchar(320)" [not null]
+  EmailNormalized "varchar(320)" [unique, not null]
+  DisplayName "varchar(200)"
+  Status "varchar(32)" [not null]
+  OnboardedAt "timestamptz"
+  EmailVerifiedAt "timestamptz"
+  GoogleSubject "varchar(255)" [unique]
+  LastLoginAt "timestamptz"
+  CreatedByUserID "uuid"
+  AvatarStorageKey "varchar(400)"
+  AvatarContentType "varchar(32)"
+  InviteSentAt "timestamptz"
+  CreatedAt "timestamptz" [not null]
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table WorkspaceExplorationSteps {
+  WorkspaceExplorationStepID "uuid" [pk]
+  ThreadID "uuid" [not null]
+  ParentStepID "uuid"
+  Question "text" [not null]
+  Status "varchar(8)" [not null]
+  Message "varchar(300)"
+  Code "text"
+  Rows "json"
+  RowCount "integer"
+  Columns "json"
+  Chart "json"
+  RefinedGoal "json"
+  Part "varchar(20)" [not null]
+  RowsRead "integer" [not null]
+  WithOutcome "boolean" [not null]
+  DfVersion "varchar(40)"
+  Explanation "varchar(600)"
+  Dialog "json"
+  CreatedBy "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table WorkspaceExplorationThreads {
+  WorkspaceExplorationThreadID "uuid" [pk]
+  WorkspaceID "uuid" [not null]
+  Title "varchar(200)" [not null]
+  CreatedBy "uuid" [not null]
+  CreatedAt "timestamptz" [not null]
+}
+
+Table WorkspaceInputs {
+  WorkspaceInputID "uuid" [pk]
+  WorkspaceID "uuid" [not null]
+  ObjectID "varchar(64)" [not null]
+  Version "integer" [not null]
+  SourceWorkspaceID "uuid"
+  External "boolean" [not null]
+  PinnedBy "uuid"
+  PinnedAt "timestamptz" [not null]
+  UnpinnedAt "timestamptz"
+}
+
+Table WorkspaceSkillPins {
+  WorkspaceSkillPinID "uuid" [pk]
+  WorkspaceID "uuid" [unique, not null]
+  SkillID "uuid" [unique, not null]
+  VersionID "uuid" [not null]
+  PinnedBy "uuid"
+  PinnedAt "timestamptz" [not null]
+}
+
+Table Workspaces {
+  WorkspaceID "uuid" [pk]
+  ProjectID "uuid" [not null]
+  Kind "varchar(20)" [not null]
+  Name "varchar(200)" [not null]
+  LastSeq "bigint" [not null]
+  CreatedBy "uuid"
+  CreatedAt "timestamptz" [not null]
+}
+
+Table WritingBankContexts {
+  JournalID "varchar(64)" [pk]
+  ContextID "varchar(64)" [pk]
+  Enabled "boolean"
+  IsDefault "boolean" [unique, not null]
+  UpdatedByUserID "uuid"
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table WritingBankJournals {
+  JournalID "varchar(64)" [pk]
+  Enabled "boolean" [not null]
+  UpdatedByUserID "uuid"
+  UpdatedAt "timestamptz" [not null]
+}
+
+Table WritingDocumentVersions {
+  WritingDocumentVersionID "uuid" [pk]
+  RunID "uuid" [unique, not null]
+  N "integer" [unique, not null]
+  BaseN "integer" [not null]
+  Paper "json" [not null]
+  Changes "json" [not null]
+  RestoredFrom "integer"
+  UserID "uuid"
+  CreatedAt "timestamptz" [not null]
+}
+
+Ref: AgentMemoryItems.SessionID > AgentMemorySessions.SessionID
+Ref: AgentSessions.WorkspaceID > Workspaces.WorkspaceID
+Ref: AgentSessions.CreatedBy > Users.UserID
+Ref: ApprovalVotes.RequestID > ApprovalRequests.ApprovalRequestID
+Ref: AuditEvents.ActorUserID > Users.UserID
+Ref: AuthSessions.UserID > Users.UserID
+Ref: BudgetHolds.StageRunID > StageRuns.StageRunID
+Ref: BudgetHolds.ProjectID > Projects.ProjectID
+Ref: Comments.RunID > ResearchRuns.ResearchRunID
+Ref: Comments.ArtifactID > RunArtifacts.RunArtifactID
+Ref: Comments.AuthorUserID > Users.UserID
+Ref: ConflictDeclarations.RunID > ResearchRuns.ResearchRunID
+Ref: DataConnections.ProjectID > Projects.ProjectID
+Ref: DataConnections.CreatedByUserID > Users.UserID
+Ref: DatasetColumnClassifications.DatasetID > Datasets.DatasetID
+Ref: DatasetColumnClassifications.DecidedByUserID > Users.UserID
+Ref: DatasetVersionResources.VersionID > DatasetVersions.DatasetVersionID
+Ref: DatasetVersions.DatasetID > Datasets.DatasetID
+Ref: DatasetVersions.ParentVersionID > DatasetVersions.DatasetVersionID
+Ref: DatasetVersions.CreatedByUserID > Users.UserID
+Ref: Datasets.ProjectID > Projects.ProjectID
+Ref: Datasets.CreatedByUserID > Users.UserID
+Ref: Datasets.ApprovalDecidedByUserID > Users.UserID
+Ref: DocumentClassifications.ProjectFileID > ProjectFiles.ProjectFileID
+Ref: EmailOTPs.UserID > Users.UserID
+Ref: ExplorationNotes.ResearchRunID > ResearchRuns.ResearchRunID
+Ref: GoogleConnectionGrants.UserID > Users.UserID
+Ref: GoogleConnectionGrants.ProjectID > Projects.ProjectID
+Ref: IntegrationSecrets.UpdatedByUserID > Users.UserID
+Ref: ModelLeases.StageRunID > StageRuns.StageRunID
+Ref: ModelLeases.ConsultationID > PIConsultations.PIConsultationID
+Ref: ModelLeases.WorkspaceID > Workspaces.WorkspaceID
+Ref: ModelProfiles.UpdatedByUserID > Users.UserID
+Ref: MonitoringAlerts.AcknowledgedByUserID > Users.UserID
+Ref: NotificationEmails.RecipientUserID > Users.UserID
+Ref: NotificationEmails.ProjectID > Projects.ProjectID
+Ref: NotificationEmails.RunID > ResearchRuns.ResearchRunID
+Ref: NotificationEmails.ActorUserID > Users.UserID
+Ref: NotificationPreferences.ProjectID > Projects.ProjectID
+Ref: NotificationPreferences.UserID > Users.UserID
+Ref: Notifications.RecipientUserID > Users.UserID
+Ref: Notifications.ProjectID > Projects.ProjectID
+Ref: Notifications.RunID > ResearchRuns.ResearchRunID
+Ref: Notifications.ActorUserID > Users.UserID
+Ref: Notifications.DatasetID > Datasets.DatasetID
+Ref: Notifications.WorkspaceID > Workspaces.WorkspaceID
+Ref: PaperEvidence.ProjectID > Projects.ProjectID
+Ref: PaperEvidence.StepID > ProjectExploreSteps.ProjectExploreStepID
+Ref: PaperEvidence.ProjectFileID > ProjectFiles.ProjectFileID
+Ref: PaperIndex.ProjectID > Projects.ProjectID
+Ref: PaperIndex.ProjectFileID > ProjectFiles.ProjectFileID
+Ref: PaperProfiles.ProjectFileID > ProjectFiles.ProjectFileID
+Ref: PIConsultations.ResearchRunID > ResearchRuns.ResearchRunID
+Ref: PIConsultations.StageRunID > StageRuns.StageRunID
+Ref: PIConsultations.AppliedDecisionID > StageDecisions.StageDecisionID
+Ref: PINotes.ResearchRunID > ResearchRuns.ResearchRunID
+Ref: PINotes.ConsultationID > PIConsultations.PIConsultationID
+Ref: ProjectExploreSessions.ProjectID > Projects.ProjectID
+Ref: ProjectExploreSteps.SessionID > ProjectExploreSessions.ProjectExploreSessionID
+Ref: ProjectExploreSteps.ParentStepID > ProjectExploreSteps.ProjectExploreStepID
+Ref: ProjectFiles.ProjectID > Projects.ProjectID
+Ref: ProjectFiles.CreatedByUserID > Users.UserID
+Ref: ProjectMemberships.ProjectID > Projects.ProjectID
+Ref: ProjectMemberships.UserID > Users.UserID
+Ref: ProjectMemberships.CreatedByUserID > Users.UserID
+Ref: ProjectRecords.ProjectID > Projects.ProjectID
+Ref: ProjectRecords.RunID > ResearchRuns.ResearchRunID
+Ref: ProjectRecords.StageRunID > StageRuns.StageRunID
+Ref: Projects.TenantID > Tenants.TenantID
+Ref: Projects.OwnerUserID > Users.UserID
+Ref: ResearchContexts.ProjectID > Projects.ProjectID
+Ref: ResearchContexts.CreatedByUserID > Users.UserID
+Ref: ResearchEnvelopeEntries.ResearchRunID > ResearchRuns.ResearchRunID
+Ref: ResearchEnvelopeUnseals.ResearchRunID > ResearchRuns.ResearchRunID
+Ref: ResearchRuns.ProjectID > Projects.ProjectID
+Ref: ResearchRuns.DatasetVersionID > DatasetVersions.DatasetVersionID
+Ref: ResearchRuns.ValidationDatasetVersionID > DatasetVersions.DatasetVersionID
+Ref: ResearchRuns.ResearchContextID > ResearchContexts.ResearchContextID
+Ref: ResearchRuns.CreatedByUserID > Users.UserID
+Ref: ResearchSeals.ResearchRunID > ResearchRuns.ResearchRunID
+Ref: ResearchSeals.DatasetVersionID > DatasetVersions.DatasetVersionID
+Ref: ReviewAssignments.RunID > ResearchRuns.ResearchRunID
+Ref: RunArtifacts.RunID > ResearchRuns.ResearchRunID
+Ref: RunArtifacts.StageRunID > StageRuns.StageRunID
+Ref: RunEvents.RunID > ResearchRuns.ResearchRunID
+Ref: RunEvents.StageRunID > StageRuns.StageRunID
+Ref: RunGates.RunID > ResearchRuns.ResearchRunID
+Ref: RunGates.StageRunID > StageRuns.StageRunID
+Ref: RunGates.AnsweredByUserID > Users.UserID
+Ref: RunnerJobs.StageRunID > StageRuns.StageRunID
+Ref: RunnerJobs.DatasetVersionID > DatasetVersions.DatasetVersionID
+Ref: ShareGrants.ManifestID > ReleaseManifests.ReleaseManifestID
+Ref: SkillVersionPhases.VersionID > SkillVersions.SkillVersionID
+Ref: SkillVersions.SkillID > Skills.SkillID
+Ref: SkillVersions.CreatedBy > Users.UserID
+Ref: SkillVersions.PublishedBy > Users.UserID
+Ref: SkillVersions.DeprecatedBy > Users.UserID
+Ref: Skills.ProjectID > Projects.ProjectID
+Ref: Skills.CreatedBy > Users.UserID
+Ref: SpendingAlerts.ProjectID > Projects.ProjectID
+Ref: StageDecisions.StageRunID > StageRuns.StageRunID
+Ref: StageDecisions.DecidedByUserID > Users.UserID
+Ref: StageRuns.ResearchRunID > ResearchRuns.ResearchRunID
+Ref: StageRuns.PriorStageRunID > StageRuns.StageRunID
+Ref: StageRuns.OriginDecisionID > StageDecisions.StageDecisionID
+Ref: StudyRecords.StudyID > Projects.ProjectID
+Ref: StudyRecords.WorkspaceID > Workspaces.WorkspaceID
+Ref: TenantMemberships.TenantID > Tenants.TenantID
+Ref: TenantMemberships.UserID > Users.UserID
+Ref: TextTranslations.RunID > ResearchRuns.ResearchRunID
+Ref: UserPlatformRoles.UserID > Users.UserID
+Ref: Users.TenantID > Tenants.TenantID
+Ref: Users.CreatedByUserID > Users.UserID
+Ref: WorkspaceExplorationSteps.ThreadID > WorkspaceExplorationThreads.WorkspaceExplorationThreadID
+Ref: WorkspaceExplorationSteps.ParentStepID > WorkspaceExplorationSteps.WorkspaceExplorationStepID
+Ref: WorkspaceExplorationThreads.WorkspaceID > Workspaces.WorkspaceID
+Ref: WorkspaceInputs.WorkspaceID > Workspaces.WorkspaceID
+Ref: WorkspaceInputs.PinnedBy > Users.UserID
+Ref: WorkspaceSkillPins.WorkspaceID > Workspaces.WorkspaceID
+Ref: WorkspaceSkillPins.SkillID > Skills.SkillID
+Ref: WorkspaceSkillPins.VersionID > SkillVersions.SkillVersionID
+Ref: WorkspaceSkillPins.PinnedBy > Users.UserID
+Ref: Workspaces.ProjectID > Projects.ProjectID
+Ref: Workspaces.CreatedBy > Users.UserID
+Ref: WritingBankContexts.UpdatedByUserID > Users.UserID
+Ref: WritingBankJournals.UpdatedByUserID > Users.UserID
+Ref: WritingDocumentVersions.RunID > ResearchRuns.ResearchRunID
+Ref: WritingDocumentVersions.UserID > Users.UserID
+
+TableGroup Identity_and_Access [note: "2.2.1 Identity and Access"] {
+  Tenants
+  TenantMemberships
+  Users
+  UserPlatformRoles
+  AuthSessions
+  EmailOTPs
+  GoogleConnectionGrants
+}
+
+TableGroup Project_and_Team [note: "2.2.2 Project and Team"] {
+  Projects
+  ProjectMemberships
+  ProjectFiles
+  DocumentClassifications
+  ProjectRecords
+  Comments
+  TextTranslations
+  ProjectExploreSessions
+  ProjectExploreSteps
+  ConflictDeclarations
+}
+
+TableGroup Research_Workspace [note: "2.2.3 Research Workspace"] {
+  Workspaces
+  WorkspaceInputs
+  WorkspaceExplorationThreads
+  WorkspaceExplorationSteps
+  StudyRecords
+  AgentSessions
+  AgentMemorySessions
+  AgentMemoryItems
+  Skills
+  SkillVersions
+  SkillVersionPhases
+  WorkspaceSkillPins
+  ExplorationNotes
+  ResearchContexts
+  PaperProfiles
+  PaperIndex
+  PaperEvidence
+}
+
+TableGroup Research_Data [note: "2.2.4 Research Data"] {
+  Datasets
+  DatasetVersions
+  DatasetVersionResources
+  DatasetClassifications
+  DatasetColumnClassifications
+  DataUseGrants
+  DataConnections
+}
+
+TableGroup Decisions_and_Approvals [note: "2.2.5 Decisions and Approvals"] {
+  ApprovalPolicies
+  ApprovalRequests
+  ApprovalVotes
+  AuthorityReceipts
+  ReviewAssignments
+  StageDecisions
+  RunGates
+  PIConsultations
+  PINotes
+}
+
+TableGroup Run_Orchestration [note: "2.2.6 Run Orchestration"] {
+  ResearchRuns
+  StageRuns
+  RunEvents
+  RunArtifacts
+  EngineCommands
+  RunnerJobs
+  CloudWorkerSeen
+  ResearchSeals
+  ResearchEnvelopeEntries
+  ResearchEnvelopeUnseals
+  WritingDocumentVersions
+  WritingBankJournals
+  WritingBankContexts
+}
+
+TableGroup Results_and_Release [note: "2.2.7 Results and Release"] {
+  ReleaseManifests
+  ShareGrants
+}
+
+TableGroup Configuration_and_Policy [note: "2.2.8 Configuration and Policy"] {
+  ConfigVersions
+  ConfigSnapshots
+}
+
+TableGroup Providers_and_Credentials [note: "2.2.9 Providers and Credentials"] {
+  ModelProfiles
+  CredentialVersions
+  IntegrationSecrets
+  ModelLeases
+}
+
+TableGroup Resources_and_Budget [note: "2.2.10 Resources and Budget"] {
+  BudgetAccounts
+  BudgetAllocations
+  BudgetHolds
+  CostEntries
+  CostLedgerStart
+  SpendingAlerts
+}
+
+TableGroup Notifications [note: "2.2.11 Notifications"] {
+  Notifications
+  NotificationPreferences
+  NotificationEmails
+}
+
+TableGroup Audit_and_Operations [note: "2.2.12 Audit and Operations"] {
+  AuditEvents
+  AuditChainHeads
+  AuditCheckpoints
+  Incidents
+  LegalHolds
+  PendingPurges
+  DomainEvents
+  DomainEventCursors
+  MonitoringEvents
+  MonitoringAlerts
+  MonitoringCaptureGaps
+  MonitoringWorkerStates
+}

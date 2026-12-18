@@ -1,6 +1,8 @@
 """Physical database diagram (.drawio) from the current model schema snapshot.
 
-usage: build_db_diagram.py cols.txt keys.txt out.drawio
+usage: build_db_diagram.py cols.txt keys.txt out.drawio [module]
+module: a key of db_groups.GROUPS; draws only that module's tables, and each table it references in
+another module as a grey table with its key row only.
 cols.txt: table|column|type|nullable
 keys.txt: table|column|PRIMARY KEY, FOREIGN KEY or UNIQUE|ref_table|ref_column|on_delete|constraint
 
@@ -34,6 +36,20 @@ for line in open(keys):
         edges.append((t, c, ref))
         references[(t, c, ref)] = fields[4:]
 
+MODULE = sys.argv[4] if len(sys.argv) > 4 else None
+stubs = set()
+if MODULE:
+    from db_groups import GROUPS, FIGURES
+    modules = FIGURES[MODULE][1] if MODULE in FIGURES else [MODULE]
+    own = [t for m in modules for t in GROUPS[m] if t in tables]
+    edges = [e for e in edges if e[0] in own]
+    # a module figure shows only tables that take part in a drawn relationship
+    own = [t for t in own if any(t in (s, r) for s, _, r in edges)]
+    if not own:
+        sys.exit(f'{MODULE}: no relationships to draw')
+    stubs = {r for _, _, r in edges if r not in own}
+    tables = defaultdict(list, {t: tables[t] for t in own + sorted(stubs)})
+
 # columns of the layout, by business area, top to bottom
 LAYOUT = [  # one business area per column
     ['tenants', 'tenant_memberships', 'user_platform_roles', 'auth_sessions', 'email_otps',
@@ -59,6 +75,23 @@ LAYOUT = [  # one business area per column
 ]
 # an edition of the report may drop tables (the one without the Local Node has no runners); a layout entry
 # with no table is skipped, while a table with no layout entry is an error
+if MODULE:  # module tables in up to three balanced columns, referenced tables in the last column
+    n = max(1, min(3, (len(own) + 3) // 4))
+    # tables that refer to other modules go last, top first, so they sit next to the grey stub column
+    refs_out = {t: sum(1 for s, _, r in edges if s == t and r in stubs) for t in own}
+    order = [t for t in own if not refs_out[t]] + sorted((t for t in own if refs_out[t]), key=lambda t: -refs_out[t])
+    size = -(-len(order) // n)
+    cols = [order[k * size:(k + 1) * size] for k in range(n)]
+    cols[-1] = sorted(cols[-1], key=lambda t: -refs_out[t])
+    # referenced tables are shown in full, so they fill as many columns as the module columns' height needs
+    rows = lambda c: sum(len(tables[t]) + 6 for t in c)
+    limit = max(rows(c) for c in cols if c)
+    stub_cols = [[]]
+    for t in sorted(stubs, key=lambda t: -sum(1 for _, _, r in edges if r == t)):
+        if stub_cols[-1] and rows(stub_cols[-1]) + len(tables[t]) + 6 > limit:
+            stub_cols.append([])
+        stub_cols[-1].append(t)
+    LAYOUT = [c for c in cols if c] + [c for c in stub_cols if c]
 unplaced = set(tables) - {t for c in LAYOUT for t in c}
 if unplaced:
     sys.exit(f'tables missing from the layout: {sorted(unplaced)}')
@@ -93,9 +126,16 @@ G, W, ROW, HEAD, GAPX, GAPY, M = 10, 300, 20, 30, 400, 160, 60
 TOP = 400  # free lanes above the tables
 # heavily referenced tables are wider, so every incoming line gets its own point on the top or bottom side
 WIDE = {'users': 1000, 'projects': 420, 'research_runs': 560, 'stage_runs': 420}
+if MODULE:  # each incoming line needs its own point on the top or bottom side
+    incoming = defaultdict(int)
+    for _, _, r in edges:
+        incoming[r] += 1
+    WIDE = {t: max(W, (incoming[t] * 2 + 2) * G // 2 * 2) for t in tables}
+    GAPX, TOP = 240, 240
+    HEAD, ROW = 35, 30  # dbdiagram-like rows; HEAD + ROW / 2 stays on the routing grid
 # Preserve the table grammar while giving long names/types their actual text width.
 NAME_WIDTH = {t: max(150, max(len(column_label(t, c)) for c, _ in rows) * 7 + 12) for t, rows in tables.items()}
-TYPE_WIDTH = {t: max(120, max(len(ty) for _, ty in rows) * 6 + 30) for t, rows in tables.items()}
+TYPE_WIDTH = {t: max(120, max(len(ty) for _, ty in rows) * (8 if MODULE else 6) + (70 if MODULE else 30)) for t, rows in tables.items()}
 WIDE = {t: max(WIDE.get(t, W), ((64 + NAME_WIDTH[t] + TYPE_WIDTH[t] + G - 1) // G) * G)
         for t in tables}
 boxes, x = {}, M
@@ -193,9 +233,32 @@ def take(path):
 SHORT = {'character varying': 'varchar', 'timestamp with time zone': 'timestamptz',
          'timestamp without time zone': 'timestamp', 'double precision': 'float8'}
 cells = []
-for t, (x, y, w, h) in boxes.items():
+for t, (x, y, w, h) in boxes.items() if MODULE else ():
+    head = '#9e9e9e' if t in stubs else '#3d6594'
     cells.append(f'<mxCell id="t_{t}" value="{pascal(t)}" style="shape=table;startSize={HEAD};container=1;collapsible=0;'
-                 f'childLayout=tableLayout;fontStyle=1;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" '
+                 f'childLayout=tableLayout;fontStyle=1;align=left;spacingLeft=10;fillColor={head};fontColor=#ffffff;'
+                 f'strokeColor={head};swimlaneFillColor=#f5f5f5;columnLines=0;rowLines=1;fontSize=14;shadow=1;" vertex="1" parent="1">'
+                 f'<mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry"/></mxCell>')
+    for n, (c, ty) in enumerate(tables[t]):
+        is_pk, is_fk = (t, c) in pk, (t, c) in fk
+        name = escape(column_label(t, c)) + (' &#128273;' if is_pk else ' &#128279;' if is_fk else '')
+        ty = escape(SHORT.get(ty, ty)) + ('' if nullable[(t, c)] or is_pk else
+                                          ' <span style="background-color:#e8e8e8;color:#9a9a9a;">&nbsp;NN&nbsp;</span>')
+        rid = f'r_{t}_{c}'
+        cells.append(f'<mxCell id="{rid}" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;'
+                     f'collapsible=0;dropTarget=0;top=0;left=0;right=0;bottom=0;" vertex="1" parent="t_{t}">'
+                     f'<mxGeometry y="{HEAD + n * ROW}" width="{w}" height="{ROW}" as="geometry"/></mxCell>')
+        for k, (val, cx, cw, al) in enumerate(((name, 0, w - TYPE_WIDTH[t], 'left'),
+                                               (ty, w - TYPE_WIDTH[t], TYPE_WIDTH[t], 'right'))):
+            font = 'fontStyle=1;' if is_pk and k == 0 else ''
+            fam = 'fontFamily=Courier New;fontColor=#555555;' if k else 'fontColor=#333333;'
+            cells.append(f'<mxCell id="{rid}_{k}" value="{escape(val)}" style="shape=partialRectangle;connectable=0;fillColor=none;'
+                         f'top=0;left=0;bottom=0;right=0;html=1;align={al};spacingLeft=10;spacingRight=10;fontSize=12;{font}{fam}" '
+                         f'vertex="1" parent="{rid}"><mxGeometry x="{cx}" width="{cw}" height="{ROW}" as="geometry">'
+                         f'<mxRectangle width="{cw}" height="{ROW}" as="alternateBounds"/></mxGeometry></mxCell>')
+for t, (x, y, w, h) in () if MODULE else boxes.items():
+    cells.append(f'<mxCell id="t_{t}" value="{pascal(t)}" style="shape=table;startSize={HEAD};container=1;collapsible=0;'
+                 f'childLayout=tableLayout;fontStyle=1;align=center;fillColor={'#f5f5f5' if t in stubs else '#dae8fc'};strokeColor={'#999999' if t in stubs else '#6c8ebf'};fontSize=13;" '
                  f'vertex="1" parent="1"><mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry"/></mxCell>')
     for n, (c, ty) in enumerate(tables[t]):
         tag = '/'.join(label for label, members in [('PK', pk), ('FK', fk), ('UK', uk)] if (t, c) in members)
