@@ -2,7 +2,7 @@
 
 ## 2026-12-12 — Workspace redraw and code audit
 
-Product: **OpenAI-Scientist**. The three replacement tabs are **current-state class structure** from the live product code. Execution behaviour is **target-state** from `logos-final.txt`: a locked Protocol expands Experiments into recorded analytical Runs, keeps manifests, predictions, metrics and logs, produces a Result with uncertainty and a claim label, independently recomputes metrics, checks reproducibility and opens the sealed holdout once after lock. This behaviour is not presented as a completed Workspace implementation. The other five diagrams remain **legacy design proposals**, retained exactly as requested and audited below. They are not certified as current-code class diagrams.
+Product: **BeyondAI-Scientist**. The three replacement tabs are **current-state class structure** from the live product code. Execution behaviour is **target-state** from `logos-final.txt`: a locked Protocol expands Experiments into recorded analytical Runs, keeps manifests, predictions, metrics and logs, produces a Result with uncertainty and a claim label, independently recomputes metrics, checks reproducibility and opens the sealed holdout once after lock. This behaviour is not presented as a completed Workspace implementation. The other five diagrams remain **legacy design proposals**, retained exactly as requested and audited below. They are not certified as current-code class diagrams.
 
 ### Files and tab mapping
 

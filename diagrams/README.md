@@ -27,7 +27,7 @@ Mỗi folder có `rule.md` riêng cho loại diagram đó; các quy tắc dướ
 
 **Khung và tiêu đề**
 - Diagram UML có frame theo UML 2.5.1: hình chữ nhật bao ngoài, góc trên trái là pentagon ghi `<kind> <name>`. Kind dạng viết tắt của spec: `uc` (use case), `sd` (interaction), `stm` (state machine), `act` (activity), `pkg` (package), `cmp` (component), `dep` (deployment). `class` không có dạng viết tắt nên ghi đủ. Ví dụ `sd Sign In`.
-- Diagram không phải UML (C4, BPMN, ERD, Screen Flow) có tiêu đề nêu loại và phạm vi, ví dụ `Container diagram for OpenAI-Scientist` (khuyến nghị của C4).
+- Diagram không phải UML (C4, BPMN, ERD, Screen Flow) có tiêu đề nêu loại và phạm vi, ví dụ `Container diagram for BeyondAI-Scientist` (khuyến nghị của C4).
 - Không đặt caption "Figure …" trong ảnh vì report đã có caption.
 
 **Style**

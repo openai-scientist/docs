@@ -48,7 +48,7 @@ for i, (n, tch, ic) in enumerate([("GitHub Actions", "CI", "si-githubactions"),
                                   ("Docker Hub", "image registry", "si-docker"),
                                   ("Dokploy", "deployer", "di-dokploy")]):
     comp(f"d{i}", n, tch, ic, i, t8)
-cells.append(("sys", "&lt;b&gt;«system» OpenAI-Scientist&lt;/b&gt;", FRAME, (X0 - 20, sys_top, W + 40, sys_bot - sys_top)))
+cells.append(("sys", "&lt;b&gt;«system» BeyondAI-Scientist&lt;/b&gt;", FRAME, (X0 - 20, sys_top, W + 40, sys_bot - sys_top)))
 
 FX = round((col(2) + CW / 2 - X0) / W, 4)
 edge("e1", "browser", "cf", "HTTPS")

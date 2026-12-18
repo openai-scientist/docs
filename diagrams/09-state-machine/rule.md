@@ -2,7 +2,7 @@
 
 ## Current redraw scope (2026-12-12)
 
-OpenAI-Scientist Workspace lifecycles, **current-state** from product code. This rule supersedes the former Report 7 pipeline lifecycle rules in this folder. Execution scientific behaviour remains target-state in the supplied final direction; these diagrams do not invent Execution statuses.
+BeyondAI-Scientist Workspace lifecycles, **current-state** from product code. This rule supersedes the former Report 7 pipeline lifecycle rules in this folder. Execution scientific behaviour remains target-state in the supplied final direction; these diagrams do not invent Execution statuses.
 
 - Keep both existing editable files: eight Report 7 tabs in `State-Machine-Diagrams.drawio`, three supporting tabs in `State-Machine-Workspace.drawio`. Replace content in place; preserve tab order and file names.
 - Preserve the existing white background, black one-point outlines, Arial, rounded state boxes, initial dot, bullseye final, top-to-bottom flow and side branches. The main file uses its existing 12pt state/edge style; supporting pages use 12pt states and 11pt edges. No new outer frame or canvas title.

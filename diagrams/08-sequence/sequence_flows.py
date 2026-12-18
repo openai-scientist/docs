@@ -1,4 +1,4 @@
-"""OpenAI-Scientist sequences: code-backed current state and explicit Execution targets."""
+"""BeyondAI-Scientist sequences: code-backed current state and explicit Execution targets."""
 import re
 
 
@@ -1481,7 +1481,7 @@ DRY_RUN = workspace_flow('Run a Design Dry Run', 'IV 3.5.9', 'UC-45',
 def target(title, slot, uc, items):
     """System-level target: no invented API or unimplemented backend operation."""
     return workspace_flow(title, slot, uc, '', '', public=True, state='target-state',
-        participant_names={'u': 'Researcher', 'w': ': OpenAI-Scientist'},
+        participant_names={'u': 'Researcher', 'w': ': BeyondAI-Scientist'},
         custom_tree=items)
 
 

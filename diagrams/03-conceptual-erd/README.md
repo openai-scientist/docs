@@ -1,4 +1,4 @@
-# Conceptual ERD — OpenAI-Scientist Workspaces
+# Conceptual ERD — BeyondAI-Scientist Workspaces
 
 Scope: **transition**. The Workspace, Data, Question and Experiment Design concepts describe current product code checked on 2026-12-12. Experiment, Execution Run and Result describe the Execution target in the supplied final direction, D9 and Stage 4. They do not claim a finished Execution Workspace or new database tables.
 
@@ -12,7 +12,7 @@ The figures retain the existing white boxes, Arial, black orthogonal Crow's Foot
 | [Portrait](Entity-Relationship-Diagram-Conceptual-Portrait.drawio) | 37 / 44 | Same model, two blocks per row |
 | [Business](Entity-Relationship-Diagram-Business.drawio) | 24 / 31 | Compact business view, vertical reading order |
 | [Business Detailed](Entity-Relationship-Diagram-Business-Detailed.drawio) | 37 / 44 | Packed domain blocks |
-| [Database folder conceptual view](../06-database/Conceptual-ERD.drawio) | 37 / 44 | Same detailed domain model in the existing companion file |
+| [Database folder conceptual view](../06-database/Conceptual-ERD.drawio) | 38 / 46 | Same detailed domain model in the existing companion file |
 
 [workspace_model.py](workspace_model.py) is the checked local content model. [build_erd.py](build_erd.py) keeps the existing layout/router and styling; [build_business_erd.py](build_business_erd.py) generates the compact and detailed subsets. The previous frozen Platform model is superseded for this request.
 

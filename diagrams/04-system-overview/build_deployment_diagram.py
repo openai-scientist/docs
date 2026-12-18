@@ -101,7 +101,7 @@ for i, (id_, name, desc, proto) in enumerate(EXT):
     box(id_, label('cloud service', name, *([desc] if desc else [])), 1460, y, 320, 95)
     path('vps', id_, proto, (1, round((y + 47.5 - VPS[1]) / VPS[3], 4)), (0, 0.5))
 
-cells.insert(0, f'<mxCell id="frame" value="dep OpenAI-Scientist production" style="shape=umlFrame;whiteSpace=wrap;html=1;width=300;'
+cells.insert(0, f'<mxCell id="frame" value="dep BeyondAI-Scientist production" style="shape=umlFrame;whiteSpace=wrap;html=1;width=300;'
              f'height=32;{FONT}fontSize=14;fontStyle=1;strokeColor=#000000;fillColor=none;" vertex="1" parent="1">'
              '<mxGeometry x="10" y="10" width="1810" height="1450" as="geometry"/></mxCell>')
 OUT.write_text('<mxfile><diagram name="Deployment-Diagram-Production"><mxGraphModel grid="1" gridSize="10" '

@@ -105,7 +105,7 @@ node("local", "Local Node", "Container: Python", "Analyses data where it lives",
      55, 542, 230, 60)
 
 # The platform on the VPS
-group("g_vps", "OpenAI-Scientist on a Linux VPS", 360, 20, 940, 650, color=AWS["cloud"])
+group("g_vps", "BeyondAI-Scientist on a Linux VPS", 360, 20, 940, 650, color=AWS["cloud"])
 node("traefik", "Traefik", "Reverse proxy", "Routes each request", "si-traefikproxy", "#24A1C1", 380, 85, 180, 60)
 
 group("g_app", "Application tier", 590, 50, 690, 128, color=AWS["public"])

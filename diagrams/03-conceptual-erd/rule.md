@@ -1,4 +1,4 @@
-# Rule: Conceptual ERD — OpenAI-Scientist Workspaces
+# Rule: Conceptual ERD — BeyondAI-Scientist Workspaces
 
 - Scope: transition. Current Workspace, Data, Question and Design concepts come from product code. Experiment, Execution Run and Result follow the supplied Execution target. Exact source mapping and limitations are in [README.md](README.md).
 - Keep the existing files/pages and Crow's Foot style: white 160 × 40 boxes (existing 240 px hub treatment where needed), Arial, black orthogonal lines, English relationship labels. No attributes, PK/FK, canvas notes, lanes, colors, title or legend.

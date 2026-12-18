@@ -1,4 +1,4 @@
-# Context Diagram — OpenAI-Scientist Workspaces
+# Context Diagram — BeyondAI-Scientist Workspaces
 
 Context view **target-state** cho toàn product FE–Platform API–Scientific
 Core/LOGOS. Nội dung theo brief Workspace và UC map ngày 2026-12-12; giữ style,
@@ -15,7 +15,7 @@ geometry và routing của page `main-2` hiện có. Không đổi tên file ho�
 
 ## Phạm vi và trao đổi
 
-Ellipse **OpenAI-Scientist** là một process context duy nhất, bao gồm frontend,
+Ellipse **BeyondAI-Scientist** là một process context duy nhất, bao gồm frontend,
 Platform API/backend và Scientific Core/LOGOS. Bốn Workspace trong phạm vi là
 Data, Question & Hypothesis, Experiment Design và Execution. Project chứa
 Workspace; mỗi Workspace giữ dữ liệu và Study Record qua nhiều Run. Run là một
@@ -77,7 +77,7 @@ Admin không khẳng định migration phân quyền đã hoàn tất.
   vị trí Local Node trống đã có trong builder. Không khôi phục benchmark.
 - Box AI Model Providers đổi thành **Model Provider**; box Literature Sources ghi đủ
   bốn provider đã kiểm trong Question Workspace. System giữ tên sản phẩm
-  **OpenAI-Scientist**.
+  **BeyondAI-Scientist**.
 - Ellipse giữ `(1290, 640, 960, 720)`; các box có sẵn giữ nguyên tọa độ, kích
   thước, style, port và route. Sandbox dùng box `(500, 1680, 340, 170)` của
   builder, cùng grammar rectangle. Font Arial, nền trắng, line đen vuông góc.

@@ -1,4 +1,4 @@
-# OpenAI-Scientist sequence diagrams
+# BeyondAI-Scientist sequence diagrams
 
 Updated 2026-12-12. Scope: 8 grouped editable files with 71 tabs, the existing 5 Report 7 tabs, and the standalone Email Code page. File and tab counts and page IDs are preserved. Folder names remain stable for integration; three contradictory file names are changed below.
 
@@ -8,7 +8,7 @@ This inventory supersedes the previous Report 7 sequence inventory. The redraw f
 
 - Current state: account, Project, datasets and connections, Workspace Runs, Data and Question handoffs, Workspace Agent, Design, notifications, Skills, budgets, releases and administration. Backend names are checked against production Python source; the focused Workspace route implementations were read directly.
 - Transition: Hand Off a Product by Link shows the receiving Researcher accepting or declining, as required by the brief. Current `respond_link` / `links.respond` instead authorizes the requester. This permission difference is deliberate and remains unimplemented.
-- Target state: the three Execution system sequences describe UC-38 to UC-41 from the final direction. Their only participants are Researcher and OpenAI-Scientist. They use user actions and system responses because the complete Workspace API does not exist; no backend function, endpoint, or class is invented for it.
+- Target state: the three Execution system sequences describe UC-38 to UC-41 from the final direction. Their only participants are Researcher and BeyondAI-Scientist. They use user actions and system responses because the complete Workspace API does not exist; no backend function, endpoint, or class is invented for it.
 - Repository lifelines remain a design responsibility boundary, as in the approved style. Current routers often use SQLAlchemy directly. Repository to Database messages are exclusively `query(criteria)` or `save(records)`; the diagram does not claim these repositories exist as backend classes.
 - Displayed arguments are abbreviated for readability. Static validation proves function names occur in production source; it does not validate Python call signatures or execute requests.
 

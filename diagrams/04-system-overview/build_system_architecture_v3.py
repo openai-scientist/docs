@@ -283,9 +283,9 @@ def overview():
     desc = ("Users reach Cloudflare and Traefik on one Linux VPS, which routes to the Web App and the Platform "
             "API; the API uses PostgreSQL, Cloudflare R2 and the AI research tier, the Integration Worker "
             "delivers results, the Local Node sends only aggregates, and Dokploy deploys images from Docker Hub.")
-    return page("sysarch-v3-overview", "Architecture · OpenAI-Scientist · Figure 1",
+    return page("sysarch-v3-overview", "Architecture · BeyondAI-Scientist · Figure 1",
                 "System architecture",
-                f.svg("sysarch-v3-overview", "OpenAI-Scientist system architecture", desc, legend))
+                f.svg("sysarch-v3-overview", "BeyondAI-Scientist system architecture", desc, legend))
 
 
 # =====================================================================================
@@ -340,9 +340,9 @@ def ai_tier():
     desc = ("The Platform API runs five stage engines on a shared AI Engine runtime and consults the AI PI "
             "Service; engines call LLM providers and literature APIs, and send jobs to the Local Node, whose "
             "aggregates return only through the Release Gate.")
-    return page("sysarch-v3-ai-tier", "Architecture · OpenAI-Scientist · Figure 2",
+    return page("sysarch-v3-ai-tier", "Architecture · BeyondAI-Scientist · Figure 2",
                 "AI research tier",
-                f.svg("sysarch-v3-ai-tier", "OpenAI-Scientist AI research tier", desc, legend))
+                f.svg("sysarch-v3-ai-tier", "BeyondAI-Scientist AI research tier", desc, legend))
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-# Business flows for OpenAI-Scientist
+# Business flows for BeyondAI-Scientist
 
 Scope: **target-state**, aligned with the Report 7 Workspace redraw brief dated
 2026-12-12. Execution and release of Workspace products describe the requested

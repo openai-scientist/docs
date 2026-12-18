@@ -1,9 +1,9 @@
-# Rule: Context Diagram — OpenAI-Scientist Workspaces
+# Rule: Context Diagram — BeyondAI-Scientist Workspaces
 
 ## Phạm vi và nguồn
 
 Một page context **target-state** cho toàn product FE–Platform API–Scientific
-Core/LOGOS. System trung tâm tên **OpenAI-Scientist**. Bốn Workspace là Data,
+Core/LOGOS. System trung tâm tên **BeyondAI-Scientist**. Bốn Workspace là Data,
 Question & Hypothesis, Experiment Design và Execution; mỗi Run là một phiên
 làm việc, handoff giữa Workspace qua Link đã duyệt và ghim phiên bản/hash.
 

@@ -1,4 +1,4 @@
-# State Machine Diagrams - OpenAI-Scientist Workspaces
+# State Machine Diagrams - BeyondAI-Scientist Workspaces
 
 Updated 2026-12-12. **Current-state** lifecycles checked against the product source. Keep the existing two files, their eight and three tabs, and the existing black/white Arial drawing grammar. No file was renamed. PNG files are unchanged historical exports; the controller must export the edited tabs before using them in Report 7.
 

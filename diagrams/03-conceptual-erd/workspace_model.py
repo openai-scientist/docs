@@ -1,11 +1,11 @@
-"""OpenAI-Scientist Workspace domain, checked against the product checkout on 2026-12-12.
+"""BeyondAI-Scientist Workspace domain, checked against the product checkout on 2026-12-12.
 
 Conceptual entities, not a list of SQL tables. See README.md for exact source paths and the
 Execution target boundary. A Protocol is a versioned value of a Design, not a second SQL table.
 """
 
 GROUPS = {
-    "identity": ["User", "ProjectMember", "Notification", "AuditEvent"],
+    "identity": ["Tenant", "User", "ProjectMember", "Notification", "AuditEvent"],
     "project": [
         "Project",
         "ProjectDocument",
@@ -39,6 +39,8 @@ CONTEXTS = {name: (name, "", i, []) for i, name in enumerate(GROUPS)}
 ENT = [(name, group) for group, names in GROUPS.items() for name in names]
 # Every relation is direct in the domain; event-sourced objects are described in README.md.
 REL = [
+    ("Tenant", "User", "1:N", "has user"),
+    ("Tenant", "Project", "1:N", "owns"),
     ("User", "ProjectMember", "1:N", "joins"),
     ("User", "Notification", "1:N", "receives"),
     ("User", "AuditEvent", "1:N", "performs"),

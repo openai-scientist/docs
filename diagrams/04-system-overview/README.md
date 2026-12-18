@@ -1,4 +1,4 @@
-# System Overview — OpenAI-Scientist
+# System Overview — BeyondAI-Scientist
 
 Cập nhật nội dung ngày 2026-12-12 cho mô hình bốn Workspaces. Từ 2026-12-15, Report 7 dùng ba hình: System Architecture (Figure 15) và Workspace Architecture (Figure 16) vẽ theo tầng UML 2 với icon màu qua [uml_layers.py](uml_layers.py); Deployment (Figure 17) giữ UML phẳng trắng/đen. AI Research và Harness Core đã gộp thành Workspace Architecture; file cũ giữ lại, không còn trong report. Không đổi tên file hoặc thêm page/tab.
 

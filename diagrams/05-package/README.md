@@ -26,7 +26,7 @@ Source roots, read only during this update:
 | `packages` | discovery, recompute, analysis, engine, connectors, tables, contract, data, question, design, exec, agent | `BE/packages/<name>/src/logos_<name>` and dependencies in each `pyproject.toml` |
 | External | ai-research-platform-fe | `FE`; HTTP client of management |
 
-The backend content, styles, coordinates, waypoints and dependency labels are preserved from the pre-split working tree, except that the frontend frame and its internal arrows are removed and replaced by one external package. The existing product frame name `pkg OpenAI-Scientist` is retained. The backend is a selected view, not an exhaustive directory inventory.
+The backend content, styles, coordinates, waypoints and dependency labels are preserved from the pre-split working tree, except that the frontend frame and its internal arrows are removed and replaced by one external package. The existing product frame name `pkg BeyondAI-Scientist` is retained. The backend is a selected view, not an exhaustive directory inventory.
 
 `research` calls `oversight` and stage services over HTTP; `runners` calls `runner`. Inside management, only adjacent layers are connected. Existing library dependencies are retained, including question to data, exec and engine to agent, and tables to data. The `exec` library is a sandbox/kernel library; its presence does not establish completion of an Execution Workspace.
 

@@ -150,7 +150,7 @@ def build_backend():
     dep('st', 'sh', '«use»', exit_=(0.5, 1), entry=(0.5, 0))
 
     # UML frame "pkg <name>" around the whole diagram
-    cells.insert(0, '<mxCell id="frame" value="pkg OpenAI-Scientist" style="shape=umlFrame;whiteSpace=wrap;html=1;'
+    cells.insert(0, '<mxCell id="frame" value="pkg BeyondAI-Scientist" style="shape=umlFrame;whiteSpace=wrap;html=1;'
                  'width=170;height=28;fontFamily=Arial;fontSize=12;fontStyle=1;strokeColor=#000000;fillColor=none;" '
                  'vertex="1" parent="1"><mxGeometry x="10" y="420" width="1810" height="1780" as="geometry"/></mxCell>')
 

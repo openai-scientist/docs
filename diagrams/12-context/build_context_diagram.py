@@ -190,7 +190,7 @@ def build(output: Path) -> None:
     add_box(
         root,
         "platform",
-        "<b>OpenAI-Scientist</b>",
+        "<b>BeyondAI-Scientist</b>",
         X,
         Y,
         W,

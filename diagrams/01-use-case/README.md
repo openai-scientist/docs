@@ -1,6 +1,6 @@
 # Figure 10 — Use Case Diagram
 
-[Editable source](AI-Research-Experimentation-Platform-Use-Case.drawio), one page named `Use Case Diagram`. The file and page names are unchanged. This is the **target-state** OpenAI-Scientist diagram for LOGOS Workspaces, with exactly 57 numbered use cases and nine functional groups from the [Report 7 UC map](../../deliverables/report7-logos-uc-map.md), using its “New heading” column.
+[Editable source](AI-Research-Experimentation-Platform-Use-Case.drawio), one page named `Use Case Diagram`. The file and page names are unchanged. This is the **target-state** BeyondAI-Scientist diagram for LOGOS Workspaces, with exactly 57 numbered use cases and nine functional groups from the [Report 7 UC map](../../deliverables/report7-logos-uc-map.md), using its “New heading” column.
 
 The existing tall system boundary, white background, ellipse clusters, fonts and actor shapes are retained. Children extend their own “Manage …” hub with a dashed open arrow. Generalization is used only between actors. Group hubs carry `data-group-id` and the exact report group name; each numbered ellipse carries `data-uc-id`, `data-group-id` and `data-primary-actor`. Group associations indicate functional scope rather than an authorization matrix. Owner, Project Manager and requester conditions remain in metadata. No notes are placed on the canvas.
 

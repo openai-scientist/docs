@@ -25,7 +25,7 @@ OUT = Path(__file__).resolve().parent / "AI-Research-Architecture.html"
 def ai_research():
     f = Figure()
     f.zone(24, 72, 192, 528, "Platform", "app")
-    f.zone(280, 72, 720, 360, "OpenAI-Scientist · Workspaces", "ai")
+    f.zone(280, 72, 720, 360, "BeyondAI-Scientist · Workspaces", "ai")
     f.zone(296, 220, 688, 196, "One agent per Workspace · OpenAI Agents SDK", "ai", dashed=True)
     f.zone(280, 480, 720, 120, "Code enforcement", "ext", dashed=True)
     f.zone(1032, 180, 208, 252, "Model and literature APIs", "ext", dashed=True)
@@ -80,7 +80,7 @@ def ai_research():
     f.label(680, 460, "Enforces", "right")
 
     desc = (
-        "OpenAI-Scientist provides Data, Question and Hypothesis, Experiment Design and Execution "
+        "BeyondAI-Scientist provides Data, Question and Hypothesis, Experiment Design and Execution "
         "Workspaces, each with an OpenAI Agents SDK agent calling the model provider. Their Study Record "
         "keeps versioned and hashed objects, approvals and exposure history. Skills are pinned "
         "per Workspace, approved code runs in the sandbox kernel, and seven integrity rules "
@@ -90,9 +90,9 @@ def ai_research():
         "opening the sealed holdout only once after lock and labelling the Result exploratory "
         "or confirmatory. This Execution behaviour is the target direction."
     )
-    return page("ai-research-v2", "Architecture · OpenAI-Scientist · Figure IV-2",
+    return page("ai-research-v2", "Architecture · BeyondAI-Scientist · Figure IV-2",
                 "AI research architecture",
-                f.svg("ai-research-v2", "OpenAI-Scientist AI research architecture", desc, []))
+                f.svg("ai-research-v2", "BeyondAI-Scientist AI research architecture", desc, []))
 
 
 if __name__ == "__main__":

@@ -109,7 +109,7 @@ def validate():
                 assert msg['from'] == 'repo' and msg['label'] in ('query(criteria)', 'save(records)')
         if f['state'] == 'target-state':
             assert set(names) == {'u', 'w'}, f['title']
-            assert names['w'] == ': OpenAI-Scientist'
+            assert names['w'] == ': BeyondAI-Scientist'
     paths = []
     for group in GROUPS:
         path = OUT / group['folder'] / f"Sequence-Diagrams-{group['slug']}.drawio"
