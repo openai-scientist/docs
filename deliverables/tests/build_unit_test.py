@@ -7,10 +7,11 @@ LOGOS_ROOT  the logos repository at VERSION. Each UTCID reads its own test funct
           Confirm rows show the caller role, the HTTP answers, the error codes and the exceptions it asserts.
 JUNIT_DIR  one JUnit XML per package of the same run (<package>.xml); it gives the result of every UTCID, and
           all of them together give the whole-suite figures in the Notes.
-Functions: the back end (unit_spec.py, management service) and the AI engine (stage_spec.py: the AI stages,
-the oversight service, the shared engine packages and the job runner).
+Functions: the back end (unit_spec.py, management service) and the four Workspaces (workspace_spec.py).
+The Research Run and the five AI stages of the earlier system are no longer part of the product and are left out.
 """
 import ast
+from test_owner import owner
 import glob
 import os
 import re
@@ -35,12 +36,16 @@ def plain(cell):
     """Ordinary list text, as in the sample: black, no underline."""
     cell.font = Font(name=cell.font.name, size=cell.font.sz, bold=cell.font.b, italic=cell.font.i)
 
-from stage_spec import STAGE_FUNCTIONS
+from workspace_spec import WORKSPACE_FUNCTIONS
 from unit_spec import FUNCTIONS as BACKEND
 
 tpl, logos_root, junit_dir, version, out = sys.argv[1:6]
 PROJECT = 'Design and Evaluation of an AI Data Agent for Automated Data Analysis Using User-Provided Datasets'
 CODE, CREATOR = 'FA26SE115', 'Ngô Thành Đạt'
+REVIEWER = 'Lê Vũ Phương Hòa'
+# functions of the earlier Research Run system, kept in the code but no longer part of the product
+RETIRED = {'create_run', 'stream_run_events', 'answer_stage_gate', 'accept', 'amend_case', 'stop_run', 'overview', 'events',
+           'export_run', 'unseal_envelope', 'submit', 'allocate', 'create_runner'}
 
 
 def kind_of(test):
@@ -53,23 +58,42 @@ def kind_of(test):
     return 'N'
 
 
+# tests behind these markers are deselected by the run command, so they have no result
+SKIP_MARKS = ('mark.bench', 'mark.slow', 'mark.live')
+
+
+def runs(n):
+    return n.name.startswith('test_') and not any(m in ast.unparse(d) for d in n.decorator_list for m in SKIP_MARKS)
+
+
 def test_functions(path):
     tree = ast.parse(open(path).read())
-    return [n.name for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name.startswith('test_')] + \
-           [m.name for c in tree.body if isinstance(c, ast.ClassDef)
-            for m in c.body if isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef)) and m.name.startswith('test_')]
+    fn = (ast.FunctionDef, ast.AsyncFunctionDef)
+    return [n.name for n in tree.body if isinstance(n, fn) and runs(n)] + \
+           [m.name for c in tree.body if isinstance(c, ast.ClassDef) for m in c.body if isinstance(m, fn) and runs(m)]
 
 
 FUNCTIONS = []
 for f in BACKEND:
-    if f['local_node']:  # the release has no Local Node
+    if f['local_node'] or f['code'] in RETIRED:
         continue
     FUNCTIONS.append(f | dict(pkg='management', dir='services/management', side='Back end',
                               cases=[(m, t, k) for m, t, k, *_ in f['cases']]))
-for f in STAGE_FUNCTIONS:
-    module = f['file'][:-3].replace('/', '.')
+
+
+def length(path, name):
+    tree = ast.parse(open(path).read())
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == name:
+            return n.end_lineno - n.lineno + 1
+    sys.exit(f'no function {name} in {path}')
+
+
+for f in WORKSPACE_FUNCTIONS:
+    module = f['file'][:-3].replace('/', '.').removeprefix('tests.')
     tests = test_functions(os.path.join(logos_root, f['dir'], f['file']))
-    FUNCTIONS.append(f | dict(side='AI engine', cases=[(module, t, kind_of(t)) for t in tests]))
+    FUNCTIONS.append(f | dict(side='Workspace', loc=length(os.path.join(logos_root, f['dir'], f['cls']), f['code']),
+                              cases=[(module, t, kind_of(t)) for t in tests]))
 
 # ---- results of the real run, by (package, classname, test); a parametrised test passes only if all its cases pass
 res, when, suite = {}, None, {}
@@ -107,6 +131,15 @@ STATUS = {200: 'OK', 201: 'Created', 202: 'Accepted', 204: 'No Content', 302: 'F
           423: 'Locked', 428: 'Precondition Required', 429: 'Too Many Requests', 502: 'Bad Gateway', 503: 'Service Unavailable'}
 
 
+def test_path(folder, module):
+    tests_dir = os.path.join(logos_root, folder, 'tests')
+    hits = [p for p in glob.glob(os.path.join(tests_dir, '**', 'test_*.py'), recursive=True)
+            if p.endswith('/' + module.replace('.', '/').removeprefix('tests/') + '.py')]
+    if not hits:
+        sys.exit(f'no test file for {folder} {module}')
+    return hits[0]
+
+
 def test_source(folder, module, test):
     tests_dir = os.path.join(logos_root, folder, 'tests')
     hits = [p for p in glob.glob(os.path.join(tests_dir, '**', 'test_*.py'), recursive=True)
@@ -128,7 +161,7 @@ def facts(f, module, test, kind):
     """Condition and Confirm values of one UTCID: (group, value) pairs taken from what the test does and asserts."""
     rel, src = test_source(f['dir'], module, test)
     body = src.lower()
-    api = f['side'] == 'Back end'
+    api = True  # every function of this edition is reached through the FastAPI test client
     if api:
         cond = [('Caller', name) for name, rx in ROLES if re.search(rx, body)] or [('Caller', 'Function called directly (no HTTP caller)')]
     else:  # the AI engine is called in process; say what stands in for the model and the data
@@ -194,14 +227,16 @@ whole = {k: sum(n[k] for n in suite.values()) for k in ('tests', 'failures', 'er
 # --- Cover
 cv = wb['Cover']
 cv['B4'], cv['F4'], cv['B5'], cv['F5'] = PROJECT, CREATOR, CODE, when.strftime('%m/%d/%Y')
-cv['B6'], cv['F6'] = '=B5&"_"&"Unit Test"&"_"&F6', 'v1.0'
+cv['B6'], cv['F6'] = '=B5&"_"&"Unit Test"&"_"&F6', 'v1.1'
 # Record of change: every earlier build of this workbook, read from the git history of deliverables/
 rows = [
     ('10/30/2026', 'v0.1', 'Initial unit test document', 'A', 'Unit test cases for 40 management functions, pytest run on logos af201866', 'logos/services/management/tests'),
     ('11/27/2026', 'v0.2', 'Rebuild from current code', 'M', 'Unit test cases rebuilt for 40 management functions (local node excluded), pytest run on logos 9e65ea8a', 'logos/services/management/tests'),
     ('12/05/2026', 'v0.3', 'Rerun', 'M', 'Rerun after the test coverage work on logos cb52c1ce', 'Report 5 section 3'),
-    (when.strftime('%m/%d/%Y'), 'v1.0', 'AI engine added, final run', 'M',
-     f'{nb} back-end and {ne} AI engine functions, {total} UTCIDs on logos {version}; Condition and Confirm rows read from each test', 'Report 3 (SRS), Report 4 (SDD)'),
+    ('12/06/2026', 'v1.0', 'AI engine added, final run', 'M', 'Back-end and AI engine functions on logos 295426c3', 'Report 3 (SRS), Report 4 (SDD)'),
+    (when.strftime('%m/%d/%Y'), 'v1.1', 'Rebuilt for the Workspace system', 'M',
+     f'Research Run and AI stage functions replaced by the four Workspaces: {nb} back-end and {ne} Workspace functions, '
+     f'{total} UTCIDs on logos {version}', 'Report 7 chapter V'),
 ]
 for i, row in enumerate(rows):
     for j, v in enumerate(row):
@@ -215,12 +250,11 @@ fn = wb['Functions']
 fn['E6'] = 100
 fn['E7'] = (f'1. Operating System: macOS 15 (Apple Silicon).\n'
             f'2. Backend: Python 3.12, FastAPI, uv workspace "logos" at commit {version} (dev branch); pytest, one project after another.\n'
-            '3. Back end (services/management): a fresh SQLite database per test through the test harness; PostgreSQL-only tests (marker db) are not run.\n'
-            '4. AI engine (stages dataset, hypothesis, experiment-design, execution, writing; services oversight, runner; packages engine, analysis, discovery, recompute, tables): '
-            'pandas tables and scripted AI model replies built in each test; no model provider is called.\n'
-            '5. Command in each project folder: uv run --package <project> pytest -m "not second_loop and not db and not live and not bench" --junitxml=<project>.xml\n'
+            '3. Back end and Workspaces (services/management): a fresh SQLite database per test through the test harness; PostgreSQL-only tests (marker db) are not run.\n'
+            '4. Workspace agents use scripted AI model replies built in each test; no model provider is called.\n'
+            '5. Command: uv run --package management pytest tests/unit tests/integration -m "not slow and not live and not bench" --junitxml=management.xml\n'
             '6. External services (AI model providers, email, object storage, Google, literature catalogues, external databases) are replaced by test doubles.\n'
-            '7. No web browser: back-end functions are called through the FastAPI test client, AI engine functions in process.')
+            '7. No web browser: every function is called through the FastAPI test client.')
 fn['E7'].alignment = Alignment(wrap_text=True, vertical='top')
 fn_style = [copy(fn.cell(row=11, column=c)._style) for c in range(1, 9)]
 for row in fn.iter_rows(min_row=11, max_row=fn.max_row):
@@ -228,7 +262,7 @@ for row in fn.iter_rows(min_row=11, max_row=fn.max_row):
         c.value, c.hyperlink = None, None
 for i, f in enumerate(FUNCTIONS, 1):
     r = 10 + i
-    vals = [i, f"{f['side']}: {f['req']}", f['cls'], f['code'], f"{'BE' if f['side'] == 'Back end' else 'AI'}-{i:02d}", f['code'], f['desc'], f['pre']]
+    vals = [i, f"{f['side']}: {f['req']}", f['cls'], f['code'], f"{'BE' if f['side'] == 'Back end' else 'WS'}-{i:02d}", f['code'], f['desc'], f['pre']]
     for col, v in enumerate(vals, 1):
         c = fn.cell(row=r, column=col, value=v)
         c._style = copy(fn_style[col - 1])
@@ -243,7 +277,9 @@ for i, f in enumerate(FUNCTIONS):
     ws.title = f['code'][:31]
     clear_from(ws, 9)
     ws['C2'], ws['L2'] = f'=Functions!E{11 + i}', f'=Functions!D{11 + i}'
-    ws['C3'], ws['L3'], ws['C4'] = CREATOR, CREATOR, f['loc']
+    # created by the members who wrote the function's tests; executed by the member who ran them
+    authors = {owner(test_path(f['dir'], m), t) for m, t, _ in f['cases']}
+    ws['C3'], ws['L3'], ws['C4'] = ', '.join(sorted(authors)), CREATOR, f['loc']
     ws['L4'] = '=IF(Functions!E6<>"N/A",MAX(0,ROUNDUP(C4*Functions!E6/1000,0)-O7),"N/A")'
     cases = []
     for module, test, kind in f['cases']:
@@ -344,11 +380,11 @@ for i, f in enumerate(FUNCTIONS):
 
 # --- Statistics
 sx = wb['Statistics']
-sx['F4'], sx['F5'], sx['F6'] = CREATOR, 'Uông Tuấn Vũ', when.strftime('%m/%d/%Y')
+sx['F4'], sx['F5'], sx['F6'] = CREATOR, REVIEWER, when.strftime('%m/%d/%Y')
 sx['F6'].number_format = 'mm/dd/yyyy'
-sx['B6'] = '=B5&"_"&"Unit Test Report"&"_"&"v1.0"'
+sx['B6'] = '=B5&"_"&"Unit Test Report"&"_"&"v1.1"'
 pk = ', '.join(f'{k} {v["tests"] - v["skipped"]}' for k, v in suite.items())
-sx['B7'] = (f'logos {version}: back end (management service) {nb} functions and AI engine {ne} functions, {total} UTCIDs (one per pytest test). '
+sx['B7'] = (f'logos {version}: back end (management service) {nb} functions and Workspaces {ne} functions, {total} UTCIDs (one per pytest test). '
             f'Whole suite of the same run: {whole["tests"]} tests, {whole["failures"] + whole["errors"]} failed, '
             f'{whole["skipped"]} skipped ({pk}).')
 sx['B7'].alignment = Alignment(wrap_text=True, vertical='top')
