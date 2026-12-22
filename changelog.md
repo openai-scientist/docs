@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-19 — Report 7: thêm mục 5.3 Data Workspace Benchmark Report
+
+- Mục đích: trả lời góp ý của thầy về QO-05 và QO-06 đang ghi "Evaluation in progress". Report chỉ ghi số đã đo từ benchmark Data Workspace ngày 14/12/2026 (32 bảng, commit a8956f905 và 1e8f643d9).
+- Tài liệu: [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx)
+  - Chương V thêm mục 5.3 với 9 tiểu mục 5.3.1–5.3.9: đánh giá Workspace software theo ISO/IEC 25010 và 25059:2023, và đánh giá AI Agent (46/46 lỗi bắt buộc, 2/20 cảnh báo sai, 0/20 xác nhận sai, 32/32 quality gates, so với ydata-profiling 46 so với 7).
+  - Chương V thêm dòng Benchmark vào các bảng 1. Scope of Testing, 2.1 Testing Types và 2.3 Supporting Tools.
+  - VII.1: QO-05 và QO-06 ghi kết quả đo, trỏ tới 5.3.7 và 5.3.9; câu dẫn thêm ngày chạy và commit của benchmark.
+  - VII.2: dòng đầu đổi thành việc tiếp theo (80 bảng sạch, tập held-out, các Workspace khác).
+  - TOC thêm dòng 5.3 và tính lại số trang.
+- Các số chưa đo (TTFT, độ trễ, thời gian đầu-cuối, token, tải, cấu hình máy) không đưa vào report; danh sách nằm ở `plans/reports/report7-dsw-pending-measurements.md` để bổ sung sau.
+- Không cần sửa BRD/PRD/Use Case Spec vì requirement, actor và flow không đổi.
+- Validation:
+  - Chỉ `word/document.xml` thay đổi; file 36,1MB, đủ 113 ảnh.
+  - Đã render PDF bằng LibreOffice và xem các trang 5.3, VII.1. Các dòng TOC đã đối chiếu với trang của heading.
+  - Đã kiểm tra mục 5.3 không còn "[update]", "limitation", "pending" hay "not yet".
+
 ## 2026-12-18 — Report 7: bản LOGOS 36MB thành bản chính, đổi tên bỏ chữ LOGOS
 
 - Người dùng tự xoá bản 72MB. Bản LOGOS đổi tên thành [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx), nội dung giữ nguyên.
