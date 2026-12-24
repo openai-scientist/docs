@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-24 — Slide cuối kỳ: context diagram bỏ vai trò không trình bày; ghi chú vai trò cho Report 7
+
+- Mục đích: context diagram ở trang 8 chỉ giữ các đối tượng mà deck nói tới, và ghi lại chỗ Report 7 lệch với code về vai trò người dùng.
+- Tài liệu:
+  - [System-Context-Diagram-slide.drawio](diagrams/12-context/System-Context-Diagram-slide.drawio) và [PNG](diagrams/12-context/System-Context-Diagram-slide.png): bỏ Tenant Admin, Reviewer và 8 luồng của hai vai trò này; bố cục, các luồng khác và cỡ chữ giữ nguyên (8 node, 60 luồng). Bản gốc [System-Context-Diagram.drawio](diagrams/12-context/System-Context-Diagram.drawio) dùng trong Report 7 không đổi.
+  - [FA26SE115_Final.pptx](docs/slides/FA26SE115_Final.pptx), [build_final_slides.js](docs/slides/build_final_slides.js): trang 8 dùng hình mới.
+  - Ghi chú nội bộ `plans/reports/report7-eval-spec-alignment-proposals.md` (thư mục bị gitignore, không commit): thêm đề xuất 9 (bảng 2.1 thiếu Tenant Admin) và 10 (Reviewer có ở backend, giao diện chưa có), đối chiếu backend commit 2a678390f. Chưa áp dụng vào Report 7.
+- Không cần sửa BRD/PRD/Use Case Spec vì requirement, actor và flow không đổi.
+- Validation: xuất lại diagram bằng draw.io, build lại deck, render trang 8 bằng LibreOffice; không tràn chữ hay chồng hình.
+
 ## 2026-12-24 — Slide cuối kỳ: benchmark gọn hơn, thêm System Context, sửa Conclusion và Achievements
 
 - Mục đích: chỉnh deck theo nguyên tắc soạn slide (một ý mỗi trang, ít số, có minh chứng).
