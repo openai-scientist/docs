@@ -313,6 +313,12 @@ function flow(s, lanes, steps, o = {}) {
   });
 }
 
+/* ======================= CONTEXT DIAGRAM ======================= */
+{
+  const s = slide("Context", "System Context");
+  fitImage(s, path.join(ROOT, "diagrams/12-context/System-Context-Diagram-slide.png"), 6586, 3766, MX - 0.6, 2.35, CW + 1.2, 8.7);
+}
+
 /* ======================= 8. ARCHITECTURE ======================= */
 {
   const s = slide("Architecture", "System Architecture of BeyondAI-Scientist");

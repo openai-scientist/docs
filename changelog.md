@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-24 — Slide cuối kỳ: benchmark gọn hơn, thêm System Context, sửa Conclusion và Achievements
+
+- Mục đích: chỉnh deck theo nguyên tắc soạn slide (một ý mỗi trang, ít số, có minh chứng).
+- Tài liệu:
+  - [FA26SE115_Final.pptx](docs/slides/FA26SE115_Final.pptx), [build_final_slides.js](docs/slides/build_final_slides.js) (23 trang).
+  - Trang 8 mới System Context dùng [System-Context-Diagram-slide.png](diagrams/12-context/System-Context-Diagram-slide.png), bản slide của [System-Context-Diagram.drawio](diagrams/12-context/System-Context-Diagram.drawio): giữ bố cục, chỉ tăng cỡ chữ; source [System-Context-Diagram-slide.drawio](diagrams/12-context/System-Context-Diagram-slide.drawio). Bản gốc trong Report 7 không đổi.
+  - Software Benchmark và AI Agent Benchmark: mỗi trang một số chính hoặc biểu đồ 46 vs 7, ba số phụ, dòng nguồn Report 7 §5.3.
+  - Conclusion: ba kết luận kèm icon Fluent Emoji ([assets/concl](docs/slides/assets/concl/)); Achievements dòng User-Provided Datasets và Limitations thẻ Paper writing viết lại.
+- Không cần sửa BRD/PRD/Use Case Spec vì requirement, actor và flow không đổi.
+- Validation: build lại, xuất diagram bằng draw.io, render PDF bằng LibreOffice và xem các trang đã sửa; không tràn chữ hay chồng hình.
+
 ## 2026-12-24 — Slide bảo vệ cuối kỳ FA26SE115_Final
 
 - Mục đích: thêm bộ slide bảo vệ cuối kỳ bằng tiếng Anh (22 trang), theo khung Presentation.pptx và màu Review 2; actor chỉ gồm Admin, Project Manager, Researcher.
