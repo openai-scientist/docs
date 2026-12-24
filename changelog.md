@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-24 — Slide bảo vệ cuối kỳ FA26SE115_Final
+
+- Mục đích: thêm bộ slide bảo vệ cuối kỳ bằng tiếng Anh (22 trang), theo khung Presentation.pptx và màu Review 2; actor chỉ gồm Admin, Project Manager, Researcher.
+- Tài liệu:
+  - [FA26SE115_Final.pptx](docs/slides/FA26SE115_Final.pptx), dựng bằng [build_final_slides.js](docs/slides/build_final_slides.js) (pptxgenjs).
+  - Ảnh: [assets/team](docs/slides/assets/team/), [assets/flow](docs/slides/assets/flow/), [assets/sad](docs/slides/assets/sad/), [assets/concl](docs/slides/assets/concl/) (Microsoft Fluent Emoji, giấy phép MIT).
+  - Nội dung: Context, Problem, Goal, Dataset, Main Features, Architecture, Harness, Human in the Loop, 2 trang benchmark, Main flow, 4 flow Workspace, Achievements vs Objectives, Limitations and Next Steps, Conclusion, Thank You, Q&A.
+  - Số liệu benchmark và test lấy từ [FA26SE115_Report7.docx](deliverables/FA26SE115_Report7.docx) mục 5.1–5.3.
+- Không cần sửa BRD/PRD/Use Case Spec vì requirement, actor và flow không đổi.
+- Validation: build lại bằng script, render PDF bằng LibreOffice và xem từng trang đã sửa; không tràn chữ hay chồng hình. Chưa kiểm tra trên PowerPoint.
+
 ## 2026-12-19 — Report 7: thêm mục 5.3 Data Workspace Benchmark Report
 
 - Mục đích: trả lời góp ý của thầy về QO-05 và QO-06 đang ghi "Evaluation in progress". Report chỉ ghi số đã đo từ benchmark Data Workspace ngày 14/12/2026 (32 bảng, commit a8956f905 và 1e8f643d9).
